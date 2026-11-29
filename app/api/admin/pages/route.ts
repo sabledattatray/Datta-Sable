@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     }
 
     const pages = await prisma.page.findMany({
-      orderBy: { createdAt: 'desc' }
+      orderBy: { updatedAt: 'desc' }
     });
 
     return NextResponse.json(pages);
