@@ -13,6 +13,18 @@ async function requireAdmin() {
 }
 
 const LeadPatchSchema = z.object({
+  fullName: z.string().trim().min(2).max(120).optional(),
+  businessName: z.string().trim().max(160).optional(),
+  email: z.string().trim().email().max(254).optional(),
+  phone: z.string().trim().max(30).optional(),
+  country: z.string().trim().max(80).optional(),
+  city: z.string().trim().max(80).optional(),
+  existingWebsite: z.string().trim().max(300).nullable().optional(),
+  projectName: z.string().trim().min(2).max(160).optional(),
+  selectedOffer: z.enum(['FREE_PROJECT', 'DISCOVERY_199', 'CUSTOM_WEBSITE', 'BUSINESS_AUTOMATION', 'ADVANCED_APP', 'OTHER']).optional(),
+  budgetRange: z.string().trim().min(2).max(80).optional(),
+  expectedTimeline: z.string().trim().min(2).max(80).optional(),
+  requirements: z.string().trim().min(5).max(5000).optional(),
   status: z.enum(LEAD_PIPELINE_STATUSES).optional(),
   projectCategory: z.string().trim().min(2).max(120).optional(),
   internalNotes: z.string().max(5000).optional(),
@@ -163,10 +175,39 @@ export async function PATCH(
         });
       }
 
-      if (input.status || input.internalNotes !== undefined || input.projectCategory) {
+      const hasFieldUpdates =
+        input.status !== undefined ||
+        input.internalNotes !== undefined ||
+        input.projectCategory !== undefined ||
+        input.fullName !== undefined ||
+        input.businessName !== undefined ||
+        input.email !== undefined ||
+        input.phone !== undefined ||
+        input.country !== undefined ||
+        input.city !== undefined ||
+        input.existingWebsite !== undefined ||
+        input.projectName !== undefined ||
+        input.selectedOffer !== undefined ||
+        input.budgetRange !== undefined ||
+        input.expectedTimeline !== undefined ||
+        input.requirements !== undefined;
+
+      if (hasFieldUpdates) {
         await tx.developmentLead.update({
           where: { id: lead.id },
           data: {
+            ...(input.fullName !== undefined ? { fullName: input.fullName } : {}),
+            ...(input.businessName !== undefined ? { businessName: input.businessName || 'Independent / Individual' } : {}),
+            ...(input.email !== undefined ? { email: input.email.toLowerCase() } : {}),
+            ...(input.phone !== undefined ? { phone: input.phone || 'Not provided' } : {}),
+            ...(input.country !== undefined ? { country: input.country || 'India' } : {}),
+            ...(input.city !== undefined ? { city: input.city || 'Not specified' } : {}),
+            ...(input.existingWebsite !== undefined ? { existingWebsite: input.existingWebsite || null } : {}),
+            ...(input.projectName !== undefined ? { projectName: input.projectName } : {}),
+            ...(input.selectedOffer !== undefined ? { selectedOffer: input.selectedOffer } : {}),
+            ...(input.budgetRange !== undefined ? { budgetRange: input.budgetRange } : {}),
+            ...(input.expectedTimeline !== undefined ? { expectedTimeline: input.expectedTimeline } : {}),
+            ...(input.requirements !== undefined ? { requirements: input.requirements } : {}),
             ...(input.status ? { status: input.status } : {}),
             ...(input.projectCategory ? { projectCategory: input.projectCategory } : {}),
             ...(input.internalNotes !== undefined ? { internalNotes: input.internalNotes } : {}),
@@ -176,7 +217,7 @@ export async function PATCH(
           data: {
             leadId: lead.id,
             activityType: 'LEAD_UPDATED',
-            description: `Updated lead${input.status ? ` status → ${input.status}` : ''}.`,
+            description: `Updated lead${input.status ? ` status → ${input.status}` : ' details'}.`,
             performedBy: adminEmail,
           },
         });
@@ -201,5 +242,22 @@ export async function PATCH(
     if (msg === 'CAPACITY_EXHAUSTED') return NextResponse.json({ error: 'No remaining slots for this offer.' }, { status: 409 });
     console.error('Admin lead update error:', error);
     return NextResponse.json({ error: 'Failed to update lead.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  _req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const session = await requireAdmin();
+  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const { id } = await context.params;
+  try {
+    await prisma.developmentLead.delete({ where: { id } });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error('Admin lead delete error:', error);
+    return NextResponse.json({ error: 'Failed to delete lead.' }, { status: 500 });
   }
 }

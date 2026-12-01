@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Download, ExternalLink, RefreshCw, Save, Search, ShieldCheck } from 'lucide-react';
+import { Download, Edit3, ExternalLink, RefreshCw, Save, Search, ShieldCheck, Trash2, X } from 'lucide-react';
 import { LEAD_PIPELINE_STATUSES } from '@/lib/development-initiative/constants';
 
 interface LeadRecord {
@@ -47,6 +47,56 @@ export default function AdminDevelopmentLeadsPage() {
   const [proposalTimeline, setProposalTimeline] = useState('2–4 weeks');
   const [msg, setMsg] = useState('');
   const [tab, setTab] = useState<'leads' | 'settings'>('leads');
+  const [modalMode, setModalMode] = useState<'manage' | 'edit'>('manage');
+  const [editForm, setEditForm] = useState({
+    fullName: '',
+    businessName: '',
+    email: '',
+    phone: '',
+    city: '',
+    country: '',
+    projectName: '',
+    projectCategory: '',
+    selectedOffer: 'FREE_PROJECT',
+    budgetRange: '',
+    expectedTimeline: '',
+    requirements: '',
+  });
+
+  function openLeadModal(lead: LeadRecord, mode: 'manage' | 'edit') {
+    setSelected(lead);
+    setModalMode(mode);
+    setNotes(lead.internalNotes || '');
+    setStatusEdit(lead.status);
+    setEditForm({
+      fullName: lead.fullName || '',
+      businessName: lead.businessName || '',
+      email: lead.email || '',
+      phone: lead.phone || '',
+      city: lead.city || '',
+      country: lead.country || '',
+      projectName: lead.projectName || '',
+      projectCategory: lead.projectCategory || '',
+      selectedOffer: lead.selectedOffer || 'FREE_PROJECT',
+      budgetRange: lead.budgetRange || '',
+      expectedTimeline: lead.expectedTimeline || '',
+      requirements: lead.requirements || '',
+    });
+  }
+
+  async function deleteLead(lead: LeadRecord) {
+    if (!window.confirm(`Delete enquiry from "${lead.fullName}" (${lead.projectName})? This cannot be undone.`)) return;
+    setMsg('');
+    const res = await fetch(`/api/admin/development-leads/${lead.id}`, { method: 'DELETE' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setMsg(data.error || 'Delete failed.');
+      return;
+    }
+    if (selected?.id === lead.id) setSelected(null);
+    setMsg('Lead deleted successfully.');
+    load();
+  }
 
   async function load() {
     setLoading(true);
@@ -275,17 +325,31 @@ export default function AdminDevelopmentLeadsPage() {
                         <span style={{ padding: '4px 9px', borderRadius: 999, border: '1px solid var(--border)', fontSize: 11, fontWeight: 700 }}>{l.status}</span>
                       </td>
                       <td style={{ padding: 12 }}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelected(l);
-                            setNotes(l.internalNotes || '');
-                            setStatusEdit(l.status);
-                          }}
-                          style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--accent)', background: 'transparent', color: 'var(--accent)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
-                        >
-                          Manage
-                        </button>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                          <button
+                            type="button"
+                            onClick={() => openLeadModal(l, 'manage')}
+                            style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid var(--accent)', background: 'transparent', color: 'var(--accent)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                          >
+                            Manage
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openLeadModal(l, 'edit')}
+                            title="Edit Lead"
+                            style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text)', fontSize: 12, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          >
+                            <Edit3 size={12} /> Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteLead(l)}
+                            title="Delete Lead"
+                            style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid #dc2626', background: 'transparent', color: '#ef4444', fontSize: 12, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          >
+                            <Trash2 size={12} /> Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
@@ -297,52 +361,164 @@ export default function AdminDevelopmentLeadsPage() {
       )}
 
       {selected && (
-        <div style={{ marginTop: 24, padding: 24, borderRadius: 14, border: '1px solid var(--accent)', background: 'var(--surface)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>{selected.fullName} — {selected.projectName}</h2>
-            <button type="button" onClick={() => setSelected(null)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text)', padding: '5px 10px', borderRadius: 6, cursor: 'pointer' }}>Close</button>
-          </div>
-          <p style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.7 }}>{selected.requirements}</p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
-            <button type="button" onClick={() => updateLead(selected.id, { action: 'ALLOCATE_FREE' })} style={{ padding: '8px 12px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ShieldCheck size={14} /> Approve Free Project Slot
-            </button>
-            <button type="button" onClick={() => updateLead(selected.id, { action: 'ALLOCATE_DISCOVERY' })} style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>
-              Allocate ₹199 Discovery Slot
-            </button>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 12, marginTop: 14 }}>
-            <div>
-              <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Pipeline Status</label>
-              <select value={statusEdit} onChange={(e) => setStatusEdit(e.target.value)} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }}>
-                {LEAD_PIPELINE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Manage Development Lead"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            background: 'rgba(0,0,0,0.65)',
+            display: 'grid',
+            placeItems: 'center',
+            padding: 16,
+            overflowY: 'auto',
+          }}
+        >
+          <div style={{ width: '100%', maxWidth: 820, maxHeight: '90vh', overflowY: 'auto', padding: 24, borderRadius: 14, border: '1px solid var(--accent)', background: 'var(--surface)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: 18 }}>{selected.fullName} — {selected.projectName}</h2>
+                <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
+                  Ref: <code>{selected.id}</code> · {selected.email} · {selected.phone}
+                </div>
+              </div>
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close modal" style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text)', padding: '6px 10px', borderRadius: 6, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <X size={14} /> Close
+              </button>
             </div>
-            <div>
-              <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Internal Notes</label>
-              <input value={notes} onChange={(e) => setNotes(e.target.value)} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
-            </div>
-          </div>
-          <button type="button" onClick={() => updateLead(selected.id, { status: statusEdit, internalNotes: notes })} style={{ marginTop: 10, padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontSize: 12, cursor: 'pointer' }}>
-            Save Status &amp; Notes
-          </button>
 
-          <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-            <h3 style={{ margin: '0 0 10px', fontSize: 15 }}>Create Estimated Quotation / Proposal</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 10 }}>
-              <input placeholder="Scope summary..." value={proposalScope} onChange={(e) => setProposalScope(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
-              <input type="number" placeholder="Amount (INR)" value={proposalAmount} onChange={(e) => setProposalAmount(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
-              <input placeholder="Timeline" value={proposalTimeline} onChange={(e) => setProposalTimeline(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+            <div style={{ display: 'flex', gap: 8, marginBottom: 16, borderBottom: '1px solid var(--border)', paddingBottom: 10 }}>
+              <button type="button" onClick={() => setModalMode('manage')} style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--border)', background: modalMode === 'manage' ? 'var(--accent)' : 'var(--bg)', color: modalMode === 'manage' ? '#000' : 'var(--text)', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>
+                Manage &amp; Slots
+              </button>
+              <button type="button" onClick={() => setModalMode('edit')} style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--border)', background: modalMode === 'edit' ? 'var(--accent)' : 'var(--bg)', color: modalMode === 'edit' ? '#000' : 'var(--text)', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>
+                Edit Lead Details
+              </button>
+              <button type="button" onClick={() => deleteLead(selected)} style={{ marginLeft: 'auto', padding: '6px 12px', borderRadius: 6, border: '1px solid #dc2626', background: 'transparent', color: '#ef4444', fontWeight: 600, fontSize: 12, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Trash2 size={13} /> Delete Lead
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => updateLead(selected.id, { action: 'CREATE_PROPOSAL', proposal: { projectScope: proposalScope, estimatedAmount: Number(proposalAmount), currency: 'INR', estimatedTimeline: proposalTimeline, proposalStatus: 'SENT' } })}
-              style={{ marginTop: 10, padding: '8px 14px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer' }}
-            >
-              Send Proposal Record
-            </button>
+
+            {modalMode === 'edit' ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  updateLead(selected.id, editForm);
+                }}
+                style={{ display: 'grid', gap: 12 }}
+              >
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Full Name</label>
+                    <input required value={editForm.fullName} onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Business Name</label>
+                    <input value={editForm.businessName} onChange={(e) => setEditForm({ ...editForm, businessName: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Email</label>
+                    <input type="email" required value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Phone</label>
+                    <input value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>City</label>
+                    <input value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Country</label>
+                    <input value={editForm.country} onChange={(e) => setEditForm({ ...editForm, country: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Project Name</label>
+                    <input required value={editForm.projectName} onChange={(e) => setEditForm({ ...editForm, projectName: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Offer</label>
+                    <select value={editForm.selectedOffer} onChange={(e) => setEditForm({ ...editForm, selectedOffer: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }}>
+                      <option value="FREE_PROJECT">FREE_PROJECT</option>
+                      <option value="DISCOVERY_199">DISCOVERY_199</option>
+                      <option value="CUSTOM_WEBSITE">CUSTOM_WEBSITE</option>
+                      <option value="BUSINESS_AUTOMATION">BUSINESS_AUTOMATION</option>
+                      <option value="ADVANCED_APP">ADVANCED_APP</option>
+                      <option value="OTHER">OTHER</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Budget Range</label>
+                    <input value={editForm.budgetRange} onChange={(e) => setEditForm({ ...editForm, budgetRange: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Expected Timeline</label>
+                    <input value={editForm.expectedTimeline} onChange={(e) => setEditForm({ ...editForm, expectedTimeline: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Requirements</label>
+                  <textarea rows={4} required value={editForm.requirements} onChange={(e) => setEditForm({ ...editForm, requirements: e.target.value })} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                </div>
+                <button type="submit" style={{ width: 'fit-content', padding: '9px 16px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 13, border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Save size={14} /> Save Lead Changes
+                </button>
+              </form>
+            ) : (
+              <>
+                <p style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.7 }}>{selected.requirements}</p>
+
+                {selected.payments?.length > 0 && (
+                  <div style={{ marginBottom: 12, padding: 10, borderRadius: 8, border: '1px solid var(--border)', fontSize: 12.5 }}>
+                    <strong>Payments:</strong>{' '}
+                    {selected.payments.map((p) => `${p.currency} ${p.amount} (${p.paymentStatus})`).join(' · ')}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
+                  <button type="button" onClick={() => updateLead(selected.id, { action: 'ALLOCATE_FREE' })} style={{ padding: '8px 12px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <ShieldCheck size={14} /> Approve Free Project Slot
+                  </button>
+                  <button type="button" onClick={() => updateLead(selected.id, { action: 'ALLOCATE_DISCOVERY' })} style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>
+                    Allocate ₹199 Discovery Slot
+                  </button>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 12, marginTop: 14 }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Pipeline Status</label>
+                    <select value={statusEdit} onChange={(e) => setStatusEdit(e.target.value)} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }}>
+                      {LEAD_PIPELINE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>Internal Notes</label>
+                    <input value={notes} onChange={(e) => setNotes(e.target.value)} style={{ width: '100%', padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                </div>
+                <button type="button" onClick={() => updateLead(selected.id, { status: statusEdit, internalNotes: notes })} style={{ marginTop: 10, padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontSize: 12, cursor: 'pointer' }}>
+                  Save Status &amp; Notes
+                </button>
+
+                <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+                  <h3 style={{ margin: '0 0 10px', fontSize: 15 }}>Create Estimated Quotation / Proposal</h3>
+                  <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 10 }}>
+                    <input placeholder="Scope summary..." value={proposalScope} onChange={(e) => setProposalScope(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                    <input type="number" placeholder="Amount (INR)" value={proposalAmount} onChange={(e) => setProposalAmount(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                    <input placeholder="Timeline" value={proposalTimeline} onChange={(e) => setProposalTimeline(e.target.value)} style={{ padding: 9, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }} />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateLead(selected.id, { action: 'CREATE_PROPOSAL', proposal: { projectScope: proposalScope, estimatedAmount: Number(proposalAmount), currency: 'INR', estimatedTimeline: proposalTimeline, proposalStatus: 'SENT' } })}
+                    style={{ marginTop: 10, padding: '8px 14px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer' }}
+                  >
+                    Send Proposal Record
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
