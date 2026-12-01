@@ -206,25 +206,28 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
       <Navbar />
       <div className={articleStyles.frame}>
         <section className={articleStyles.section}>
-          <BlogPostContent post={prepareArticleNavigation(post as any)} relatedPosts={relatedPosts} />
-          {campaign && (
-            <div style={{ marginTop: 40 }}>
-              <FoundersInitiativeView
-                embedOnly
-                post={{
-                  title: post.title,
-                  slug: post.slug,
-                  date: post.date,
-                  readTime: post.readTime,
-                  excerpt: post.excerpt,
-                  published: Boolean(post.published),
-                }}
-                campaign={campaign}
-                relatedPosts={[]}
-                isDraftPreview={isDraftPreview}
-              />
-            </div>
-          )}
+          <BlogPostContent
+            post={prepareArticleNavigation(post as any)}
+            relatedPosts={relatedPosts}
+            afterContent={
+              campaign ? (
+                <FoundersInitiativeView
+                  embedOnly
+                  post={{
+                    title: post.title,
+                    slug: post.slug,
+                    date: post.date,
+                    readTime: post.readTime,
+                    excerpt: post.excerpt,
+                    published: Boolean(post.published),
+                  }}
+                  campaign={campaign}
+                  relatedPosts={[]}
+                  isDraftPreview={isDraftPreview}
+                />
+              ) : undefined
+            }
+          />
         </section>
       </div>
       <Footer />

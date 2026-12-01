@@ -140,7 +140,7 @@ const getReferencesForPost = (title: string, content: string) => {
   return refs;
 };
 
-export default function BlogPostContent({ post, relatedPosts }: { post: Post; relatedPosts?: any[] }) {
+export default function BlogPostContent({ post, relatedPosts, afterContent }: { post: Post; relatedPosts?: any[]; afterContent?: React.ReactNode }) {
   const [copied, setCopied] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const headings = post.headings ?? [];
@@ -436,6 +436,8 @@ export default function BlogPostContent({ post, relatedPosts }: { post: Post; re
             </div>
           </div>
         </div>
+
+        {afterContent && <div style={{ marginTop: '3rem' }}>{afterContent}</div>}
 
         {/* ── Related Articles Section (Semantic complementary navigation) ── */}
         {relatedPosts && relatedPosts.length > 0 && (
