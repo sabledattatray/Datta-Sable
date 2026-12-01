@@ -8,78 +8,96 @@ const EXCERPT =
   'Apply for Free website development in India or a ₹199 Professional Website & Business Consultation. Next.js, React, Node.js, and business automation by Datta Sable.';
 
 const CONTENT = `
-<p><strong>Free website development India</strong> is the cornerstone of my 2026 Founder's Development Initiative — helping businesses, startups, and entrepreneurs launch high-performance digital platforms powered by Next.js, React, Node.js, PostgreSQL, and AI automation.</p>
+<p><strong>Free website development India</strong> is the cornerstone of my 2026 Founder's Development Initiative — helping businesses, startups, and independent professionals launch high-performance digital platforms powered by Next.js, React, Node.js, PostgreSQL, and practical business automation.</p>
 
 <div class="blog-toc" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; margin: 1.5rem 0; background: var(--surface2);">
   <h4>Table of Contents — Free Website Development India</h4>
   <ul>
     <li><a href="#overview">1. Why I'm Launching This Initiative</a></li>
     <li><a href="#about-developer">2. About Datta Sable</a></li>
-    <li><a href="#launch-offers">3. Special Launch Offers (FREE &amp; ₹199)</a></li>
-    <li><a href="#project-categories">4. 12 Project Categories We Build</a></li>
-    <li><a href="#proof-of-work">5. Verified Portfolio Evidence</a></li>
-    <li><a href="#tech-stack">6. Modern Technology Stack</a></li>
-    <li><a href="#pricing">7. Indicative Pricing &amp; Process</a></li>
-    <li><a href="#faq">8. Frequently Asked Questions</a></li>
+    <li><a href="#launch-offers">3. Special Launch Offers (FREE &amp; ₹199 Consultation)</a></li>
+    <li><a href="#project-categories">4. 12 Project Categories I Build</a></li>
+    <li><a href="#proof-of-work">5. Verified Portfolio Case Studies</a></li>
+    <li><a href="#tech-stack">6. Modern Technology &amp; Customer Outcomes</a></li>
+    <li><a href="#pricing">7. Indicative Pricing &amp; 7-Step Process</a></li>
+    <li><a href="#faq">8. Frequently Asked Questions &amp; Transparency</a></li>
   </ul>
 </div>
 
 <figure style="margin: 2rem 0; text-align: center;">
   <img src="/images/blog/free-website-development-launch-offer.webp" alt="Free website development India Founder Development Initiative 2026" style="width: 100%; max-width: 900px; border-radius: 8px; border: 1px solid var(--border);" />
-  <figcaption>Build Your Digital Future — Founder's Website Development Initiative 2026</figcaption>
+  <figcaption>Your Vision. My Engineering. Your Digital Future — Founder's Development Initiative 2026</figcaption>
 </figure>
 
 <h2 id="overview">1. Free Website Development: Why I'm Launching This Initiative</h2>
-<p>Starting a business is challenging. Many small businesses still depend entirely on WhatsApp, spreadsheets, social media pages, or outdated websites to manage their operations. Others spend thousands of rupees on static templates that offer very little functionality beyond displaying basic contact details.</p>
-<p>Through this <strong>Free website development</strong> initiative in India, one eligible business or entrepreneur will receive a professionally engineered starter website with the development fee completely waived, while the first three eligible discovery inquiries receive a structured ₹199 architecture and planning audit.</p>
+<p>Building or modernizing a business is demanding. Across India and globally, many capable founders have a strong product or service, yet still depend entirely on WhatsApp threads, disconnected spreadsheets, social media profiles, or slow static websites that fail to capture structured inquiries. Others invest heavily in rigid templates that look acceptable on day one, but cannot support lead tracking, automated reporting, or custom operational workflows as the business grows.</p>
+<p>Through this <strong>Free website development</strong> initiative in India, one selected eligible business will receive a professionally engineered starter website with my design and development fee completely waived. In parallel, the first three eligible applicants can book a structured ₹199 <strong>Professional Website &amp; Business Consultation</strong> covering a proposed 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost.</p>
+<p>My goal is straightforward: help serious founders move past passive brochure pages and build digital systems that actively generate inquiries, save operational time, and centralize business information without agency bloat.</p>
 
 <h2 id="about-developer">2. About the Developer — Datta Sable</h2>
-<p>I'm <strong>Datta Sable</strong>, an independent BI and automation consultant with over 10 years of experience across business intelligence, MIS reporting, analytics, workflow automation, and full-stack software engineering using Next.js, React, Node.js, TypeScript, PostgreSQL, Python, SQL, Power BI, and Microsoft Fabric.</p>
-<p>Beyond this <strong>Free website development</strong> launch offer, a website should help your business generate inquiries, acquire customers, reduce repetitive manual work, establish credibility, and provide meaningful operational insights. Learn more on my <a href="/about">About page</a> or explore <a href="/services">consulting services</a>.</p>
+<p>I'm <strong>Datta Sable</strong>, an independent technology consultant based in Mumbai, India. My background combines <strong>over 10 years of professional experience in Business Intelligence, MIS reporting, and enterprise data analytics</strong> with hands-on <strong>full-stack web and application engineering</strong> using Next.js, React, Node.js, TypeScript, PostgreSQL, Python, SQL, Power BI, and Microsoft Fabric.</p>
+<p>Working as an independent practice means you collaborate directly with the engineer designing your system—not a sales intermediary or an outsourced hand-off chain. Beyond this <strong>Free website development</strong> launch offer, every website or web application I engineer is focused on measurable business outcomes:</p>
+<ul>
+  <li><strong>Generate more inquiries:</strong> Clear positioning, fast page loads, and structured intake forms that convert visitors into qualified leads.</li>
+  <li><strong>Save operational time:</strong> Replace repetitive manual spreadsheet updates and WhatsApp copy-pasting with automated workflows.</li>
+  <li><strong>Automate repetitive reporting:</strong> Connect booking portals, inquiry logs, and operational databases directly to scheduled MIS and BI exports.</li>
+  <li><strong>Improve customer experience:</strong> Clean, mobile-first interfaces that work reliably across budget smartphones and desktop monitors.</li>
+  <li><strong>Centralize business information:</strong> Keep customer records, project inquiries, and operational metrics in one structured database.</li>
+  <li><strong>Make better business decisions:</strong> Turn daily operational activity into reliable, reconciled metrics rather than guesswork.</li>
+</ul>
+<p>Learn more about my background on the <a href="/about">About page</a> or explore my <a href="/services">consulting services</a>.</p>
 
 <h2 id="launch-offers">3. Special Founder's Launch Offers</h2>
-<h3>Offer 01 — First Selected Free Website Development Project</h3>
-<p>One eligible business or entrepreneur receives a starter website with the development fee waived: up to five responsive pages (Home, About, Services, Contact, plus one business page), inquiry form, basic SEO, mobile optimization, deployment assistance, and one revision round. Domain, hosting, and paid third-party subscriptions remain separate.</p>
+<h3>Offer 01 — Free Starter Website Development (One Selected Business)</h3>
+<p>One eligible business, startup, or independent professional will be selected for free starter website development based on scope fit and readiness. This includes up to five responsive pages (Home, About, Services, Contact, plus one business-specific page), a structured inquiry form with server-side validation, clean technical SEO metadata, mobile responsiveness verification, deployment assistance, and one revision round.</p>
+<p><strong>Expense transparency:</strong> The free starter offer waives my design and engineering fee for the starter scope. Domain registration, hosting infrastructure, paid third-party APIs, ongoing maintenance, and external software subscriptions remain separate client-borne expenses unless explicitly agreed in writing.</p>
 
-<h3>Offer 02 — First Three Eligible Inquiries: ₹199 Discovery</h3>
-<p>The first three eligible applicants can book a professional project discovery and planning session for ₹199 covering business requirements, existing site review, technology recommendations, preliminary scope, timeline, cost estimate, and automation opportunities.</p>
+<h3>Offer 02 — Professional Website &amp; Business Consultation (₹199 for First Three Applicants)</h3>
+<p>The first three eligible applicants can request a <strong>Professional Website &amp; Business Consultation</strong> for ₹199. Each consultation includes a proposed 30-minute call, review of your current business workflow or existing website, preliminary project scope, technology stack recommendation, and an estimated development cost and timeline.</p>
+<p>If we proceed to a full custom build, the ₹199 consultation fee is adjustable against the final development cost only after owner approval of the written offer terms. Online payment collection is enabled only when approved payment configuration and transparent refund terms are active; otherwise, consultation requests follow an inquiry-first review.</p>
 
-<h3>Offer 03 — Custom Development</h3>
-<p>For SaaS MVPs, e-commerce, logistics portals, HRMS, BI platforms, and custom AI applications, transparent project-based quotations are prepared based strictly on scope and expected delivery timelines.</p>
+<h3>Offer 03 — Custom Website &amp; Application Development</h3>
+<p>For SaaS MVPs, e-commerce storefronts, logistics portals, HRMS platforms, Power BI / Microsoft Fabric analytics systems, and custom AI workflow applications, I prepare transparent project quotations based strictly on agreed scope, integrations, and delivery milestones.</p>
 
-<h2 id="project-categories">4. What Kind of Projects Can We Build?</h2>
+<h2 id="project-categories">4. What Kind of Projects Can I Build?</h2>
+<p>Depending on your operational stage and goals, I engineer solutions across 12 core categories:</p>
 <ul>
-  <li><strong>01. Business and Corporate Websites:</strong> Service-based sites, company profiles, lead generation, and CMS.</li>
-  <li><strong>02. Startup and SaaS Applications:</strong> Multi-tenant MVPs, subscriptions, auth, and admin dashboards.</li>
-  <li><strong>03. E-Commerce Websites:</strong> Catalogues, carts, Razorpay/Stripe checkout, and inventory workflows.</li>
-  <li><strong>04. Logistics and Operations Management:</strong> Booking portals, shipment MIS matrices, and vendor tracking.</li>
-  <li><strong>05. HRMS and Recruitment Platforms:</strong> Candidate pipelines, attendance, and payroll workflows.</li>
-  <li><strong>06. Business Intelligence and Analytics Platforms:</strong> Executive KPIs, Power BI, and Microsoft Fabric integration.</li>
-  <li><strong>07. Excel and Business Process Automation:</strong> Replacing manual spreadsheets with automated SQL and Python pipelines.</li>
-  <li><strong>08. AI-Powered Applications:</strong> Document extraction, deterministic intent routing, and AI assistants.</li>
-  <li><strong>09. Professional Portfolio Websites:</strong> Case studies, authority hubs, and consultation booking.</li>
-  <li><strong>10. Education and Learning Platforms:</strong> Course portals, digital eBooks, and progress tracking.</li>
-  <li><strong>11. CRM and Lead Management Systems:</strong> Lead pipelines, follow-up logs, and conversion analytics.</li>
-  <li><strong>12. Custom Enterprise Web Applications:</strong> Role-based systems, ERP bridges, and audit logging.</li>
+  <li><strong>01. Business and Corporate Websites:</strong> Credible company profiles, service pages, structured lead capture, and CMS workflows.</li>
+  <li><strong>02. Startup and SaaS Applications:</strong> Multi-tenant MVPs, role-based authentication, subscriptions, and customer dashboards.</li>
+  <li><strong>03. E-Commerce Websites:</strong> Product catalogues, shopping carts, Razorpay or Stripe checkout integration, and order tracking.</li>
+  <li><strong>04. Logistics and Operations Management:</strong> Booking portals, shipment MIS matrices, hub telemetry, and automated exports.</li>
+  <li><strong>05. HRMS and Recruitment Platforms:</strong> Candidate tracking pipelines, attendance logs, and internal approval portals.</li>
+  <li><strong>06. Business Intelligence and Analytics Platforms:</strong> Executive KPI dashboards, Power BI semantic models, and Microsoft Fabric pipelines.</li>
+  <li><strong>07. Excel and Business Process Automation:</strong> Replacing error-prone manual workbooks with automated SQL, Python, and ExcelJS pipelines.</li>
+  <li><strong>08. AI-Powered Applications:</strong> Document extraction, knowledge assistants, and deterministic intent-routing workflows.</li>
+  <li><strong>09. Professional Portfolio Websites:</strong> Structured case studies, credential showcases, and direct consultation booking links.</li>
+  <li><strong>10. Education and Learning Platforms:</strong> Course portals, digital eBook delivery, and learner progress tracking.</li>
+  <li><strong>11. CRM and Lead Management Systems:</strong> Lead pipelines, follow-up history, allocation rules, and conversion tracking.</li>
+  <li><strong>12. Custom Enterprise Web Applications:</strong> Custom RBAC portals, ERP/API bridges, and auditable operational workflows.</li>
 </ul>
 
-<h2 id="proof-of-work">5. Proof of Work — Verified Real Projects</h2>
-<p>Explore genuine, verifiable engineering systems in my <a href="/portfolio">Portfolio</a>:</p>
+<h2 id="proof-of-work">5. Verified Portfolio Case Studies</h2>
+<p>Every system in my <a href="/portfolio">Portfolio</a> is a verified production platform or documented engineering project—never stock mockups or unverified claims:</p>
 <ul>
-  <li><a href="/">DattaSable.com</a> — Full-stack Next.js 15, PostgreSQL, Prisma, and custom CMS/commerce platform.</li>
-  <li><a href="/portfolio/fabric-master">Fabric Master</a> — Microsoft Fabric F2–F2048 capacity and FinOps planning workbench (<a href="https://fabric.dattasable.com/" rel="noopener noreferrer">live platform</a>).</li>
-  <li><a href="/portfolio/quick-world-logistics">Quick World Logistics</a> — Live PAN-India logistics booking and 3-report MIS intelligence platform.</li>
-  <li><a href="/portfolio/excel-dashboard-generator">Excel Dashboard Generator</a> — Browser-based CSV/XLSX analytics studio with 32 templates.</li>
+  <li><strong><a href="/">DattaSable.com</a> (Verified Live Production):</strong> Built to unify editorial publishing, digital product delivery, and structured lead intake using Next.js 15, React 19, TypeScript, PostgreSQL, and Prisma ORM.</li>
+  <li><strong><a href="/portfolio/fabric-master">Fabric Master</a> (Verified Live · <a href="https://fabric.dattasable.com/" rel="noopener noreferrer">fabric.dattasable.com</a>):</strong> Interactive Microsoft Fabric capacity planner covering 11 F-SKU tiers (F2–F2048), FinOps cost modeling, and 25 technical guides built with React, TypeScript, and Vite.</li>
+  <li><strong><a href="/portfolio/quick-world-logistics">Quick World Logistics</a> (Verified Live Production):</strong> PAN-India courier booking and operations MIS platform built on Next.js 15, MySQL, ExcelJS, and Google BigQuery fallback, featuring an 18-column Hub MIS matrix and 30-second auto-refresh agent telemetry.</li>
+  <li><strong><a href="/portfolio/excel-dashboard-generator">Excel Dashboard Generator</a> (Verified Live Case Study):</strong> Browser-based CSV and XLSX analytics studio offering 32 instant templates paired with a 9-page reconciled Power BI retail reporting architecture.</li>
 </ul>
 
-<h2 id="tech-stack">6. Modern Technology Stack &amp; Why It Matters</h2>
-<p>Building with <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">Next.js</a>, React, Node.js, TypeScript, and PostgreSQL ensures fast Core Web Vitals, clean technical SEO, strong security, and seamless growth from a <strong>Free website development</strong> starter build into a full SaaS or operational dashboard. Read our <a href="/blog/microsoft-fabric-architecture-explained-2026">Microsoft Fabric Architecture Guide</a> and <a href="/blog/power-bi-direct-lake-performance-tuning-fabric">Direct Lake Tuning Guide</a> for deeper architectural examples.</p>
+<h2 id="tech-stack">6. Modern Technology &amp; Customer Outcomes</h2>
+<p>Choosing <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">Next.js</a>, React, Node.js, TypeScript, and PostgreSQL over bloated legacy templates directly improves page speed, mobile usability, search crawlability, and long-term maintainability. Whether you apply for the <strong>Free website development</strong> starter build or commission a custom application, your codebase can evolve cleanly when you later add a booking portal, payment gateway, or MIS dashboard.</p>
+<p>For deeper architectural examples across data and engineering systems, explore my <a href="/blog/microsoft-fabric-architecture-explained-2026">Microsoft Fabric Architecture Guide</a> and <a href="/blog/power-bi-direct-lake-performance-tuning-fabric">Direct Lake Performance Tuning Guide</a>.</p>
 
-<h2 id="pricing">7. Indicative Development Pricing &amp; Process</h2>
-<p>The <strong>Free website development</strong> starter initiative covers 1 selected project; ₹199 Discovery covers the first 3 eligible audits; Business Websites typically range ₹8,000–₹25,000; E-Commerce and SaaS MVPs range ₹25,000–₹75,000+ depending on scope. Every engagement follows a transparent 7-step workflow: Requirements → Discovery → Scope &amp; Proposal → Design &amp; Development → Testing → Deployment → Handover.</p>
+<h2 id="pricing">7. Indicative Pricing &amp; 7-Step Process</h2>
+<p>The <strong>Free website development</strong> starter initiative covers one selected eligible business; the ₹199 Professional Website &amp; Business Consultation covers the first three eligible applicants; custom Business Websites typically range from ₹8,000 to ₹25,000; E-Commerce and Booking Portals range from ₹25,000 to ₹60,000; and SaaS MVPs or Enterprise Automation systems range from ₹45,000 to ₹1,20,000+ depending on scope and integrations.</p>
+<p>Every engagement follows a clear seven-step delivery process: (1) Three-Step Application Submission, (2) Consultation and Feasibility Review, (3) Written Scope and Estimate, (4) Iterative Design and Engineering, (5) Cross-Device Testing and Validation, (6) Production Launch on Your Domain, and (7) Handover, Documentation, and Optional Support.</p>
 
-<h2 id="faq">8. Frequently Asked Questions</h2>
-<p><strong>Is the first website really free?</strong> Yes, the starter development fee is waived for one selected eligible business under this <strong>Free website development</strong> launch offer; domain and hosting remain separate. <strong>Can international clients apply?</strong> Yes, both India and global businesses are welcome. <strong>Do you guarantee Google rankings?</strong> No—we implement clean technical SEO, while rankings depend on competition and ongoing content. Ready to begin? Visit <a href="/contact">Contact</a> or submit the initiative application form.</p>
+<h2 id="faq">8. Frequently Asked Questions &amp; Transparency</h2>
+<p><strong>Is the first website really free?</strong> Yes, my design and engineering fee for a starter website (up to five standard pages) is waived for one selected eligible business under this <strong>Free website development</strong> launch offer. Domain registration, hosting, paid APIs, and ongoing maintenance remain separate client expenses.</p>
+<p><strong>Can international clients apply?</strong> Yes, businesses and founders in India and worldwide are welcome to apply.</p>
+<p><strong>What security and quality practices do you follow?</strong> Applications use server-side Zod validation, honeypot spam filtering, parameterized Prisma/PostgreSQL queries, HTTPS transport, and responsive testing across mobile and desktop viewports. I do not make unsupported absolute guarantees regarding search rankings or business revenue.</p>
+<p><strong>How do I apply?</strong> Use the three-step application form on this page or reach out via <a href="/contact">Contact</a> to submit your project requirements.</p>
 `;
 
 async function main() {
