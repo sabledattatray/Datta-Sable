@@ -3,8 +3,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck, Globe2, MessagesSquare, UserRound, Layers3, FileCheck2 } from 'lucide-react';
 import styles from './FoundersInitiative.module.css';
+import applicationStyles from './InitiativeApplication.module.css';
+
+const OFFER_NAMES = {
+  FREE_PROJECT: 'Free Starter Website',
+  DISCOVERY_199: 'Professional Consultation',
+  CUSTOM_WEBSITE: 'Custom Website Development',
+  BUSINESS_AUTOMATION: 'Business Automation & BI',
+  ADVANCED_APP: 'Advanced SaaS / Web Application',
+  OTHER: 'Other Requirements',
+};
 
 export interface CampaignSnapshotDto {
   id: string;
@@ -927,40 +937,33 @@ export default function FoundersInitiativeView({
         )}
 
             {/* 12. 3-Step Application Form */}
-            <section id="apply" className={styles.formSection} style={embedOnly ? { marginTop: 0 } : undefined}>
-              <span className={styles.eyebrow}>3-Step Application</span>
-              <h2 style={{ marginTop: 10 }}>Apply for the Founder&apos;s Development Initiative</h2>
-              <p style={{ color: 'var(--fi-muted)', fontSize: 14.5 }}>
-                Complete the three short steps below. Your entered details stay preserved as you move between steps, and you will receive an email confirmation with your reference ID.
-              </p>
-
+            <section id="apply" className={`${styles.formSection} ${applicationStyles.application}`} style={embedOnly ? { marginTop: 0 } : undefined}>
+              <div className={applicationStyles.header}>
+                <span className={applicationStyles.kicker}><FileCheck2 size={16} /> YOUR NEXT PROJECT STARTS HERE</span>
+                <h2>Apply for the Founder&apos;s Development Initiative</h2>
+                <p>Three short steps to tell me about your business and what you want to build. Your details stay with you as you move between steps. After submission, you’ll receive an email confirmation with your reference ID.</p>
+              </div>
               {embedOnly && (
-                <div className={styles.availabilityRow} style={{ marginTop: 16, marginBottom: 20 }}>
-                  <div className={styles.slotBox}>
-                    <small>Offer 01 · Free Starter Website</small>
-                    <strong>
-                      {campaign.freeRemaining > 0
-                        ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
-                        : 'Slot allocated · Waitlist open'}
-                    </strong>
+                <div className={applicationStyles.offerGrid} aria-label="Initiative availability">
+                  <div className={applicationStyles.offer}>
+                    <div className={applicationStyles.offerHeading}><Globe2 size={23} strokeWidth={1.5} /><span>Free Starter Website</span></div>
+                    <strong>Free</strong>
+                    <small>{campaign.isActive && !campaign.isExpired && campaign.freeRemaining > 0 ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available` : 'Slot allocated · Waitlist open'}</small>
                   </div>
-                  <div className={styles.slotBox}>
-                    <small>Offer 02 · ₹{campaign.discoveryPrice} Professional Consultation</small>
-                    <strong>
-                      {campaign.discoveryRemaining > 0
-                        ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining`
-                        : 'All 3 slots allocated · Custom quote open'}
-                    </strong>
+                  <div className={applicationStyles.offer}>
+                    <div className={applicationStyles.offerHeading}><MessagesSquare size={23} strokeWidth={1.5} /><span>Professional Consultation</span></div>
+                    <strong>₹{campaign.discoveryPrice}</strong>
+                    <small>{campaign.isActive && !campaign.isExpired && campaign.discoveryRemaining > 0 ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining` : 'Initial slots filled · Custom quote open'}</small>
                   </div>
                 </div>
               )}
 
               {!submissionResult && (
-                <div className={styles.stepper} role="navigation" aria-label="Application steps">
+                <div className={applicationStyles.stepper} role="navigation" aria-label="Application steps">
                   {[
-                    { num: 1 as const, label: 'Contact Information' },
-                    { num: 2 as const, label: 'Project & Offer' },
-                    { num: 3 as const, label: 'Tech, Readiness & Review' },
+                    { num: 1 as const, label: 'Contact', detail: 'Your details' },
+                    { num: 2 as const, label: 'Project', detail: 'Goals & scope' },
+                    { num: 3 as const, label: 'Review', detail: 'Final checks' },
                   ].map((item) => {
                     const isActive = step === item.num;
                     const isDone = step > item.num;
@@ -968,7 +971,9 @@ export default function FoundersInitiativeView({
                       <button
                         key={item.num}
                         type="button"
-                        className={`${styles.stepItem} ${isActive ? styles.stepItemActive : ''} ${isDone ? styles.stepItemDone : ''}`}
+                        className={applicationStyles.stepButton}
+                        data-complete={isDone}
+                        disabled={item.num > step}
                         onClick={() => {
                           if (item.num < step) {
                             setErrorMsg('');
@@ -977,8 +982,8 @@ export default function FoundersInitiativeView({
                         }}
                         aria-current={isActive ? 'step' : undefined}
                       >
-                        <small>Step 0{item.num}</small>
-                        <strong>{item.label}</strong>
+                        <span className={applicationStyles.stepNumber}>{isDone ? <Check size={15} /> : `0${item.num}`}</span>
+                        <span className={applicationStyles.stepText}><strong>{item.label}</strong><small>{item.detail}</small></span>
                       </button>
                     );
                   })}
@@ -1018,31 +1023,39 @@ export default function FoundersInitiativeView({
                     aria-hidden="true"
                   />
 
+                  <div className={applicationStyles.stageHeading}>
+                    <span className={applicationStyles.stageIcon}>{step === 1 ? <UserRound size={22} strokeWidth={1.5} /> : step === 2 ? <Layers3 size={22} strokeWidth={1.5} /> : <FileCheck2 size={22} strokeWidth={1.5} />}</span>
+                    <div aria-live="polite"><h3>{step === 1 ? 'Let’s start with you.' : step === 2 ? 'Tell me what you have in mind.' : 'A few final details.'}</h3><p>{step === 1 ? 'Only your name and email are required here.' : step === 2 ? 'Choose a service and share your goals, budget, and timeline.' : 'Add optional requirements and check your brief before sending.'}</p></div>
+                  </div>
+
                   {step === 1 && (
                     <div className={styles.formGrid}>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="fullName">Full Name *</label>
                         <input
                           id="fullName"
+                          autoComplete="name"
                           required
                           value={form.fullName}
                           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                           placeholder="Your full name"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="businessName">Business / Organization Name (Optional)</label>
                         <input
                           id="businessName"
+                          autoComplete="organization"
                           value={form.businessName}
                           onChange={(e) => setForm({ ...form, businessName: e.target.value })}
                           placeholder="Company, brand, or leave blank if individual"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="email">Email Address *</label>
                         <input
                           id="email"
+                          autoComplete="email"
                           type="email"
                           required
                           value={form.email}
@@ -1050,36 +1063,40 @@ export default function FoundersInitiativeView({
                           placeholder="you@company.com"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="phone">Phone / WhatsApp Number (Optional)</label>
                         <input
                           id="phone"
+                          type="tel" autoComplete="tel"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 98XXXXXXXX"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="country">Country (Optional)</label>
                         <input
                           id="country"
+                          autoComplete="country-name"
                           value={form.country}
                           onChange={(e) => setForm({ ...form, country: e.target.value })}
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="city">City (Optional)</label>
                         <input
                           id="city"
+                          autoComplete="address-level2"
                           value={form.city}
                           onChange={(e) => setForm({ ...form, city: e.target.value })}
                           placeholder="Mumbai, Bengaluru, Pune, etc."
                         />
                       </div>
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
                         <label htmlFor="existingWebsite">Existing Website URL (Optional)</label>
                         <input
                           id="existingWebsite"
+                          type="url" autoComplete="url"
                           value={form.existingWebsite}
                           onChange={(e) => setForm({ ...form, existingWebsite: e.target.value })}
                           placeholder="https://..."
@@ -1090,7 +1107,7 @@ export default function FoundersInitiativeView({
 
                   {step === 2 && (
                     <div className={styles.formGrid}>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="projectCategory">Project Category *</label>
                         <select
                           id="projectCategory"
@@ -1102,7 +1119,7 @@ export default function FoundersInitiativeView({
                           ))}
                         </select>
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="selectedOffer">Offer Selection *</label>
                         <select
                           id="selectedOffer"
@@ -1123,7 +1140,7 @@ export default function FoundersInitiativeView({
                           <option value="OTHER">Other Requirements</option>
                         </select>
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="projectName">Project Name *</label>
                         <input
                           id="projectName"
@@ -1133,7 +1150,7 @@ export default function FoundersInitiativeView({
                           placeholder="e.g. Client Inquiry & Operations Portal"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="budgetRange">Estimated Budget *</label>
                         <select
                           id="budgetRange"
@@ -1145,7 +1162,7 @@ export default function FoundersInitiativeView({
                           ))}
                         </select>
                       </div>
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
                         <label htmlFor="expectedTimeline">Expected Timeline *</label>
                         <input
                           id="expectedTimeline"
@@ -1155,7 +1172,7 @@ export default function FoundersInitiativeView({
                           placeholder="e.g. 2–4 weeks"
                         />
                       </div>
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
                         <label htmlFor="requirements">Business Goals &amp; Requirements *</label>
                         <textarea
                           id="requirements"
@@ -1171,7 +1188,7 @@ export default function FoundersInitiativeView({
 
                   {step === 3 && (
                     <div className={styles.formGrid}>
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
                         <label htmlFor="existingTech">Current Tools or Technology Stack (Optional)</label>
                         <input
                           id="existingTech"
@@ -1180,7 +1197,7 @@ export default function FoundersInitiativeView({
                           placeholder="e.g. Excel, WhatsApp, WordPress, SQL Server, Shopify"
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="existingChallenges">Current Operational Bottlenecks (Optional)</label>
                         <textarea
                           id="existingChallenges"
@@ -1190,7 +1207,7 @@ export default function FoundersInitiativeView({
                           placeholder="Manual spreadsheets, slow site, scattered leads..."
                         />
                       </div>
-                      <div className={styles.field}>
+                      <div className={`${styles.field} ${applicationStyles.field}`}>
                         <label htmlFor="requiredFunctionality">Key Functionality Needed (Optional)</label>
                         <textarea
                           id="requiredFunctionality"
@@ -1201,7 +1218,7 @@ export default function FoundersInitiativeView({
                         />
                       </div>
 
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
                         <label>Project Readiness &amp; Optional Requirements</label>
                         <div className={styles.checkboxGrid}>
                           {[
@@ -1213,7 +1230,7 @@ export default function FoundersInitiativeView({
                             ['needsAdminDashboard', 'Require admin dashboard'],
                             ['needsPaymentIntegration', 'Require payment integration'],
                           ].map(([key, label]) => (
-                            <label key={key} className={styles.checkLabel}>
+                            <label key={key} className={`${styles.checkLabel} ${applicationStyles.checkLabel}`}>
                               <input
                                 type="checkbox"
                                 checked={Boolean(form[key as keyof typeof form])}
@@ -1225,33 +1242,23 @@ export default function FoundersInitiativeView({
                         </div>
                       </div>
 
-                      <div className={`${styles.field} ${styles.fieldFull}`}>
-                        <div className={styles.reviewBox}>
-                          <h4>Application Review Summary</h4>
-                          <div>
-                            <strong>Applicant:</strong> {form.fullName}
-                            {form.businessName ? ` (${form.businessName})` : ' (Independent / Individual)'} · {form.email}
-                          </div>
-                          <div>
-                            <strong>Location:</strong> {form.city}, {form.country} · <strong>Phone:</strong> {form.phone}
-                          </div>
-                          <div>
-                            <strong>Category:</strong> {selectedCategory} · <strong>Project:</strong> {form.projectName}
-                          </div>
-                          <div>
-                            <strong>Offer:</strong>{' '}
-                            {selectedOffer === 'FREE_PROJECT'
-                              ? 'Free Starter Website'
-                              : selectedOffer === 'DISCOVERY_199'
-                                ? `₹${campaign.discoveryPrice} Professional Consultation`
-                                : selectedOffer.replace(/_/g, ' ')}{' '}
-                            · <strong>Budget:</strong> {form.budgetRange} · <strong>Timeline:</strong> {form.expectedTimeline}
-                          </div>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`}>
+                        <div className={applicationStyles.review}>
+                          <div className={applicationStyles.reviewHeading}><FileCheck2 size={21} /><h4>Your project brief, at a glance</h4></div>
+                          <dl>
+                            <div><dt>Applicant</dt><dd>{form.fullName}{form.businessName ? ` · ${form.businessName}` : ''}</dd></div>
+                            <div><dt>Contact</dt><dd>{form.email}{form.phone ? ` · ${form.phone}` : ''}</dd></div>
+                            <div><dt>Location</dt><dd>{[form.city, form.country].filter(Boolean).join(', ') || 'Not provided'}</dd></div>
+                            <div><dt>Project</dt><dd>{form.projectName}<br />{selectedCategory}</dd></div>
+                            <div><dt>Selected service</dt><dd>{selectedOffer === 'DISCOVERY_199' ? `₹${campaign.discoveryPrice} Professional Consultation` : OFFER_NAMES[selectedOffer]}</dd></div>
+                            <div><dt>Budget &amp; timeline</dt><dd>{form.budgetRange}<br />{form.expectedTimeline}</dd></div>
+                            <div data-full><dt>Goals &amp; requirements</dt><dd>{form.requirements}</dd></div>
+                          </dl>
                         </div>
                       </div>
 
-                      <div className={`${styles.field} ${styles.fieldFull}`} style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
-                        <label className={styles.checkLabel} style={{ color: 'var(--text)', marginBottom: 10 }}>
+                      <div className={`${styles.field} ${styles.fieldFull} ${applicationStyles.field}`} style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
+                        <label className={`${styles.checkLabel} ${applicationStyles.checkLabel}`} style={{ color: 'var(--text)', marginBottom: 10 }}>
                           <input
                             type="checkbox"
                             required
@@ -1263,7 +1270,7 @@ export default function FoundersInitiativeView({
                             <Link href="/privacy" className={styles.inlineLink}>Privacy Policy</Link>. *
                           </span>
                         </label>
-                        <label className={styles.checkLabel}>
+                        <label className={`${styles.checkLabel} ${applicationStyles.checkLabel}`}>
                           <input
                             type="checkbox"
                             checked={form.marketingConsent}
@@ -1277,8 +1284,8 @@ export default function FoundersInitiativeView({
 
                   {errorMsg && <div className={styles.errorBox} role="alert">{errorMsg}</div>}
 
-                  <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <div className={applicationStyles.footer}>
+                    <div className={applicationStyles.footerActions}>
                       {step > 1 && (
                         <button
                           type="button"
@@ -1293,7 +1300,7 @@ export default function FoundersInitiativeView({
                       )}
                       {step < 3 ? (
                         <button type="button" className={styles.btnPrimary} onClick={goToNextStep}>
-                          Continue to Step {step + 1} <ArrowRight size={15} />
+                          Continue to Step {step + 1}
                         </button>
                       ) : (
                         <button type="submit" className={styles.btnPrimary} disabled={submitting}>
@@ -1301,7 +1308,7 @@ export default function FoundersInitiativeView({
                         </button>
                       )}
                     </div>
-                    <span style={{ fontSize: 12.5, color: 'var(--fi-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <span className={applicationStyles.footerNote}>
                       <ShieldCheck size={15} color="var(--fi-brand-2)" />
                       {selectedOffer === 'DISCOVERY_199'
                         ? 'Review our Refund Policy and Privacy Policy prior to consultation payment.'
