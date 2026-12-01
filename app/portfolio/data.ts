@@ -743,6 +743,7 @@ const fabricRepo = repo('fabric-master');
 const n8nRepo = repo('enterprise-n8n-intelligence-automation');
 const globalRepo = repo('enterprise-global-business-analytics-3m');
 const powerbiRepo = repo('enterprise-power-bi-dashboard');
+const quickWorldRepo = repo('quick-world-logistics');
 
 export const flagshipProjects: ProjectData[] = [
   {
@@ -834,6 +835,61 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['Nine dashboard designs and field-level visual build guides.', 'Synthetic data reconciled to $12,840,570 in gross sales, 178,200 orders and 46,798 customer records.', 'DAX source, relationship documentation, validation scripts and a reproducible authoring handbook.'],
       limitations: ['Financial values are synthetic demonstration data, not client revenue.', 'Images are mockups and architectural design references. A compiled PBIX is not included.', 'DAX syntax and schema references are source-reviewed; Power BI Desktop execution remains pending.', 'Forecast ±12% bands are illustrative planning assumptions, not statistical confidence intervals.'],
       sources: [{ label: 'README and metric reconciliation', url: powerbiRepo }, { label: 'Assumptions and limitations', url: `${powerbiRepo}/blob/main/docs/assumptions-limitations.md` }, { label: 'DAX validation matrix', url: `${powerbiRepo}/blob/main/docs/dax-validation-matrix.md` }],
+    },
+  },
+  {
+    id: 106,
+    title: 'Quick World Logistics — PAN-India Logistics & Shipment Intelligence Platform',
+    category: 'Web Applications',
+    categories: ['Web Applications', 'SQL & Data Engineering', 'Power BI'],
+    image: '/images/portfolio/quickworld-home.webp',
+    color: 'var(--accent)',
+    tools: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'MySQL', 'Recharts', 'ExcelJS', 'BigQuery', 'Tailwind CSS'],
+    client: 'Quick World Logistics (Churu, Rajasthan · PAN India)',
+    desc: 'A production full-stack logistics platform and MIS intelligence portal uniting PAN-India booking, quote requests, customer order visibility, transactional Excel ingestion, and live hub/agent performance reporting.',
+    problem: 'Regional and PAN-India logistics operators often juggle disconnected spreadsheets for hub conversion, field-agent delivery/pickup tracking, and customer order updates, leading to delayed MIS reporting and manual reconciliation errors.',
+    solution: 'Engineered an end-to-end Next.js 15 + TypeScript platform backed by Prisma and MySQL (with optional read-only BigQuery history fallback). Built a customer-facing booking/quote portal alongside an authenticated role-based operations workspace featuring preview-before-write Excel ingestion and three live MIS intelligence reports.',
+    impact: 'Live in production at quickworldlogistics.in with three real-time monitoring reports (18-column Hub Performance MIS matrix, 30-second auto-refreshing WM Performance, and Hub CPS), transactional composite-key Excel imports, and full HR/finance/vendor operations modules.',
+    live: 'https://quickworldlogistics.in/',
+    github: quickWorldRepo,
+    statusBadge: 'Live production · v1.0.0',
+    flagship: {
+      slug: 'quick-world-logistics',
+      order: 6,
+      verifiedAt: '2026-12-01',
+      cta: 'Visit Live Platform',
+      evidence: [
+        { value: 'Live', label: 'Production deployment (quickworldlogistics.in)', source: 'https://quickworldlogistics.in/' },
+        { value: '3 Reports', label: 'Hub MIS, WM & CPS live dashboards', source: 'https://quickworldlogistics.in/technology' },
+        { value: 'Next 15 + MySQL', label: 'App Router, Prisma & ExcelJS stack', source: quickWorldRepo },
+      ],
+      gallery: [
+        media('quickworld-home', 'Quick World Logistics live homepage hero and PAN-India network overview', 'Real screenshot', 'https://quickworldlogistics.in/'),
+        media('quickworld-services', 'Quick World Logistics B2C E-commerce, Express, First-Mile, Last-Mile & Reverse Logistics services view', 'Real screenshot', 'https://quickworldlogistics.in/services'),
+        media('quickworld-footer', 'Quick World Logistics partner onboarding CTA and enterprise footer', 'Real screenshot', 'https://quickworldlogistics.in/'),
+      ],
+      architecture: [
+        'Next.js 15 App Router, React 19, and TypeScript (83.1% of codebase) power both the public PAN-India booking/quote site and the authenticated role-based operations portal.',
+        'Prisma ORM on MySQL (with SQLite local dev mode and optional read-only legacy BigQuery REST fallback) manages orders, customers, HR/payroll, vendors, debit/recovery, finance, and shipment telemetry.',
+        'Transactional ExcelJS & read-excel-file ingestion validates uploads in a 30-minute preview-before-write stage, committing composite-key updates (DATE + ShipmentId + RunsheetId) inside a single database transaction with audit logs.',
+      ],
+      implementation: [
+        'Public logistics portal covering Express, Hyperlocal, E-commerce B2C distribution, First Mile, Last Mile, and Reverse Logistics across PAN-India routes, plus quote (/quote), booking (/booking), and customer order (/customer/orders) flows.',
+        'Hub Performance MIS (/admin/monitoring/hub-conversion): 6 summary KPI cards, 18-column MIS matrix, weighted conversion percentages, prior-period comparisons, and configurable thresholds.',
+        'WM Performance & Hub CPS live dashboards (/admin/monitoring/wm-conversation & /admin/monitoring/hub-cps): grouped by DeliveryHub, FHRID, and AgentName with 30-second auto-refresh and .xlsx workbook export.',
+        'Automated Hostinger Node.js deployment verification (lint, Prisma migrations, production build, and hosting checks) plus dedicated test suites for report imports, MIS, WM, CPS, and shipment store.',
+      ],
+      limitations: [
+        'The GitHub repository (sabledattatray/quick-world-logistics) is private; public evidence is verified from the live production site and repository metadata.',
+        'Admin operations and live monitoring dashboards (/admin/monitoring/*) require authenticated role-based credentials and are not publicly exposed.',
+        'Public shipment visibility on the website is account-scoped via Customer Login (/login -> /customer/orders).',
+      ],
+      sources: [
+        { label: 'Live Production Website', url: 'https://quickworldlogistics.in/' },
+        { label: 'Services & Logistics Capabilities', url: 'https://quickworldlogistics.in/services' },
+        { label: 'Technology & Operations Overview', url: 'https://quickworldlogistics.in/technology' },
+        { label: 'GitHub Repository (Private)', url: quickWorldRepo },
+      ],
     },
   },
 ];
