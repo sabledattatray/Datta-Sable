@@ -68,12 +68,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  let seoMeta: Record<string, any> = {};
+  const rawBlocks = (post as any).blocks;
+  if (rawBlocks && typeof rawBlocks === 'object') {
+    seoMeta = rawBlocks;
+  } else if (typeof rawBlocks === 'string') {
+    try {
+      seoMeta = JSON.parse(rawBlocks);
+    } catch {}
+  }
+
+  const baseTitle = (typeof seoMeta.seoTitle === 'string' && seoMeta.seoTitle.trim()) || post.title;
   // " | Datta Sable" = 14 chars. Google truncates titles > 60 chars total.
   // Only append suffix if the combined result will be ≤ 60 chars.
-  const finalTitle = post.title.length > 46 ? post.title : `${post.title} | Datta Sable`;
-  let seoDesc = post.excerpt || '';
+  const finalTitle = baseTitle.length > 46 ? baseTitle : `${baseTitle} | Datta Sable`;
+  let seoDesc = (typeof seoMeta.metaDescription === 'string' && seoMeta.metaDescription.trim()) || post.excerpt || '';
   if (seoDesc.length < 120) {
     seoDesc = `${seoDesc} Read the full technical breakdown, system architecture benchmarks, and implementation strategies.`.slice(0, 155);
+  }
+
+  const metaKeywords: string[] = [];
+  if (typeof seoMeta.focusedKeyword === 'string' && seoMeta.focusedKeyword.trim()) {
+    metaKeywords.push(seoMeta.focusedKeyword.trim());
+  }
+  if (Array.isArray(seoMeta.secondaryKeywords)) {
+    for (const kw of seoMeta.secondaryKeywords) {
+      if (typeof kw === 'string' && kw.trim() && !metaKeywords.includes(kw.trim())) {
+        metaKeywords.push(kw.trim());
+      }
+    }
   }
 
   const articleContent = (post as any).content || '';
@@ -83,14 +106,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: finalTitle },
     description: seoDesc,
+    ...(metaKeywords.length > 0 ? { keywords: metaKeywords } : {}),
     robots: isThinArticle
       ? { index: false, follow: true }
       : { index: true, follow: true },
     alternates: {
-      canonical: `${baseUrl}/blog/${slug}`,
+      canonical: (typeof seoMeta.canonicalUrl === 'string' && seoMeta.canonicalUrl.trim()) || `${baseUrl}/blog/${slug}`,
     },
     openGraph: {
-      title: post.title,
+      title: baseTitle,
       description: seoDesc,
       images: [ogImage],
       type: 'article',
@@ -99,7 +123,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: baseTitle,
       description: seoDesc,
       images: [ogImage],
     }

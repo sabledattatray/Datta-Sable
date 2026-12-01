@@ -480,8 +480,20 @@ export default function BlogPostContent({ post, relatedPosts }: { post: Post; re
               "headline": post.title,
               "description": post.excerpt,
               "articleSection": post.category,
-              // keywords derived from category — no brittle title-match hacks
-              "keywords": post.category,
+              "keywords": (() => {
+                const rawBlocks = (post as any).blocks;
+                let meta: any = {};
+                if (rawBlocks && typeof rawBlocks === 'object') meta = rawBlocks;
+                else if (typeof rawBlocks === 'string') {
+                  try { meta = JSON.parse(rawBlocks); } catch {}
+                }
+                const kws = [
+                  meta.focusedKeyword,
+                  ...(Array.isArray(meta.secondaryKeywords) ? meta.secondaryKeywords : []),
+                  post.category,
+                ].filter((k: any) => typeof k === 'string' && k.trim().length > 0);
+                return Array.from(new Set(kws)).join(', ');
+              })(),
               "image": {
                 "@type": "ImageObject",
                 "url": post.image
