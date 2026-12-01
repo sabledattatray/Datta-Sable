@@ -73,16 +73,36 @@ const CONTENT = `
 
 <h2 id="proof-of-work">5. Verified Portfolio Case Studies</h2>
 <p>Every system in my <a href="/portfolio">Portfolio</a> is a verified production platform or documented engineering project—never stock mockups or unverified claims:</p>
-<figure style="margin: 1.5rem 0; text-align: center;">
-  <img src="/images/portfolio/quickworld-home.webp" alt="Free website development portfolio example Quick World Logistics Next.js platform" style="width: 100%; max-width: 900px; border-radius: 8px; border: 1px solid var(--border);" />
-  <figcaption>Production Next.js 15 &amp; Live MIS Operations Platform — Quick World Logistics</figcaption>
-</figure>
-<ul>
-  <li><strong><a href="/">DattaSable.com</a> (Verified Live Production):</strong> Built to unify editorial publishing, digital product delivery, and structured lead intake using Next.js 15, React 19, TypeScript, PostgreSQL, and Prisma ORM.</li>
-  <li><strong><a href="/portfolio/fabric-master">Fabric Master</a> (Verified Live · <a href="https://fabric.dattasable.com/" rel="noopener noreferrer">fabric.dattasable.com</a>):</strong> Interactive Microsoft Fabric capacity planner covering 11 F-SKU tiers (F2–F2048), FinOps cost modeling, and 25 technical guides built with React, TypeScript, and Vite.</li>
-  <li><strong><a href="/portfolio/quick-world-logistics">Quick World Logistics</a> (Verified Live Production):</strong> PAN-India courier booking and operations MIS platform built on Next.js 15, MySQL, ExcelJS, and Google BigQuery fallback, featuring an 18-column Hub MIS matrix and 30-second auto-refresh agent telemetry.</li>
-  <li><strong><a href="/portfolio/excel-dashboard-generator">Excel Dashboard Generator</a> (Verified Live Case Study):</strong> Browser-based CSV and XLSX analytics studio offering 32 instant templates paired with a 9-page reconciled Power BI retail reporting architecture.</li>
-</ul>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+  <figure style="margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface2);">
+    <img src="/images/dattasable.com.webp" alt="Free website development example DattaSable.com Next.js PostgreSQL platform" style="width: 100%; height: 170px; object-fit: cover; object-position: top; display: block;" />
+    <figcaption style="padding: 0.9rem;">
+      <strong><a href="/portfolio">DattaSable.com</a></strong> (Verified Live Production)<br />
+      <span style="color: var(--muted); font-size: 0.9rem;">Unified Next.js 15, React 19, TypeScript, PostgreSQL &amp; Prisma platform for editorial publishing, digital delivery, and structured lead intake.</span>
+    </figcaption>
+  </figure>
+  <figure style="margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface2);">
+    <img src="/images/portfolio/fabric-home.webp" alt="Fabric Master Microsoft Fabric FinOps capacity planner React TypeScript" style="width: 100%; height: 170px; object-fit: cover; object-position: top; display: block;" />
+    <figcaption style="padding: 0.9rem;">
+      <strong><a href="/portfolio/fabric-master">Fabric Master</a></strong> (Verified Live · <a href="https://fabric.dattasable.com/" rel="noopener noreferrer">fabric.dattasable.com</a>)<br />
+      <span style="color: var(--muted); font-size: 0.9rem;">Interactive Microsoft Fabric capacity planner covering 11 F-SKU tiers (F2–F2048), FinOps cost modeling, and 25 technical guides built with React, TypeScript, and Vite.</span>
+    </figcaption>
+  </figure>
+  <figure style="margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface2);">
+    <img src="/images/portfolio/quickworld-home.webp" alt="Quick World Logistics PAN-India booking and live MIS Next.js platform" style="width: 100%; height: 170px; object-fit: cover; object-position: top; display: block;" />
+    <figcaption style="padding: 0.9rem;">
+      <strong><a href="/portfolio/quick-world-logistics">Quick World Logistics</a></strong> (Verified Live Production)<br />
+      <span style="color: var(--muted); font-size: 0.9rem;">PAN-India courier booking &amp; MIS portal built on Next.js 15, MySQL, ExcelJS &amp; BigQuery fallback with an 18-column Hub MIS matrix and 30s auto-refresh telemetry.</span>
+    </figcaption>
+  </figure>
+  <figure style="margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface2);">
+    <img src="/images/portfolio/excel-dashboard.webp" alt="Excel Dashboard Generator and Power BI executive suite" style="width: 100%; height: 170px; object-fit: cover; object-position: top; display: block;" />
+    <figcaption style="padding: 0.9rem;">
+      <strong><a href="/portfolio/excel-dashboard-generator">Excel Dashboard Generator</a></strong> (Verified Live Case Study)<br />
+      <span style="color: var(--muted); font-size: 0.9rem;">Browser-based CSV/XLSX analytics studio offering 32 instant templates paired with a 9-page reconciled Power BI retail reporting architecture.</span>
+    </figcaption>
+  </figure>
+</div>
 
 <h2 id="tech-stack">6. Modern Technology &amp; Customer Outcomes</h2>
 <p>Choosing <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">Next.js</a>, React, Node.js, TypeScript, and PostgreSQL over bloated legacy templates directly improves page speed, mobile usability, search crawlability, and long-term maintainability. Whether you apply for the <strong>Free website development</strong> starter build or commission a custom application, your codebase can evolve cleanly when you later add a booking portal, payment gateway, or MIS dashboard.</p>
