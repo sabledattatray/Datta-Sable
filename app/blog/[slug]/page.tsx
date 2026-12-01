@@ -22,7 +22,7 @@ interface Props {
 export async function generateStaticParams() {
   const slugs = await getPublishedBlogSlugs();
 
-  return slugs.map((slug) => ({
+  return slugs.slice(0, 10).map((slug) => ({
     slug,
   }));
 }
