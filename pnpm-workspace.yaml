@@ -16,9 +16,12 @@ onlyBuiltDependencies:
   - prisma
   - sharp
 
+minimumReleaseAgeExclude:
+  - flatted
+
 overrides:
   cross-spawn: ^7.1.0
-  flatted: 3.4.4
+  flatted: ^3.5.0
   caniuse-lite: 1.0.30001827
   prosemirror-view: 1.43.1
   lucide-react: 1.78.0
