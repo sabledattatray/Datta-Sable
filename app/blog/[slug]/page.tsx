@@ -199,33 +199,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
     console.error('Failed to fetch related posts:', e);
   }
 
-  if (slug === INITIATIVE_POST_SLUG) {
-    const campaign = await getCampaignSnapshot();
-    return (
-      <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-        <Navbar />
-        <FoundersInitiativeView
-          post={{
-            title: post.title,
-            slug: post.slug,
-            date: post.date,
-            readTime: post.readTime,
-            excerpt: post.excerpt,
-            published: Boolean(post.published),
-          }}
-          campaign={campaign}
-          relatedPosts={relatedPosts.map((p) => ({
-            slug: p.slug,
-            title: p.title,
-            category: p.category,
-            excerpt: p.excerpt,
-          }))}
-          isDraftPreview={isDraftPreview}
-        />
-        <Footer />
-      </div>
-    );
-  }
+  const campaign = slug === INITIATIVE_POST_SLUG ? await getCampaignSnapshot() : null;
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
@@ -233,6 +207,24 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
       <div className={articleStyles.frame}>
         <section className={articleStyles.section}>
           <BlogPostContent post={prepareArticleNavigation(post as any)} relatedPosts={relatedPosts} />
+          {campaign && (
+            <div style={{ marginTop: 40 }}>
+              <FoundersInitiativeView
+                embedOnly
+                post={{
+                  title: post.title,
+                  slug: post.slug,
+                  date: post.date,
+                  readTime: post.readTime,
+                  excerpt: post.excerpt,
+                  published: Boolean(post.published),
+                }}
+                campaign={campaign}
+                relatedPosts={[]}
+                isDraftPreview={isDraftPreview}
+              />
+            </div>
+          )}
         </section>
       </div>
       <Footer />

@@ -147,11 +147,13 @@ export default function FoundersInitiativeView({
   campaign: initialCampaign,
   relatedPosts,
   isDraftPreview = false,
+  embedOnly = false,
 }: {
   post: { title: string; slug: string; date?: string; readTime?: number; excerpt?: string; published?: boolean };
   campaign: CampaignSnapshotDto;
   relatedPosts: { slug: string; title: string; category: string; excerpt?: string }[];
   isDraftPreview?: boolean;
+  embedOnly?: boolean;
 }) {
   const [campaign, setCampaign] = useState<CampaignSnapshotDto>(initialCampaign);
   const [progress, setProgress] = useState(0);
@@ -463,15 +465,18 @@ export default function FoundersInitiativeView({
   };
 
   return (
-    <div className={styles.root}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
-      />
-
-      <div className={styles.progressTrack} aria-hidden="true">
-        <div className={styles.progressFill} style={{ width: `${progress}%` }} />
-      </div>
+    <div className={styles.root} style={embedOnly ? { background: 'transparent', paddingBottom: 0 } : undefined}>
+      {!embedOnly && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+          />
+          <div className={styles.progressTrack} aria-hidden="true">
+            <div className={styles.progressFill} style={{ width: `${progress}%` }} />
+          </div>
+        </>
+      )}
 
       {isDraftPreview && (
         <div className={styles.draftBanner}>
@@ -479,8 +484,10 @@ export default function FoundersInitiativeView({
         </div>
       )}
 
-      <div className={styles.container}>
-        <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+      <div className={styles.container} style={embedOnly ? { padding: 0, maxWidth: '100%' } : undefined}>
+        {!embedOnly && (
+          <>
+            <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>
           <Link href="/blog">Blog</Link>
@@ -579,19 +586,25 @@ export default function FoundersInitiativeView({
             ))}
           </ul>
         </details>
+          </>
+        )}
 
-        <div className={styles.layout}>
+        <div className={styles.layout} style={embedOnly ? { gridTemplateColumns: '1fr', marginTop: 0 } : undefined}>
           {/* Sticky Desktop TOC */}
-          <aside className={styles.tocDesktop} aria-label="Table of Contents">
-            <h2 className={styles.tocTitle}>On This Page</h2>
-            <ul className={styles.tocList}>
-              {TOC_ITEMS.map((item) => (
-                <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
-              ))}
-            </ul>
-          </aside>
+          {!embedOnly && (
+            <aside className={styles.tocDesktop} aria-label="Table of Contents">
+              <h2 className={styles.tocTitle}>On This Page</h2>
+              <ul className={styles.tocList}>
+                {TOC_ITEMS.map((item) => (
+                  <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
+                ))}
+              </ul>
+            </aside>
+          )}
 
           <main className={styles.mainColumn}>
+            {!embedOnly && (
+              <>
             {/* 1. Overview */}
             <section id="overview" className={styles.section}>
               <h2>1. Why I&apos;m Launching This Development Initiative</h2>
@@ -904,6 +917,29 @@ export default function FoundersInitiativeView({
                 <li>Review the <Link href="/refund-policy" className={styles.inlineLink}>Refund Policy</Link> and <Link href="/privacy" className={styles.inlineLink}>Privacy Policy</Link> prior to submission.</li>
               </ul>
             </section>
+          </>
+        )}
+
+        {embedOnly && (
+          <div className={styles.availabilityRow} style={{ marginBottom: 24 }}>
+            <div className={styles.slotBox}>
+              <small>Offer 01 · Free Starter Website</small>
+              <strong>
+                {campaign.freeRemaining > 0
+                  ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
+                  : 'Slot allocated · Waitlist open'}
+              </strong>
+            </div>
+            <div className={styles.slotBox}>
+              <small>Offer 02 · ₹{campaign.discoveryPrice} Professional Consultation</small>
+              <strong>
+                {campaign.discoveryRemaining > 0
+                  ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining`
+                  : 'All 3 slots allocated · Custom quote open'}
+              </strong>
+            </div>
+          </div>
+        )}
 
             {/* 12. 3-Step Application Form */}
             <section id="apply" className={styles.formSection}>
@@ -1274,7 +1310,8 @@ export default function FoundersInitiativeView({
             </section>
 
             {/* Social Sharing & Related */}
-            <section className={styles.section}>
+            {!embedOnly && (
+              <section className={styles.section}>
               <h2>Share This Initiative</h2>
               <div className={styles.shareRow}>
                 <a
@@ -1325,7 +1362,8 @@ export default function FoundersInitiativeView({
                   </div>
                 </div>
               )}
-            </section>
+              </section>
+            )}
           </main>
         </div>
       </div>
