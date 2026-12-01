@@ -172,12 +172,12 @@ async function main() {
         excerpt: EXCERPT,
         content: CONTENT.trim(),
         readTime: 12,
-        published: false,
+        published: true,
         image: '/images/blog/free-website-development-launch-offer.webp',
         blocks,
       },
     });
-    console.log('Updated initiative post as UNPUBLISHED draft (published: false).');
+    console.log('Updated and PUBLISHED initiative post (published: true).');
   } else {
     await prisma.post.create({
       data: {
@@ -189,11 +189,11 @@ async function main() {
         readTime: 12,
         date: 'December 1, 2026',
         image: '/images/blog/free-website-development-launch-offer.webp',
-        published: false,
+        published: true,
         blocks,
       },
     });
-    console.log('Created draft initiative post (published: false).');
+    console.log('Created and PUBLISHED initiative post (published: true).');
   }
 }
 
