@@ -85,6 +85,64 @@ export default function AIWorkspacePage() {
             {/* Interactive client component (recent sessions, pipelines, etc.) */}
             <WorkspaceClient />
 
+            {/* Deep-dive guide & workflow documentation for SEO */}
+            <section style={{ maxWidth: 800, marginTop: '4rem', paddingTop: '3rem', borderTop: '1px solid var(--border)' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+                Core Cross-Tool Workflows in the AI Workspace
+              </h2>
+              <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+                Modern analytics and content engineering rarely happens in a single prompt. Instead of copying and pasting
+                outputs across disconnected browser tabs, the AI Workspace chains specialized deterministic utilities into
+                repeatable production pipelines:
+              </p>
+              <ul style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.8, paddingLeft: '1.25rem', marginBottom: '2rem' }}>
+                <li>
+                  <strong style={{ color: 'var(--text)' }}>1. Intent-to-Prompt Pipeline:</strong> Draft structured system prompts in the{' '}
+                  <a href="/tools/ai-prompt-generator" style={{ color: 'var(--accent)' }}>AI Prompt Generator</a>, then audit them
+                  for ambiguity and constraint coverage in the{' '}
+                  <a href="/tools/prompt-auditor" style={{ color: 'var(--accent)' }}>Prompt Auditor</a>.
+                </li>
+                <li>
+                  <strong style={{ color: 'var(--text)' }}>2. Research-to-SEO Publishing Pipeline:</strong> Optimize token budgets with the{' '}
+                  <a href="/tools/context-optimizer" style={{ color: 'var(--accent)' }}>Context Optimizer</a>, verify article length in the{' '}
+                  <a href="/tools/word-counter" style={{ color: 'var(--accent)' }}>Word Counter</a>, and generate search-ready titles,
+                  descriptions, and JSON-LD in the{' '}
+                  <a href="/tools/seo-meta-generator" style={{ color: 'var(--accent)' }}>SEO Meta Generator</a> and{' '}
+                  <a href="/tools/schema-generator" style={{ color: 'var(--accent)' }}>Schema Generator</a>.
+                </li>
+                <li>
+                  <strong style={{ color: 'var(--text)' }}>3. BI &amp; Executive Distribution Pipeline:</strong> Model financial impact in the{' '}
+                  <a href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)' }}>BI ROI Calculator</a>, generate architecture diagrams
+                  with <a href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</a>, and format technical breakdowns
+                  for distribution in the{' '}
+                  <a href="/tools/linkedin-formatter" style={{ color: 'var(--accent)' }}>LinkedIn Formatter</a>.
+                </li>
+              </ul>
+
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+                Local-First Privacy &amp; Session Persistence
+              </h2>
+              <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+                Every session snapshot, prompt draft, and blueprint stored in the AI Workspace remains strictly inside your
+                browser&apos;s local storage. No proprietary schemas, DAX formulas, or internal business metrics are transmitted to
+                external third-party analytics servers, making the workspace safe for enterprise architects and BI consultants.
+              </p>
+
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+                Frequently Asked Questions
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                <div>
+                  <h3 style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>Do I need an account to save workspace sessions?</h3>
+                  <p>No. Sessions persist automatically in browser storage so you can resume work immediately across refreshes without logging in.</p>
+                </div>
+                <div>
+                  <h3 style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.25rem' }}>Are the workspace tools free for commercial projects?</h3>
+                  <p>Yes. All utilities—from the Open MIS simulator to the Schema Generator—are free to use for client deliverables, enterprise BI models, and technical documentation.</p>
+                </div>
+              </div>
+            </section>
+
           </div>
         </section>
       </main>

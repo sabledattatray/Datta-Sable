@@ -148,6 +148,54 @@ export default async function InfrastructureHub() {
         </div>
       </section>
 
+      <section className="section border-t border-[var(--border)] bg-[var(--surface1)]">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <div className="label-tech mb-4 text-[var(--accent)]">Architecture Standards</div>
+            <h2 className="text-3xl font-bold mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>
+              Why Deterministic Infrastructure Beats Ad-Hoc Prompting
+            </h2>
+            <p className="text-[var(--muted)] mb-6 leading-relaxed">
+              Most AI and data automation prototypes fail in production because they rely on fragile, single-turn prompts without
+              typed input validation, idempotency, or observability. The Surgical Infrastructure Hub standardizes every workflow
+              into discrete, testable stages—separating intent classification, schema validation, and downstream execution.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              <div className="p-6 border border-[var(--border)] bg-[var(--surface2)]">
+                <h3 className="text-lg font-bold mb-2">1. Schema-First Contracts</h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  Every node in an execution chain communicates through strict JSON Schema or Zod contracts, preventing malformed
+                  payloads from propagating into warehouses, CRM pipelines, or publishing APIs.
+                </p>
+              </div>
+              <div className="p-6 border border-[var(--border)] bg-[var(--surface2)]">
+                <h3 className="text-lg font-bold mb-2">2. Auditable Observability</h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  Each run records correlation IDs, latency budgets, token consumption, and deterministic fallback paths so
+                  engineering teams can replay or debug any step without guesswork.
+                </p>
+              </div>
+              <div className="p-6 border border-[var(--border)] bg-[var(--surface2)]">
+                <h3 className="text-lg font-bold mb-2">3. Zero-Trust Credential Isolation</h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  API keys, warehouse connections, and OAuth tokens are scoped per environment and decoupled from prompt templates,
+                  ensuring safe version control in Git.
+                </p>
+              </div>
+              <div className="p-6 border border-[var(--border)] bg-[var(--surface2)]">
+                <h3 className="text-lg font-bold mb-2">4. Reusable Blueprints &amp; RFCs</h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  Explore our <Link href="/knowledge/rfc" className="text-[var(--accent)] underline">Engineering RFCs</Link>,{' '}
+                  <Link href="/knowledge/patterns" className="text-[var(--accent)] underline">Design Patterns</Link>, and{' '}
+                  <Link href="/glossary" className="text-[var(--accent)] underline">Technical Glossary</Link> to adopt proven
+                  standards across your data and AI stack.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );

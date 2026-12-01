@@ -126,14 +126,39 @@ export default function GlossaryIndex() {
               )}
             </div>
 
-            <div className="p-12 border border-[var(--border)] bg-[var(--surface2)] rounded-sm text-center">
+            <div className="p-12 border border-[var(--border)] bg-[var(--surface2)] rounded-sm text-center mb-16">
               <h2 className="text-2xl font-bold mb-4">Request Terminology Addition</h2>
               <p className="text-[var(--muted)] mb-8 max-w-md mx-auto">
                 Is there a framework component missing from our technical dictionary? Submit a request for term indexing.
               </p>
-              <button className="btn-primary py-3 px-8 flex items-center gap-2 mx-auto">
+              <Link href="/contact" className="btn-primary py-3 px-8 inline-flex items-center gap-2 mx-auto no-underline">
                 <ExternalLink size={16} /> Submit Term Proposal
-              </button>
+              </Link>
+            </div>
+
+            <div className="p-8 md:p-12 border border-[var(--border)] bg-[var(--surface1)] rounded-sm">
+              <div className="label-tech mb-4 text-[var(--accent)]">Editorial Standards</div>
+              <h2 className="text-2xl font-bold mb-4">How This Technical Glossary Is Structured</h2>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
+                Enterprise AI, Microsoft Fabric, and modern data engineering teams frequently talk past one another when terms
+                like semantic models, deterministic routing, context windows, and execution chains are used inconsistently.
+                Every entry in this lexicon is authored with production architecture context—defining not only what a concept
+                means, but where it sits in a real system boundary.
+              </p>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
+                Entries span four core engineering domains: <strong>Prompt &amp; Intent Architecture</strong> (hardening,
+                few-shot conditioning, operator intent mapping), <strong>Workflow &amp; Execution Chains</strong> (DAGs,
+                stateful retries, schema gates), <strong>SEO &amp; Content Engineering</strong> (canonicalization, structured
+                JSON-LD, topical authority), and <strong>BI &amp; Lakehouse Analytics</strong> (OneLake, Direct Lake, DAX
+                filter context).
+              </p>
+              <p className="text-sm text-[var(--muted)] leading-relaxed">
+                Pair these definitions with our hands-on{' '}
+                <Link href="/knowledge/standards" className="text-[var(--accent)] underline">Engineering Standards</Link>,{' '}
+                <Link href="/templates" className="text-[var(--accent)] underline">Production Templates</Link>, and{' '}
+                <Link href="/blog" className="text-[var(--accent)] underline">Technical Blog</Link> to apply each concept
+                directly in your own codebase.
+              </p>
             </div>
           </div>
         </div>
