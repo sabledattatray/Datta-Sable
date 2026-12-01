@@ -1,0 +1,65 @@
+.post { --initiative-tint: color-mix(in srgb, var(--accent) 7%, var(--surface)); --type-body: 1rem; --type-card: 1.125rem; --type-support: .875rem; --type-label: .75rem; --type-section: clamp(1.4rem, 2.6vw, 1.8rem); --type-display: clamp(1.8rem, 3.5vw, 2.8rem); }
+.post h1 { letter-spacing: -.045em; text-wrap: balance; }
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.offer { --type-section: 1.25rem; position: relative; display: flex; flex-direction: column; gap: 16px; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 16px 38px -28px #0008; }
+.featuredOffer { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: linear-gradient(145deg, var(--initiative-tint), var(--surface) 80%); }
+.offerTop { display: flex; gap: 12px; align-items: center; }
+.offerIcon { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 12px; color: var(--accent); display: grid; place-items: center; flex-shrink: 0; background: var(--surface); }
+.offerLabel { color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.6; }
+.offer h2 { font-size: 1.25rem; line-height: 1.4; margin: 0; letter-spacing: -.025em; }
+.price { font-size: 2.65rem; font-weight: 650; letter-spacing: -.06em; line-height: 1.1; color: var(--text); }
+.price span { display: block; font-size: .8125rem; letter-spacing: 0; font-weight: 400; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.offer p { color: var(--muted); font-size: .9375rem; line-height: 1.75; margin: 0; flex: 1; }
+.availability { display: flex; align-items: flex-start; gap: 7px; font-size: .8125rem; line-height: 1.6; color: var(--text); }
+.availability svg { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+.primaryAction, .secondaryAction { display: flex; justify-content: center; align-items: center; text-align: center; min-height: 48px; padding: 12px 16px; border-radius: 10px; font-size: .875rem; font-weight: 600; line-height: 1.5; text-decoration: none; border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s; }
+.primaryAction { background: var(--accent); color: var(--btn-primary-text, #050508); border-color: var(--accent); }
+.secondaryAction { background: var(--surface2); color: var(--text); }
+.primaryAction:hover, .secondaryAction:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
+.offer small { color: var(--muted); font-size: .75rem; line-height: 1.65; }
+.post :global(.blog-content) { line-height: 1.9; }
+.post :global(.blog-content) h2 { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: clamp(1.4rem, 2.6vw, 1.8rem); letter-spacing: -.03em; line-height: 1.4; text-wrap: balance; }
+.post :global(.blog-content) h3 { letter-spacing: -.02em; }
+.post :global(.blog-content) :global(.initiative-intro),
+.post :global(.blog-content) :global(.initiative-closing) { padding: clamp(24px, 4vw, 38px); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); border-radius: 20px; background: linear-gradient(145deg, var(--initiative-tint), var(--surface) 85%); margin: 2rem 0; }
+.post :global(.initiative-intro) p:first-child { color: var(--accent); font-size: .75rem; letter-spacing: .12em; font-weight: 600; line-height: 1.8; }
+.post :global(.initiative-intro) p:nth-child(2) { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.4; color: var(--text); font-weight: 600; letter-spacing: -.03em; }
+.post :global(.initiative-intro) p:last-child { margin-bottom: 0; font-size: .875rem; color: var(--text); }
+.post :global(.initiative-offer) { padding: 26px; margin: 20px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 26px -24px #0009; }
+.post :global(.initiative-offer-featured) { background: linear-gradient(135deg, var(--initiative-tint), var(--surface)); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.post :global(.initiative-offer) h3 { margin-top: 0; font-size: 1.125rem; }
+.post :global(.initiative-offer) p:last-child { margin-bottom: 0; }
+.post :global(.initiative-offer) em { font-size: .875rem; line-height: 1.7; }
+.post :global(.blog-content) :global(.initiative-capabilities) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 24px 0; list-style: none; }
+.post :global(.initiative-capabilities) li { position: relative; overflow: hidden; margin: 0; padding: 26px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(145deg, var(--initiative-tint), var(--surface) 60%); font-size: .9375rem; line-height: 1.8; box-shadow: 0 14px 32px -28px #0009; transition: border-color .2s, box-shadow .2s; }
+.post :global(.initiative-capabilities) li:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: 0 18px 36px -26px #000b; }
+.post :global(.initiative-service-icon) { display: inline-grid; place-items: center; width: 54px; height: 54px; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); border-radius: 15px; background: var(--surface); color: var(--accent); margin-bottom: 22px; }
+.post :global(.initiative-capabilities) strong { display: block; margin-bottom: 12px; font-size: 1.0625rem; font-weight: 600; line-height: 1.6; letter-spacing: -.02em; color: var(--text); }
+.post :global(.initiative-service-description) { display: block; color: var(--muted); font-size: .9375rem; line-height: 1.85; }
+.post :global(.blog-content) :global(.initiative-outcomes) { padding-left: 22px; }
+.post :global(.initiative-outcomes) li { padding: 8px 0 8px 8px; }
+.post :global(.initiative-outcomes) li::marker { color: var(--accent); }
+.post :global(.initiative-faq) { padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-size: .9375rem; }
+.post :global(.initiative-faq) > strong:first-child { display: block; font-size: 1rem; margin-bottom: 10px; }
+.post :global(.initiative-portfolio) { gap: 20px !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.post :global(.initiative-portfolio) article { border-radius: 18px !important; box-shadow: 0 16px 36px -28px #000a; }
+.post :global(.initiative-portfolio) article img { border-radius: 0; margin: 0; border: 0; }
+.post :global(.initiative-portfolio) article h3 { margin-top: 14px; }
+.post :global(.initiative-portfolio) article p { font-size: .875rem !important; line-height: 1.8; }
+.post :global(.initiative-portfolio) article a { font-size: .875rem; text-underline-offset: 5px; }
+.post :global(.initiative-pricing) { border-radius: 16px !important; }
+.post :global(.initiative-pricing) table { margin: 0; }
+.post :global(.initiative-pricing) th { padding: 18px !important; font-size: .8125rem; letter-spacing: .025em; }
+.post :global(.initiative-pricing) td { padding: 18px !important; font-size: .9375rem; line-height: 1.8; }
+.post :global(.initiative-actions) { gap: 12px !important; }
+.post :global(.initiative-actions) > a { display: inline-flex !important; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px !important; border-radius: 10px !important; font-size: .875rem; line-height: 1.6; text-align: center; }
+.post :global(.blog-content) figcaption { font-size: .8125rem; margin-top: 12px; line-height: 1.7; }
+.post :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .offers, .post :global(.blog-content) :global(.initiative-capabilities), .post :global(.initiative-portfolio) { grid-template-columns: 1fr !important; }
+  .post :global(.blog-content) h2 { margin-top: 2.75rem; }
+  .post :global(.initiative-actions) { flex-direction: column; }
+  .post :global(.initiative-actions) > a { width: 100%; }
+  .post :global(.initiative-offer), .post :global(.initiative-faq) { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .primaryAction, .secondaryAction, .post :global(.initiative-capabilities) li { transition: none; } }

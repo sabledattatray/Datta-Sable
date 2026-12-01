@@ -11,6 +11,9 @@ import { getCampaignSnapshot, INITIATIVE_POST_SLUG } from '@/lib/development-ini
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import articleStyles from '@/components/ArticleLayout.module.css';
+import initiativeStyles from '@/components/campaign/InitiativeArticle.module.css';
+import InitiativeOfferCards from '@/components/campaign/InitiativeOfferCards';
+import { polishInitiativeArticle } from '@/lib/initiative-presentation';
 
 export const revalidate = 3600; // Revalidate every 1 hour
 
@@ -205,9 +208,9 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Navbar />
       <div className={articleStyles.frame}>
-        <section className={articleStyles.section}>
+        <section className={`${articleStyles.section} ${campaign ? initiativeStyles.post : ''}`}>
           <BlogPostContent
-            post={prepareArticleNavigation(post as any)}
+            post={prepareArticleNavigation(campaign ? polishInitiativeArticle(post as any) : post as any)}
             relatedPosts={relatedPosts}
             authorRole={
               campaign
@@ -224,98 +227,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
                   ]
                 : undefined
             }
-            heroBanner={
-              campaign ? (
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                    gap: '0.85rem',
-                  }}
-                >
-                  <div
-                    style={{
-                      padding: '1rem 1.1rem',
-                      borderRadius: 12,
-                      border: '1px solid var(--accent)',
-                      background: 'var(--surface2)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '0.65rem',
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>
-                        Offer 01 · Free Starter Website
-                      </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 600, marginTop: 4, color: 'var(--text)' }}>
-                        {campaign.freeRemaining > 0 && !campaign.isExpired
-                          ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
-                          : 'Selected slot allocated · Waitlist open'}
-                      </div>
-                    </div>
-                    <a
-                      href={campaign.freeRemaining > 0 && !campaign.isExpired ? '#apply-free' : '#apply-custom'}
-                      style={{
-                        display: 'inline-block',
-                        alignSelf: 'flex-start',
-                        padding: '0.45rem 0.9rem',
-                        borderRadius: 8,
-                        background: 'var(--accent)',
-                        color: 'var(--btn-primary-text, #050508)',
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        textDecoration: 'none',
-                      }}
-                    >
-                      {campaign.freeRemaining > 0 && !campaign.isExpired ? 'Apply for Free Website' : 'Join Free Website Waitlist'}
-                    </a>
-                  </div>
-
-                  <div
-                    style={{
-                      padding: '1rem 1.1rem',
-                      borderRadius: 12,
-                      border: '1px solid var(--border)',
-                      background: 'var(--surface2)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '0.65rem',
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>
-                        Offer 02 · ₹{campaign.discoveryPrice} Consultation
-                      </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 600, marginTop: 4, color: 'var(--text)' }}>
-                        {campaign.discoveryRemaining > 0 && !campaign.isExpired
-                          ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} consultation slots left`
-                          : 'Initial 3 slots filled · Custom quote open'}
-                      </div>
-                    </div>
-                    <a
-                      href={campaign.discoveryRemaining > 0 && !campaign.isExpired ? '#apply-consultation' : '#apply-custom'}
-                      style={{
-                        display: 'inline-block',
-                        alignSelf: 'flex-start',
-                        padding: '0.45rem 0.9rem',
-                        borderRadius: 8,
-                        border: '1px solid var(--border)',
-                        background: 'var(--surface)',
-                        color: 'var(--text)',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                      }}
-                    >
-                      {campaign.discoveryRemaining > 0 && !campaign.isExpired ? `Book ₹${campaign.discoveryPrice} Consultation` : 'Request Custom Quotation'}
-                    </a>
-                  </div>
-                </div>
-              ) : undefined
-            }
+            heroBanner={campaign ? <InitiativeOfferCards campaign={campaign} /> : undefined}
             afterContent={
               campaign ? (
                 <FoundersInitiativeView

@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   output: 'standalone',
   distDir: process.env.NEXT_BUILD_DIR || ".next",
+  // Keep development bundles separate from previously cached public asset URLs.
+  ...(process.env.NODE_ENV === 'development' ? { assetPrefix: '/__dev-assets' } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
@@ -176,8 +178,9 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: '/((?!api/|admin/|account/|checkout/|ebooks/library|ebooks/access|ebooks/download).*)',
+      ...(process.env.NODE_ENV === 'production' ? [{
+        // Framework scripts have their own cache policy; never cache dev chunks here.
+        source: '/((?!_next(?:/|$)|api(?:/|$)|admin(?:/|$)|account(?:/|$)|checkout(?:/|$)|ebooks/(?:library|access|download)(?:/|$)).*)',
         headers: [
           {
             key: 'Cache-Control',
@@ -188,7 +191,7 @@ const nextConfig: NextConfig = {
             value: 'public, max-age=3600, stale-while-revalidate=86400',
           },
         ],
-      },
+      }] : []),
       {
         source: '/:path*',
         headers: [

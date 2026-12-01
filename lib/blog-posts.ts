@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { connection } from 'next/server';
 import { mergePublishedPosts, isPlaceholderPost, type CatalogPost } from './blog-catalog';
 import { correctEditorialContent } from './editorial-content';
 export interface PublicBlogPost extends CatalogPost {title:string;category:string;excerpt:string;image?:string|null;tags?:string[];}
@@ -71,7 +72,9 @@ export const getPublishedBlogPostSummaries = cache(async function getPublishedBl
       })
     ).map((p) => ({ ...serializeDbPost(p), content: 'summary' }));
   } catch {
-    console.warn('Database unavailable for blog summaries; using source fallback.');
+    // A partial source catalog must never become the cached public inventory.
+    await connection();
+    console.warn('Database unavailable for blog summaries; serving an uncached source fallback.');
   }
   return mergePublishedPosts(
     staticPosts.map(({ content, ...rest }: any) => {
@@ -84,7 +87,13 @@ export const getPublishedBlogPostSummaries = cache(async function getPublishedBl
 
 export const getPublishedBlogPosts = cache(async function getPublishedBlogPosts() {
   let databasePosts: any[] = [];
-  try {databasePosts = (await prisma.post.findMany({orderBy:{createdAt:'desc'}})).map(serializeDbPost);} catch {console.warn('Database unavailable for blog posts; using source fallback.');}
+  try {
+    databasePosts = (await prisma.post.findMany({ orderBy: { createdAt: 'desc' } })).map(serializeDbPost);
+  } catch {
+    // Retry the database on the next request instead of caching the smaller source catalog.
+    await connection();
+    console.warn('Database unavailable for blog posts; serving an uncached source fallback.');
+  }
   return mergePublishedPosts(staticPosts, databasePosts).map(correctEditorialContent) as PublicBlogPost[];
 });
 
@@ -103,6 +112,8 @@ export const getPublishedBlogPost = cache(async function getPublishedBlogPost(sl
       return null;
     }
   } catch (error) {
+    // A database-only article must not acquire a cached 404 during an outage.
+    await connection();
     console.warn(`Database unavailable for blog post "${slug}"; checking static posts.`, error);
   }
 

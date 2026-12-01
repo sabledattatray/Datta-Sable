@@ -108,7 +108,7 @@ test('individual article and public catalog apply the same editorial corrections
  const post = { slug: 'dp-600-fabric-analytics-engineer-study-companion-notebook', published: true,
   title: 'DP-600', content: '<h2 id="delta-store-mechanics">Wrong topic</h2>' };
  const catalog = load('lib/blog-catalog.ts');
- const route = load('lib/blog-posts.ts', { react: { cache: fn => fn }, './blog-catalog': catalog, './editorial-content': editorial,
+ const route = load('lib/blog-posts.ts', { 'next/server': { connection: async () => {} }, react: { cache: fn => fn }, './blog-catalog': catalog, './editorial-content': editorial,
  '@/lib/prisma': { prisma: { post: { findUnique: async () => post, findMany: async () => [post] } } },
  '@/app/blog/data': { posts: [] } });
  const single = await route.getPublishedBlogPost(post.slug), all = await route.getPublishedBlogPosts();

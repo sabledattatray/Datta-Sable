@@ -132,7 +132,7 @@ export function middleware(request: NextRequest) {
     !path.startsWith('/ebooks/access') &&
     !path.startsWith('/ebooks/download');
 
-  if (isPublicRoute) {
+  if (isPublicRoute && process.env.NODE_ENV === 'production') {
     response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
     response.headers.set('X-LiteSpeed-Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
   }

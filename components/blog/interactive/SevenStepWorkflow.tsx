@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import styles from './SevenStepWorkflow.module.css';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  Check,
+  FileCheck2,
   Code2,
   Compass,
   LifeBuoy,
@@ -80,297 +83,115 @@ const WORKFLOW_STEPS = [
   },
 ];
 
+const STAGE_DURATION = 6500;
+
 export default function SevenStepWorkflow() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [inView, setInView] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const id = useId();
+  const running = playing && visible && inView && !prefersReducedMotion;
 
   useEffect(() => {
-    if (!playing || prefersReducedMotion) return;
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % WORKFLOW_STEPS.length);
-    }, 3400);
-    return () => clearInterval(timer);
-  }, [playing, prefersReducedMotion]);
+    const onVisibility = () => setVisible(!document.hidden);
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
+    if (rootRef.current) observer.observe(rootRef.current);
+    return () => { document.removeEventListener('visibilitychange', onVisibility); observer.disconnect(); };
+  }, []);
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      setPlaying(false);
-      setActive((prev) => (prev + 1) % WORKFLOW_STEPS.length);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      setPlaying(false);
-      setActive((prev) => (prev - 1 + WORKFLOW_STEPS.length) % WORKFLOW_STEPS.length);
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      setPlaying(false);
-      setActive(0);
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      setPlaying(false);
-      setActive(WORKFLOW_STEPS.length - 1);
-    }
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setActive(prev => (prev + 1) % WORKFLOW_STEPS.length), STAGE_DURATION);
+    return () => clearTimeout(timer);
+  }, [active, running]);
+
+  function selectStage(index: number, focus = false) {
+    setPlaying(false);
+    setActive(index);
+    if (focus) tabs.current[index]?.focus();
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const keys: Record<string, number> = { ArrowRight: (index + 1) % 7, ArrowDown: (index + 1) % 7, ArrowLeft: (index + 6) % 7, ArrowUp: (index + 6) % 7, Home: 0, End: 6 };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    selectStage(keys[e.key], true);
   }
 
   const current = WORKFLOW_STEPS[active];
   const CurrentIcon = current.icon;
-  const progressPct = (active / (WORKFLOW_STEPS.length - 1)) * 100;
+  const next = WORKFLOW_STEPS[(active + 1) % WORKFLOW_STEPS.length];
 
   return (
-    <div
-      style={{
-        margin: '1.75rem 0',
-        padding: '1.5rem',
-        borderRadius: 16,
-        border: '1px solid var(--border)',
-        background: 'var(--surface)',
-        color: 'var(--text)',
-      }}
-      role="region"
-      aria-label="Seven-Step Development Process"
-    >
-      {/* Header */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          marginBottom: '1.5rem',
-        }}
-      >
+    <div ref={rootRef} className={styles.workflow} role="region" aria-label="Seven-Step Development Process">
+      <div className={styles.header}>
         <div>
-          <span
-            style={{
-              display: 'inline-block',
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: 'var(--accent)',
-            }}
-          >
-            Delivery Workflow · Step {current.num} of 07
-          </span>
-          <div style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 2 }}>
-            Select any stage below to inspect deliverables
-          </div>
+          <span className={styles.eyebrow}>FROM FIRST CONVERSATION TO LAUNCH</span>
+          <h3 className={styles.title}>A clear path. A considered build.</h3>
+          <p className={styles.subtitle}>Explore the process behind your next website or application.</p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '6px 12px',
-            borderRadius: 8,
-            border: '1px solid var(--border)',
-            background: 'var(--surface2)',
-            color: 'var(--text)',
-            fontSize: 12,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          {playing ? <Pause size={13} /> : <Play size={13} />}
-          {playing ? 'Pause flow' : 'Auto-play'}
+        <button type="button" className={styles.playButton} aria-pressed={playing && !prefersReducedMotion}
+          disabled={!!prefersReducedMotion}
+          title={prefersReducedMotion ? 'Automatic playback is off because you prefer reduced motion.' : undefined}
+          onClick={() => setPlaying(value => !value)}>
+          {playing && !prefersReducedMotion ? <Pause size={15} /> : <Play size={15} />}
+          {playing && !prefersReducedMotion ? 'Pause flow' : 'Auto-play'}
         </button>
       </div>
 
-      {/* Connected Pipeline Rail */}
-      <div style={{ position: 'relative', marginBottom: '1.5rem' }}>
-        {/* Background track (desktop) */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block"
-          style={{
-            position: 'absolute',
-            top: 22,
-            left: '7%',
-            right: '7%',
-            height: 2,
-            background: 'var(--border)',
-            zIndex: 0,
-          }}
-        >
-          <motion.div
-            animate={{ width: `${progressPct}%` }}
-            transition={{ duration: 0.45, ease: 'easeInOut' }}
-            style={{
-              height: '100%',
-              background: 'var(--accent)',
-            }}
-          />
-        </div>
-
-        <div
-          onKeyDown={handleKeyDown}
-          role="tablist"
-          aria-label="Development workflow stages"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(92px, 1fr))',
-            gap: 10,
-            position: 'relative',
-            zIndex: 1,
-          }}
-        >
-          {WORKFLOW_STEPS.map((step, idx) => {
-            const Icon = step.icon;
-            const isActive = idx === active;
-            const isPast = idx < active;
+      <div className={styles.pipeline}>
+        <div className={styles.track} aria-hidden="true"><motion.div animate={{ width: ((active / 6) * 100) + '%' }} transition={{ duration: prefersReducedMotion ? 0 : 0.4 }} /></div>
+        <div className={styles.tabs} role="tablist" aria-label="Development workflow stages">
+          {WORKFLOW_STEPS.map((stage, index) => {
+            const Icon = stage.icon;
+            const selected = active === index;
             return (
-              <button
-                key={step.num}
-                type="button"
-                onClick={() => {
-                  setActive(idx);
-                  setPlaying(false);
-                }}
-                aria-pressed={isActive}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  textAlign: 'center',
-                  gap: 8,
-                  padding: '8px 6px',
-                  borderRadius: 12,
-                  border: isActive ? '1px solid var(--accent)' : '1px solid transparent',
-                  background: isActive ? 'var(--surface2)' : 'transparent',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.2s ease, background 0.2s ease',
-                }}
-              >
-                <motion.div
-                  animate={{
-                    scale: isActive ? 1.08 : 1,
-                  }}
-                  transition={{ duration: 0.25 }}
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: '50%',
-                    display: 'grid',
-                    placeItems: 'center',
-                    border: `1.5px solid ${isActive || isPast ? 'var(--accent)' : 'var(--border)'}`,
-                    background: isActive ? 'var(--accent)' : 'var(--surface2)',
-                    color: isActive
-                      ? 'var(--btn-primary-text, #050508)'
-                      : isPast
-                        ? 'var(--accent)'
-                        : 'var(--muted)',
-                    position: 'relative',
-                  }}
-                >
-                  <Icon size={17} strokeWidth={2} />
-                </motion.div>
-                <div>
-                  <div
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      letterSpacing: '0.06em',
-                      color: isActive ? 'var(--accent)' : 'var(--muted)',
-                    }}
-                  >
-                    {step.num}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 13,
-                      fontWeight: isActive ? 700 : 600,
-                      color: 'var(--text)',
-                    }}
-                  >
-                    {step.title}
-                  </div>
-                </div>
+              <button key={stage.num} ref={element => { tabs.current[index] = element; }} type="button"
+                id={id + '-stage-' + index} role="tab" aria-selected={selected} aria-controls={id + '-panel'}
+                tabIndex={selected ? 0 : -1} data-active={selected} data-past={index < active}
+                className={styles.tab} onClick={() => selectStage(index)} onKeyDown={e => handleKeyDown(e, index)}>
+                <span className={styles.node}><Icon size={20} strokeWidth={1.6} /></span>
+                <span className={styles.stageNumber}>{stage.num}</span>
+                <span className={styles.stageName}>{stage.title}</span>
+                {selected && <span className={styles.selectionMark} aria-hidden="true" />}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Animated Active Stage Detail Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.num}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: 'easeOut' }}
-          style={{
-            padding: '1.25rem',
-            borderRadius: 12,
-            border: '1px solid var(--border)',
-            background: 'var(--surface2)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 16,
-          }}
-        >
-          <div style={{ flex: '1 1 320px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-              <span
-                style={{
-                  display: 'inline-grid',
-                  placeItems: 'center',
-                  width: 28,
-                  height: 28,
-                  borderRadius: 8,
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--accent)',
-                }}
-              >
-                <CurrentIcon size={15} />
-              </span>
-              <strong style={{ fontSize: 17, color: 'var(--text)' }}>
-                {current.num} · {current.title}
-              </strong>
+      <div id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-stage-' + active} tabIndex={0} className={styles.panel}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={current.num} className={styles.panelInner}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: prefersReducedMotion ? 1 : 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}>
+            <div className={styles.stageBody} aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+              <span className={styles.stageLabel}>THE PROCESS · STAGE {current.num} / 07</span>
+              <div className={styles.panelHeading}><CurrentIcon size={27} strokeWidth={1.5} /><h4>{current.title}</h4></div>
+              <p className={styles.summary}>{current.summary}</p>
+              <p className={styles.detail}>{current.detail}</p>
             </div>
-            <p style={{ margin: '0 0 6px 0', fontSize: 14.5, fontWeight: 500, color: 'var(--text)' }}>
-              {current.summary}
-            </p>
-            <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--muted)' }}>
-              {current.detail}
-            </p>
-          </div>
+            <aside className={styles.deliverable} aria-label="Stage deliverable">
+              <span className={styles.fileIcon}><FileCheck2 size={25} strokeWidth={1.5} /></span>
+              <span className={styles.deliverableLabel}>WHAT YOU WALK AWAY WITH</span>
+              <strong>{current.deliverable}</strong>
+              <span className={styles.deliverableNote}><Check size={15} /> A clear output at every stage</span>
+            </aside>
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-          <div
-            style={{
-              padding: '0.75rem 1rem',
-              borderRadius: 10,
-              border: '1px solid var(--border)',
-              background: 'var(--surface)',
-              minWidth: 200,
-            }}
-          >
-            <div
-              style={{
-                fontSize: 10.5,
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: 'var(--muted)',
-                marginBottom: 4,
-              }}
-            >
-              Key Deliverable
-            </div>
-            <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--accent)' }}>
-              {current.deliverable}
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+      <div className={styles.footer}>
+        <span><strong>{current.num}</strong> / 07 <span className={styles.footerDivider}>·</span> {playing ? 'Playing your project journey' : 'Your project, one step at a time'}</span>
+        <span className={styles.nextStage}>{active === 6 ? 'Back to' : 'Up next'} <strong>{next.title}</strong></span>
+      </div>
+      {running && <div key={active} className={styles.timer} aria-hidden="true"><span style={{ animationDuration: STAGE_DURATION + 'ms' }} /></div>}
     </div>
   );
 }
