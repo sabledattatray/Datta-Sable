@@ -78,6 +78,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/tools/fabric-capacity-calculator',
+        destination: '/blog/microsoft-fabric-capacity-sizing-guide-2026',
+        permanent: true,
+      },
+      {
+        source: '/blog/ai',
+        destination: '/category/ai',
+        permanent: true,
+      },
+      {
         source: '/fabric-roadmap',
         destination: '/blog/microsoft-fabric-career-roadmap-2026',
         permanent: true,

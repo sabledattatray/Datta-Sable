@@ -503,7 +503,7 @@ flowchart LR
 <p>Monitoring these KPIs requires extracting the Fabric Admin APIs and Audit Logs into a central monitoring Lakehouse to build a "Governance Dashboard."</p>
 <hr />
 <h2 id="section-15-fabric-governance-operating-model">Section 15 — Fabric Governance Operating Model</h2>
-<p>Governance also extends beyond permissions and data protection. Enterprise teams need clear ownership of capacity consumption, workload allocation, and cost accountability. For organizations sizing Fabric workloads, the <a href="/tools/fabric-capacity-calculator" style="color: var(--accent); text-decoration: underline;">Fabric Capacity Calculator</a> can be used alongside the governance model to establish capacity ownership and planning assumptions.</p>
+<p>Governance also extends beyond permissions and data protection. Enterprise teams need clear ownership of capacity consumption, workload allocation, and cost accountability. For organizations sizing Fabric workloads, the <a href="/blog/microsoft-fabric-capacity-sizing-guide-2026" style="color: var(--accent); text-decoration: underline;">Microsoft Fabric Capacity Sizing 2026 F-SKU Guide</a> can be used alongside the governance model to establish capacity ownership and planning assumptions.</p>
 <p>To operationalize governance, you must define who does what. This is where a highly practical RACI (Responsible, Accountable, Consulted, Informed) model is essential. </p>
 <h3>Enterprise Governance RACI</h3>
 <table>

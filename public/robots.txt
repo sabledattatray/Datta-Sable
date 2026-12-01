@@ -14,6 +14,14 @@ Disallow: /dashboard$
 Disallow: /dashboard/
 Disallow: /preview$
 Disallow: /preview/
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /unsubscribe
+Disallow: /article-design-preview
+Disallow: /admin-design-preview
+Disallow: /campaign-design-preview
 
 # Google Ads & Media Partners
 User-agent: Mediapartners-Google
@@ -25,6 +33,14 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /preview/
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /unsubscribe
+Disallow: /article-design-preview
+Disallow: /admin-design-preview
+Disallow: /campaign-design-preview
 
 # AI Search, Retrieval & LLM Knowledge Crawlers
 # OpenAI (ChatGPT & SearchGPT)
