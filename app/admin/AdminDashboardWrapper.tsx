@@ -23,6 +23,7 @@ export default function AdminDashboardWrapper({ children, previewOnly = false, p
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [companyName, setCompanyName] = useState('Datta Sable');
+  const [newLeads, setNewLeads] = useState<{ id: string; fullName: string; projectName: string; selectedOffer: string; createdAt: string }[]>([]);
   const mobilePanel = useRef<HTMLElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const searchPanel = useRef<HTMLDivElement>(null);
@@ -47,6 +48,20 @@ export default function AdminDashboardWrapper({ children, previewOnly = false, p
     window.addEventListener('company_profile_changed', update);
     return () => { disposed = true; window.removeEventListener('company_profile_changed', update); };
   }, [previewOnly]);
+
+  useEffect(() => {
+    if (previewOnly) return;
+    let cancelled = false;
+    fetch('/api/admin/development-leads?status=NEW')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data?.leads)) {
+          setNewLeads(data.leads);
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [previewOnly, pathname]);
 
   useEffect(() => { setMobileOpen(false); setProfileOpen(false); setNotificationsOpen(false); setSearchOpen(false); }, [pathname]);
   useEffect(() => {
@@ -113,8 +128,61 @@ export default function AdminDashboardWrapper({ children, previewOnly = false, p
           <Link className={styles.siteLink} href="/" target="_blank" rel="noopener noreferrer">View site <ArrowUpRight size={13} /></Link>
           <button className={styles.iconButton} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button>
           <div className={styles.dropdownAnchor}>
-            <button className={styles.iconButton} aria-label="Open notifications" aria-expanded={notificationsOpen} aria-controls="admin-notifications" onClick={() => { setNotificationsOpen(!notificationsOpen); setProfileOpen(false); }}><Bell size={17} /></button>
-            {notificationsOpen && <div className={styles.dropdown} id="admin-notifications"><div className={styles.dropdownHeading}><Bell size={16} /><strong>Your inbox</strong></div><p>Review customer enquiries, delivery jobs, and system alerts in their dedicated queues.</p><Link href="/admin/messages">Customer messages <ArrowUpRight size={14} /></Link><Link href="/admin/email-logs">Receipt delivery logs <ArrowUpRight size={14} /></Link><Link href="/admin/notifications/alerts">System alerts <ArrowUpRight size={14} /></Link></div>}
+            <button
+              className={styles.iconButton}
+              style={{ position: 'relative' }}
+              aria-label={`Open notifications${newLeads.length > 0 ? ` (${newLeads.length} new enquiries)` : ''}`}
+              aria-expanded={notificationsOpen}
+              aria-controls="admin-notifications"
+              onClick={() => { setNotificationsOpen(!notificationsOpen); setProfileOpen(false); }}
+            >
+              <Bell size={17} />
+              {newLeads.length > 0 && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: -4,
+                    right: -4,
+                    minWidth: 17,
+                    height: 17,
+                    borderRadius: 999,
+                    background: '#10b981',
+                    color: '#050508',
+                    fontSize: 10,
+                    fontWeight: 800,
+                    display: 'grid',
+                    placeItems: 'center',
+                    padding: '0 4px',
+                  }}
+                >
+                  {newLeads.length > 9 ? '9+' : newLeads.length}
+                </span>
+              )}
+            </button>
+            {notificationsOpen && (
+              <div className={styles.dropdown} id="admin-notifications">
+                <div className={styles.dropdownHeading}>
+                  <Bell size={16} />
+                  <strong>Enquiries &amp; Inbox ({newLeads.length} new)</strong>
+                </div>
+                {newLeads.length > 0 ? (
+                  <div style={{ display: 'grid', gap: 6, margin: '8px 0' }}>
+                    {newLeads.slice(0, 4).map((lead) => (
+                      <Link key={lead.id} href="/admin/development-leads" style={{ display: 'block', padding: '6px 8px', borderRadius: 6, background: 'rgba(16,185,129,0.08)' }}>
+                        <div style={{ fontSize: 12.5, fontWeight: 700 }}>{lead.fullName} — {lead.selectedOffer}</div>
+                        <div style={{ fontSize: 11.5, opacity: 0.75 }}>{lead.projectName}</div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p>No unread initiative enquiries right now.</p>
+                )}
+                <Link href="/admin/development-leads">Development Initiative Enquiries ({newLeads.length}) <ArrowUpRight size={14} /></Link>
+                <Link href="/admin/messages">Customer messages <ArrowUpRight size={14} /></Link>
+                <Link href="/admin/email-logs">Receipt delivery logs <ArrowUpRight size={14} /></Link>
+                <Link href="/admin/notifications/alerts">System alerts <ArrowUpRight size={14} /></Link>
+              </div>
+            )}
           </div>
           <div className={styles.dropdownAnchor}>
             <button className={styles.profileButton} aria-label="Open administrator profile" aria-expanded={profileOpen} aria-controls="admin-profile" onClick={() => { setProfileOpen(!profileOpen); setNotificationsOpen(false); }}><span className={styles.avatar}>{userName.charAt(0).toUpperCase()}</span><ChevronDown size={12} /></button>

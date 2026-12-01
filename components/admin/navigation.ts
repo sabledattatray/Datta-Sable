@@ -41,6 +41,7 @@ export const adminNavigation = [
       { label: 'Careers & applications', href: '/admin/careers' }, { label: 'Mentorship', href: '/admin/mentorship' },
     ] },
     { label: 'Inbox & support', icon: Bell, children: [
+      { label: 'Initiative Enquiries', href: '/admin/development-leads' },
       { label: 'Messages', href: '/admin/messages' }, { label: 'Alerts & events', href: '/admin/notifications/alerts' }, { label: 'Support tickets', href: '/admin/support/tickets' },
     ] },
     { label: 'Organization', icon: Building2, children: [
