@@ -6,6 +6,7 @@ export default function InitiativeOfferCards({ campaign }: { campaign: CampaignS
   const freeAvailable = campaign.isActive && !campaign.isExpired && campaign.freeRemaining > 0;
   const discoveryAvailable = campaign.isActive && !campaign.isExpired && campaign.discoveryRemaining > 0;
   return (
+    <>
     <div className={styles.offers} aria-label="Launch offers">
       <div className={`${styles.offer} ${styles.featuredOffer}`}>
         <div className={styles.offerTop}><span className={styles.offerIcon}><Globe2 size={21} strokeWidth={1.5} /></span><span className={styles.offerLabel}>Selected business initiative</span></div>
@@ -26,5 +27,10 @@ export default function InitiativeOfferCards({ campaign }: { campaign: CampaignS
         <small>For the first eligible applicants. Written terms apply.</small>
       </div>
     </div>
+    <div className={styles.customProject}>
+      <div><span className={styles.offerLabel}>Have a bigger project in mind?</span><strong>Let’s build around your business.</strong><p>Websites, applications, and automation, scoped for your goals.</p></div>
+      <a className={styles.primaryAction} href="#apply-custom">Discuss My Project</a>
+    </div>
+    </>
   );
 }
