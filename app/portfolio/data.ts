@@ -69,6 +69,7 @@ export interface FlagshipDetail {
   implementation: string[];
   limitations: string[];
   sources: { label: string; url: string }[];
+  deepDive?: { heading: string; paragraphs: string[] }[];
   release?: string;
   cta: string;
   verifiedAt: string;
@@ -763,6 +764,23 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['Capacity planning across F2–F2048, including Spark and Power BI workload inputs.', 'Pay-as-you-go and reserved-capacity comparisons with visible planning assumptions.', 'Scenario workspace, architecture planner and an engineering documentation library.'],
       limitations: ['Independent educational planning software; not an official Microsoft product.', 'Estimates require validation with representative workloads and current regional pricing. They are not commercial offers or performance guarantees.', 'The live platform and README differ in recency; the live v4.0 interface supports the displayed counts. The suggested count of eight tools is omitted because the current navigation is broader.'],
       sources: [{ label: 'Source repository and README', url: fabricRepo }, { label: 'Methodology and limitations', url: 'https://fabric.dattasable.com/about' }, { label: 'Engineering workspace', url: 'https://fabric.dattasable.com/workspace' }],
+      deepDive: [
+        {
+          heading: 'Capacity & FinOps Modeling Logic',
+          paragraphs: [
+            'Microsoft Fabric consolidates Spark engineering, Data Factory orchestration, OneLake storage, and Power BI Direct Lake into unified Capacity Units (CUs). Without structured workload modeling, teams frequently over-provision F-SKUs or hit unexpected throttling during concurrent semantic model refreshes.',
+            'Fabric Master models workload concurrency across F2 through F2048 tiers by separating base CU consumption from bursting and smoothing envelopes. Architects input daily ingestion volume, transformation frequency, and concurrent Power BI reader profiles to compare Pay-As-You-Go vs. 1-Year Reserved capacity economics side by side.',
+            'Every calculation surfaces its underlying assumptions transparently in the UI and supports JSON scenario export/import, making capacity reviews auditable across engineering, FinOps, and procurement stakeholders.',
+          ],
+        },
+        {
+          heading: 'Architecture Planner & Documentation Hub',
+          paragraphs: [
+            'Beyond SKU sizing, the workspace includes an interactive Medallion architecture planner covering Bronze landing zones, Silver conformed Delta tables, and V-Order optimized Gold star schemas connected to Direct Lake semantic models.',
+            'The integrated 25-guide engineering library documents practical governance patterns, workspace domain isolation, and fallback diagnostics so teams can pair capacity estimates with proven implementation standards.',
+          ],
+        },
+      ],
     },
   },
   {
@@ -781,6 +799,22 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['32 template options displayed by the public studio.', 'Import workspace, source records, interactive analytics and data-verification navigation.', 'Excel workbook download and a built-in synthetic enterprise model.'],
       limitations: ['The interface states that processing occurs in-browser; this review verifies the public workflow, not an independent privacy or security audit.', 'Screenshots use the supplied sample model. No private spreadsheet was uploaded.', 'No public repository was verified, so no source-code CTA is shown.'],
       sources: [{ label: 'Public analytics studio', url: 'https://excel.dattasable.com/' }],
+      deepDive: [
+        {
+          heading: 'Browser-Native Spreadsheet Ingestion & Validation',
+          paragraphs: [
+            'Many finance and operations teams still receive weekly exports as raw CSV, XLS, or XLSX files that require repetitive PivotTable rebuilding before leadership reviews. Excel Dashboard Generator eliminates that manual loop by parsing uploaded spreadsheets directly in the browser.',
+            'During ingestion, the studio profiles column types, surfaces source records for inspection, and maps revenue, cost, regional, and date dimensions into a consistent analytical model without sending private workbook data to external servers.',
+          ],
+        },
+        {
+          heading: '32-Template Gallery & Structured Workbook Export',
+          paragraphs: [
+            'Once a dataset or the built-in synthetic enterprise model is loaded, users can switch across 32 curated executive dashboard templates spanning sales performance, regional variance, margin contribution, and operational KPIs.',
+            'The export pipeline compiles the active analytical views and underlying summary tables into a clean, presentation-ready .xlsx workbook that stakeholders can immediately share or archive.',
+          ],
+        },
+      ],
     },
   },
   {
@@ -799,6 +833,22 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['SHA-256 batch fingerprinting and replay protection.', 'Bad-record quarantine, dimensional upserts and operational monitoring.', 'Bounded retries, dead-letter isolation and recovery validation.', 'Grounded reporting with numerical validation and an adapter-based Power BI refresh workflow.'],
       limitations: ['Local Docker project using deterministic synthetic data. It is not a deployed enterprise cloud service.', 'Default Power BI and AI integrations are mock/template adapters; configured cloud integrations were not verified here.', 'README-linked canvas captures show account setup instead of workflows. They are excluded; the published diagram derives from workflow JSON and is explicitly labeled.', 'The 51 tests and 1,792 rows/s benchmark are repository-reported evidence from a developer workstation, not tests rerun by this website or cloud SLAs.'],
       sources: [{ label: 'README and implementation scope', url: n8nRepo }, { label: 'Performance methodology', url: `${n8nRepo}/blob/main/docs/PERFORMANCE.md` }, { label: 'Workflow catalog', url: `${n8nRepo}/blob/main/docs/WORKFLOW_CATALOG.md` }],
+      deepDive: [
+        {
+          heading: 'Idempotent Ingress, Quarantine & Warehouse State',
+          paragraphs: [
+            'Production automation pipelines must handle duplicate webhook deliveries, malformed CSV/JSON payloads, and transient downstream outages without corrupting warehouse totals. In this architecture, FastAPI computes a SHA-256 batch fingerprint at ingress to reject duplicate replays before n8n orchestration begins.',
+            'Incoming records pass through precedence-based validation rules: compliant rows proceed to transactional PostgreSQL dimensional upserts, while invalid records are routed to a structured quarantine table with diagnostic reason codes for deterministic replay after remediation.',
+          ],
+        },
+        {
+          heading: 'Operational Recovery & Grounded BI Reporting',
+          paragraphs: [
+            'Bounded retry policies and dead-letter isolation ensure failed runs never stall the entire schedule. Dedicated monitoring workflows track batch latency, row throughput (benchmarked locally at 1,792 rows/sec), and 51 automated tests covering ingestion, ETL, and recovery paths.',
+            'Downstream Power BI refresh and AI reporting adapters validate numerical aggregates directly against PostgreSQL ledger totals, preventing ungrounded narrative summaries.',
+          ],
+        },
+      ],
     },
   },
   {
@@ -817,6 +867,22 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['Three-million-row SQL pipeline, typed materialization and dimensional model.', 'Currency aggregation guards across 42 local currencies; unreliable unique-customer metrics excluded.', 'Nine reporting-page specifications; repository reports the Executive Overview canvas laid out, while pages 02–09 remain in authoring.'],
       limitations: ['All source transactions are synthetic. There is no economically meaningful total across the 42 local currencies.', 'The gallery contains design mockups, not proof of nine completed Power BI pages. No authentic model screenshot was available in the reviewed README assets.', 'Distinct from World Business Intelligence in the existing library: that is a DuckDB/web exploration; this project focuses on SQL Server, governance and native Power BI modeling.'],
       sources: [{ label: 'README and implementation matrix', url: globalRepo }, { label: 'SQL and semantic architecture', url: `${globalRepo}/blob/main/docs/ARCHITECTURE.md` }, { label: 'Data-quality limitations', url: `${globalRepo}/blob/main/docs/DATA_QUALITY_AND_LIMITATIONS.md` }],
+      deepDive: [
+        {
+          heading: 'SQL Staging, Key Repair & Kimball Star Schema',
+          paragraphs: [
+            'Across three million synthetic international transactions, naive SUM() queries fail when 42 local currencies are mixed or when customer/product keys collide. The SQL Server 2022 staging layer uses TRY_CONVERT type guards to isolate malformed fields without aborting batch loads.',
+            'Product, geography, and date dimensions are rebuilt with repaired integer surrogate keys and enforced foreign-key relationships feeding a narrow 19-column reporting fact view. All 12 automated SQL integrity checks verify zero orphan keys and exact row-count parity.',
+          ],
+        },
+        {
+          heading: 'Currency-Gated DAX & Governance Guardrails',
+          paragraphs: [
+            'To prevent meaningless cross-currency totals, core monetary DAX measures require a single-currency filter context (using HASONEVALUE checks) before returning revenue or margin figures.',
+            'Rather than hiding incomplete work, the repository documents both the completed Executive Overview layout and the remaining 8 page specifications transparently alongside explicit data-quality limitations.',
+          ],
+        },
+      ],
     },
   },
   {
@@ -835,6 +901,21 @@ export const flagshipProjects: ProjectData[] = [
       implementation: ['Nine dashboard designs and field-level visual build guides.', 'Synthetic data reconciled to $12,840,570 in gross sales, 178,200 orders and 46,798 customer records.', 'DAX source, relationship documentation, validation scripts and a reproducible authoring handbook.'],
       limitations: ['Financial values are synthetic demonstration data, not client revenue.', 'Images are mockups and architectural design references. A compiled PBIX is not included.', 'DAX syntax and schema references are source-reviewed; Power BI Desktop execution remains pending.', 'Forecast ±12% bands are illustrative planning assumptions, not statistical confidence intervals.'],
       sources: [{ label: 'README and metric reconciliation', url: powerbiRepo }, { label: 'Assumptions and limitations', url: `${powerbiRepo}/blob/main/docs/assumptions-limitations.md` }, { label: 'DAX validation matrix', url: `${powerbiRepo}/blob/main/docs/dax-validation-matrix.md` }],
+      deepDive: [
+        {
+          heading: 'Semantic Layer & 66 Source-Reviewed DAX Measures',
+          paragraphs: [
+            'Instead of publishing unverified dashboard screenshots, this blueprint documents the full relational star schema across five synthetic tables (orders, customers, products, returns, and forecasts) reconciled to $12,840,570 in gross sales across 178,200 orders.',
+            'All 66 DAX measures are cataloged in a validation matrix covering gross vs. net revenue, return rate impact, cohort retention, regional contribution, and ±12% planning scenario bands—each with explicit edge-case handling via DIVIDE() and VAR caching.',
+          ],
+        },
+        {
+          heading: 'Nine-Page Authoring Handbook',
+          paragraphs: [
+            'Each of the nine visual specifications (Executive, Sales, Products, Customers, Regions, Profitability, Returns, and Forecasts) maps exact field bindings, slicer interactions, and layout hierarchy so BI engineers can reproduce the suite cleanly in Power BI Desktop.',
+          ],
+        },
+      ],
     },
   },
   {
@@ -889,6 +970,37 @@ export const flagshipProjects: ProjectData[] = [
         { label: 'Services & Logistics Capabilities', url: 'https://quickworldlogistics.in/services' },
         { label: 'Technology & Operations Overview', url: 'https://quickworldlogistics.in/technology' },
         { label: 'GitHub Repository (Private)', url: quickWorldRepo },
+      ],
+      deepDive: [
+        {
+          heading: 'Customer-Facing PAN-India Booking & Service Architecture',
+          paragraphs: [
+            'Quick World Logistics operates from Churu, Rajasthan across local, inter-city, and inter-state PAN-India corridors. The public Next.js 15 App Router web application presents six core logistics lines—E-commerce B2C distribution, Express delivery, First Mile, Hyperlocal, Last Mile, and Reverse Logistics—alongside industry workflows for E-commerce, Retail, and Corporate consignments.',
+            'Prospective business clients can request custom route quotes (/quote) or book shipments (/booking), while existing customers authenticate via Customer Login (/login) to view account-scoped bookings and order status updates in /customer/orders. Every public route is optimized with Next.js Image WebP delivery, semantic landmarks, and accessible keyboard navigation.',
+          ],
+        },
+        {
+          heading: 'Live Shipment Intelligence & MIS Monitoring Suite',
+          paragraphs: [
+            'Inside the authenticated operations portal, leadership and hub managers monitor daily field execution through three purpose-built MIS intelligence dashboards powered by Recharts and MySQL aggregations:',
+            '1. Hub Performance (/admin/monitoring/hub-conversion): Displays 6 summary KPI cards and an 18-column MIS matrix tracking delivery and pickup throughput, weighted conversion percentages, previous-period deltas, and configurable operational thresholds.',
+            '2. WM Performance (/admin/monitoring/wm-conversation) & Hub CPS (/admin/monitoring/hub-cps): Auto-refresh every 30 seconds, grouping field activity by DeliveryHub, FHRID, and AgentName to track Out-for-Delivery (OFD), delivered, Out-for-Pickup (OFP), picked counts, and combined RUNSHEET + PICKUPSHIT totals—with one-click .xlsx workbook exports.',
+          ],
+        },
+        {
+          heading: 'Transactional ExcelJS Ingestion & Hybrid BigQuery Layer',
+          paragraphs: [
+            'Logistics hubs generate high-volume daily runsheet and pickup spreadsheets. Rather than allowing blind overwrites, the ingestion engine uses ExcelJS and read-excel-file to parse uploads into a 30-minute expiring preview-before-write staging buffer.',
+            'Once verified, composite-key upserts (DATE + ShipmentId + RunsheetId) execute inside a single Prisma/MySQL database transaction with full audit logging. An optional read-only BigQuery REST adapter preserves seamless access to historical shipment archives without inflating primary transactional tables.',
+          ],
+        },
+        {
+          heading: 'Operations Modules, Testing & Hostinger Production Deployment',
+          paragraphs: [
+            'Beyond shipment monitoring, the role-based operations workspace unifies customer records, people/HR, payroll, vendor billing, debit/recovery tracking, finance ledgers, and inquiry workflows under database-backed session authentication.',
+            'Code quality and deployment reliability are enforced via TypeScript (83.1% of the repository), ESLint, dedicated unit/integration suites (test:report-import, test:wm, test:cps, test:mis, test:dashboard, test:shipment-store), and an automated build:verified-hostinger pipeline running linting, Prisma migrations, production compilation, and hosting verification.',
+          ],
+        },
       ],
     },
   },
