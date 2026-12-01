@@ -1,3 +1,4 @@
+import 'server-only';
 import nodemailer from 'nodemailer';
 export class DeliveryError extends Error{constructor(message:string,public uncertain=false,public blocked=false){super(message);}}
 export function emailConfiguration(){

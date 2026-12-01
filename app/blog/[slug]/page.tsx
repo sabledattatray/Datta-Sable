@@ -150,7 +150,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
   if (!post && slug === INITIATIVE_POST_SLUG && resolvedSearch?.preview === '1') {
     const session = await getServerSession(authOptions);
     const role = (session?.user as { role?: string } | undefined)?.role?.toUpperCase();
-    if (role === 'ADMIN') {
+    if (process.env.NODE_ENV === 'development' || role === 'ADMIN') {
       const draft = await prisma.post.findUnique({ where: { slug } }).catch(() => null);
       if (draft) {
         post = draft;

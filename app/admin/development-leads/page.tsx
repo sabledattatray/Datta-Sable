@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Download, ExternalLink, RefreshCw, Save, Search, ShieldCheck } from 'lucide-react';
-import { LEAD_PIPELINE_STATUSES } from '@/lib/development-initiative/service';
+import { LEAD_PIPELINE_STATUSES } from '@/lib/development-initiative/constants';
 
 interface LeadRecord {
   id: string;
@@ -128,9 +128,15 @@ export default function AdminDevelopmentLeadsPage() {
           <Link href="/blog/free-website-development-launch-offer?preview=1" target="_blank" style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border)', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none', color: 'var(--text)' }}>
             Preview Draft Post <ExternalLink size={14} />
           </Link>
-          <a href="/api/admin/development-leads?format=csv" style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border)', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none', color: 'var(--text)' }}>
+          <button
+            type="button"
+            onClick={() => {
+              window.location.assign('/api/admin/development-leads?format=csv');
+            }}
+            style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--text)', cursor: 'pointer' }}
+          >
             <Download size={14} /> Export CSV
-          </a>
+          </button>
           <button type="button" onClick={() => setTab(tab === 'leads' ? 'settings' : 'leads')} style={{ padding: '8px 14px', borderRadius: 8, background: 'var(--accent)', color: '#000', fontWeight: 700, fontSize: 13, border: 'none', cursor: 'pointer' }}>
             {tab === 'leads' ? 'Campaign Settings' : 'Back to Leads'}
           </button>

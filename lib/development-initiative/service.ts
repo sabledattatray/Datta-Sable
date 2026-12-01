@@ -1,27 +1,16 @@
+import 'server-only';
 import crypto from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { sendEmail, emailConfiguration } from '@/lib/email-delivery';
 import { escapeHtml } from '@/lib/campaigns/shared';
 import { paymentConfig, provider, providerCall } from '@/lib/commerce/config';
+import {
+  INITIATIVE_CAMPAIGN_SLUG,
+  INITIATIVE_POST_SLUG,
+  LEAD_PIPELINE_STATUSES,
+} from './constants';
 
-export const INITIATIVE_CAMPAIGN_SLUG = 'founders-initiative-2026';
-export const INITIATIVE_POST_SLUG = 'free-website-development-launch-offer';
-
-export const LEAD_PIPELINE_STATUSES = [
-  'NEW',
-  'UNDER_REVIEW',
-  'QUALIFIED',
-  'CONSULTATION_SCHEDULED',
-  'PROPOSAL_SENT',
-  'NEGOTIATION',
-  'APPROVED',
-  'IN_DEVELOPMENT',
-  'COMPLETED',
-  'WAITLISTED',
-  'REJECTED',
-  'LOST',
-  'ARCHIVED',
-] as const;
+export { INITIATIVE_CAMPAIGN_SLUG, INITIATIVE_POST_SLUG, LEAD_PIPELINE_STATUSES };
 
 export const DEFAULT_PRICING_TIERS = [
   {
