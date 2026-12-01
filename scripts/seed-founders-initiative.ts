@@ -5,7 +5,7 @@ import { INITIATIVE_CAMPAIGN_SLUG, INITIATIVE_POST_SLUG } from '../lib/developme
 const FOCUS_KEYWORD = 'Free website development';
 const TITLE = 'Free Website Development India: 2026 Launch Guide';
 const EXCERPT =
-  'Apply for Free website development in India or ₹199 project discovery. Explore Next.js, React, Node.js, AI, and business automation services by Datta Sable.';
+  'Apply for Free website development in India or a ₹199 Professional Website & Business Consultation. Next.js, React, Node.js, and business automation by Datta Sable.';
 
 const CONTENT = `
 <p><strong>Free website development India</strong> is the cornerstone of my 2026 Founder's Development Initiative — helping businesses, startups, and entrepreneurs launch high-performance digital platforms powered by Next.js, React, Node.js, PostgreSQL, and AI automation.</p>
@@ -83,8 +83,35 @@ const CONTENT = `
 `;
 
 async function main() {
-  const campaign = await prisma.developmentCampaign.findUnique({ where: { slug: INITIATIVE_CAMPAIGN_SLUG } });
-  console.log('Campaign ready:', campaign?.slug, 'ID:', campaign?.id);
+  const updatedPricing = [
+    { name: 'Starter Website (Initiative)', price: 'FREE (1 Selected)', scope: 'Up to 5 responsive pages, inquiry form, metadata, deployment', timeline: '1–2 weeks' },
+    { name: 'Professional Website & Business Consultation', price: '₹199 (First 3)', scope: 'Proposed 30-min call, preliminary scope, tech recommendation, cost estimate', timeline: '2–3 business days' },
+    { name: 'Business Website', price: '₹8,000 – ₹25,000', scope: 'Custom Next.js site, CMS blog, lead forms, analytics & SEO', timeline: '2–3 weeks' },
+    { name: 'E-Commerce / Booking Portal', price: '₹25,000 – ₹60,000', scope: 'Product/booking catalog, Razorpay/Stripe, admin dashboard', timeline: '3–6 weeks' },
+    { name: 'SaaS MVP / Enterprise Automation', price: '₹45,000 – ₹1,20,000+', scope: 'Multi-tenant RBAC, BI/MIS reporting, AI & API workflows', timeline: '4–10 weeks' },
+  ];
+  const updatedFaqs = [
+    { q: 'Is the first website really free?', a: 'Yes. For one selected eligible business, my design and development fee for a starter website (up to 5 standard pages) is completely waived. Domain registration, hosting, paid third-party APIs, and ongoing maintenance remain separate client expenses.' },
+    { q: 'What is included in the ₹199 Professional Website & Business Consultation?', a: 'It includes a proposed 30-minute consultation, review of your business goals or existing site, preliminary scope, technology recommendation, and an estimated development cost. The ₹199 fee is adjustable against the final development cost only after owner approval of the written offer terms.' },
+    { q: 'Can international clients apply?', a: 'Yes. While pricing is displayed in INR for Indian businesses, startups and independent professionals worldwide are welcome to apply.' },
+    { q: 'What happens when the 1 free slot or 3 consultation slots are filled?', a: 'Once administrator-approved slots are allocated, the campaign automatically switches to Waitlist / Custom Quotation mode so you can still submit your requirements.' },
+    { q: 'Do you guarantee search rankings or revenue?', a: 'No. I implement clean technical SEO, semantic markup, and fast Core Web Vitals, while search rankings and business conversions depend on market competition, content, and ongoing execution.' },
+  ];
+
+  const campaign = await prisma.developmentCampaign.upsert({
+    where: { slug: INITIATIVE_CAMPAIGN_SLUG },
+    update: {
+      pricingConfig: updatedPricing,
+      faqConfig: updatedFaqs,
+    },
+    create: {
+      name: "Founder's Website Development Initiative 2026",
+      slug: INITIATIVE_CAMPAIGN_SLUG,
+      pricingConfig: updatedPricing,
+      faqConfig: updatedFaqs,
+    },
+  });
+  console.log('Campaign synced:', campaign.slug, 'ID:', campaign.id);
 
   const allPosts = await prisma.post.findMany({
     where: { slug: { not: INITIATIVE_POST_SLUG } },
@@ -144,13 +171,13 @@ async function main() {
         category: 'Web Development',
         excerpt: EXCERPT,
         content: CONTENT.trim(),
-        readTime: 14,
-        published: true,
+        readTime: 12,
+        published: false,
         image: '/images/blog/free-website-development-launch-offer.webp',
         blocks,
       },
     });
-    console.log('Updated and published initiative post.');
+    console.log('Updated initiative post as UNPUBLISHED draft (published: false).');
   } else {
     await prisma.post.create({
       data: {
@@ -159,10 +186,10 @@ async function main() {
         category: 'Web Development',
         excerpt: EXCERPT,
         content: CONTENT.trim(),
-        readTime: 14,
+        readTime: 12,
         date: 'December 1, 2026',
         image: '/images/blog/free-website-development-launch-offer.webp',
-        published: true,
+        published: false,
         blocks,
       },
     });

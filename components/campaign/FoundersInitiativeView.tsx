@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from 'lucide-react';
 import styles from './FoundersInitiative.module.css';
 
 export interface CampaignSnapshotDto {
@@ -33,28 +33,28 @@ export interface CampaignSnapshotDto {
 const TOC_ITEMS = [
   { id: 'overview', label: '1. Campaign Overview' },
   { id: 'about-developer', label: '2. About Datta Sable' },
-  { id: 'launch-offers', label: '3. Special Launch Offers' },
-  { id: 'project-categories', label: '4. What We Can Build (12)' },
-  { id: 'proof-of-work', label: '5. Verified Portfolio Evidence' },
-  { id: 'tech-stack', label: '6. Technology Stack & Benefits' },
+  { id: 'launch-offers', label: '3. Launch Offers & Terms' },
+  { id: 'project-categories', label: '4. What I Can Build (12)' },
+  { id: 'proof-of-work', label: '5. Portfolio Case Studies' },
+  { id: 'tech-stack', label: '6. Technology & Outcomes' },
   { id: 'pricing', label: '7. Indicative Pricing' },
-  { id: 'process', label: '8. 7-Step Development Process' },
+  { id: 'process', label: '8. 7-Step Process' },
   { id: 'eligibility', label: '9. Who Should Apply' },
   { id: 'faq', label: '10. Frequently Asked Questions' },
-  { id: 'terms', label: '11. Campaign Terms' },
+  { id: 'terms', label: '11. Transparency & Expenses' },
   { id: 'apply', label: '12. Submit Your Application' },
 ];
 
 const PROJECT_CATEGORIES = [
-  { num: '01', name: 'Business and Corporate Websites', fit: 'Small businesses, agencies, consultants', caps: ['Corporate profiles', 'Lead generation', 'CMS & SEO'] },
-  { num: '02', name: 'Startup and SaaS Applications', fit: 'Founders & digital product teams', caps: ['SaaS MVPs', 'Multi-tenant auth', 'Subscriptions & APIs'] },
-  { num: '03', name: 'E-Commerce Websites', fit: 'Retailers, wholesalers, D2C sellers', caps: ['Catalogues & carts', 'Payment gateways', 'Order & inventory'] },
-  { num: '04', name: 'Logistics and Operations Management', fit: 'Logistics vendors & courier teams', caps: ['Booking portals', 'Hub MIS matrices', 'Agent telemetry'] },
+  { num: '01', name: 'Business and Corporate Websites', fit: 'Small businesses, agencies, consultants', caps: ['Generate more inquiries', 'Lead capture', 'SEO foundation'] },
+  { num: '02', name: 'Startup and SaaS Applications', fit: 'Founders & digital product teams', caps: ['SaaS MVPs', 'Role-based auth', 'Subscriptions & APIs'] },
+  { num: '03', name: 'E-Commerce Websites', fit: 'Retailers, wholesalers, D2C sellers', caps: ['Catalogues & carts', 'Payment gateways', 'Order tracking'] },
+  { num: '04', name: 'Logistics and Operations Management', fit: 'Logistics vendors & courier teams', caps: ['Booking portals', 'Centralized MIS', 'Agent telemetry'] },
   { num: '05', name: 'HRMS and Recruitment Platforms', fit: 'HR teams & growing organizations', caps: ['Candidate tracking', 'Attendance & payroll', 'Role portals'] },
-  { num: '06', name: 'Business Intelligence and Analytics Platforms', fit: 'Leadership, finance & MIS teams', caps: ['Power BI & Fabric', 'Executive KPIs', 'Automated refreshes'] },
-  { num: '07', name: 'Excel and Business Process Automation', fit: 'Teams replacing manual spreadsheets', caps: ['Workbook automation', 'SQL reconciliation', 'Scheduled exports'] },
+  { num: '06', name: 'Business Intelligence and Analytics Platforms', fit: 'Leadership, finance & MIS teams', caps: ['Power BI & Fabric', 'Executive KPIs', 'Better decisions'] },
+  { num: '07', name: 'Excel and Business Process Automation', fit: 'Teams replacing manual spreadsheets', caps: ['Save operational time', 'Automate reporting', 'Scheduled exports'] },
   { num: '08', name: 'AI-Powered Applications', fit: 'Modern workflows & knowledge teams', caps: ['Document extraction', 'AI assistants', 'Deterministic routing'] },
-  { num: '09', name: 'Professional Portfolio Websites', fit: 'Consultants, executives & creators', caps: ['Case studies', 'Resume showcases', 'Booking links'] },
+  { num: '09', name: 'Professional Portfolio Websites', fit: 'Consultants, executives & creators', caps: ['Case studies', 'Credentials', 'Booking links'] },
   { num: '10', name: 'Education and Learning Platforms', fit: 'Trainers, institutes & course creators', caps: ['Course portals', 'Digital eBooks', 'Progress tracking'] },
   { num: '11', name: 'CRM and Lead Management Systems', fit: 'Sales & client services teams', caps: ['Lead pipelines', 'Follow-up logs', 'Conversion metrics'] },
   { num: '12', name: 'Custom Enterprise Web Applications', fit: 'Organizations with unique workflows', caps: ['Custom RBAC', 'ERP/API bridges', 'Audit logging'] },
@@ -62,43 +62,59 @@ const PROJECT_CATEGORIES = [
 
 const PROOF_PROJECTS = [
   {
-    title: 'DattaSable.com — Full-Stack Content, BI & Commerce Platform',
-    desc: 'Production Next.js 15, React, PostgreSQL, Prisma, Razorpay, and custom CMS/SEO engine running this platform.',
+    title: 'DattaSable.com',
+    status: 'Verified Live Production',
     img: '/images/dattasable.com.webp',
+    problem: 'Needed a unified independent consulting platform combining editorial publishing, digital product delivery, and structured client intake.',
+    solution: 'Built a full-stack Next.js and PostgreSQL platform with custom CMS workflows, automated SEO checks, and transactional lead intake.',
+    functionality: 'Dynamic blog engine, lead & slot allocation API, admin review portal, and automated email confirmations.',
+    stack: 'Next.js 15, React 19, TypeScript, PostgreSQL, Prisma ORM',
     href: '/portfolio',
-    label: 'Explore Platform',
+    label: 'Explore Portfolio',
   },
   {
-    title: 'Fabric Master — Microsoft Fabric Engineering & FinOps Workbench',
-    desc: 'React, TypeScript, and Vite capacity planner covering 11 F-SKU tiers (F2–F2048), cost modeling, and 25 technical guides.',
+    title: 'Fabric Master',
+    status: 'Verified Live · fabric.dattasable.com',
     img: '/images/portfolio/fabric-home.webp',
+    problem: 'Data engineering teams lacked a quick, accurate way to estimate Microsoft Fabric F-SKU capacity costs and governance trade-offs.',
+    solution: 'Engineered an interactive Microsoft Fabric capacity planner and architecture reference workbench.',
+    functionality: 'Covers 11 F-SKU tiers (F2–F2048), interactive cost modeling, and 25 structured technical guides.',
+    stack: 'React, TypeScript, Vite, FinOps Modeling',
     href: '/portfolio/fabric-master',
     label: 'View Case Study',
   },
   {
-    title: 'Quick World Logistics — PAN-India Booking & Live MIS Portal',
-    desc: 'Live Next.js 15 + MySQL + ExcelJS logistics platform with 18-column Hub MIS, 30s auto-refresh agent reports, and BigQuery fallback.',
+    title: 'Quick World Logistics',
+    status: 'Verified Live Production',
     img: '/images/portfolio/quickworld-home.webp',
+    problem: 'Manual courier booking tracking and fragmented hub spreadsheets slowed down daily operations and MIS reporting.',
+    solution: 'Delivered a live booking and operations MIS web portal with automated reporting exports and resilient data fallback.',
+    functionality: '18-column Hub MIS matrix, 30-second auto-refresh agent telemetry, ExcelJS exports, and BigQuery fallback.',
+    stack: 'Next.js 15, MySQL, ExcelJS, Google BigQuery',
     href: '/portfolio/quick-world-logistics',
     label: 'View Case Study',
   },
   {
-    title: 'Excel Dashboard Generator & Power BI Executive Suite',
-    desc: 'Browser-based CSV/XLSX analytics studio with 32 templates alongside a 9-page reconciled Power BI retail architecture.',
+    title: 'Excel Dashboard Generator',
+    status: 'Verified Live Case Study',
     img: '/images/portfolio/excel-dashboard.webp',
+    problem: 'Business teams spent hours manually formatting CSV and XLSX exports before leadership could review weekly KPIs.',
+    solution: 'Created a browser-based CSV/XLSX analytics studio paired with a reconciled Power BI retail reporting architecture.',
+    functionality: '32 instant browser-side dashboard templates and a 9-page reconciled Power BI executive suite.',
+    stack: 'React, SheetJS, Power BI, DAX, SQL',
     href: '/portfolio/excel-dashboard-generator',
     label: 'View Case Study',
   },
 ];
 
 const PROCESS_STEPS = [
-  { step: 'STEP 01', title: 'Submit Your Requirements', desc: 'Share your business goals, category, timeline, and offer preference through the structured application form below.' },
-  { step: 'STEP 02', title: 'Project Discovery', desc: 'We review your current workflow, bottlenecks, and technical feasibility (or conduct a dedicated ₹199 discovery audit).' },
-  { step: 'STEP 03', title: 'Scope and Proposal', desc: 'Receive a written breakdown of pages, features, architecture, delivery milestones, and transparent pricing.' },
-  { step: 'STEP 04', title: 'Design and Development', desc: 'Iterative engineering using Next.js, React, TypeScript, and PostgreSQL with clean responsive UI.' },
-  { step: 'STEP 05', title: 'Review and Testing', desc: 'Cross-device verification across 320px mobile to desktop, form validation, and Core Web Vitals checks.' },
-  { step: 'STEP 06', title: 'Deployment', desc: 'Production launch assistance on your domain and hosting environment with HTTPS and SEO metadata.' },
-  { step: 'STEP 07', title: 'Handover and Support', desc: 'Complete walkthrough, documentation, and optional ongoing maintenance or feature expansion.' },
+  { step: 'STEP 01', title: 'Submit Your Application', desc: 'Share your contact details, project category, goals, and timeline in the three-step brief below.' },
+  { step: 'STEP 02', title: 'Consultation & Feasibility', desc: 'I review your workflow and goals—or conduct a proposed 30-minute Professional Website & Business Consultation.' },
+  { step: 'STEP 03', title: 'Written Scope & Estimate', desc: 'Receive a clear breakdown of pages, features, recommended technology stack, milestones, and estimated cost.' },
+  { step: 'STEP 04', title: 'Design & Engineering', desc: 'Iterative development using Next.js, React, TypeScript, and PostgreSQL with clean responsive layouts.' },
+  { step: 'STEP 05', title: 'Review & Verification', desc: 'Cross-device testing from 320px mobile to desktop, form validation checks, and Core Web Vitals verification.' },
+  { step: 'STEP 06', title: 'Production Launch', desc: 'Deployment assistance on your domain and hosting environment with HTTPS, SEO metadata, and analytics.' },
+  { step: 'STEP 07', title: 'Handover & Guidance', desc: 'Walkthrough of your platform, documentation, and optional ongoing maintenance or feature expansion.' },
 ];
 
 const BUDGET_OPTIONS = [
@@ -132,7 +148,7 @@ export default function FoundersInitiativeView({
   relatedPosts,
   isDraftPreview = false,
 }: {
-  post: { title: string; slug: string; date?: string; readTime?: number; excerpt?: string };
+  post: { title: string; slug: string; date?: string; readTime?: number; excerpt?: string; published?: boolean };
   campaign: CampaignSnapshotDto;
   relatedPosts: { slug: string; title: string; category: string; excerpt?: string }[];
   isDraftPreview?: boolean;
@@ -140,8 +156,11 @@ export default function FoundersInitiativeView({
   const [campaign, setCampaign] = useState<CampaignSnapshotDto>(initialCampaign);
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCategory, setSelectedCategory] = useState(PROJECT_CATEGORIES[0].name);
-  const [selectedOffer, setSelectedOffer] = useState<'FREE_PROJECT' | 'DISCOVERY_199' | 'CUSTOM_WEBSITE' | 'BUSINESS_AUTOMATION' | 'ADVANCED_APP' | 'OTHER'>('FREE_PROJECT');
+  const [selectedOffer, setSelectedOffer] = useState<
+    'FREE_PROJECT' | 'DISCOVERY_199' | 'CUSTOM_WEBSITE' | 'BUSINESS_AUTOMATION' | 'ADVANCED_APP' | 'OTHER'
+  >('FREE_PROJECT');
   const [formStarted, setFormStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -198,6 +217,7 @@ export default function FoundersInitiativeView({
         }
       }
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [campaign.slug]);
@@ -231,13 +251,61 @@ export default function FoundersInitiativeView({
     }
   }
 
-  async function launchRazorpay(order: {
-    razorpayOrderId: string;
-    amountMinor: number;
-    currency: string;
-    key: string;
-    prefill: { name: string; email: string; contact: string };
-  }, leadId: string) {
+  function validateStep(currentStep: 1 | 2): boolean {
+    setErrorMsg('');
+    if (currentStep === 1) {
+      if (form.fullName.trim().length < 2) {
+        setErrorMsg('Please enter your full name (at least 2 characters).');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+        setErrorMsg('Please enter a valid email address.');
+        return false;
+      }
+      if (form.phone.trim().length < 6) {
+        setErrorMsg('Please enter a valid phone or WhatsApp number.');
+        return false;
+      }
+      if (form.country.trim().length < 2 || form.city.trim().length < 2) {
+        setErrorMsg('Please enter your country and city.');
+        return false;
+      }
+      return true;
+    }
+
+    if (form.projectName.trim().length < 2) {
+      setErrorMsg('Please enter a short project name or title.');
+      return false;
+    }
+    if (form.expectedTimeline.trim().length < 2) {
+      setErrorMsg('Please specify your expected timeline.');
+      return false;
+    }
+    if (form.requirements.trim().length < 20) {
+      setErrorMsg('Please describe your business requirements in at least 20 characters.');
+      return false;
+    }
+    return true;
+  }
+
+  function goToNextStep() {
+    if (step === 1 && validateStep(1)) {
+      setStep(2);
+    } else if (step === 2 && validateStep(2)) {
+      setStep(3);
+    }
+  }
+
+  async function launchRazorpay(
+    order: {
+      razorpayOrderId: string;
+      amountMinor: number;
+      currency: string;
+      key: string;
+      prefill: { name: string; email: string; contact: string };
+    },
+    leadId: string
+  ) {
     trackEvent('discovery_payment_started', { amount: campaign.discoveryPrice });
 
     const scriptLoaded = await new Promise<boolean>((resolve) => {
@@ -260,7 +328,7 @@ export default function FoundersInitiativeView({
       amount: order.amountMinor,
       currency: order.currency,
       name: 'Datta Sable',
-      description: 'Founder Initiative — Project Discovery (₹199)',
+      description: 'Professional Website & Business Consultation (₹199)',
       order_id: order.razorpayOrderId,
       prefill: order.prefill,
       handler: async (resp: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
@@ -292,12 +360,16 @@ export default function FoundersInitiativeView({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorMsg('');
-    if (!form.privacyConsent) {
-      setErrorMsg('Please accept the Privacy Policy consent to submit your application.');
+    if (!validateStep(1)) {
+      setStep(1);
       return;
     }
-    if (form.requirements.trim().length < 20) {
-      setErrorMsg('Please describe your business requirements in at least 20 characters.');
+    if (!validateStep(2)) {
+      setStep(2);
+      return;
+    }
+    if (!form.privacyConsent) {
+      setErrorMsg('Please accept the Privacy Policy consent to submit your application.');
       return;
     }
 
@@ -360,7 +432,7 @@ export default function FoundersInitiativeView({
         description: post.excerpt,
         image: 'https://dattasable.com/images/blog/free-website-development-launch-offer.webp',
         url: shareUrl,
-        datePublished: post.date || '2026-12-01',
+        ...(post.published && post.date ? { datePublished: post.date } : {}),
         author: { '@type': 'Person', name: 'Datta Sable', url: 'https://dattasable.com/about' },
         publisher: { '@type': 'Person', name: 'Datta Sable', url: 'https://dattasable.com' },
       },
@@ -369,12 +441,12 @@ export default function FoundersInitiativeView({
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dattasable.com' },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://dattasable.com/blog' },
-          { '@type': 'ListItem', position: 3, name: 'Founder Development Initiative 2026', item: shareUrl },
+          { '@type': 'ListItem', position: 3, name: "Founder's Development Initiative 2026", item: shareUrl },
         ],
       },
       {
         '@type': 'Service',
-        name: 'Full-Stack Website Development & Business Automation',
+        name: 'Website Engineering, Business Applications & Automation',
         provider: { '@type': 'Person', name: 'Datta Sable', url: 'https://dattasable.com' },
         areaServed: ['IN', 'Global'],
         url: shareUrl,
@@ -403,7 +475,7 @@ export default function FoundersInitiativeView({
 
       {isDraftPreview && (
         <div className={styles.draftBanner}>
-          ADMIN DRAFT PREVIEW — This campaign post is currently unpublished (`published: false`) and visible only to signed-in administrators.
+          ADMIN DRAFT PREVIEW — This campaign is currently unpublished (`published: false`) and excluded from public search indexing until owner approval.
         </div>
       )}
 
@@ -419,43 +491,53 @@ export default function FoundersInitiativeView({
         {/* Hero Section */}
         <header className={styles.hero}>
           <div className={styles.eyebrowRow}>
-            <span className={styles.eyebrow}>Founder&apos;s Initiative 2026</span>
+            <span className={styles.eyebrow}>FOUNDER&apos;S DEVELOPMENT INITIATIVE / 2026</span>
             <span className={styles.statusBadge}>
-              {campaign.isActive ? 'Campaign Open · India & International' : 'Waitlist Open'}
+              {campaign.isActive ? 'Applications Open · India & International' : 'Waitlist Open'}
             </span>
           </div>
-          <h1>Your Business Deserves More Than Just a Website</h1>
+          <h1>Your Vision. My Engineering. Your Digital Future.</h1>
           <p className={styles.heroLead}>
-            I&apos;m offering to build your first business website for <strong>FREE</strong> (first selected project) and
-            opening <strong>₹199 project discovery audits</strong> for the first three eligible inquiries — powered by
-            Next.js, React, Node.js, PostgreSQL, AI, and business automation.
+            Professional websites, intelligent business applications and automation solutions built with modern technology.
           </p>
 
           <div className={styles.metaRow}>
             <div className={styles.authorChip}>
-              <Image src="/images/author.webp" alt="Datta Sable" width={32} height={32} style={{ borderRadius: '50%', objectFit: 'cover' }} />
-              <span>Datta Sable · Full-Stack &amp; BI Architect</span>
+              <Image
+                src="/images/author.webp"
+                alt="Datta Sable"
+                width={32}
+                height={32}
+                style={{ borderRadius: '50%', objectFit: 'cover' }}
+              />
+              <span>Datta Sable · Independent Engineering &amp; BI Practice</span>
             </div>
-            <span>Published: {post.date || 'December 1, 2026'}</span>
-            <span>{post.readTime || 14} min read</span>
+            {post.published && post.date ? (
+              <span>Published: {post.date}</span>
+            ) : (
+              <span>Status: Draft Review</span>
+            )}
+            <span>{post.readTime || 12} min read</span>
           </div>
 
           <div className={styles.availabilityRow}>
             <div className={styles.slotBox}>
-              <small>Offer 01 · Free Starter Website</small>
-              <strong>
+              <small>Offer 01 · Starter Website</small>
+              <strong>Free starter website development for one selected business.</strong>
+              <span className={styles.slotMeta}>
                 {campaign.freeRemaining > 0
-                  ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} Slot Available`
-                  : 'Allocated · Waitlist Open'}
-              </strong>
+                  ? `Live availability: ${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot open`
+                  : 'Slot allocated · Waitlist open'}
+              </span>
             </div>
             <div className={styles.slotBox}>
-              <small>Offer 02 · ₹{campaign.discoveryPrice} Discovery Audit</small>
-              <strong>
+              <small>Offer 02 · Professional Consultation</small>
+              <strong>Professional project consultation for ₹{campaign.discoveryPrice} for the first three eligible applicants.</strong>
+              <span className={styles.slotMeta}>
                 {campaign.discoveryRemaining > 0
-                  ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} Slots Remaining`
-                  : 'All Slots Allocated · Custom Quote Available'}
-              </strong>
+                  ? `Live availability: ${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining`
+                  : 'All 3 slots allocated · Custom quote open'}
+              </span>
             </div>
           </div>
 
@@ -465,27 +547,24 @@ export default function FoundersInitiativeView({
               className={styles.btnPrimary}
               onClick={() => jumpToForm(campaign.freeRemaining > 0 ? 'FREE_PROJECT' : 'DISCOVERY_199')}
             >
-              {campaign.freeRemaining > 0 ? 'Apply for Free Website' : 'Join Free Project Waitlist'}
+              Apply for the Initiative
               <ArrowUpRight size={16} />
-            </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              onClick={() => jumpToForm('DISCOVERY_199')}
-            >
-              Book ₹{campaign.discoveryPrice} Discovery
             </button>
             <Link
               href="/portfolio"
               className={styles.btnSecondary}
               onClick={() => trackEvent('portfolio_click', { location: 'hero' })}
             >
-              View Verified Portfolio
+              Explore My Work
             </Link>
           </div>
 
+          <p className={styles.disclosureNote}>
+            <strong>Expense transparency:</strong> The free starter website offer covers my design and development time for up to 5 standard pages. Domain registration, hosting infrastructure, paid third-party APIs, ongoing maintenance, and external subscriptions remain separate client-borne expenses unless explicitly agreed in writing.
+          </p>
+
           <div className={styles.techStrip}>
-            {['Next.js 15', 'React 19', 'Node.js', 'TypeScript', 'PostgreSQL', 'Python', 'Power BI', 'Microsoft Fabric'].map((t) => (
+            {['Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Python', 'Power BI', 'AI & Automation'].map((t) => (
               <span key={t} className={styles.techPill}>{t}</span>
             ))}
           </div>
@@ -517,102 +596,104 @@ export default function FoundersInitiativeView({
             <section id="overview" className={styles.section}>
               <h2>1. Why I&apos;m Launching This Development Initiative</h2>
               <p>
-                Starting or modernizing a business is hard. Many founders have a strong product or service, yet still depend
-                entirely on WhatsApp threads, disconnected spreadsheets, or static brochure websites that fail to capture
-                leads or streamline operations.
+                Many capable businesses still rely on scattered spreadsheets, manual WhatsApp follow-ups, or outdated brochure websites that neither build customer trust nor capture structured inquiries.
               </p>
               <p>
-                I&apos;m launching <strong>Build Your Digital Future — Founder&apos;s Development Initiative</strong> to help
-                genuine business owners, startups, and independent professionals access modern full-stack web engineering,
-                business automation, and intelligent dashboards without unnecessary initial financial barriers.
+                I created the <strong>Founder&apos;s Development Initiative 2026</strong> as an independent consulting initiative to help business owners, startups, and solo professionals move to fast, reliable websites and practical workflow automation—with clear scope and zero agency bloat.
               </p>
             </section>
 
             {/* 2. About the Developer */}
             <section id="about-developer" className={styles.section}>
-              <h2>2. About the Developer — Datta Sable</h2>
+              <h2>2. About Datta Sable</h2>
               <p>
-                I&apos;m <strong>Datta Sable</strong>, an independent Business Intelligence, data engineering, and automation
-                consultant with over 10 years of professional experience across MIS reporting, analytics, workflow
-                automation, and full-stack web software (<Link href="/about" style={{ color: 'var(--accent)' }}>read full background</Link>).
+                I&apos;m <strong>Datta Sable</strong>, an independent technology consultant (<Link href="/about" className={styles.inlineLink}>view full profile</Link>). My background combines <strong>10+ years of professional experience in Business Intelligence, MIS reporting, and enterprise data analytics</strong> with hands-on <strong>full-stack web and application engineering</strong> using Next.js, React, Node.js, TypeScript, and PostgreSQL.
               </p>
-              <p>A modern business website should never be passive digital decoration. It should actively help you:</p>
+              <p>Every system I build is focused on measurable customer outcomes rather than decorative complexity:</p>
               <ul>
-                <li>Generate qualified inbound inquiries and capture structured client requirements.</li>
-                <li>Eliminate repetitive manual spreadsheet and WhatsApp copy-pasting.</li>
-                <li>Establish technical credibility with fast performance and clean UX.</li>
-                <li>Provide real operational visibility through dashboards and databases.</li>
+                <li><strong>Generate more inquiries</strong> with clear messaging, fast load times, and structured intake forms.</li>
+                <li><strong>Save operational time</strong> by replacing repetitive manual copy-pasting with automated workflows.</li>
+                <li><strong>Automate repetitive reporting</strong> through centralized databases, Excel automation, and BI dashboards.</li>
+                <li><strong>Improve customer experience</strong> with clean mobile-first interfaces and straightforward navigation.</li>
+                <li><strong>Centralize business information</strong> and <strong>make better business decisions</strong> from reliable data.</li>
               </ul>
             </section>
 
             {/* 3. Special Launch Offers */}
             <section id="launch-offers" className={styles.section}>
-              <h2>3. Special Founder&apos;s Launch Offers</h2>
-              <p>Availability below reflects actual administrator-approved allocations in real time—never artificial countdowns.</p>
+              <h2>3. Launch Offers &amp; Terms</h2>
+              <p>Slot counts below reflect live administrator-approved records in the database—never artificial timers.</p>
               <div className={styles.offerGrid}>
                 <article className={`${styles.offerCard} ${styles.offerCardHighlight}`}>
-                  <span className={styles.offerBadge}>Offer 01 · {campaign.freeRemaining > 0 ? `${campaign.freeRemaining} Slot Left` : 'Waitlist Open'}</span>
-                  <h3>First Selected Website</h3>
+                  <span className={styles.offerBadge}>
+                    Offer 01 · {campaign.freeRemaining > 0 ? `${campaign.freeRemaining} Slot Left` : 'Waitlist Open'}
+                  </span>
+                  <h3>Free Starter Website</h3>
                   <div className={styles.offerPrice}>FREE</div>
                   <ul className={styles.offerList}>
-                    <li><Check size={15} color="var(--accent)" /> Up to 5 standard responsive pages</li>
-                    <li><Check size={15} color="var(--accent)" /> Home, About, Services, Contact + 1 page</li>
-                    <li><Check size={15} color="var(--accent)" /> Inquiry form, basic SEO &amp; mobile polish</li>
-                    <li><Check size={15} color="var(--accent)" /> Deployment assistance &amp; 1 revision round</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Up to 5 responsive pages</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Home, About, Services, Contact + 1 page</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Inquiry form, metadata &amp; mobile QA</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Deployment assistance &amp; 1 revision round</li>
                   </ul>
                   <button
                     type="button"
                     className={styles.btnPrimary}
                     onClick={() => jumpToForm('FREE_PROJECT')}
                   >
-                    {campaign.freeRemaining > 0 ? 'Apply for Free Project' : 'Join Free Project Waitlist'}
+                    {campaign.freeRemaining > 0 ? 'Apply for Free Starter Website' : 'Join Free Website Waitlist'}
                   </button>
                 </article>
 
                 <article className={styles.offerCard}>
-                  <span className={styles.offerBadge}>Offer 02 · {campaign.discoveryRemaining > 0 ? `${campaign.discoveryRemaining}/${campaign.discoveryCapacity} Slots Left` : 'Slots Filled'}</span>
-                  <h3>Project Discovery Audit</h3>
+                  <span className={styles.offerBadge}>
+                    Offer 02 · {campaign.discoveryRemaining > 0 ? `${campaign.discoveryRemaining}/${campaign.discoveryCapacity} Slots Left` : 'Slots Filled'}
+                  </span>
+                  <h3>Professional Website &amp; Business Consultation</h3>
                   <div className={styles.offerPrice}>₹{campaign.discoveryPrice}</div>
                   <ul className={styles.offerList}>
-                    <li><Check size={15} color="var(--accent)" /> Business &amp; existing site review</li>
-                    <li><Check size={15} color="var(--accent)" /> Feature &amp; tech stack recommendation</li>
-                    <li><Check size={15} color="var(--accent)" /> Preliminary scope, timeline &amp; cost estimate</li>
-                    <li><Check size={15} color="var(--accent)" /> Automation &amp; BI opportunity roadmap</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Proposed 30-minute consultation call</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Preliminary scope &amp; architecture review</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Technology recommendation &amp; cost estimate</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> ₹{campaign.discoveryPrice} adjustable against final build cost upon owner approval of offer terms</li>
                   </ul>
                   <button
                     type="button"
                     className={styles.btnSecondary}
                     onClick={() => jumpToForm(campaign.discoveryRemaining > 0 ? 'DISCOVERY_199' : 'CUSTOM_WEBSITE')}
                   >
-                    {campaign.discoveryRemaining > 0 ? `Book ₹${campaign.discoveryPrice} Discovery` : 'Request Custom Quote'}
+                    {campaign.discoveryRemaining > 0 ? `Request ₹${campaign.discoveryPrice} Consultation` : 'Request Custom Quote'}
                   </button>
                 </article>
 
                 <article className={styles.offerCard}>
                   <span className={styles.offerBadge}>Offer 03 · Always Open</span>
-                  <h3>Custom Development</h3>
+                  <h3>Custom Website &amp; Application</h3>
                   <div className={styles.offerPrice}>Custom Quote</div>
                   <ul className={styles.offerList}>
-                    <li><Check size={15} color="var(--accent)" /> SaaS MVPs, e-commerce &amp; portals</li>
-                    <li><Check size={15} color="var(--accent)" /> Power BI, Fabric &amp; Excel automation</li>
-                    <li><Check size={15} color="var(--accent)" /> AI workflows, APIs &amp; payment gateways</li>
-                    <li><Check size={15} color="var(--accent)" /> Zero unnecessary lock-in subscriptions</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> SaaS MVPs, e-commerce &amp; portals</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Power BI, Fabric &amp; Excel automation</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> AI workflows, APIs &amp; payment gateways</li>
+                    <li><Check size={15} color="var(--accent-secondary)" /> Direct collaboration with no agency overhead</li>
                   </ul>
                   <button
                     type="button"
                     className={styles.btnSecondary}
                     onClick={() => jumpToForm('CUSTOM_WEBSITE')}
                   >
-                    Request Quotation
+                    Request Custom Quotation
                   </button>
                 </article>
               </div>
+              <p className={styles.disclosureNote}>
+                <strong>Consultation &amp; payment policy:</strong> Online payment collection is only enabled when approved payment configuration and refund terms are active. Otherwise, consultation requests are reviewed first and payment details are shared only after eligibility confirmation. The ₹{campaign.discoveryPrice} fee is adjustable against the final development cost only after owner approval of the written offer terms.
+              </p>
             </section>
 
             {/* 4. 12 Project Categories */}
             <section id="project-categories" className={styles.section}>
-              <h2>4. What Kind of Projects Can We Build?</h2>
-              <p>Click any category below to pre-select it in your application form.</p>
+              <h2>4. What I Can Build for Your Business</h2>
+              <p>Select any category below to pre-select it in the application form.</p>
               <div className={styles.categoryGrid}>
                 {PROJECT_CATEGORIES.map((cat) => {
                   const active = selectedCategory === cat.name;
@@ -641,20 +722,43 @@ export default function FoundersInitiativeView({
 
             {/* 5. Proof of Work */}
             <section id="proof-of-work" className={styles.section}>
-              <h2>5. Proof of Work — Verified Real Projects</h2>
+              <h2>5. Verified Portfolio Case Studies</h2>
               <p>
-                Every system below is a genuine live platform or documented repository engineered by Datta Sable—no fabricated
-                client dashboards or stock mockups.
+                Every project below is a verified system engineered by me, shown with genuine screenshots and documented scope—without confidential client disclosures or fabricated metrics.
               </p>
               <div className={styles.proofGrid}>
                 {PROOF_PROJECTS.map((proj) => (
                   <article key={proj.title} className={styles.proofCard}>
                     <div className={styles.proofImgWrap}>
-                      <Image src={proj.img} alt={proj.title} fill sizes="(max-width: 680px) 100vw, 450px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+                      <Image
+                        src={proj.img}
+                        alt={proj.title}
+                        fill
+                        sizes="(max-width: 680px) 100vw, 450px"
+                        style={{ objectFit: 'cover', objectPosition: 'top' }}
+                      />
                     </div>
                     <div className={styles.proofBody}>
+                      <span className={styles.proofStatus}>{proj.status}</span>
                       <h3>{proj.title}</h3>
-                      <p>{proj.desc}</p>
+                      <dl className={styles.proofMetaList}>
+                        <div>
+                          <dt>Business problem</dt>
+                          <dd>{proj.problem}</dd>
+                        </div>
+                        <div>
+                          <dt>Implemented solution</dt>
+                          <dd>{proj.solution}</dd>
+                        </div>
+                        <div>
+                          <dt>Key functionality</dt>
+                          <dd>{proj.functionality}</dd>
+                        </div>
+                        <div>
+                          <dt>Technology stack</dt>
+                          <dd>{proj.stack}</dd>
+                        </div>
+                      </dl>
                       <Link
                         href={proj.href}
                         className={styles.proofLink}
@@ -670,11 +774,9 @@ export default function FoundersInitiativeView({
 
             {/* 6. Technology Stack */}
             <section id="tech-stack" className={styles.section}>
-              <h2>6. Modern Technology Stack &amp; Why It Matters</h2>
+              <h2>6. Modern Technology &amp; Business Outcomes</h2>
               <p>
-                Choosing Next.js, React, Node.js, TypeScript, and PostgreSQL over bloated legacy templates directly improves
-                page speed, mobile responsiveness, search engine crawlability, security, and future scalability into SaaS or
-                internal automation dashboards.
+                Modern engineering choices directly translate into faster pages, lower maintenance friction, and systems that grow with your business instead of needing a rebuild every year.
               </p>
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
@@ -682,15 +784,35 @@ export default function FoundersInitiativeView({
                     <tr>
                       <th>Layer</th>
                       <th>Technologies</th>
-                      <th>Business Benefit</th>
+                      <th>Customer Outcome</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><strong>Frontend</strong></td><td>Next.js 15, React 19, TypeScript, Tailwind CSS</td><td>Fast SSR/SSG, Core Web Vitals, accessible UI</td></tr>
-                    <tr><td><strong>Backend &amp; APIs</strong></td><td>Node.js, Next.js Route Handlers, Python, FastAPI</td><td>Type-safe validation, clean integrations</td></tr>
-                    <tr><td><strong>Databases</strong></td><td>PostgreSQL, MySQL, Prisma ORM, SQL Server</td><td>ACID transactions, reliable schema migrations</td></tr>
-                    <tr><td><strong>BI &amp; Automation</strong></td><td>Power BI, Microsoft Fabric, ExcelJS, n8n</td><td>Automated MIS reporting &amp; executive visibility</td></tr>
-                    <tr><td><strong>AI &amp; Deployment</strong></td><td>Structured LLM Workflows, Hostinger Node.js, Vercel</td><td>Deterministic routing &amp; zero-downtime releases</td></tr>
+                    <tr>
+                      <td><strong>Frontend</strong></td>
+                      <td>Next.js, React, TypeScript, Tailwind CSS</td>
+                      <td>Fast load speeds, mobile usability, clear customer experience</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Backend &amp; APIs</strong></td>
+                      <td>Node.js, Next.js Route Handlers, Python</td>
+                      <td>Reliable form handling, structured validation, clean integrations</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Databases</strong></td>
+                      <td>PostgreSQL, MySQL, Prisma ORM, SQL Server</td>
+                      <td>Centralized business records with reliable transactional storage</td>
+                    </tr>
+                    <tr>
+                      <td><strong>BI &amp; Automation</strong></td>
+                      <td>Power BI, Microsoft Fabric, ExcelJS, n8n</td>
+                      <td>Save operational time and automate repetitive reporting</td>
+                    </tr>
+                    <tr>
+                      <td><strong>AI &amp; Deployment</strong></td>
+                      <td>Structured LLM Workflows, Node.js Hosting</td>
+                      <td>Practical workflow assistance with predictable production hosting</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -699,7 +821,7 @@ export default function FoundersInitiativeView({
             {/* 7. Indicative Pricing */}
             <section id="pricing" ref={pricingRef} className={styles.section}>
               <h2>7. Indicative Development Pricing</h2>
-              <p>Transparent starting ranges—final quotations depend strictly on agreed scope and features.</p>
+              <p>Transparent starting ranges—final quotations depend on agreed scope, integrations, and timeline.</p>
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
                   <thead>
@@ -726,7 +848,7 @@ export default function FoundersInitiativeView({
 
             {/* 8. Development Process */}
             <section id="process" className={styles.section}>
-              <h2>8. How the 7-Step Development Process Works</h2>
+              <h2>8. How My 7-Step Process Works</h2>
               <div className={styles.processGrid}>
                 {PROCESS_STEPS.map((s) => (
                   <div key={s.step} className={styles.processCard}>
@@ -742,16 +864,18 @@ export default function FoundersInitiativeView({
             <section id="eligibility" className={styles.section}>
               <h2>9. Who Should Apply?</h2>
               <ul>
-                <li>Small businesses, agencies, and service providers needing a credible digital presence.</li>
-                <li>Startup founders validating an MVP, booking portal, or SaaS workflow.</li>
-                <li>Operations, logistics, and finance teams drowning in manual Excel reporting.</li>
-                <li>Consultants, educators, and professionals seeking a high-converting portfolio or platform.</li>
+                <li>Small businesses, agencies, and service providers looking to generate more qualified inquiries.</li>
+                <li>Founders validating an MVP, booking portal, or custom customer workflow.</li>
+                <li>Operations, logistics, and finance teams seeking to automate repetitive Excel reporting.</li>
+                <li>Consultants, educators, and independent professionals building a credible digital presence.</li>
               </ul>
               <p>
-                Looking for deeper technical reading first? Explore our{' '}
-                <Link href="/services" style={{ color: 'var(--accent)' }}>Services</Link>,{' '}
-                <Link href="/blog/microsoft-fabric-architecture-explained-2026" style={{ color: 'var(--accent)' }}>Microsoft Fabric Architecture Guide</Link>, or{' '}
-                <a href="https://fabric.dattasable.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Fabric Master Platform</a>.
+                Want to explore services or technical writing first? Visit{' '}
+                <Link href="/services" className={styles.inlineLink}>Services</Link>,{' '}
+                <Link href="/portfolio" className={styles.inlineLink}>Portfolio</Link>, or{' '}
+                <a href="https://fabric.dattasable.com/" target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
+                  Fabric Master
+                </a>.
               </p>
             </section>
 
@@ -770,28 +894,59 @@ export default function FoundersInitiativeView({
 
             {/* 11. Terms */}
             <section id="terms" className={styles.section}>
-              <h2>11. Campaign Terms &amp; Transparency</h2>
+              <h2>11. Transparency, Security Practices &amp; Expenses</h2>
               <ul>
-                <li>One eligible project will be selected for free starter website development based on feasibility and scope.</li>
-                <li>The ₹{campaign.discoveryPrice} discovery offer applies to the first {campaign.discoveryCapacity} eligible discovery bookings.</li>
-                <li>Domain registration, hosting, paid APIs, and third-party subscriptions are excluded unless explicitly agreed.</li>
-                <li>Ownership, licensing, and source code terms are documented before development starts; no search ranking or revenue guarantees are made.</li>
-                <li>Review our <Link href="/refund-policy" style={{ color: 'var(--accent)' }}>Refund Policy</Link> and <Link href="/privacy" style={{ color: 'var(--accent)' }}>Privacy Policy</Link> before payment.</li>
+                <li>One eligible project is selected for free starter website development based on scope fit and readiness.</li>
+                <li>The ₹{campaign.discoveryPrice} Professional Website &amp; Business Consultation covers a proposed 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost for the first {campaign.discoveryCapacity} eligible applicants.</li>
+                <li>Adjustment of the ₹{campaign.discoveryPrice} consultation fee against the final build cost applies only after owner approval of the written offer terms.</li>
+                <li>Domain registration, hosting, paid third-party APIs, maintenance, and external subscriptions are separate expenses unless explicitly agreed in writing.</li>
+                <li><strong>Security &amp; quality practices:</strong> Applications use server-side Zod schema validation, honeypot spam filtering, parameterized Prisma/PostgreSQL queries, HTTPS transport, and responsive testing across mobile and desktop viewports. No search-ranking or revenue outcomes are guaranteed.</li>
+                <li>Review the <Link href="/refund-policy" className={styles.inlineLink}>Refund Policy</Link> and <Link href="/privacy" className={styles.inlineLink}>Privacy Policy</Link> prior to submission.</li>
               </ul>
             </section>
 
-            {/* 12. Application Form */}
+            {/* 12. 3-Step Application Form */}
             <section id="apply" className={styles.formSection}>
-              <span className={styles.eyebrow}>Application Form</span>
-              <h2 style={{ marginTop: 12 }}>Apply for the Founder&apos;s Development Initiative</h2>
+              <span className={styles.eyebrow}>3-Step Application</span>
+              <h2 style={{ marginTop: 10 }}>Apply for the Founder&apos;s Development Initiative</h2>
               <p style={{ color: 'var(--muted)', fontSize: 14.5 }}>
-                Complete the project brief below. You&apos;ll receive an immediate confirmation email with your reference ID.
+                Complete the three short steps below. Your entered details stay preserved as you move between steps, and you will receive an email confirmation with your reference ID.
               </p>
+
+              {!submissionResult && (
+                <div className={styles.stepper} role="navigation" aria-label="Application steps">
+                  {[
+                    { num: 1 as const, label: 'Contact Information' },
+                    { num: 2 as const, label: 'Project & Offer' },
+                    { num: 3 as const, label: 'Tech, Readiness & Review' },
+                  ].map((item) => {
+                    const isActive = step === item.num;
+                    const isDone = step > item.num;
+                    return (
+                      <button
+                        key={item.num}
+                        type="button"
+                        className={`${styles.stepItem} ${isActive ? styles.stepItemActive : ''} ${isDone ? styles.stepItemDone : ''}`}
+                        onClick={() => {
+                          if (item.num < step) {
+                            setErrorMsg('');
+                            setStep(item.num);
+                          }
+                        }}
+                        aria-current={isActive ? 'step' : undefined}
+                      >
+                        <small>Step 0{item.num}</small>
+                        <strong>{item.label}</strong>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {submissionResult ? (
                 <div className={styles.successBox}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                    <CheckCircle2 size={22} color="var(--accent)" />
+                    <CheckCircle2 size={22} color="var(--accent-secondary)" />
                     <strong style={{ fontSize: 18 }}>
                       {submissionResult.waitlisted ? 'Waitlist Application Received' : 'Application Received Successfully'}
                     </strong>
@@ -800,16 +955,16 @@ export default function FoundersInitiativeView({
                     Reference ID: <code>{submissionResult.leadId}</code> · Status: <strong>{submissionResult.status}</strong>
                   </p>
                   {submissionResult.paymentCompleted && (
-                    <p style={{ color: 'var(--accent)', fontSize: 14, fontWeight: 600 }}>
-                      Razorpay ₹{campaign.discoveryPrice} discovery payment verified and recorded!
+                    <p style={{ color: 'var(--accent-secondary)', fontSize: 14, fontWeight: 600 }}>
+                      Razorpay ₹{campaign.discoveryPrice} consultation payment verified and recorded.
                     </p>
                   )}
                   <p style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 0 }}>
-                    We&apos;ve sent a confirmation email and will contact you shortly regarding next steps.
+                    I&apos;ve sent a confirmation email with your reference ID and will follow up regarding next steps.
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} onFocus={markStarted}>
+                <form onSubmit={handleSubmit} onFocus={markStarted} noValidate>
                   <input
                     type="text"
                     name="honeypot"
@@ -821,146 +976,297 @@ export default function FoundersInitiativeView({
                     aria-hidden="true"
                   />
 
-                  <div className={styles.formGrid}>
-                    <div className={styles.field}>
-                      <label htmlFor="fullName">Full Name *</label>
-                      <input id="fullName" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} placeholder="Your full name" />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="businessName">Business / Organization Name *</label>
-                      <input id="businessName" required value={form.businessName} onChange={(e) => setForm({ ...form, businessName: e.target.value })} placeholder="Company or startup name" />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="email">Email Address *</label>
-                      <input id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="phone">Phone / WhatsApp Number *</label>
-                      <input id="phone" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 98XXXXXXXX" />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="country">Country *</label>
-                      <input id="country" required value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="city">City *</label>
-                      <input id="city" required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Mumbai, Bengaluru, etc." />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="existingWebsite">Existing Website URL (Optional)</label>
-                      <input id="existingWebsite" value={form.existingWebsite} onChange={(e) => setForm({ ...form, existingWebsite: e.target.value })} placeholder="https://..." />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="projectCategory">Project Category *</label>
-                      <select id="projectCategory" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
-                        {PROJECT_CATEGORIES.map((c) => <option key={c.num} value={c.name}>{c.name}</option>)}
-                      </select>
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="projectName">Project Name *</label>
-                      <input id="projectName" required value={form.projectName} onChange={(e) => setForm({ ...form, projectName: e.target.value })} placeholder="e.g. B2B Logistics Portal" />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="selectedOffer">Offer Selection *</label>
-                      <select id="selectedOffer" value={selectedOffer} onChange={(e) => setSelectedOffer(e.target.value as typeof selectedOffer)}>
-                        <option value="FREE_PROJECT">
-                          {campaign.freeRemaining > 0 ? 'Apply for Free Starter Website (1 Slot)' : 'Join Free Project Waitlist'}
-                        </option>
-                        <option value="DISCOVERY_199">
-                          ₹{campaign.discoveryPrice} Project Discovery ({campaign.discoveryRemaining > 0 ? `${campaign.discoveryRemaining} slots left` : 'Waitlist'})
-                        </option>
-                        <option value="CUSTOM_WEBSITE">Custom Website Development</option>
-                        <option value="BUSINESS_AUTOMATION">Business Automation &amp; BI</option>
-                        <option value="ADVANCED_APP">Advanced SaaS / Web Application</option>
-                        <option value="OTHER">Other Requirements</option>
-                      </select>
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="budgetRange">Estimated Budget *</label>
-                      <select id="budgetRange" value={form.budgetRange} onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}>
-                        {BUDGET_OPTIONS.map((b) => <option key={b} value={b}>{b}</option>)}
-                      </select>
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="expectedTimeline">Expected Timeline *</label>
-                      <input id="expectedTimeline" required value={form.expectedTimeline} onChange={(e) => setForm({ ...form, expectedTimeline: e.target.value })} placeholder="e.g. 2–4 weeks" />
-                    </div>
-                    <div className={`${styles.field} ${styles.fieldFull}`}>
-                      <label htmlFor="existingTech">Existing Technology Stack (Optional)</label>
-                      <input id="existingTech" value={form.existingTech} onChange={(e) => setForm({ ...form, existingTech: e.target.value })} placeholder="e.g. WordPress, Excel, SQL Server, Shopify" />
-                    </div>
-                    <div className={`${styles.field} ${styles.fieldFull}`}>
-                      <label htmlFor="requirements">Detailed Business Requirements *</label>
-                      <textarea id="requirements" required rows={4} value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })} placeholder="Describe your business, goals, target users, and what you want built..." />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="existingChallenges">Existing Challenges (Optional)</label>
-                      <textarea id="existingChallenges" rows={3} value={form.existingChallenges} onChange={(e) => setForm({ ...form, existingChallenges: e.target.value })} placeholder="Manual spreadsheets, slow site, no lead tracking..." />
-                    </div>
-                    <div className={styles.field}>
-                      <label htmlFor="requiredFunctionality">Required Functionality (Optional)</label>
-                      <textarea id="requiredFunctionality" rows={3} value={form.requiredFunctionality} onChange={(e) => setForm({ ...form, requiredFunctionality: e.target.value })} placeholder="Auth, admin panel, reports, payments..." />
-                    </div>
-
-                    <div className={`${styles.field} ${styles.fieldFull}`}>
-                      <label>Additional Project Readiness &amp; Features</label>
-                      <div className={styles.checkboxGrid}>
-                        {[
-                          ['hasDomain', 'Domain already purchased'],
-                          ['hasHosting', 'Hosting already available'],
-                          ['hasBranding', 'Logo & branding available'],
-                          ['hasContent', 'Website content ready'],
-                          ['needsMaintenance', 'Require ongoing maintenance'],
-                          ['needsAdminDashboard', 'Require admin dashboard'],
-                          ['needsPaymentIntegration', 'Require payment integration'],
-                        ].map(([key, label]) => (
-                          <label key={key} className={styles.checkLabel}>
-                            <input
-                              type="checkbox"
-                              checked={Boolean(form[key as keyof typeof form])}
-                              onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
-                            />
-                            <span>{label}</span>
-                          </label>
-                        ))}
+                  {step === 1 && (
+                    <div className={styles.formGrid}>
+                      <div className={styles.field}>
+                        <label htmlFor="fullName">Full Name *</label>
+                        <input
+                          id="fullName"
+                          required
+                          value={form.fullName}
+                          onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                          placeholder="Your full name"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="businessName">Business / Organization Name (Optional)</label>
+                        <input
+                          id="businessName"
+                          value={form.businessName}
+                          onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                          placeholder="Company, brand, or leave blank if individual"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="email">Email Address *</label>
+                        <input
+                          id="email"
+                          type="email"
+                          required
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="you@company.com"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="phone">Phone / WhatsApp Number *</label>
+                        <input
+                          id="phone"
+                          required
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="+91 98XXXXXXXX"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="country">Country *</label>
+                        <input
+                          id="country"
+                          required
+                          value={form.country}
+                          onChange={(e) => setForm({ ...form, country: e.target.value })}
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="city">City *</label>
+                        <input
+                          id="city"
+                          required
+                          value={form.city}
+                          onChange={(e) => setForm({ ...form, city: e.target.value })}
+                          placeholder="Mumbai, Bengaluru, Pune, etc."
+                        />
+                      </div>
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <label htmlFor="existingWebsite">Existing Website URL (Optional)</label>
+                        <input
+                          id="existingWebsite"
+                          value={form.existingWebsite}
+                          onChange={(e) => setForm({ ...form, existingWebsite: e.target.value })}
+                          placeholder="https://..."
+                        />
                       </div>
                     </div>
+                  )}
 
-                    <div className={`${styles.field} ${styles.fieldFull}`} style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
-                      <label className={styles.checkLabel} style={{ color: 'var(--text)', marginBottom: 10 }}>
+                  {step === 2 && (
+                    <div className={styles.formGrid}>
+                      <div className={styles.field}>
+                        <label htmlFor="projectCategory">Project Category *</label>
+                        <select
+                          id="projectCategory"
+                          value={selectedCategory}
+                          onChange={(e) => setSelectedCategory(e.target.value)}
+                        >
+                          {PROJECT_CATEGORIES.map((c) => (
+                            <option key={c.num} value={c.name}>{c.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="selectedOffer">Offer Selection *</label>
+                        <select
+                          id="selectedOffer"
+                          value={selectedOffer}
+                          onChange={(e) => setSelectedOffer(e.target.value as typeof selectedOffer)}
+                        >
+                          <option value="FREE_PROJECT">
+                            {campaign.freeRemaining > 0
+                              ? 'Free Starter Website (1 Selected Business)'
+                              : 'Join Free Starter Website Waitlist'}
+                          </option>
+                          <option value="DISCOVERY_199">
+                            ₹{campaign.discoveryPrice} Professional Consultation ({campaign.discoveryRemaining > 0 ? `${campaign.discoveryRemaining} slots left` : 'Waitlist'})
+                          </option>
+                          <option value="CUSTOM_WEBSITE">Custom Website Development</option>
+                          <option value="BUSINESS_AUTOMATION">Business Automation &amp; BI</option>
+                          <option value="ADVANCED_APP">Advanced SaaS / Web Application</option>
+                          <option value="OTHER">Other Requirements</option>
+                        </select>
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="projectName">Project Name *</label>
                         <input
-                          type="checkbox"
+                          id="projectName"
                           required
-                          checked={form.privacyConsent}
-                          onChange={(e) => setForm({ ...form, privacyConsent: e.target.checked })}
+                          value={form.projectName}
+                          onChange={(e) => setForm({ ...form, projectName: e.target.value })}
+                          placeholder="e.g. Client Inquiry & Operations Portal"
                         />
-                        <span>
-                          I consent to Datta Sable processing my submitted project inquiry under the{' '}
-                          <Link href="/privacy" style={{ color: 'var(--accent)' }}>Privacy Policy</Link>. *
-                        </span>
-                      </label>
-                      <label className={styles.checkLabel}>
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="budgetRange">Estimated Budget *</label>
+                        <select
+                          id="budgetRange"
+                          value={form.budgetRange}
+                          onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}
+                        >
+                          {BUDGET_OPTIONS.map((b) => (
+                            <option key={b} value={b}>{b}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <label htmlFor="expectedTimeline">Expected Timeline *</label>
                         <input
-                          type="checkbox"
-                          checked={form.marketingConsent}
-                          onChange={(e) => setForm({ ...form, marketingConsent: e.target.checked })}
+                          id="expectedTimeline"
+                          required
+                          value={form.expectedTimeline}
+                          onChange={(e) => setForm({ ...form, expectedTimeline: e.target.value })}
+                          placeholder="e.g. 2–4 weeks"
                         />
-                        <span>Optional: Send me occasional technical updates and engineering guides.</span>
-                      </label>
+                      </div>
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <label htmlFor="requirements">Business Goals &amp; Requirements *</label>
+                        <textarea
+                          id="requirements"
+                          required
+                          rows={4}
+                          value={form.requirements}
+                          onChange={(e) => setForm({ ...form, requirements: e.target.value })}
+                          placeholder="Describe your business, what outcomes you want (more inquiries, automated reporting, centralized portal), and key pages or workflows needed (minimum 20 characters)..."
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
+
+                  {step === 3 && (
+                    <div className={styles.formGrid}>
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <label htmlFor="existingTech">Current Tools or Technology Stack (Optional)</label>
+                        <input
+                          id="existingTech"
+                          value={form.existingTech}
+                          onChange={(e) => setForm({ ...form, existingTech: e.target.value })}
+                          placeholder="e.g. Excel, WhatsApp, WordPress, SQL Server, Shopify"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="existingChallenges">Current Operational Bottlenecks (Optional)</label>
+                        <textarea
+                          id="existingChallenges"
+                          rows={3}
+                          value={form.existingChallenges}
+                          onChange={(e) => setForm({ ...form, existingChallenges: e.target.value })}
+                          placeholder="Manual spreadsheets, slow site, scattered leads..."
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor="requiredFunctionality">Key Functionality Needed (Optional)</label>
+                        <textarea
+                          id="requiredFunctionality"
+                          rows={3}
+                          value={form.requiredFunctionality}
+                          onChange={(e) => setForm({ ...form, requiredFunctionality: e.target.value })}
+                          placeholder="Lead form, admin panel, reports, payment integration..."
+                        />
+                      </div>
+
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <label>Project Readiness &amp; Optional Requirements</label>
+                        <div className={styles.checkboxGrid}>
+                          {[
+                            ['hasDomain', 'Domain already purchased'],
+                            ['hasHosting', 'Hosting already available'],
+                            ['hasBranding', 'Logo & branding available'],
+                            ['hasContent', 'Website content ready'],
+                            ['needsMaintenance', 'Require ongoing maintenance'],
+                            ['needsAdminDashboard', 'Require admin dashboard'],
+                            ['needsPaymentIntegration', 'Require payment integration'],
+                          ].map(([key, label]) => (
+                            <label key={key} className={styles.checkLabel}>
+                              <input
+                                type="checkbox"
+                                checked={Boolean(form[key as keyof typeof form])}
+                                onChange={(e) => setForm({ ...form, [key]: e.target.checked })}
+                              />
+                              <span>{label}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className={`${styles.field} ${styles.fieldFull}`}>
+                        <div className={styles.reviewBox}>
+                          <h4>Application Review Summary</h4>
+                          <div>
+                            <strong>Applicant:</strong> {form.fullName}
+                            {form.businessName ? ` (${form.businessName})` : ' (Independent / Individual)'} · {form.email}
+                          </div>
+                          <div>
+                            <strong>Location:</strong> {form.city}, {form.country} · <strong>Phone:</strong> {form.phone}
+                          </div>
+                          <div>
+                            <strong>Category:</strong> {selectedCategory} · <strong>Project:</strong> {form.projectName}
+                          </div>
+                          <div>
+                            <strong>Offer:</strong>{' '}
+                            {selectedOffer === 'FREE_PROJECT'
+                              ? 'Free Starter Website'
+                              : selectedOffer === 'DISCOVERY_199'
+                                ? `₹${campaign.discoveryPrice} Professional Consultation`
+                                : selectedOffer.replace(/_/g, ' ')}{' '}
+                            · <strong>Budget:</strong> {form.budgetRange} · <strong>Timeline:</strong> {form.expectedTimeline}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={`${styles.field} ${styles.fieldFull}`} style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
+                        <label className={styles.checkLabel} style={{ color: 'var(--text)', marginBottom: 10 }}>
+                          <input
+                            type="checkbox"
+                            required
+                            checked={form.privacyConsent}
+                            onChange={(e) => setForm({ ...form, privacyConsent: e.target.checked })}
+                          />
+                          <span>
+                            I consent to Datta Sable processing my submitted project inquiry under the{' '}
+                            <Link href="/privacy" className={styles.inlineLink}>Privacy Policy</Link>. *
+                          </span>
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={form.marketingConsent}
+                            onChange={(e) => setForm({ ...form, marketingConsent: e.target.checked })}
+                          />
+                          <span>Optional: Send me occasional technical updates and engineering articles.</span>
+                        </label>
+                      </div>
+                    </div>
+                  )}
 
                   {errorMsg && <div className={styles.errorBox} role="alert">{errorMsg}</div>}
 
-                  <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>
-                    <button type="submit" className={styles.btnPrimary} disabled={submitting}>
-                      {submitting ? <><Loader2 size={16} className="animate-spin" /> Submitting...</> : 'Submit Application'}
-                    </button>
+                  <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      {step > 1 && (
+                        <button
+                          type="button"
+                          className={styles.btnSecondary}
+                          onClick={() => {
+                            setErrorMsg('');
+                            setStep((s) => (s === 3 ? 2 : 1));
+                          }}
+                        >
+                          <ArrowLeft size={15} /> Back
+                        </button>
+                      )}
+                      {step < 3 ? (
+                        <button type="button" className={styles.btnPrimary} onClick={goToNextStep}>
+                          Continue to Step {step + 1} <ArrowRight size={15} />
+                        </button>
+                      ) : (
+                        <button type="submit" className={styles.btnPrimary} disabled={submitting}>
+                          {submitting ? <><Loader2 size={16} className="animate-spin" /> Submitting...</> : 'Submit Application'}
+                        </button>
+                      )}
+                    </div>
                     <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <ShieldCheck size={15} color="var(--accent)" />
+                      <ShieldCheck size={15} color="var(--accent-secondary)" />
                       {selectedOffer === 'DISCOVERY_199' && !campaign.paymentConfigured
-                        ? 'Inquiry-first flow: payment link arranged only after eligibility confirmation.'
-                        : 'Protected by server-side validation and spam filtering.'}
+                        ? 'Inquiry-first flow: payment arranged only after eligibility and terms approval.'
+                        : 'Server-validated inquiry with reference ID confirmation.'}
                     </span>
                   </div>
                 </form>
@@ -971,10 +1277,20 @@ export default function FoundersInitiativeView({
             <section className={styles.section}>
               <h2>Share This Initiative</h2>
               <div className={styles.shareRow}>
-                <a className={styles.btnSecondary} href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer">
+                <a
+                  className={styles.btnSecondary}
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Share2 size={14} /> LinkedIn
                 </a>
-                <a className={styles.btnSecondary} href={`https://wa.me/?text=${shareTitle}%20${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer">
+                <a
+                  className={styles.btnSecondary}
+                  href={`https://wa.me/?text=${shareTitle}%20${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   WhatsApp
                 </a>
                 <button
@@ -992,10 +1308,15 @@ export default function FoundersInitiativeView({
 
               {relatedPosts.length > 0 && (
                 <div style={{ marginTop: 32 }}>
-                  <h3>Related Engineering Guides</h3>
+                  <h3>Recommended Web &amp; Automation Articles</h3>
                   <div className={styles.processGrid}>
                     {relatedPosts.map((rp) => (
-                      <Link key={rp.slug} href={`/blog/${rp.slug}`} className={styles.processCard} style={{ textDecoration: 'none', color: 'inherit' }}>
+                      <Link
+                        key={rp.slug}
+                        href={`/blog/${rp.slug}`}
+                        className={styles.processCard}
+                        style={{ textDecoration: 'none', color: 'inherit' }}
+                      >
                         <span>{rp.category}</span>
                         <h3>{rp.title}</h3>
                         <p>{rp.excerpt?.slice(0, 120)}...</p>

@@ -43,15 +43,15 @@ const TRUST_PILLARS: TrustPillar[] = [
   },
   {
     badgeComponent: ConfidentialityBadge,
-    title: 'Strict Client Confidentiality',
-    desc: '100% data privacy guarantee. Enterprise NDA standard with zero third-party telemetry or client data sharing.',
+    title: 'Client Confidentiality Practices',
+    desc: 'NDA-backed engagements, parameterized database access, and strict non-disclosure of private client data.',
     badge: 'NDA & Privacy',
   },
   {
     badgeComponent: QualityAssuranceBadge,
-    title: 'Production Quality Assured',
-    desc: 'Battle-tested formulas, verified DAX models, automated ETL workflows, and transparent audit documentation.',
-    badge: 'Quality Guarantee',
+    title: 'Structured Engineering & QA',
+    desc: 'Reconciled DAX models, server-side input validation, responsive testing, and documented handover.',
+    badge: 'Verified QA',
   },
 ];
 

@@ -37,7 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     console.error(`Failed to retrieve blog post metadata for ${slug}:`, error);
   }
 
-  if (!post) return { title: 'Post Not Found' };
+  if (!post) {
+    return {
+      title: 'Draft Preview | Datta Sable',
+      robots: { index: false, follow: false },
+    };
+  }
 
   const rawImage = (post as any).image;
   const ogImage = rawImage
@@ -108,14 +113,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const articleContent = (post as any).content || '';
   const articleWords = articleContent.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length;
   const isThinArticle = articleWords < 550;
+  const isPublished = Boolean((post as any).published);
 
   return {
     title: { absolute: finalTitle },
     description: seoDesc,
     ...(metaKeywords.length > 0 ? { keywords: metaKeywords } : {}),
-    robots: isThinArticle
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    robots: !isPublished
+      ? { index: false, follow: false }
+      : isThinArticle
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
     alternates: {
       canonical: (typeof seoMeta.canonicalUrl === 'string' && seoMeta.canonicalUrl.trim()) || `${baseUrl}/blog/${slug}`,
     },
@@ -124,7 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: seoDesc,
       images: [ogImage],
       type: 'article',
-      publishedTime: publishDate,
+      ...(isPublished && publishDate ? { publishedTime: publishDate } : {}),
       authors: ['Datta Sable'],
     },
     twitter: {
@@ -163,17 +171,29 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
     notFound();
   }
 
-  // Fetch related posts (same category, slice first 3, fallback to other posts if less than 3)
+  // Fetch related posts (for the initiative post, keep only relevant web/Next.js/automation/software engineering articles)
   let relatedPosts: any[] = [];
   try {
     const allPosts = await getPublishedBlogPosts();
-    relatedPosts = allPosts
-      .filter((p) => p.slug !== slug && p.category === post.category)
-      .slice(0, 3);
-      
-    if (relatedPosts.length < 3) {
-      const extra = allPosts.filter((p) => p.slug !== slug && !relatedPosts.some(r => r.slug === p.slug));
-      relatedPosts.push(...extra.slice(0, 3 - relatedPosts.length));
+    if (slug === INITIATIVE_POST_SLUG) {
+      relatedPosts = allPosts
+        .filter(
+          (p) =>
+            p.slug !== slug &&
+            /web|next\.js|react|automation|software|engineering|performance|typescript|node|api/i.test(
+              `${p.title} ${p.category}`
+            )
+        )
+        .slice(0, 3);
+    } else {
+      relatedPosts = allPosts
+        .filter((p) => p.slug !== slug && p.category === post.category)
+        .slice(0, 3);
+
+      if (relatedPosts.length < 3) {
+        const extra = allPosts.filter((p) => p.slug !== slug && !relatedPosts.some((r) => r.slug === p.slug));
+        relatedPosts.push(...extra.slice(0, 3 - relatedPosts.length));
+      }
     }
   } catch (e) {
     console.error('Failed to fetch related posts:', e);
@@ -191,6 +211,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
             date: post.date,
             readTime: post.readTime,
             excerpt: post.excerpt,
+            published: Boolean(post.published),
           }}
           campaign={campaign}
           relatedPosts={relatedPosts.map((p) => ({

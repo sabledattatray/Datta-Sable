@@ -20,9 +20,9 @@ export const DEFAULT_PRICING_TIERS = [
     timeline: '7–14 days',
   },
   {
-    name: 'Project Discovery & Architecture',
+    name: 'Professional Website & Business Consultation',
     price: '₹199 (First 3 Eligible)',
-    scope: 'Requirements review, tech stack recommendation, preliminary scope, timeline & automation opportunities.',
+    scope: 'Proposed 30-minute consultation, preliminary scope, technology recommendation & estimated development cost (adjustable against final project cost upon approved terms).',
     timeline: '1–2 days',
   },
   {
@@ -52,7 +52,7 @@ export const DEFAULT_CAMPAIGN_FAQS = [
   },
   {
     q: 'What does the ₹199 offer include?',
-    a: 'The ₹199 discovery offer is available to the first three eligible applicants and includes a structured requirements review, existing site audit, technology recommendations, preliminary scope, timeline, cost estimate, and automation opportunities.',
+    a: 'The ₹199 Professional Website & Business Consultation is open to the first three eligible applicants and includes a proposed 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost. The ₹199 fee is adjustable against the final development cost only after owner approval of the offer terms.',
   },
   {
     q: 'Is hosting included?',

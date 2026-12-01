@@ -11,7 +11,7 @@ import {
 
 const LeadSubmissionSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
-  businessName: z.string().trim().min(2).max(160),
+  businessName: z.string().trim().max(160).optional().or(z.literal('')),
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(6).max(30),
   country: z.string().trim().min(2).max(80),
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
       data: {
         campaignId: snapshot.id,
         fullName: input.fullName,
-        businessName: input.businessName,
+        businessName: input.businessName || 'Independent / Individual',
         email: input.email.toLowerCase(),
         phone: input.phone,
         country: input.country,
