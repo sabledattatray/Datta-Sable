@@ -465,7 +465,7 @@ export default function FoundersInitiativeView({
   };
 
   return (
-    <div className={`${styles.root} ${embedOnly ? styles.rootEmbed : ''}`}>
+    <div className={embedOnly ? styles.rootEmbed : styles.root}>
       {!embedOnly && (
         <>
           <script

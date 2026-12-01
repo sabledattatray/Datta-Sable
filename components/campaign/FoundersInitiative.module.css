@@ -29,10 +29,21 @@
   background: transparent;
   color: var(--text);
   min-height: auto;
+  font-family: inherit;
 }
 
 .rootEmbed .btnPrimary {
-  color: var(--btn-primary-text, #111111);
+  color: var(--btn-primary-text, #050508);
+}
+
+.rootEmbed .slotBox,
+.rootEmbed .stepItem {
+  background: var(--surface2);
+}
+
+.rootEmbed .stepItemActive {
+  border-color: var(--accent);
+  background: var(--bg);
 }
 
 .progressTrack {
