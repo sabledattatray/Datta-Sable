@@ -5,7 +5,7 @@ import { EbookNavigation } from './Providers';
 import Link from 'next/link';
 import LibraryEntryLink from './LibraryEntryLink';
 import { usePathname } from 'next/navigation';
-import { useSession, signOut } from 'next-auth/react';
+import { SessionContext, signOut } from 'next-auth/react';
 import { ArrowUpRight, ArrowRight, ChevronDown, Menu, Plus, User, X } from 'lucide-react';
 import BrandLockup from './BrandLockup';
 import ThemeToggle from './ThemeToggle';
@@ -39,7 +39,8 @@ function DestinationLink({ item, onSelect }: { item: Destination; onSelect: () =
 export default function Navbar() {
   const ebooksEnabled = useContext(EbookNavigation);
   const navLinks = ebooksEnabled ? [...baseNavLinks.slice(0,4), { label: 'eBooks', href: '/ebooks', mega: false }, ...baseNavLinks.slice(4)] : baseNavLinks;
-  const { data: session } = useSession();
+  const sessionCtx = useContext(SessionContext);
+  const session = sessionCtx?.data ?? null;
   const pathname = usePathname();
   const [open,setOpen] = useState<string|null>(null);
   const [mobileOpen,setMobileOpen] = useState(false);
