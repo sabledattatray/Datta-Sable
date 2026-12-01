@@ -1336,6 +1336,26 @@ export default function AdminBlog() {
     }
   };
 
+  const handleQuickPublish = async (post: any) => {
+    try {
+      setLoading(true);
+      const res = await fetch(`/api/admin/blog/${post.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: true }),
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to publish post');
+      }
+      await fetchPosts();
+    } catch (err: any) {
+      alert(err.message || 'Error publishing post');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const confirmDelete = async () => {
     if (deleteId) {
       try {
@@ -1907,11 +1927,22 @@ export default function AdminBlog() {
                               </a>
                             </>
                           )}
+                          {post.status !== 'Published' && (
+                            <button
+                              type="button"
+                              onClick={() => handleQuickPublish(post)}
+                              title="Publish Article"
+                              className={adminStyles.secondary}
+                              style={{ minHeight: 30, padding: '4px 10px', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600 }}
+                            >
+                              <CheckCircle2 size={13} /> Publish
+                            </button>
+                          )}
                           <a
-                            href={`/blog/${post.slug}`}
+                            href={`/blog/${post.slug}${post.status === 'Published' ? '' : '?preview=1'}`}
                             target="_blank"
                             rel="noreferrer"
-                            title="View Live Article"
+                            title={post.status === 'Published' ? 'View Live Article' : 'Preview Draft'}
                             className={adminStyles.secondary}
                             style={{ minHeight: 30, padding: '4px 8px', display: 'inline-flex', alignItems: 'center' }}
                           >
