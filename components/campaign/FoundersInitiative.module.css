@@ -1,6 +1,7 @@
 .root {
   --fi-bg: #F7F8F5;
   --fi-surface: #FFFFFF;
+  --fi-surface-2: #F1F5F2;
   --fi-brand: #142B26;
   --fi-brand-2: #185D48;
   --fi-text: #17211D;
@@ -12,6 +13,26 @@
   color: var(--fi-text);
   min-height: 100vh;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.rootEmbed {
+  --fi-bg: var(--surface2);
+  --fi-surface: var(--surface);
+  --fi-surface-2: var(--surface2);
+  --fi-brand: var(--accent);
+  --fi-brand-2: var(--accent);
+  --fi-text: var(--text);
+  --fi-muted: var(--muted);
+  --fi-border: var(--border);
+  --fi-gold: var(--accent);
+
+  background: transparent;
+  color: var(--text);
+  min-height: auto;
+}
+
+.rootEmbed .btnPrimary {
+  color: var(--btn-primary-text, #111111);
 }
 
 .progressTrack {
@@ -663,7 +684,7 @@
 
 .stepItemActive {
   border-color: var(--fi-brand);
-  background: #F1F5F2;
+  background: var(--fi-surface-2);
 }
 
 .stepItem small {
@@ -763,7 +784,7 @@
   padding: 22px;
   border-radius: 12px;
   border: 1px solid var(--fi-brand-2);
-  background: #F1F5F2;
+  background: var(--fi-surface-2);
 }
 
 .shareRow {

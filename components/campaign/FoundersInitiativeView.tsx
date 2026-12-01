@@ -465,7 +465,7 @@ export default function FoundersInitiativeView({
   };
 
   return (
-    <div className={styles.root} style={embedOnly ? { background: 'transparent', paddingBottom: 0 } : undefined}>
+    <div className={`${styles.root} ${embedOnly ? styles.rootEmbed : ''}`}>
       {!embedOnly && (
         <>
           <script
@@ -920,34 +920,34 @@ export default function FoundersInitiativeView({
           </>
         )}
 
-        {embedOnly && (
-          <div className={styles.availabilityRow} style={{ marginBottom: 24 }}>
-            <div className={styles.slotBox}>
-              <small>Offer 01 · Free Starter Website</small>
-              <strong>
-                {campaign.freeRemaining > 0
-                  ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
-                  : 'Slot allocated · Waitlist open'}
-              </strong>
-            </div>
-            <div className={styles.slotBox}>
-              <small>Offer 02 · ₹{campaign.discoveryPrice} Professional Consultation</small>
-              <strong>
-                {campaign.discoveryRemaining > 0
-                  ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining`
-                  : 'All 3 slots allocated · Custom quote open'}
-              </strong>
-            </div>
-          </div>
-        )}
-
             {/* 12. 3-Step Application Form */}
-            <section id="apply" className={styles.formSection}>
+            <section id="apply" className={styles.formSection} style={embedOnly ? { marginTop: 0 } : undefined}>
               <span className={styles.eyebrow}>3-Step Application</span>
               <h2 style={{ marginTop: 10 }}>Apply for the Founder&apos;s Development Initiative</h2>
-              <p style={{ color: 'var(--muted)', fontSize: 14.5 }}>
+              <p style={{ color: 'var(--fi-muted)', fontSize: 14.5 }}>
                 Complete the three short steps below. Your entered details stay preserved as you move between steps, and you will receive an email confirmation with your reference ID.
               </p>
+
+              {embedOnly && (
+                <div className={styles.availabilityRow} style={{ marginTop: 16, marginBottom: 20 }}>
+                  <div className={styles.slotBox}>
+                    <small>Offer 01 · Free Starter Website</small>
+                    <strong>
+                      {campaign.freeRemaining > 0
+                        ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
+                        : 'Slot allocated · Waitlist open'}
+                    </strong>
+                  </div>
+                  <div className={styles.slotBox}>
+                    <small>Offer 02 · ₹{campaign.discoveryPrice} Professional Consultation</small>
+                    <strong>
+                      {campaign.discoveryRemaining > 0
+                        ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} slots remaining`
+                        : 'All 3 slots allocated · Custom quote open'}
+                    </strong>
+                  </div>
+                </div>
+              )}
 
               {!submissionResult && (
                 <div className={styles.stepper} role="navigation" aria-label="Application steps">
