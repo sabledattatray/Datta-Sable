@@ -176,6 +176,13 @@ export default function FoundersInitiativeView({
   const [formStarted, setFormStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [pendingOrder, setPendingOrder] = useState<{
+    razorpayOrderId: string;
+    amountMinor: number;
+    currency: string;
+    key: string;
+    prefill: { name: string; email: string; contact: string };
+  } | null>(null);
   const [submissionResult, setSubmissionResult] = useState<{
     leadId: string;
     status: string;
@@ -342,6 +349,7 @@ export default function FoundersInitiativeView({
     });
 
     if (!scriptLoaded) {
+      setErrorMsg('Unable to load Razorpay checkout. Please use the payment button below.');
       setSubmissionResult({ leadId, status: 'NEW', waitlisted: false, paymentCompleted: false });
       return;
     }
@@ -427,6 +435,7 @@ export default function FoundersInitiativeView({
       });
 
       if (data.razorpayOrder) {
+        setPendingOrder(data.razorpayOrder);
         await launchRazorpay(data.razorpayOrder, data.leadId);
       } else {
         setSubmissionResult({
@@ -1005,6 +1014,13 @@ export default function FoundersInitiativeView({
                     <p style={{ color: 'var(--accent-secondary)', fontSize: 14, fontWeight: 600 }}>
                       Razorpay ₹{campaign.discoveryPrice} consultation payment verified and recorded.
                     </p>
+                  )}
+                  {!submissionResult.paymentCompleted && pendingOrder && (
+                    <div style={{ margin: '12px 0' }}>
+                      <button type="button" className={styles.btnPrimary} onClick={() => launchRazorpay(pendingOrder, submissionResult.leadId)}>
+                        Complete ₹{campaign.discoveryPrice} Consultation Payment
+                      </button>
+                    </div>
                   )}
                   <p style={{ color: 'var(--fi-muted)', fontSize: 14, marginBottom: 0 }}>
                     Your application has been recorded under this reference ID. I will review your requirements and follow up by email.

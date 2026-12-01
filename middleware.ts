@@ -50,7 +50,12 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-pathname', path);
 
   // Razorpay permissions are confined to checkout-capable pages.
-  const isCommerce = path.startsWith('/products') || path.startsWith('/ebooks') || path.startsWith('/account/orders') || path.startsWith('/checkout');
+  const isCommerce =
+    path.startsWith('/products') ||
+    path.startsWith('/ebooks') ||
+    path.startsWith('/account/orders') ||
+    path.startsWith('/checkout') ||
+    path.startsWith('/blog/free-website-development-launch-offer');
   const paymentScript = isCommerce ? ' https://checkout.razorpay.com' : '';
   const paymentConnect = isCommerce ? ' https://api.razorpay.com https://checkout.razorpay.com https://lumberjack.razorpay.com https://lumberjack-cx.razorpay.com' : '';
   const paymentFrame = isCommerce ? ' https://api.razorpay.com https://checkout.razorpay.com' : '';
