@@ -210,7 +210,7 @@ async function main() {
         content: CONTENT.trim(),
         readTime: 12,
         published: true,
-        image: '/images/blog/free-website-development-launch-offer.webp',
+        image: '/images/blog/modern-web-development-initiative-banner-1.webp',
         blocks,
       },
     });
@@ -225,7 +225,7 @@ async function main() {
         content: CONTENT.trim(),
         readTime: 12,
         date: 'December 1, 2026',
-        image: '/images/blog/free-website-development-launch-offer.webp',
+        image: '/images/blog/modern-web-development-initiative-banner-1.webp',
         published: true,
         blocks,
       },
