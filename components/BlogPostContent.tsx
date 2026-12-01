@@ -371,6 +371,8 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
         )}
         </div>
 
+        {afterContent && <div style={{ marginTop: '3rem' }}>{afterContent}</div>}
+
         {/* ── Technical References & Standards (E-E-A-T Outbound Links) ── */}
         {(() => {
           const refs = getReferencesForPost(post.title, post.content);
@@ -436,8 +438,6 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
             </div>
           </div>
         </div>
-
-        {afterContent && <div style={{ marginTop: '3rem' }}>{afterContent}</div>}
 
         {/* ── Related Articles Section (Semantic complementary navigation) ── */}
         {relatedPosts && relatedPosts.length > 0 && (
