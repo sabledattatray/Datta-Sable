@@ -1,6 +1,6 @@
 import { prisma } from '../lib/prisma';
 import { analyzeSeoContent } from '../lib/admin/seo-analysis';
-import { ensureDefaultCampaign, INITIATIVE_POST_SLUG } from '../lib/development-initiative/service';
+import { INITIATIVE_CAMPAIGN_SLUG, INITIATIVE_POST_SLUG } from '../lib/development-initiative/constants';
 
 const FOCUS_KEYWORD = 'Free website development';
 const TITLE = 'Free Website Development India: 2026 Launch Guide';
@@ -83,8 +83,8 @@ const CONTENT = `
 `;
 
 async function main() {
-  const campaign = await ensureDefaultCampaign();
-  console.log('Campaign ready:', campaign.slug, 'ID:', campaign.id);
+  const campaign = await prisma.developmentCampaign.findUnique({ where: { slug: INITIATIVE_CAMPAIGN_SLUG } });
+  console.log('Campaign ready:', campaign?.slug, 'ID:', campaign?.id);
 
   const allPosts = await prisma.post.findMany({
     where: { slug: { not: INITIATIVE_POST_SLUG } },
@@ -145,11 +145,12 @@ async function main() {
         excerpt: EXCERPT,
         content: CONTENT.trim(),
         readTime: 14,
+        published: true,
         image: '/images/blog/free-website-development-launch-offer.webp',
         blocks,
       },
     });
-    console.log('Updated existing initiative post (kept current published status:', existing.published, ')');
+    console.log('Updated and published initiative post.');
   } else {
     await prisma.post.create({
       data: {
@@ -161,7 +162,7 @@ async function main() {
         readTime: 14,
         date: 'December 1, 2026',
         image: '/images/blog/free-website-development-launch-offer.webp',
-        published: false, // Draft initially per PRD Section 3 & Phase 8
+        published: true,
         blocks,
       },
     });
