@@ -1,16 +1,18 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
 
-    // Dynamic parameters
-    const title = searchParams.get('title') || 'Datta Sable | BI & Data Expert';
-    const category = searchParams.get('category') || 'Technical Insights';
-    const date = searchParams.get('date') || '';
+    // Dynamic parameters (sanitized & bounded to prevent layout overflow)
+    const rawTitle = (searchParams.get('title') || 'Datta Sable | BI & Data Expert').trim();
+    const title = rawTitle.length > 140 ? `${rawTitle.slice(0, 137)}...` : rawTitle;
+    const category = (searchParams.get('category') || 'Technical Insights').trim().slice(0, 40);
+    const date = (searchParams.get('date') || '').trim().slice(0, 30);
+    const titleFontSize = title.length > 65 ? '48px' : title.length > 42 ? '58px' : '68px';
 
     return new ImageResponse(
       (
@@ -44,43 +46,44 @@ export async function GET(req: NextRequest) {
           />
 
           {/* Accents */}
-          <div style={{ position: 'absolute', top: 40, left: 40, width: 2, height: 100, backgroundColor: '#c9f31d' }} />
-          <div style={{ position: 'absolute', top: 40, left: 40, width: 100, height: 2, backgroundColor: '#c9f31d' }} />
+          <div style={{ position: 'absolute', top: 40, left: 40, width: 2, height: 100, backgroundColor: '#c9f31d', display: 'flex' }} />
+          <div style={{ position: 'absolute', top: 40, left: 40, width: 100, height: 2, backgroundColor: '#c9f31d', display: 'flex' }} />
 
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
             <div
               style={{
+                display: 'flex',
                 backgroundColor: '#c9f31d',
                 color: '#000',
                 padding: '8px 16px',
                 fontSize: '14px',
-                fontWeight: 'bold',
+                fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.2em',
               }}
             >
               {category}
             </div>
-            {date && (
-              <div style={{ color: '#666', marginLeft: '20px', fontSize: '18px', fontWeight: 'bold' }}>
+            {date ? (
+              <div style={{ display: 'flex', color: '#888', marginLeft: '20px', fontSize: '18px', fontWeight: 700 }}>
                 {date}
               </div>
-            )}
+            ) : null}
           </div>
 
-          <h1
+          <div
             style={{
-              fontSize: '72px',
+              display: 'flex',
+              fontSize: titleFontSize,
               fontWeight: 800,
               color: '#fff',
-              lineHeight: 1.1,
+              lineHeight: 1.15,
               marginBottom: '40px',
-              maxWidth: '900px',
-              fontFamily: 'Syne, sans-serif',
+              maxWidth: '960px',
             }}
           >
             {title}
-          </h1>
+          </div>
 
           <div style={{ display: 'flex', alignItems: 'center', marginTop: 'auto' }}>
             <div
@@ -89,18 +92,21 @@ export async function GET(req: NextRequest) {
                 height: '60px',
                 borderRadius: '50%',
                 backgroundColor: '#c9f31d',
+                color: '#000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '24px',
+                fontSize: '22px',
+                fontWeight: 900,
+                letterSpacing: '0.05em',
               }}
             >
-              👨‍💻
+              DS
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '20px' }}>
-              <div style={{ color: '#fff', fontSize: '24px', fontWeight: 'bold' }}>Datta Sable</div>
-              <div style={{ color: '#c9f31d', fontSize: '16px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                BI & Data Engineering Architect
+              <div style={{ display: 'flex', color: '#fff', fontSize: '24px', fontWeight: 700 }}>Datta Sable</div>
+              <div style={{ display: 'flex', color: '#c9f31d', fontSize: '16px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                BI &amp; Data Engineering Architect
               </div>
             </div>
           </div>
@@ -115,7 +121,7 @@ export async function GET(req: NextRequest) {
               alignItems: 'center',
             }}
           >
-            <div style={{ color: '#fff', fontSize: '20px', fontWeight: 'bold', letterSpacing: '0.05em' }}>
+            <div style={{ display: 'flex', color: '#fff', fontSize: '20px', fontWeight: 700, letterSpacing: '0.05em' }}>
               DATTASABLE<span style={{ color: '#c9f31d' }}>.COM</span>
             </div>
           </div>
@@ -124,11 +130,15 @@ export async function GET(req: NextRequest) {
       {
         width: 1200,
         height: 630,
+        headers: {
+          'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
+        },
       }
     );
-  } catch (e: any) {
-    console.log(`${e.message}`);
-    return new Response(`Failed to generate the image`, {
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : 'Unknown error';
+    console.error('OG image generation failed:', message);
+    return new Response('Failed to generate the image', {
       status: 500,
     });
   }
