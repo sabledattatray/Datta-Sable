@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlogPostContent from '@/components/BlogPostContent';
 import FoundersInitiativeView from '@/components/campaign/FoundersInitiativeView';
-import { getPublishedBlogPost, getPublishedBlogSlugs, getPublishedBlogPosts } from '@/lib/blog-posts';
+import { getPublishedBlogPost, getPublishedBlogSlugs, getPublishedBlogPostSummaries } from '@/lib/blog-posts';
 import { prepareArticleNavigation } from '@/lib/article-navigation';
 import { getCampaignSnapshot, INITIATIVE_POST_SLUG } from '@/lib/development-initiative/service';
 import { authOptions } from '@/lib/auth';
@@ -147,13 +147,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const resolvedSearch = searchParams ? await searchParams : {};
-  let post = null;
-  try {
-    post = await getPublishedBlogPost(slug);
-  } catch (error) {
-    console.error(`Failed to retrieve blog post details for ${slug}:`, error);
-  }
 
+  const [fetchedPost, allPostsResult, campaign] = await Promise.all([
+    getPublishedBlogPost(slug).catch((error) => {
+      console.error(`Failed to retrieve blog post details for ${slug}:`, error);
+      return null;
+    }),
+    getPublishedBlogPostSummaries().catch((e) => {
+      console.error('Failed to fetch related posts:', e);
+      return [] as Awaited<ReturnType<typeof getPublishedBlogPostSummaries>>;
+    }),
+    slug === INITIATIVE_POST_SLUG ? getCampaignSnapshot() : Promise.resolve(null),
+  ]);
+
+  let post = fetchedPost;
   let isDraftPreview = false;
   if (!post && slug === INITIATIVE_POST_SLUG && resolvedSearch?.preview === '1') {
     const session = await getServerSession(authOptions);
@@ -171,35 +178,28 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
     notFound();
   }
 
-  // Fetch related posts (for the initiative post, keep only relevant web/Next.js/automation/software engineering articles)
+  // Filter related posts (for the initiative post, keep only relevant web/Next.js/automation/software engineering articles)
   let relatedPosts: any[] = [];
-  try {
-    const allPosts = await getPublishedBlogPosts();
-    if (slug === INITIATIVE_POST_SLUG) {
-      relatedPosts = allPosts
-        .filter(
-          (p) =>
-            p.slug !== slug &&
-            /web|next\.js|react|automation|software|engineering|performance|typescript|node|api/i.test(
-              `${p.title} ${p.category}`
-            )
-        )
-        .slice(0, 3);
-    } else {
-      relatedPosts = allPosts
-        .filter((p) => p.slug !== slug && p.category === post.category)
-        .slice(0, 3);
+  if (slug === INITIATIVE_POST_SLUG) {
+    relatedPosts = allPostsResult
+      .filter(
+        (p) =>
+          p.slug !== slug &&
+          /web|next\.js|react|automation|software|engineering|performance|typescript|node|api/i.test(
+            `${p.title} ${p.category}`
+          )
+      )
+      .slice(0, 3);
+  } else {
+    relatedPosts = allPostsResult
+      .filter((p) => p.slug !== slug && p.category === post.category)
+      .slice(0, 3);
 
-      if (relatedPosts.length < 3) {
-        const extra = allPosts.filter((p) => p.slug !== slug && !relatedPosts.some((r) => r.slug === p.slug));
-        relatedPosts.push(...extra.slice(0, 3 - relatedPosts.length));
-      }
+    if (relatedPosts.length < 3) {
+      const extra = allPostsResult.filter((p) => p.slug !== slug && !relatedPosts.some((r) => r.slug === p.slug));
+      relatedPosts.push(...extra.slice(0, 3 - relatedPosts.length));
     }
-  } catch (e) {
-    console.error('Failed to fetch related posts:', e);
   }
-
-  const campaign = slug === INITIATIVE_POST_SLUG ? await getCampaignSnapshot() : null;
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
@@ -209,6 +209,113 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
           <BlogPostContent
             post={prepareArticleNavigation(post as any)}
             relatedPosts={relatedPosts}
+            authorRole={
+              campaign
+                ? 'Independent Technology Consultant | Full-Stack Development, BI & Automation'
+                : undefined
+            }
+            customReferences={
+              campaign
+                ? [
+                    { name: 'Next.js Official Documentation', url: 'https://nextjs.org/docs' },
+                    { name: 'NexDial — Data Organization, MIS & Excel Automation', url: 'https://nexdial.io' },
+                    { name: 'ATS AI — Workforce Command Center', url: 'https://atsai.pro/dashboard' },
+                    { name: 'BI Expert — Power BI & Tableau Advisory', url: 'https://biexpert.online/' },
+                  ]
+                : undefined
+            }
+            heroBanner={
+              campaign ? (
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                    gap: '0.85rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: '1rem 1.1rem',
+                      borderRadius: 12,
+                      border: '1px solid var(--accent)',
+                      background: 'var(--surface2)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+                        Offer 01 · Free Starter Website
+                      </div>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 600, marginTop: 4, color: 'var(--text)' }}>
+                        {campaign.freeRemaining > 0 && !campaign.isExpired
+                          ? `${campaign.freeRemaining} of ${campaign.freeProjectCapacity} slot available`
+                          : 'Selected slot allocated · Waitlist open'}
+                      </div>
+                    </div>
+                    <a
+                      href={campaign.freeRemaining > 0 && !campaign.isExpired ? '#apply-free' : '#apply-custom'}
+                      style={{
+                        display: 'inline-block',
+                        alignSelf: 'flex-start',
+                        padding: '0.45rem 0.9rem',
+                        borderRadius: 8,
+                        background: 'var(--accent)',
+                        color: 'var(--btn-primary-text, #050508)',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      {campaign.freeRemaining > 0 && !campaign.isExpired ? 'Apply for Free Website' : 'Join Free Website Waitlist'}
+                    </a>
+                  </div>
+
+                  <div
+                    style={{
+                      padding: '1rem 1.1rem',
+                      borderRadius: 12,
+                      border: '1px solid var(--border)',
+                      background: 'var(--surface2)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+                        Offer 02 · ₹{campaign.discoveryPrice} Consultation
+                      </div>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 600, marginTop: 4, color: 'var(--text)' }}>
+                        {campaign.discoveryRemaining > 0 && !campaign.isExpired
+                          ? `${campaign.discoveryRemaining} of ${campaign.discoveryCapacity} consultation slots left`
+                          : 'Initial 3 slots filled · Custom quote open'}
+                      </div>
+                    </div>
+                    <a
+                      href={campaign.discoveryRemaining > 0 && !campaign.isExpired ? '#apply-consultation' : '#apply-custom'}
+                      style={{
+                        display: 'inline-block',
+                        alignSelf: 'flex-start',
+                        padding: '0.45rem 0.9rem',
+                        borderRadius: 8,
+                        border: '1px solid var(--border)',
+                        background: 'var(--surface)',
+                        color: 'var(--text)',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      {campaign.discoveryRemaining > 0 && !campaign.isExpired ? `Book ₹${campaign.discoveryPrice} Consultation` : 'Request Custom Quotation'}
+                    </a>
+                  </div>
+                </div>
+              ) : undefined
+            }
             afterContent={
               campaign ? (
                 <FoundersInitiativeView

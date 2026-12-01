@@ -195,7 +195,7 @@ export function SslSecurityBadge({ className = '', size = 46 }: TrustBadgeProps)
       className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Bank-Grade 256-Bit SSL Security Padlock Shield"
+      aria-label="Secure HTTPS and TLS Padlock Shield"
     >
       <defs>
         <filter id="sslShieldShadow" x="0" y="0" width="100" height="100" filterUnits="userSpaceOnUse">
@@ -245,10 +245,10 @@ export function SslSecurityBadge({ className = '', size = 46 }: TrustBadgeProps)
         strokeWidth="1.5"
       />
 
-      {/* "256-BIT" Top Security Banner */}
+      {/* "HTTPS" Top Security Banner */}
       <rect x="28" y="27" width="44" height="9.5" rx="4.75" fill="#047857" />
       <text x="50" y="34" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="5.8" fontWeight="900" fill="#FFFFFF" textAnchor="middle" letterSpacing="0.6">
-        256-BIT
+        HTTPS
       </text>
 
       {/* Golden Hardened Padlock Core */}
@@ -341,8 +341,8 @@ export function ConfidentialityBadge({ className = '', size = 46 }: TrustBadgePr
       {/* Signature Flourish */}
       <path d="M 18 75 Q 26 69 32 75 T 44 74" stroke="#1E3A8A" strokeWidth="1.8" fill="none" />
       <line x1="18" y1="78" x2="46" y2="78" stroke="#64748B" strokeWidth="1.2" />
-      <text x="18" y="85" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="4.6" fontWeight="800" fill="#1E3A8A" letterSpacing="0.4">
-        100% PRIVATE
+      <text x="18" y="85" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="4.4" fontWeight="800" fill="#1E3A8A" letterSpacing="0.3">
+        PRIVACY FIRST
       </text>
 
       {/* Red Wax Ribbon Tails Extending Under the Seal */}
@@ -357,8 +357,8 @@ export function ConfidentialityBadge({ className = '', size = 46 }: TrustBadgePr
         {/* Inner Seal Medallion */}
         <circle cx="68" cy="67" r="12.5" fill="#7F1D1D" />
         {/* Gold Seal Text */}
-        <text x="68" y="65" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="6.5" fontWeight="900" fill="#FDE68A" textAnchor="middle" letterSpacing="0.4">
-          100%
+        <text x="68" y="65" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="5.2" fontWeight="900" fill="#FDE68A" textAnchor="middle" letterSpacing="0.4">
+          STRICT
         </text>
         <text x="68" y="72.5" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="5" fontWeight="900" fill="#FFFFFF" textAnchor="middle" letterSpacing="0.8">
           NDA
@@ -383,7 +383,7 @@ export function QualityAssuranceBadge({ className = '', size = 46 }: TrustBadgeP
       className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="100% Quality Assurance Guarantee Medal"
+      aria-label="Quality Assured Verification Medal"
     >
       <defs>
         <filter id="qaMedalShadow" x="0" y="0" width="100" height="100" filterUnits="userSpaceOnUse">
@@ -437,9 +437,9 @@ export function QualityAssuranceBadge({ className = '', size = 46 }: TrustBadgeP
         />
       </g>
 
-      {/* "100%" Large Bold Gold Typography */}
-      <text x="50" y="56" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="10.8" fontWeight="900" fill="#FDE68A" textAnchor="middle" letterSpacing="0.6">
-        100%
+      {/* "VERIFIED" Bold Gold Typography */}
+      <text x="50" y="55" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="6.8" fontWeight="900" fill="#FDE68A" textAnchor="middle" letterSpacing="0.6">
+        VERIFIED
       </text>
 
       {/* "QUALITY" Center Golden Ribbon Banner */}
@@ -449,8 +449,8 @@ export function QualityAssuranceBadge({ className = '', size = 46 }: TrustBadgeP
       </text>
 
       {/* Bottom Subtitle */}
-      <text x="50" y="73" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="3.8" fontWeight="800" fill="#94A3B8" textAnchor="middle" letterSpacing="0.5">
-        GUARANTEED
+      <text x="50" y="73" fontFamily="'Segoe UI', Roboto, sans-serif" fontSize="4.2" fontWeight="800" fill="#94A3B8" textAnchor="middle" letterSpacing="0.5">
+        ASSURED
       </text>
     </svg>
   );

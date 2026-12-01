@@ -220,8 +220,28 @@ export default function FoundersInitiativeView({
       }
     };
 
+    const onHashOrClick = (ev: MouseEvent) => {
+      const anchor = (ev.target as HTMLElement | null)?.closest('a[href^="#apply-"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (hash === '#apply-free') {
+        ev.preventDefault();
+        jumpToForm('FREE_PROJECT');
+      } else if (hash === '#apply-consultation') {
+        ev.preventDefault();
+        jumpToForm('DISCOVERY_199');
+      } else if (hash === '#apply-custom') {
+        ev.preventDefault();
+        jumpToForm('CUSTOM_WEBSITE');
+      }
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    document.addEventListener('click', onHashOrClick);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('click', onHashOrClick);
+    };
   }, [campaign.slug]);
 
   function refreshSnapshot() {
@@ -262,14 +282,6 @@ export default function FoundersInitiativeView({
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
         setErrorMsg('Please enter a valid email address.');
-        return false;
-      }
-      if (form.phone.trim().length < 6) {
-        setErrorMsg('Please enter a valid phone or WhatsApp number.');
-        return false;
-      }
-      if (form.country.trim().length < 2 || form.city.trim().length < 2) {
-        setErrorMsg('Please enter your country and city.');
         return false;
       }
       return true;
@@ -476,12 +488,6 @@ export default function FoundersInitiativeView({
             <div className={styles.progressFill} style={{ width: `${progress}%` }} />
           </div>
         </>
-      )}
-
-      {isDraftPreview && (
-        <div className={styles.draftBanner}>
-          ADMIN DRAFT PREVIEW — This campaign is currently unpublished (`published: false`) and excluded from public search indexing until owner approval.
-        </div>
       )}
 
       <div className={styles.container} style={embedOnly ? { padding: 0, maxWidth: '100%' } : undefined}>
@@ -995,8 +1001,8 @@ export default function FoundersInitiativeView({
                       Razorpay ₹{campaign.discoveryPrice} consultation payment verified and recorded.
                     </p>
                   )}
-                  <p style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 0 }}>
-                    I&apos;ve sent a confirmation email with your reference ID and will follow up regarding next steps.
+                  <p style={{ color: 'var(--fi-muted)', fontSize: 14, marginBottom: 0 }}>
+                    Your application has been recorded under this reference ID. I will review your requirements and follow up by email.
                   </p>
                 </div>
               ) : (
@@ -1045,29 +1051,26 @@ export default function FoundersInitiativeView({
                         />
                       </div>
                       <div className={styles.field}>
-                        <label htmlFor="phone">Phone / WhatsApp Number *</label>
+                        <label htmlFor="phone">Phone / WhatsApp Number (Optional)</label>
                         <input
                           id="phone"
-                          required
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 98XXXXXXXX"
                         />
                       </div>
                       <div className={styles.field}>
-                        <label htmlFor="country">Country *</label>
+                        <label htmlFor="country">Country (Optional)</label>
                         <input
                           id="country"
-                          required
                           value={form.country}
                           onChange={(e) => setForm({ ...form, country: e.target.value })}
                         />
                       </div>
                       <div className={styles.field}>
-                        <label htmlFor="city">City *</label>
+                        <label htmlFor="city">City (Optional)</label>
                         <input
                           id="city"
-                          required
                           value={form.city}
                           onChange={(e) => setForm({ ...form, city: e.target.value })}
                           placeholder="Mumbai, Bengaluru, Pune, etc."
@@ -1298,11 +1301,11 @@ export default function FoundersInitiativeView({
                         </button>
                       )}
                     </div>
-                    <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <ShieldCheck size={15} color="var(--accent-secondary)" />
-                      {selectedOffer === 'DISCOVERY_199' && !campaign.paymentConfigured
-                        ? 'Inquiry-first flow: payment arranged only after eligibility and terms approval.'
-                        : 'Server-validated inquiry with reference ID confirmation.'}
+                    <span style={{ fontSize: 12.5, color: 'var(--fi-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <ShieldCheck size={15} color="var(--fi-brand-2)" />
+                      {selectedOffer === 'DISCOVERY_199'
+                        ? 'Review our Refund Policy and Privacy Policy prior to consultation payment.'
+                        : 'Your inquiry is recorded with a reference ID for direct follow-up.'}
                     </span>
                   </div>
                 </form>

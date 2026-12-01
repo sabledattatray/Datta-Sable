@@ -52,7 +52,7 @@ export const DEFAULT_CAMPAIGN_FAQS = [
   },
   {
     q: 'What does the ₹199 offer include?',
-    a: 'The ₹199 Professional Website & Business Consultation is open to the first three eligible applicants and includes a proposed 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost. The ₹199 fee is adjustable against the final development cost only after owner approval of the offer terms.',
+    a: 'The ₹199 Professional Website & Business Consultation is open to the first three eligible applicants and includes a 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost. If we proceed with a full build, the ₹199 consultation fee is adjustable against your final project cost.',
   },
   {
     q: 'Is hosting included?',

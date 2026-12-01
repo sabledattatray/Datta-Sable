@@ -2,6 +2,7 @@
 
 import graphData from '@/data/knowledge-graph.json';
 import FabricArchitectureDiagram from './FabricArchitectureDiagram';
+import SevenStepWorkflow from './SevenStepWorkflow';
 
 interface GraphNode {
   id: string;
@@ -21,6 +22,8 @@ export default function DiagramRenderer({ name }: { name: string }) {
   switch (name) {
     case 'fabric-architecture':
       return <FabricArchitectureDiagram allNodes={allNodes} />;
+    case 'seven-step-workflow':
+      return <SevenStepWorkflow />;
     
     // Future diagram components can be registered here:
     // case 'onelake':

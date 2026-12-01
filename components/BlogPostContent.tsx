@@ -140,7 +140,21 @@ const getReferencesForPost = (title: string, content: string) => {
   return refs;
 };
 
-export default function BlogPostContent({ post, relatedPosts, afterContent }: { post: Post; relatedPosts?: any[]; afterContent?: React.ReactNode }) {
+export default function BlogPostContent({
+  post,
+  relatedPosts,
+  afterContent,
+  heroBanner,
+  authorRole = 'BI & Analytics Expert',
+  customReferences,
+}: {
+  post: Post;
+  relatedPosts?: any[];
+  afterContent?: React.ReactNode;
+  heroBanner?: React.ReactNode;
+  authorRole?: string;
+  customReferences?: { name: string; url: string }[];
+}) {
   const [copied, setCopied] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const headings = post.headings ?? [];
@@ -289,7 +303,9 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
         </div>
         <PostMetadata readTime={post.readTime} date={post.date} updatedAt={post.updatedAt} />
 
-        <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', lineHeight: 1.2, marginBottom: '2rem' }}>{post.title}</h1>
+        <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', lineHeight: 1.2, marginBottom: heroBanner ? '1.25rem' : '2rem' }}>{post.title}</h1>
+
+        {heroBanner && <div style={{ marginBottom: '2rem' }}>{heroBanner}</div>}
 
         {/* Featured Image */}
         <div style={{ 
@@ -326,7 +342,7 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
           </div>
           <div>
             <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)' }}>Datta Sable</div>
-            <div style={{ color: 'var(--muted)', fontSize: 'var(--text-small)' }}>BI & Analytics Expert</div>
+            <div style={{ color: 'var(--muted)', fontSize: 'var(--text-small)' }}>{authorRole}</div>
           </div>
           <button 
             onClick={handleShare}
@@ -354,10 +370,13 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
           <BlockRenderer blocks={post.blocks} />
         ) : (
           <div className="blog-content" suppressHydrationWarning>
-            {post.content.split(/(\[\[diagram:[a-zA-Z0-9-_]+\]\])/g).map((part, index) => {
+            {post.content.split(/(\[\[(?:diagram|form):[a-zA-Z0-9-_]+\]\])/g).map((part, index) => {
               if (part.startsWith('[[diagram:') && part.endsWith(']]')) {
                 const diagramId = part.substring(10, part.length - 2);
                 return <DiagramRenderer key={`diagram-${index}`} name={diagramId} />;
+              }
+              if (part.startsWith('[[form:') && part.endsWith(']]') && afterContent) {
+                return <div key={`form-${index}`} style={{ margin: '1.75rem 0' }}>{afterContent}</div>;
               }
               return (
                 <div
@@ -371,11 +390,11 @@ export default function BlogPostContent({ post, relatedPosts, afterContent }: { 
         )}
         </div>
 
-        {afterContent && <div style={{ marginTop: '3rem' }}>{afterContent}</div>}
+        {afterContent && !post.content.includes('[[form:') && <div style={{ marginTop: '3rem' }}>{afterContent}</div>}
 
         {/* ── Technical References & Standards (E-E-A-T Outbound Links) ── */}
         {(() => {
-          const refs = getReferencesForPost(post.title, post.content);
+          const refs = customReferences && customReferences.length > 0 ? customReferences : getReferencesForPost(post.title, post.content);
           return (
             <div style={{ 
               marginTop: '4rem', 

@@ -32,8 +32,15 @@
   font-family: inherit;
 }
 
-.rootEmbed .btnPrimary {
+.rootEmbed .btnPrimary,
+.rootEmbed .draftBanner {
   color: var(--btn-primary-text, #050508);
+}
+
+.rootEmbed .draftBanner {
+  margin-top: 0;
+  margin-bottom: 16px;
+  border-radius: 10px;
 }
 
 .rootEmbed .slotBox,

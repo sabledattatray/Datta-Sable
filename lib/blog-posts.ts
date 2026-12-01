@@ -41,6 +41,39 @@ function serializeDbPost(dbPost: any) {
   };
 }
 
+export const getPublishedBlogPostSummaries = cache(async function getPublishedBlogPostSummaries() {
+  let databasePosts: any[] = [];
+  try {
+    databasePosts = (
+      await prisma.post.findMany({
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          category: true,
+          excerpt: true,
+          readTime: true,
+          date: true,
+          image: true,
+          published: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      })
+    ).map(serializeDbPost);
+  } catch {
+    console.warn('Database unavailable for blog summaries; using source fallback.');
+  }
+  return mergePublishedPosts(
+    staticPosts.map(({ content: _c, ...rest }: any) => {
+      const { blocks: _b, ...summary } = rest;
+      return summary as CatalogPost;
+    }),
+    databasePosts
+  ) as PublicBlogPost[];
+});
+
 export const getPublishedBlogPosts = cache(async function getPublishedBlogPosts() {
   let databasePosts: any[] = [];
   try {databasePosts = (await prisma.post.findMany({orderBy:{createdAt:'desc'}})).map(serializeDbPost);} catch {console.warn('Database unavailable for blog posts; using source fallback.');}
@@ -71,7 +104,7 @@ export const getPublishedBlogPost = cache(async function getPublishedBlogPost(sl
 });
 
 export async function getPublishedBlogSlugs() {
-  return (await getPublishedBlogPosts()).map(post => post.slug);
+  return (await getPublishedBlogPostSummaries()).map(post => post.slug);
 }
 
 export function filterPostsByCategory(posts: BlogPost[], categoryName: string, slug: string) {

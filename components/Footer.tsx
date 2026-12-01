@@ -37,9 +37,9 @@ const TRUST_PILLARS: TrustPillar[] = [
   },
   {
     badgeComponent: SslSecurityBadge,
-    title: 'Bank-Grade 256-Bit SSL',
-    desc: 'End-to-end TLS security across all sessions, authenticated digital downloads, and protected payment transactions.',
-    badge: '256-Bit SSL / TLS',
+    title: 'Secure HTTPS / TLS',
+    desc: 'End-to-end TLS encryption across sessions, authenticated digital downloads, and protected payment flows.',
+    badge: 'HTTPS / TLS',
   },
   {
     badgeComponent: ConfidentialityBadge,
@@ -152,20 +152,20 @@ export default function Footer() {
           <Link href="/contact" className={styles.cta}>Let’s talk <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
 
-        {/* ── TRUST & SECURITY SHIELD SECTION ── */}
-        <section className={styles.trustBar} aria-label="Enterprise trust and security assurance">
+        {/* ── SECURITY & ENGINEERING STANDARDS SECTION ── */}
+        <section className={styles.trustBar} aria-label="Security and engineering standards">
           <div className={styles.trustHeader}>
             <div className={styles.trustBadgeWrapper}>
               <div className={styles.trustShieldPill}>
                 <span className={styles.trustPulseDot} aria-hidden="true" />
                 <ShieldCheck size={14} className={styles.trustShieldIcon} aria-hidden="true" />
-                <span>Enterprise Trust &amp; Security Shield</span>
+                <span>Security &amp; Engineering Standards</span>
               </div>
             </div>
             <div className={styles.trustMetaNote}>
-              <span>Verified independent data practice</span>
+              <span>Independent technology practice</span>
               <span className={styles.trustDivider} aria-hidden="true">·</span>
-              <span>256-Bit SSL / TLS Protected</span>
+              <span>Secure HTTPS / TLS</span>
               <span className={styles.trustDivider} aria-hidden="true">·</span>
               <Link href="/certification" className={styles.trustCertLink}>
                 View Certifications <ArrowUpRight size={11} aria-hidden="true" />
