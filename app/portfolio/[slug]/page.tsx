@@ -37,6 +37,29 @@ export default async function ProjectCaseStudy({ params }: Props) {
     <section className={styles.caseSection}><h2>The engineering challenge</h2><p>{project.problem}</p></section>
     <section className={styles.caseSection}><h2>Solution architecture</h2><p>{project.solution}</p><div className={styles.architecture}>{detail.architecture.map((step,index) => <div key={step}><small>0{index+1} / ARCHITECTURE</small><p>{step}</p></div>)}</div></section>
     <section className={styles.caseSection}><h2>Implementation</h2><ul>{detail.implementation.map(item => <li key={item}>{item}</li>)}</ul></section>
+    {detail.premiumCards && detail.premiumCards.length > 0 && (
+      <section className={styles.caseSection}>
+        <span className={styles.eyebrow}>PLATFORM ARCHITECTURE &amp; DELIVERED MODULES</span>
+        <h2>Core engineering capabilities</h2>
+        <div className={styles.premiumGrid}>
+          {detail.premiumCards.map((card) => (
+            <article key={card.title} className={styles.premiumCard}>
+              <div className={styles.premiumCardTop}>
+                <span className={styles.premiumIndex}>{card.badge}</span>
+                <span className={styles.premiumPill}>{card.pill}</span>
+              </div>
+              <h3>{card.title}</h3>
+              <p>{card.summary}</p>
+              <ul className={styles.premiumSpecs}>
+                {card.specs.map((spec) => (
+                  <li key={spec}>{spec}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
     {detail.deepDive?.map(sec => (
       <section key={sec.heading} className={styles.caseSection}>
         <h2>{sec.heading}</h2>

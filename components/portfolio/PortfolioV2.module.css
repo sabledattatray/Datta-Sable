@@ -74,3 +74,108 @@
 .cardActions { margin-top:auto; }
 @media(max-width:1100px) and (min-width:651px) { .featureGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } .leadCard { grid-template-columns:1fr; } .leadCard .mediaLink { height:auto; max-height:none; aspect-ratio:16/10; } .card:not(.leadCard) .evidence>a { display:block; } .card:not(.leadCard) .evidence span { margin-top:5px; } }
 @media(max-width:650px) { .leadCard { display:flex; flex-direction:column; } .leadCard .mediaLink,.card:not(.leadCard) .mediaLink { height:auto; aspect-ratio:16/10; } .cardTop { flex-direction:column; gap:7px; } .cardTop>span,.cardTop small { max-width:none; text-align:left; } .card:not(.leadCard) .cardCopy { padding:20px; } .card:not(.leadCard) .evidence>a { display:block; } .card:not(.leadCard) .evidence span { margin-top:5px; } }
+
+.premiumGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.premiumCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent) 5%, var(--surface)) 0%,
+    var(--surface) 55%,
+    color-mix(in srgb, var(--accent2) 4%, var(--surface)) 100%
+  );
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.premiumCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.premiumCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.premiumIndex {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.premiumPill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.premiumCard h3 {
+  font: 600 17px/1.35 var(--font-syne);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.premiumCard p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.premiumSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.premiumSpecs li {
+  font-size: 10px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .premiumGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .premiumGrid {
+    grid-template-columns: 1fr;
+  }
+}

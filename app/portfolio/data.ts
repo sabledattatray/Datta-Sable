@@ -60,6 +60,14 @@ export interface ProjectMedia {
   source: string;
 }
 
+export interface PremiumCapabilityCard {
+  badge: string;
+  pill: string;
+  title: string;
+  summary: string;
+  specs: string[];
+}
+
 export interface FlagshipDetail {
   slug: string;
   order: number;
@@ -70,6 +78,7 @@ export interface FlagshipDetail {
   limitations: string[];
   sources: { label: string; url: string }[];
   deepDive?: { heading: string; paragraphs: string[] }[];
+  premiumCards?: PremiumCapabilityCard[];
   release?: string;
   cta: string;
   verifiedAt: string;
@@ -970,6 +979,50 @@ export const flagshipProjects: ProjectData[] = [
         { label: 'Services & Logistics Capabilities', url: 'https://quickworldlogistics.in/services' },
         { label: 'Technology & Operations Overview', url: 'https://quickworldlogistics.in/technology' },
         { label: 'GitHub Repository (Private)', url: quickWorldRepo },
+      ],
+      premiumCards: [
+        {
+          badge: '01 / PUBLIC PORTAL',
+          pill: 'PAN India',
+          title: 'Booking, Quotes & Customer Visibility',
+          summary: 'Responsive Next.js 15 App Router portal covering Express, Hyperlocal, B2C E-commerce, First Mile, Last Mile, and Reverse Logistics with account-scoped order tracking.',
+          specs: ['/booking', '/quote', '/customer/orders'],
+        },
+        {
+          badge: '02 / MIS MATRIX',
+          pill: '18 Columns',
+          title: 'Hub Performance Intelligence',
+          summary: 'Executive conversion cockpit featuring 6 KPI summary cards, weighted conversion percentages, prior-period comparisons, and configurable SLA thresholds.',
+          specs: ['Hub Conversion', 'Weighted %', 'Period Deltas'],
+        },
+        {
+          badge: '03 / LIVE TELEMETRY',
+          pill: '30s Auto-Refresh',
+          title: 'WM Performance Monitor',
+          summary: 'Live agent-level tracking grouped by DeliveryHub, FHRID, and AgentName across Out-for-Delivery (OFD), delivered, Out-for-Pickup (OFP), and picked conversion rates.',
+          specs: ['DeliveryHub', 'FHRID', 'OFD / OFP %'],
+        },
+        {
+          badge: '04 / RUNSHEET OPS',
+          pill: '.xlsx Export',
+          title: 'Hub CPS & Runsheet Analytics',
+          summary: 'Real-time operational breakdown calculating TOTAL = RUNSHEET + PICKUPSHIT by DeliveryHub and AgentName with instant Excel workbook exports.',
+          specs: ['Runsheet', 'PickupShit', 'Recharts + ExcelJS'],
+        },
+        {
+          badge: '05 / INGESTION',
+          pill: 'ACID Safe',
+          title: 'Transactional Excel Import Engine',
+          summary: '30-minute expiring preview-before-write validation buffer executing composite-key upserts (DATE + ShipmentId + RunsheetId) inside a single MySQL transaction.',
+          specs: ['Preview Buffer', 'Composite Keys', 'Audit Trail'],
+        },
+        {
+          badge: '06 / OPERATIONS',
+          pill: 'MySQL + BigQuery',
+          title: 'Role-Based Ops & Hybrid Archive',
+          summary: 'Unified workspace for orders, customers, HR/payroll, vendors, debit/recovery, and finance ledgers with optional read-only BigQuery history fallback.',
+          specs: ['Prisma ORM', 'Role Auth', 'Hostinger CI'],
+        },
       ],
       deepDive: [
         {
