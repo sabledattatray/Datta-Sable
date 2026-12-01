@@ -24,11 +24,6 @@ const CONTENT = `
   </ul>
 </div>
 
-<figure style="margin: 2rem 0; text-align: center;">
-  <img src="/images/blog/free-website-development-launch-offer.webp" alt="Free website development India Founder Development Initiative 2026" style="width: 100%; max-width: 900px; border-radius: 8px; border: 1px solid var(--border);" />
-  <figcaption>Your Vision. My Engineering. Your Digital Future — Founder's Development Initiative 2026</figcaption>
-</figure>
-
 <h2 id="overview">1. Free Website Development: Why I'm Launching This Initiative</h2>
 <p>Building or modernizing a business is demanding. Across India and globally, many capable founders have a strong product or service, yet still depend entirely on WhatsApp threads, disconnected spreadsheets, social media profiles, or slow static websites that fail to capture structured inquiries. Others invest heavily in rigid templates that look acceptable on day one, but cannot support lead tracking, automated reporting, or custom operational workflows as the business grows.</p>
 <p>Through this <strong>Free website development</strong> initiative in India, one selected eligible business will receive a professionally engineered starter website with my design and development fee completely waived. In parallel, the first three eligible applicants can book a structured ₹199 <strong>Professional Website &amp; Business Consultation</strong> covering a proposed 30-minute consultation, preliminary scope, technology recommendation, and estimated development cost.</p>
@@ -78,6 +73,10 @@ const CONTENT = `
 
 <h2 id="proof-of-work">5. Verified Portfolio Case Studies</h2>
 <p>Every system in my <a href="/portfolio">Portfolio</a> is a verified production platform or documented engineering project—never stock mockups or unverified claims:</p>
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="/images/portfolio/quickworld-home.webp" alt="Free website development portfolio example Quick World Logistics Next.js platform" style="width: 100%; max-width: 900px; border-radius: 8px; border: 1px solid var(--border);" />
+  <figcaption>Production Next.js 15 &amp; Live MIS Operations Platform — Quick World Logistics</figcaption>
+</figure>
 <ul>
   <li><strong><a href="/">DattaSable.com</a> (Verified Live Production):</strong> Built to unify editorial publishing, digital product delivery, and structured lead intake using Next.js 15, React 19, TypeScript, PostgreSQL, and Prisma ORM.</li>
   <li><strong><a href="/portfolio/fabric-master">Fabric Master</a> (Verified Live · <a href="https://fabric.dattasable.com/" rel="noopener noreferrer">fabric.dattasable.com</a>):</strong> Interactive Microsoft Fabric capacity planner covering 11 F-SKU tiers (F2–F2048), FinOps cost modeling, and 25 technical guides built with React, TypeScript, and Vite.</li>
