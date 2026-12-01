@@ -116,8 +116,6 @@
     "safari >= 15"
   ],
   "overrides": {
-    "cross-spawn": "^7.1.0",
-    "flatted": "^3.5.0",
     "zod": "^4.6.7",
     "postcss": "^8.5.33",
     "glob": "^14.0.6",
@@ -128,12 +126,6 @@
     "marked": "18.2.1",
     "next-auth": {
       "nodemailer": "$nodemailer"
-    }
-  },
-  "pnpm": {
-    "overrides": {
-      "cross-spawn": "^7.1.0",
-      "flatted": "^3.5.0"
     }
   }
 }
