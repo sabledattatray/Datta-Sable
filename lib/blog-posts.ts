@@ -46,6 +46,14 @@ export const getPublishedBlogPostSummaries = cache(async function getPublishedBl
   try {
     databasePosts = (
       await prisma.post.findMany({
+        where: {
+          published: true,
+          NOT: {
+            content: {
+              contains: 'In the rapidly evolving world of digital infrastructure and technology',
+            },
+          },
+        },
         orderBy: { createdAt: 'desc' },
         select: {
           id: true,
@@ -61,17 +69,17 @@ export const getPublishedBlogPostSummaries = cache(async function getPublishedBl
           updatedAt: true,
         },
       })
-    ).map(serializeDbPost);
+    ).map((p) => ({ ...serializeDbPost(p), content: 'summary' }));
   } catch {
     console.warn('Database unavailable for blog summaries; using source fallback.');
   }
   return mergePublishedPosts(
-    staticPosts.map(({ content: _c, ...rest }: any) => {
+    staticPosts.map(({ content, ...rest }: any) => {
       const { blocks: _b, ...summary } = rest;
-      return summary as CatalogPost;
+      return { ...summary, content: content ? 'summary' : '' } as CatalogPost;
     }),
     databasePosts
-  ) as PublicBlogPost[];
+  ).map(({ content: _c, ...rest }: any) => rest) as PublicBlogPost[];
 });
 
 export const getPublishedBlogPosts = cache(async function getPublishedBlogPosts() {
