@@ -31,6 +31,7 @@ export const adminNavigation = [
       { label: 'SEO intelligence', href: '/admin/seo' }, { label: 'Knowledge graph', href: '/admin/knowledge' }, { label: 'Topic authority', href: '/admin/topic-authority' }, { label: 'Fabric master', href: '/admin/fabric' },
     ] },
     { label: 'Marketing', icon: Megaphone, children: [
+      { label: 'Development leads', href: '/admin/development-leads' },
       { label: 'Campaigns', href: '/admin/marketing/campaigns' }, { label: 'Coupons & deals', href: '/admin/marketing/coupons' },
     ] },
   ] },

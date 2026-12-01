@@ -1,16 +1,22 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getServerSession } from 'next-auth';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlogPostContent from '@/components/BlogPostContent';
+import FoundersInitiativeView from '@/components/campaign/FoundersInitiativeView';
 import { getPublishedBlogPost, getPublishedBlogSlugs, getPublishedBlogPosts } from '@/lib/blog-posts';
 import { prepareArticleNavigation } from '@/lib/article-navigation';
+import { getCampaignSnapshot, INITIATIVE_POST_SLUG } from '@/lib/development-initiative/service';
+import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
 import articleStyles from '@/components/ArticleLayout.module.css';
 
 export const revalidate = 3600; // Revalidate every 1 hour
 
 interface Props {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ preview?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -130,13 +136,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const resolvedSearch = searchParams ? await searchParams : {};
   let post = null;
   try {
     post = await getPublishedBlogPost(slug);
   } catch (error) {
     console.error(`Failed to retrieve blog post details for ${slug}:`, error);
+  }
+
+  let isDraftPreview = false;
+  if (!post && slug === INITIATIVE_POST_SLUG && resolvedSearch?.preview === '1') {
+    const session = await getServerSession(authOptions);
+    const role = (session?.user as { role?: string } | undefined)?.role?.toUpperCase();
+    if (role === 'ADMIN') {
+      const draft = await prisma.post.findUnique({ where: { slug } }).catch(() => null);
+      if (draft) {
+        post = draft;
+        isDraftPreview = !draft.published;
+      }
+    }
   }
 
   if (!post) {
@@ -157,6 +177,33 @@ export default async function BlogPostPage({ params }: Props) {
     }
   } catch (e) {
     console.error('Failed to fetch related posts:', e);
+  }
+
+  if (slug === INITIATIVE_POST_SLUG) {
+    const campaign = await getCampaignSnapshot();
+    return (
+      <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <Navbar />
+        <FoundersInitiativeView
+          post={{
+            title: post.title,
+            slug: post.slug,
+            date: post.date,
+            readTime: post.readTime,
+            excerpt: post.excerpt,
+          }}
+          campaign={campaign}
+          relatedPosts={relatedPosts.map((p) => ({
+            slug: p.slug,
+            title: p.title,
+            category: p.category,
+            excerpt: p.excerpt,
+          }))}
+          isDraftPreview={isDraftPreview}
+        />
+        <Footer />
+      </div>
+    );
   }
 
   return (

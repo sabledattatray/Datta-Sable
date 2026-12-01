@@ -4,7 +4,9 @@ import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import Hero from '@/components/home/Hero';
 import BelowTheFold from '@/components/home/BelowTheFold';
+import InitiativeBanner from '@/components/home/InitiativeBanner';
 import { getPublishedBlogPosts } from '@/lib/blog-posts';
+import { getCampaignSnapshot, INITIATIVE_POST_SLUG } from '@/lib/development-initiative/service';
 
 export const revalidate = 3600; // Cache and revalidate every 1 hour
 
@@ -28,7 +30,13 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const posts = await getPublishedBlogPosts().catch(() => []);
+  const [posts, campaign] = await Promise.all([
+    getPublishedBlogPosts().catch(() => []),
+    getCampaignSnapshot().catch(() => null),
+  ]);
+  const showInitiativeBanner = Boolean(
+    campaign?.bannerEnabled && posts.some((p) => p.slug === INITIATIVE_POST_SLUG)
+  );
 
   // Optimize token budget: pass only the top posts required by the homepage tabs (latest, bi, ai)
   const biPosts = posts.filter(post => /\bfabric\b|power bi|\bdax\b|\bonelake\b/i.test(`${post.title} ${post.category}`)).slice(0, 6);
@@ -106,6 +114,13 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageOfferSchema) }}
       />
       <Navbar />
+      {showInitiativeBanner && campaign && (
+        <InitiativeBanner
+          text={campaign.bannerText}
+          cta={campaign.bannerCta}
+          href={`/blog/${INITIATIVE_POST_SLUG}`}
+        />
+      )}
 
       <div className="boxed-wrapper" style={{ position: 'relative', marginBottom: '40px' }}>
         <Crosshair position="tl" />

@@ -834,3 +834,132 @@ model AiProviderUsage {
   @@index([task])
 }
 
+model DevelopmentCampaign {
+  id                  String               @id @default(cuid())
+  name                String
+  slug                String               @unique
+  isActive            Boolean              @default(true)
+  bannerEnabled       Boolean              @default(true)
+  bannerText          String               @default("Launching My Founder's Development Initiative — Apply for a FREE Business Website or ₹199 Project Discovery.")
+  bannerCta           String               @default("Explore the Initiative")
+  freeProjectCapacity Int                  @default(1)
+  discoveryCapacity   Int                  @default(3)
+  discoveryPrice      Int                  @default(199)
+  currency            String               @default("INR")
+  pricingConfig       Json?
+  faqConfig           Json?
+  startsAt            DateTime?            @db.Timestamptz(6)
+  expiresAt           DateTime?            @db.Timestamptz(6)
+  waitlistEnabled     Boolean              @default(true)
+  createdAt           DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt           DateTime             @updatedAt @db.Timestamptz(6)
+  leads               DevelopmentLead[]
+  allocations         CampaignAllocation[]
+}
+
+model DevelopmentLead {
+  id                      String                @id @default(cuid())
+  campaignId              String
+  campaign                DevelopmentCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  fullName                String
+  businessName            String
+  email                   String
+  phone                   String
+  country                 String
+  city                    String
+  existingWebsite         String?
+  projectCategory         String
+  projectName             String
+  requirements            String                @db.Text
+  existingChallenges      String?               @db.Text
+  requiredFunctionality   String?               @db.Text
+  budgetRange             String
+  expectedTimeline        String
+  existingTech            String?
+  selectedOffer           String
+  hasDomain               Boolean               @default(false)
+  hasHosting              Boolean               @default(false)
+  hasBranding             Boolean               @default(false)
+  hasContent              Boolean               @default(false)
+  needsMaintenance        Boolean               @default(false)
+  needsAdminDashboard     Boolean               @default(false)
+  needsPaymentIntegration Boolean               @default(false)
+  status                  String                @default("NEW")
+  internalNotes           String?               @db.Text
+  leadSource              String?
+  utmSource               String?
+  utmMedium               String?
+  utmCampaign             String?
+  privacyConsentAt        DateTime              @db.Timestamptz(6)
+  marketingConsentAt      DateTime?             @db.Timestamptz(6)
+  createdAt               DateTime              @default(now()) @db.Timestamptz(6)
+  updatedAt               DateTime              @updatedAt @db.Timestamptz(6)
+  allocations             CampaignAllocation[]
+  proposals               DevelopmentProposal[]
+  activities              LeadActivity[]
+  payments                DevelopmentPayment[]
+
+  @@index([campaignId, status])
+  @@index([email])
+  @@index([createdAt])
+}
+
+model CampaignAllocation {
+  id               String              @id @default(cuid())
+  campaignId       String
+  campaign         DevelopmentCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  leadId           String
+  lead             DevelopmentLead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  offerType        String              // FREE_PROJECT | DISCOVERY_199
+  allocationStatus String              @default("ALLOCATED") // ALLOCATED | RELEASED | EXPIRED
+  allocatedAt      DateTime            @default(now()) @db.Timestamptz(6)
+  expiresAt        DateTime?           @db.Timestamptz(6)
+  createdAt        DateTime            @default(now()) @db.Timestamptz(6)
+
+  @@unique([campaignId, leadId, offerType])
+  @@index([campaignId, offerType, allocationStatus])
+}
+
+model DevelopmentProposal {
+  id                String          @id @default(cuid())
+  leadId            String
+  lead              DevelopmentLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  projectScope      String          @db.Text
+  estimatedAmount   Int
+  currency          String          @default("INR")
+  estimatedTimeline String
+  proposalStatus    String          @default("DRAFT") // DRAFT | SENT | ACCEPTED | DECLINED
+  createdAt         DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@index([leadId])
+}
+
+model LeadActivity {
+  id           String          @id @default(cuid())
+  leadId       String
+  lead         DevelopmentLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  activityType String
+  description  String          @db.Text
+  performedBy  String          @default("SYSTEM")
+  createdAt    DateTime        @default(now()) @db.Timestamptz(6)
+
+  @@index([leadId, createdAt])
+}
+
+model DevelopmentPayment {
+  id                String          @id @default(cuid())
+  leadId            String
+  lead              DevelopmentLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  amount            Int
+  currency          String          @default("INR")
+  provider          String          @default("RAZORPAY")
+  providerOrderId   String?         @unique
+  providerReference String?         @unique
+  paymentStatus     String          @default("PENDING") // PENDING | PAID | FAILED | REFUNDED
+  createdAt         DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@index([leadId, paymentStatus])
+}
+
