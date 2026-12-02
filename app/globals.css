@@ -1464,7 +1464,11 @@ body:has(.admin-layout-root) {
 @media(max-width:1099px){.boxed-wrapper>.crosshair{transform:scale(.5)}}
 
 :root { --site-frame-top:100px; --site-content-padding:40px; }
-@media(max-width:1099px) { :root { --site-frame-top:94px; --site-content-padding:28px; } }
+:root:has([data-announcement-bar]) { --site-frame-top:138px; }
+@media(max-width:1099px) {
+  :root { --site-frame-top:94px; --site-content-padding:28px; }
+  :root:has([data-announcement-bar]) { --site-frame-top:130px; }
+}
 
 /* One outer frame for every public page that uses the shared navigation.
    Existing boxed pages inherit the frame rather than applying a second gutter. */

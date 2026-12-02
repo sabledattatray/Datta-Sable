@@ -68,7 +68,7 @@ export default function TopAnnouncementBar() {
   if (dismissed) return null;
 
   return (
-    <div className={styles.wrap} role="region" aria-label="Announcements">
+    <div className={styles.wrap} data-announcement-bar role="region" aria-label="Announcements">
       <span className={styles.liveDot} aria-hidden="true" />
       <div className={styles.viewport}>
         <div className={styles.track}>
