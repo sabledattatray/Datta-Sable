@@ -75,7 +75,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const typography = await getPublicTypography();
 
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning className="light">
       <head>
         <meta name="color-scheme" content="light dark" />
         <meta name="google-adsense-account" content="ca-pub-4242010382827250" />
@@ -239,13 +239,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               (function() {
                 try {
                   var theme = localStorage.getItem('theme');
-                  if (!theme) theme = 'dark';
-                  if (theme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.classList.add('light');
-                  } else {
+                  if (!theme) theme = 'light';
+                  if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
                   }
                 } catch (e) {}
               })();
