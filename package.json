@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node lib/resumes/sync-worker.mjs && next dev",
+    "dev": "node lib/resumes/sync-worker.mjs && prisma generate && next dev",
     "build": "node lib/resumes/sync-worker.mjs && prisma generate && next build && node lib/resumes/audit-build.mjs",
     "start": "next start",
     "lint": "eslint .",

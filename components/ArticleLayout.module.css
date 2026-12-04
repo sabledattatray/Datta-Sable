@@ -1,7 +1,7 @@
 .frame { width: 100%; min-width: 0; margin: 0; background: var(--bg); }
 .section { padding: 70px 0 64px; }
 .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: start; gap: 36px; width: 100%; max-width: 1320px; padding: 0 40px; margin: 0 auto; }
-.rail { position: sticky; top: var(--article-toc-top, calc(var(--site-frame-top, 100px) + 16px)); align-self: start; min-width: 0; z-index: 50; }
+.rail { position: sticky; top: var(--site-sticky-top); align-self: start; min-width: 0; z-index: 50; }
 .article { min-width: 0; width: 100%; max-width: 100%; overflow: hidden; }
 .content { min-width: 0; width: 100%; max-width: 100%; }
 /* The global html scroll-padding-top already contributes 100px. */

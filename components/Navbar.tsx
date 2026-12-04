@@ -53,6 +53,7 @@ export default function Navbar() {
   const [mobileSection,setMobileSection] = useState<string|null>(null);
   const [scrolled,setScrolled] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const announcementRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const closeMobile = useRef<HTMLButtonElement>(null);
@@ -63,6 +64,32 @@ export default function Navbar() {
   const closeAll = () => { setOpen(null);setMobileOpen(false);setMobileSection(null);if(mobileOpen)mobileTrigger.current?.focus(); };
   const cancelClose = () => { if(closeTimer.current) clearTimeout(closeTimer.current); };
   const scheduleClose = () => { cancelClose();if(root.current?.querySelector('[id^="navigation-panel-"]')?.contains(document.activeElement))return;closeTimer.current=setTimeout(()=>setOpen(null),180); };
+
+  useEffect(() => {
+    const header = root.current;
+    if (!header) return;
+    const measure = () => {
+      const announcementHeight = announcementRef.current?.offsetHeight ?? 0;
+      const announcementOffset = Math.max(0, announcementHeight ? announcementHeight + 8 - window.scrollY : 0);
+      header.style.setProperty('--announcement-offset', `${announcementOffset}px`);
+      const navigationHeight = header.offsetHeight - announcementOffset;
+      document.documentElement.style.setProperty('--site-frame-top', `${navigationHeight + (announcementHeight ? announcementHeight + 8 : 0) + 14}px`);
+      document.documentElement.style.setProperty('--site-header-bottom', `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    if (announcementRef.current) observer.observe(announcementRef.current);
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure);
+      document.documentElement.style.removeProperty('--site-header-bottom');
+      document.documentElement.style.removeProperty('--site-frame-top');
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -128,8 +155,8 @@ export default function Navbar() {
   const accountRole=(session?.user as {role?:string}|undefined)?.role;
 
   return <>
+    <div ref={announcementRef} className={styles.announcementSlot}><TopAnnouncementBar /></div>
     <header data-site-header ref={root} className={`${styles.header} ${scrolled?styles.scrolled:''} ${open?styles.expanded:''}`} onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={event=>{if(!mobileOpen&&!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(null);}}>
-      <TopAnnouncementBar />
       <div className={styles.bar}>
         <Link href="/" className={styles.logo} aria-label="Datta Sable — Home" onClick={closeAll}><BrandLockup /></Link>
         <nav className={styles.desktopNav} aria-label="Primary navigation">{navLinks.map(link=>link.mega?<Link key={link.label} href={link.href} className={styles.navLink} aria-expanded={open===link.label} aria-controls={`navigation-panel-${link.label}`} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={event=>{cancelClose();lastTrigger.current=event.currentTarget;setOpen(link.label);}} onClick={closeAll} onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();lastTrigger.current=event.currentTarget;focusPanel(link.label);}}}>{link.label}<ChevronDown size={11}/></Link>:<LibraryEntryLink key={link.label} href={link.href} className={styles.navLink} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={()=>setOpen(null)} onClick={closeAll}>{link.label}</LibraryEntryLink>)}</nav>
@@ -181,7 +208,7 @@ export default function Navbar() {
                     onClick={closeAll}
                   >
                     <span className={styles.mobileIndex} aria-hidden="true">0{i + 1}</span>
-                    <span className={styles.mobileLabel}>{link.label}<small>{({ Services: 'Expertise for your next idea', Work: 'Selected projects & case studies', Products: 'Tools built with purpose', Resources: 'Learn, explore & experiment', Blog: 'Ideas, guides & field notes', About: 'The person behind the work' } as Record<string, string>)[link.label]}</small></span>
+                    <span className={styles.mobileLabel}>{link.label}<small>{({ Services: 'Expertise for your next idea', Portfolio: 'Selected projects & case studies', Dashboards: 'Reporting & analytics projects', Products: 'Tools built with purpose', Resources: 'Learn, explore & experiment', Blog: 'Ideas, guides & field notes', About: 'The person behind the work' } as Record<string, string>)[link.label]}</small></span>
                   </LibraryEntryLink>
                   {link.mega ? (
                     <button

@@ -1,3 +1,4 @@
+import LogoIcon from '@/components/LogoIcon';
 import { KNOWLEDGE_ARTICLES } from '@/data/knowledge';
 import { TEMPLATES } from '@/data/templates';
 import Navbar from '@/components/Navbar';
@@ -86,8 +87,8 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                   {article.operatorNote && (
                     <div className="p-8 bg-[var(--accent)]/5 border-l-4 border-[var(--accent)] mb-12">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-full bg-[var(--surface2)] border border-[var(--accent)]/30 flex-shrink-0 flex items-center justify-center overflow-hidden">
-                          <span className="text-xs mono font-bold text-[var(--accent)]">DS</span>
+                        <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                          <LogoIcon size={24} className="" />
                         </div>
                         <div>
                           <h5 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--accent)] font-bold">Author Note</h5>

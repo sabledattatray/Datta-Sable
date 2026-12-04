@@ -1,4 +1,6 @@
 'use client';
+import LogoIcon from '@/components/LogoIcon';
+
 
 import { useOperatorProfile, OperatorPersona, OperatorIntent, OperatorStyle } from '@/lib/hooks/useOperatorProfile';
 import { Settings, User, Target, Zap, ChevronDown, Check } from 'lucide-react';
@@ -98,8 +100,8 @@ export default function OperatorPanel() {
 
       {/* Founder Insight Layer - Human Signal */}
       <div className="p-5 bg-[var(--accent)]/5 border-t border-[var(--border)] flex items-start gap-4">
-        <div className="w-9 h-9 rounded-full bg-[var(--surface2)] border border-[var(--accent)]/30 flex-shrink-0 flex items-center justify-center overflow-hidden">
-          <span className="text-xs mono font-bold text-[var(--accent)]">DS</span>
+        <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center overflow-hidden">
+          <LogoIcon size={24} className="" />
         </div>
         <div>
           <div className="flex items-center gap-2 mb-2">

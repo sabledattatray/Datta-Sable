@@ -26,8 +26,6 @@ export default function ArticleToc({ headings, contentRef }: { headings: Article
     let frame = 0;
     const measure = () => {
       frame = 0;
-      const top = Math.ceil(header.getBoundingClientRect().bottom) + 16;
-      rail.style.setProperty('--article-toc-top', `${top}px`);
       const viewport = window.visualViewport;
       const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
       nav.style.setProperty('--toc-panel-space', `${Math.max(0, bottom - nav.getBoundingClientRect().bottom - 24)}px`);

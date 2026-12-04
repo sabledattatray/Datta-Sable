@@ -1,4 +1,6 @@
 'use client';
+import LogoIcon from '@/components/LogoIcon';
+
 import React, { useState, useEffect, FormEvent } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -434,8 +436,8 @@ export default function MentorshipPage() {
             {/* Meet Your Mentor Section */}
             <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 40, alignItems: 'center', background: css.surface, border: `1px solid ${css.border}`, borderRadius: 24, padding: 36 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center', textAlign: 'center' }}>
-                <div style={{ width: 120, height: 120, borderRadius: 60, background: css.inputBg, border: `2px solid ${css.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                  <span style={{ fontSize: 24, fontWeight: 900 }}>DS</span>
+                <div style={{ width: 120, height: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  <LogoIcon size={72} className="" color={css.accent} />
                 </div>
                 <div>
                   <h3 style={{ fontSize: 20, fontWeight: 800, margin: '0 0 4px' }}>Datta Sable</h3>

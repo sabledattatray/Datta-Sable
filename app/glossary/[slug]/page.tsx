@@ -1,3 +1,4 @@
+import LogoIcon from '@/components/LogoIcon';
 import { GLOSSARY_TERMS } from '@/data/glossary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -93,8 +94,8 @@ export default async function GlossaryDetail({ params }: { params: Promise<{ slu
                 {/* Author Insight - E-E-A-T Signal */}
                 <div className="p-8 bg-[var(--accent)]/5 border border-[var(--border)] rounded-sm mb-12">
                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-8 h-8 rounded-full bg-[var(--surface2)] border border-[var(--accent)]/30 flex items-center justify-center">
-                         <span className="text-[length:var(--text-small)] mono font-bold text-[var(--accent)]">DS</span>
+                      <div className="w-8 h-8 flex items-center justify-center">
+                         <LogoIcon size={24} className="" />
                       </div>
                       <h5 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--accent)] font-bold">Author Note</h5>
                    </div>

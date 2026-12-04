@@ -1,3 +1,4 @@
+import LogoIcon from '@/components/LogoIcon';
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 
@@ -90,9 +91,7 @@ export async function GET(req: NextRequest) {
               style={{
                 width: '60px',
                 height: '60px',
-                borderRadius: '50%',
-                backgroundColor: '#c9f31d',
-                color: '#000',
+                color: '#c9f31d',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -101,7 +100,7 @@ export async function GET(req: NextRequest) {
                 letterSpacing: '0.05em',
               }}
             >
-              DS
+              <LogoIcon size={60} className="" color="#c9f31d" />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '20px' }}>
               <div style={{ display: 'flex', color: '#fff', fontSize: '24px', fontWeight: 700 }}>Datta Sable</div>

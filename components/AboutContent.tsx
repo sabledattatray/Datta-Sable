@@ -1,3 +1,4 @@
+import LogoIcon from '@/components/LogoIcon';
 import CommunityContributions from '@/components/CommunityContributions';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -48,7 +49,7 @@ export default function AboutContent() {
 
       <section id="perspective" className={styles.section} aria-labelledby="perspective-title"><div className="container"><div className={styles.storyGrid}>
         <div><span className={styles.eyebrow}>01 / THE PERSPECTIVE</span><h2 className={styles.heading} id="perspective-title">The dashboard<br/>is only <span>the beginning.</span></h2><div className={styles.storyNote}><span className={styles.noteLine}/><p>The real work is understanding what happens on the other side of the screen.</p></div></div>
-        <div className={styles.storyCopy}><p className={styles.storyLead}>My path into analytics began with the business itself.</p><p>Banking, portfolio operations, and MIS taught me to look beyond the chart: who needs the information, what decision comes next, and how much confidence the underlying data deserves.</p><p>That perspective shapes how I work today. I connect reporting, data systems, and automation with the practical realities of the teams using them.</p><div className={styles.storySignature}><span>Business context first.<br/>Technology with a purpose.</span><span className={styles.monogram}>DS<span>.</span></span></div></div>
+        <div className={styles.storyCopy}><p className={styles.storyLead}>My path into analytics began with the business itself.</p><p>Banking, portfolio operations, and MIS taught me to look beyond the chart: who needs the information, what decision comes next, and how much confidence the underlying data deserves.</p><p>That perspective shapes how I work today. I connect reporting, data systems, and automation with the practical realities of the teams using them.</p><div className={styles.storySignature}><span>Business context first.<br/>Technology with a purpose.</span><span className={styles.monogram}><LogoIcon size={40} className="" /></span></div></div>
       </div></div></section>
 
       <section className={styles.photoStorySection} aria-labelledby="portraits-title"><div className="container">
@@ -56,7 +57,7 @@ export default function AboutContent() {
         <ol className={styles.photoTimeline}>
           {portraits.map(({file,title,label,alt,story,note},i)=><li className={styles.photoChapter} key={file}>
             <span className={styles.chapterMarker}>0{i+1}</span>
-            <figure className={styles.storyPhoto}><div><Image src={`/images/about/${file}.webp`} alt={alt} fill sizes="(max-width: 480px) 75vw, (max-width: 800px) 42vw, 320px"/></div><figcaption><span>DATTA SABLE / PORTRAIT 0{i+1}</span><span>DS.</span></figcaption></figure>
+            <figure className={styles.storyPhoto}><div><Image src={`/images/about/${file}.webp`} alt={alt} fill sizes="(max-width: 480px) 75vw, (max-width: 800px) 42vw, 320px"/></div><figcaption><span>DATTA SABLE / PORTRAIT 0{i+1}</span><span><LogoIcon size={24} className="" /></span></figcaption></figure>
             <div className={styles.photoStory}><span className={styles.eyebrow}>CHAPTER 0{i+1} / {label}</span><h3>{title}</h3><p>{story}</p><div className={styles.storyTakeaway}><span/>{note}</div></div>
           </li>)}
         </ol>

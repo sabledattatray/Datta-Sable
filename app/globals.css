@@ -1463,7 +1463,7 @@ body:has(.admin-layout-root) {
 
 @media(max-width:1099px){.boxed-wrapper>.crosshair{transform:scale(.5)}}
 
-:root { --site-frame-top:110px; --site-content-padding:40px; }
+:root { --site-frame-top:110px; --site-content-padding:40px; --site-sticky-top:calc(var(--site-header-bottom, var(--site-frame-top)) + 16px); }
 :root:has([data-announcement-bar]) { --site-frame-top:148px; }
 @media(max-width:1099px) {
   :root { --site-frame-top:94px; --site-content-padding:28px; }

@@ -21,7 +21,8 @@ export const legacyNavLinks = [
 
 export const navLinks = [
   { label: 'Services', href: '/services', mega: true },
-  { label: 'Work', href: '/portfolio', mega: true },
+  { label: 'Portfolio', href: '/portfolio', mega: true },
+  { label: 'Dashboards', href: '/dashboards', mega: true },
   { label: 'Products', href: '/products', mega: true },
   { label: 'Resources', href: '/start-here', mega: true },
   { label: 'Blog', href: '/blog', mega: true },
