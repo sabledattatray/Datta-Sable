@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Image Blade — AI-Powered Image Processing Tool | Datta Sable', description: 'Free Image Blade tool by Datta Sable. Process, compress, and optimize images for the web. Convert formats, resize, and enhance images for better performance and SEO without losing quality.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Image Blade — AI-Powered Image Processing Tool | Datta Sable', description: 'Free Image Blade tool by Datta Sable. Process, compress, and optimize images for the web. Convert formats, resize, and enhance images for better performance and SEO without losing quality.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: 'Authorship, AI assistance, examples, evidence and corrections for Datta Sable technical articles.',
   alternates: { canonical: 'https://dattasable.com/editorial-policy' },
 
-  openGraph: { title: 'Editorial Policy & Research Standards', description: 'Authorship, AI assistance, examples, evidence and corrections for Datta Sable technical articles.', url: 'https://dattasable.com/editorial-policy', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
-  twitter: { card: 'summary_large_image', title: 'Editorial Policy & Research Standards', description: 'Authorship, AI assistance, examples, evidence and corrections for Datta Sable technical articles.', images: ['/images/dattasable.com.webp'] },
+  openGraph: { title: 'Editorial Policy & Research Standards', description: 'Authorship, AI assistance, examples, evidence and corrections for Datta Sable technical articles.', url: 'https://dattasable.com/editorial-policy', type: 'website', images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Editorial Policy & Research Standards', description: 'Authorship, AI assistance, examples, evidence and corrections for Datta Sable technical articles.', images: ['/images/datta-sable-og.webp'] },
 };
 
 const standards = [

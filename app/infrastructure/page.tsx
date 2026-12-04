@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description: 'Automation systems, AI content pipelines, and execution chains for modern technical creators.',
     url: 'https://dattasable.com/infrastructure',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Creator Infrastructure Hub \u2014 Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Creator Infrastructure Hub \u2014 Datta Sable' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Creator Infrastructure Hub | Surgical AI Systems',
     description: 'Automation systems, AI pipelines, and execution chains for technical creators.',
-    images: ['/images/dattasable.com.webp'],
+    images: ['/images/datta-sable-og.webp'],
   },
   alternates: { canonical: 'https://dattasable.com/infrastructure' },
 };

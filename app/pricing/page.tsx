@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     description: 'Clear, transparent pricing for independent BI consulting, technical mentorship, and digital engineering resources.',
     url: 'https://dattasable.com/pricing',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable Pricing & Plans' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable Pricing & Plans' }],
   },
 
-  twitter: { card: 'summary_large_image', title: 'Pricing & Plans — Transparent Rates for BI, Mentorship & eBooks | Datta Sable', description: 'Transparent pricing for Power BI architecture audits, Microsoft Fabric consulting, 1:1 technical mentorship, and practical engineering eBooks by Datta Sable.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Pricing & Plans — Transparent Rates for BI, Mentorship & eBooks | Datta Sable', description: 'Transparent pricing for Power BI architecture audits, Microsoft Fabric consulting, 1:1 technical mentorship, and practical engineering eBooks by Datta Sable.', images: ['/images/datta-sable-og.webp'] },
 };
 
 const PRICING_PLANS = [

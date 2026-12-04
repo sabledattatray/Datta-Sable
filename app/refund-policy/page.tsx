@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://dattasable.com/refund-policy' },
   robots: { index: true, follow: true },
 
-  openGraph: { title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', url: 'https://dattasable.com/refund-policy', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
-  twitter: { card: 'summary_large_image', title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', images: ['/images/dattasable.com.webp'] },
+  openGraph: { title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', url: 'https://dattasable.com/refund-policy', type: 'website', images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', images: ['/images/datta-sable-og.webp'] },
 };
 
 const standards = [

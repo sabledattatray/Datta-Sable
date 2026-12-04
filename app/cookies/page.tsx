@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     description: 'Cookie Policy for dattasable.com — user controls and tracking transparency.',
     url: 'https://dattasable.com/cookies',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
   },
-  twitter: { card: 'summary', title: 'Cookie Policy | Datta Sable', description: 'Cookie Policy for dattasable.com.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary', title: 'Cookie Policy | Datta Sable', description: 'Cookie Policy for dattasable.com.', images: ['/images/datta-sable-og.webp'] },
   alternates: { canonical: 'https://dattasable.com/cookies' },
   robots: { index: true, follow: true },
 };

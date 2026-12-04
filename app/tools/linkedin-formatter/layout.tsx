@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'LinkedIn Formatter — Write Viral LinkedIn Posts That Get Engagement | Datta Sable', description: 'Free LinkedIn Formatter by Datta Sable. Format your LinkedIn posts for maximum readability and engagement. Add line breaks, emojis, hooks, and CTAs. Choose from proven post templates for data, tech, and career content.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'LinkedIn Formatter — Write Viral LinkedIn Posts That Get Engagement | Datta Sable', description: 'Free LinkedIn Formatter by Datta Sable. Format your LinkedIn posts for maximum readability and engagement. Add line breaks, emojis, hooks, and CTAs. Choose from proven post templates for data, tech, and career content.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

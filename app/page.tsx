@@ -13,8 +13,8 @@ const title = 'Datta Sable | BI Consultant, Web Developer & Automation Specialis
 const description = 'Independent technology consultant specializing in web development, Power BI, Microsoft Fabric, data engineering and business automation. Available for freelance and remote projects.';
 export const metadata: Metadata = {
   title: { absolute: title }, description,
-  openGraph: { title, description, url: 'https://dattasable.com', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable — Independent Technology Consultant' }] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/images/dattasable.com.webp'] },
+  openGraph: { title, description, url: 'https://dattasable.com', type: 'website', images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable — Independent Technology Consultant' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/images/datta-sable-og.webp'] },
   alternates: { canonical: 'https://dattasable.com' },
 };
 export default async function HomePage() {

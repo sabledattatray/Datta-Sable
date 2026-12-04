@@ -74,7 +74,7 @@ const PROOF_PROJECTS = [
   {
     title: 'DattaSable.com',
     status: 'Verified Live Production',
-    img: '/images/dattasable.com.webp',
+    img: '/images/datta-sable-og.webp',
     problem: 'Needed a unified independent consulting platform combining editorial publishing, digital product delivery, and structured client intake.',
     solution: 'Built a full-stack Next.js and PostgreSQL platform with custom CMS workflows, automated SEO checks, and transactional lead intake.',
     functionality: 'Dynamic blog engine, lead & slot allocation API, admin review portal, and automated email confirmations.',

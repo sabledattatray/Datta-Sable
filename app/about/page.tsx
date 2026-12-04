@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     ],
   },
 
-  twitter: { card: 'summary_large_image', title: "About Datta Sable | BI & Data Strategy Expert", description: "Meet Datta Sable, a Mumbai-based business intelligence and data strategy professional. Explore his approach, career journey, technical focus, and learning archive.", images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: "About Datta Sable | BI & Data Strategy Expert", description: "Meet Datta Sable, a Mumbai-based business intelligence and data strategy professional. Explore his approach, career journey, technical focus, and learning archive.", images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function AboutPage() {

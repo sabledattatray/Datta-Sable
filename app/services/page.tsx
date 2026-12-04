@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/dattasable.com.webp',
+        url: '/images/datta-sable-og.webp',
         width: 1200,
         height: 630,
         alt: 'Datta Sable — Enterprise BI & Data Services',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Enterprise BI, Dashboard & Data Automation Services | Datta Sable',
     description: 'Senior BI consultant & data engineer specializing in Power BI, Tableau, and automated Python pipelines.',
-    images: ['/images/dattasable.com.webp'],
+    images: ['/images/datta-sable-og.webp'],
   },
 };
 
@@ -35,7 +35,7 @@ export default function ServicesPage() {
     '@type': 'ProfessionalService',
     name: 'Datta Sable — BI & Data Engineering Consulting',
     url: 'https://dattasable.com/services',
-    image: 'https://dattasable.com/images/dattasable.com.webp',
+    image: 'https://dattasable.com/images/datta-sable-og.webp',
     description: 'Enterprise Business Intelligence consulting, Power BI and Tableau dashboard engineering, Python ETL pipelines, and database optimization.',
     provider: {
       '@type': 'Person',

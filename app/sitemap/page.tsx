@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: 'Sitemap for Datta Sable BI & Analytics Consulting. Access all tutorials, case studies, dashboards, tools, and technical articles.',
   alternates: { canonical: 'https://dattasable.com/sitemap' },
 
-  openGraph: { title: 'HTML Sitemap | Datta Sable', description: 'Sitemap for Datta Sable BI & Analytics Consulting. Access all tutorials, case studies, dashboards, tools, and technical articles.', url: 'https://dattasable.com/sitemap', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
-  twitter: { card: 'summary_large_image', title: 'HTML Sitemap | Datta Sable', description: 'Sitemap for Datta Sable BI & Analytics Consulting. Access all tutorials, case studies, dashboards, tools, and technical articles.', images: ['/images/dattasable.com.webp'] },
+  openGraph: { title: 'HTML Sitemap | Datta Sable', description: 'Sitemap for Datta Sable BI & Analytics Consulting. Access all tutorials, case studies, dashboards, tools, and technical articles.', url: 'https://dattasable.com/sitemap', type: 'website', images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'HTML Sitemap | Datta Sable', description: 'Sitemap for Datta Sable BI & Analytics Consulting. Access all tutorials, case studies, dashboards, tools, and technical articles.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default async function HtmlSitemapPage() {

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Schema Generator — Create JSON-LD Structured Data for SEO | Datta Sable', description: 'Free Schema Generator by Datta Sable. Generate valid JSON-LD structured data markup for Articles, FAQs, How-To guides, Breadcrumbs, and more. Improve your Google rich results and click-through rates instantly.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Schema Generator — Create JSON-LD Structured Data for SEO | Datta Sable', description: 'Free Schema Generator by Datta Sable. Generate valid JSON-LD structured data markup for Articles, FAQs, How-To guides, Breadcrumbs, and more. Improve your Google rich results and click-through rates instantly.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -8,7 +8,7 @@ import styles from '@/components/planning/Planning.module.css';
 const title = 'Business Solutions: Reporting, Data Platforms, Automation & Apps';
 const description = 'Choose a business problem, review related engineering evidence and follow practical reading paths for reporting, Microsoft Fabric, automation and web applications.';
 const url = 'https://dattasable.com/solutions';
-export const metadata: Metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'website' }, twitter: { card: 'summary_large_image', title, description, images: ['/images/dattasable.com.webp'] } };
+export const metadata: Metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'website' }, twitter: { card: 'summary_large_image', title, description, images: ['/images/datta-sable-og.webp'] } };
 const terms = { reporting: ['power bi', 'dax', 'dashboard'], platform: ['fabric', 'onelake', 'sql'], automation: ['automation', 'n8n', 'etl'], application: ['web', 'next.js', 'website'] };
 export default async function SolutionsPage() {
   const posts = await getPublishedBlogPostSummaries();

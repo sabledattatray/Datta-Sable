@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'SEO Meta Generator — Create Titles, Descriptions & Schema | Datta Sable', description: 'Free SEO Meta Generator by Datta Sable. Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click. Built for bloggers, developers, and content creators targeting Google rich results.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'SEO Meta Generator — Create Titles, Descriptions & Schema | Datta Sable', description: 'Free SEO Meta Generator by Datta Sable. Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click. Built for bloggers, developers, and content creators targeting Google rich results.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

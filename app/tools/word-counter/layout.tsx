@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Word Counter — Count Words, Characters & Reading Time | Datta Sable', description: 'Free Word Counter by Datta Sable. Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for blog posts, LinkedIn articles, essays, and SEO content.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Word Counter — Count Words, Characters & Reading Time | Datta Sable', description: 'Free Word Counter by Datta Sable. Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for blog posts, LinkedIn articles, essays, and SEO content.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

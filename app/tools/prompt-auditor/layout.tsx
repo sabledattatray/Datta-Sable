@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Prompt Auditor — Score & Improve Your AI Prompts | Datta Sable', description: 'Free Prompt Auditor by Datta Sable. Analyse your AI prompts for clarity, specificity, context, and structure. Get an instant quality score and actionable suggestions to make your prompts more effective for ChatGPT, Claude, and Gemini.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Prompt Auditor — Score & Improve Your AI Prompts | Datta Sable', description: 'Free Prompt Auditor by Datta Sable. Analyse your AI prompts for clarity, specificity, context, and structure. Get an instant quality score and actionable suggestions to make your prompts more effective for ChatGPT, Claude, and Gemini.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

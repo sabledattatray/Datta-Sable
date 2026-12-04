@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Surgical AI Dashboard — Enterprise Workflow Intelligence Prototype | Datta Sable', description: 'Interactive enterprise AI workflow intelligence dashboard. Explore AI-powered process automation, operational metrics, real-time system monitoring, and intelligent workflow orchestration in this live prototype.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Surgical AI Dashboard — Enterprise Workflow Intelligence Prototype | Datta Sable', description: 'Interactive enterprise AI workflow intelligence dashboard. Explore AI-powered process automation, operational metrics, real-time system monitoring, and intelligent workflow orchestration in this live prototype.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function SurgicalAIDashboardPage() {

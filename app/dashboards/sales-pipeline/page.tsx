@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Sales Pipeline Velocity Dashboard — B2B Revenue Analytics Case Study | Datta Sable', description: 'Explore a browser-based sales pipeline interface with generated demonstration data, validation questions, and an illustrative weighted-pipeline calculation.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Sales Pipeline Velocity Dashboard — B2B Revenue Analytics Case Study | Datta Sable', description: 'Explore a browser-based sales pipeline interface with generated demonstration data, validation questions, and an illustrative weighted-pipeline calculation.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function SalesPipelineDashboardPage() {

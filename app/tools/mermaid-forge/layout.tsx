@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Mermaid Forge — Create Diagrams & Flowcharts with Mermaid.js | Datta Sable', description: 'Free Mermaid Forge tool by Datta Sable. Create flowcharts, sequence diagrams, entity-relationship diagrams, Gantt charts, and more using Mermaid.js syntax. Live preview and export-ready output for documentation and presentations.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Mermaid Forge — Create Diagrams & Flowcharts with Mermaid.js | Datta Sable', description: 'Free Mermaid Forge tool by Datta Sable. Create flowcharts, sequence diagrams, entity-relationship diagrams, Gantt charts, and more using Mermaid.js syntax. Live preview and export-ready output for documentation and presentations.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: service.metaTitle },
     description: service.metaDesc,
-    twitter: { card: 'summary_large_image', title: service.metaTitle, description: service.metaDesc, images: ['/images/dattasable.com.webp'] },
+    twitter: { card: 'summary_large_image', title: service.metaTitle, description: service.metaDesc, images: ['/images/datta-sable-og.webp'] },
     alternates: {
       canonical: canonicalUrl,
     },
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'website',
       images: [
         {
-          url: '/images/dattasable.com.webp',
+          url: '/images/datta-sable-og.webp',
           width: 1200,
           height: 630,
           alt: service.title,

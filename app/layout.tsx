@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/dattasable.com.webp",
+        url: "/images/datta-sable-og.webp",
         width: 1200,
         height: 630,
         alt: "Datta Sable | Enterprise Data Engineer & Solution Architect",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Datta Sable — Technology Consulting & Engineering",
     description: "Independent technology consulting, web applications, business intelligence, Microsoft Fabric and automation.",
-    images: ["/images/dattasable.com.webp"],
+    images: ["/images/datta-sable-og.webp"],
   },
   icons: {
     icon: [

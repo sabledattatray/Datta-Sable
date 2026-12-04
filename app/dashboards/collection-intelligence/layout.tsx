@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Collection Intelligence Dashboard — EMI & Debt Recovery Analytics | Datta Sable', description: 'Interactive EMI collection and debt recovery analytics dashboard. Track collection efficiency, recovery rates, agent performance, bucket-wise analysis, and delinquency trends across loan portfolios.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Collection Intelligence Dashboard — EMI & Debt Recovery Analytics | Datta Sable', description: 'Interactive EMI collection and debt recovery analytics dashboard. Track collection efficiency, recovery rates, agent performance, bucket-wise analysis, and delinquency trends across loan portfolios.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

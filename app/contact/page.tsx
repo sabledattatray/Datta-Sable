@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     description: 'Reach out for dashboard development, data analytics consulting, SQL automation, and Power BI projects. Available for freelance and enterprise engagements.',
     url: 'https://dattasable.com/contact',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Contact Datta Sable | BI Expert' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Contact Datta Sable | BI Expert' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Datta Sable | BI Consulting',
     description: 'Available for freelance BI consulting. Dashboard development, SQL automation, Python ETL. Discuss your project scope and requirements.',
-    images: ['/images/dattasable.com.webp'],
+    images: ['/images/datta-sable-og.webp'],
   },
 };
 

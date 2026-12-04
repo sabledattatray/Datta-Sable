@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Revenue Intelligence Dashboard — Enterprise Financial Analytics | Datta Sable', description: 'Interactive enterprise revenue intelligence dashboard with real-time financial analytics. Monitor MRR, ARR, churn, customer lifetime value, revenue by segment, and growth trends powered by advanced BI.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Revenue Intelligence Dashboard — Enterprise Financial Analytics | Datta Sable', description: 'Interactive enterprise revenue intelligence dashboard with real-time financial analytics. Monitor MRR, ARR, churn, customer lifetime value, revenue by segment, and growth trends powered by advanced BI.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

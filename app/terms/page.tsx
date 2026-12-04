@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     description: 'Terms of Service for dattasable.com.',
     url: 'https://dattasable.com/terms',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
   },
-  twitter: { card: 'summary', title: 'Terms of Service | Datta Sable', description: 'Terms of Service for dattasable.com.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary', title: 'Terms of Service | Datta Sable', description: 'Terms of Service for dattasable.com.', images: ['/images/datta-sable-og.webp'] },
   alternates: { canonical: 'https://dattasable.com/terms' },
   robots: { index: true, follow: true },
 };

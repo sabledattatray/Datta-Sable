@@ -125,7 +125,7 @@ Respond ONLY with valid JSON:
         name: 'Datta Sable',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://dattasable.com/images/dattasable.com.webp',
+          url: 'https://dattasable.com/images/datta-sable-og.webp',
         },
       },
       mainEntityOfPage: {

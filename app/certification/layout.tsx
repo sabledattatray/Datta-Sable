@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     type: 'profile',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Official Certifications & Verified Credentials | Datta Sable', description: 'Verified professional accreditations in Google Analytics 4, Artificial Intelligence, Business Intelligence, and Data Engineering from Google Skillshop and LinkedIn Learning.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Official Certifications & Verified Credentials | Datta Sable', description: 'Verified professional accreditations in Google Analytics 4, Artificial Intelligence, Business Intelligence, and Data Engineering from Google Skillshop and LinkedIn Learning.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function CertificationLayout({

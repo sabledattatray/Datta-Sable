@@ -35,14 +35,14 @@ export const metadata: Metadata = {
       'A structured, battle-tested learning pathway from BI and SQL fundamentals to Microsoft Fabric lakehouses, high-performance DAX, and autonomous AI pipelines.',
     url: 'https://dattasable.com/start-here',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Start Your Data Journey — Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Start Your Data Journey — Datta Sable' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Start Your Data Journey — Curated Pathways & Knowledge Hub | Datta Sable',
     description:
       'A structured, battle-tested learning pathway from BI and SQL fundamentals to Microsoft Fabric lakehouses, high-performance DAX, and autonomous AI pipelines.',
-    images: ['/images/dattasable.com.webp'],
+    images: ['/images/datta-sable-og.webp'],
   },
   alternates: { canonical: 'https://dattasable.com/start-here' },
 };

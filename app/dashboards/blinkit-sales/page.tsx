@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Blinkit Sales Intelligence Dashboard — Quick Commerce Analytics Case Study | Datta Sable', description: 'Explore a quick-commerce dashboard interface with sample values, clear demonstration limits, and a worked sales-reconciliation example.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Blinkit Sales Intelligence Dashboard — Quick Commerce Analytics Case Study | Datta Sable', description: 'Explore a quick-commerce dashboard interface with sample values, clear demonstration limits, and a worked sales-reconciliation example.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function BlinkitSalesDashboardPage() {

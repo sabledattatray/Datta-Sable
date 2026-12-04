@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://dattasable.com/knowledge' },
   robots: { index: true, follow: true },
 
-  openGraph: { title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', url: 'https://dattasable.com/knowledge', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
-  twitter: { card: 'summary_large_image', title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', images: ['/images/dattasable.com.webp'] },
+  openGraph: { title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', url: 'https://dattasable.com/knowledge', type: 'website', images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', images: ['/images/datta-sable-og.webp'] },
 };
 
 const references = [

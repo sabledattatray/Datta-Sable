@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Interactive Analytics Demo — Live BI Dashboard Playground | Datta Sable', description: 'Explore an interactive live BI dashboard playground by Datta Sable. Experiment with data visualisations, filter controls, drill-through analytics, and real-time chart interactions in this hands-on analytics demo.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Interactive Analytics Demo — Live BI Dashboard Playground | Datta Sable', description: 'Explore an interactive live BI dashboard playground by Datta Sable. Experiment with data visualisations, filter controls, drill-through analytics, and real-time chart interactions in this hands-on analytics demo.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

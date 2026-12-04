@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'AI Prompt Generator — Engineer Perfect Prompts for Any AI | Datta Sable', description: 'Free AI Prompt Generator by Datta Sable. Build precision-engineered prompts for ChatGPT, Claude, Gemini, and more. Choose persona, platform, tone, and style to craft prompts that consistently deliver great results.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'AI Prompt Generator — Engineer Perfect Prompts for Any AI | Datta Sable', description: 'Free AI Prompt Generator by Datta Sable. Build precision-engineered prompts for ChatGPT, Claude, Gemini, and more. Choose persona, platform, tone, and style to craft prompts that consistently deliver great results.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

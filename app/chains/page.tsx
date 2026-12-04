@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     description: 'One input, multiple high-authority outputs. Automated AI pipelines for LinkedIn, SEO, and deep research.',
     url: 'https://dattasable.com/chains',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Surgical Execution Chains \u2014 Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Surgical Execution Chains \u2014 Datta Sable' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Surgical Execution Chains™ | Automated AI Orchestration',
     description: 'Automated AI pipelines for LinkedIn, SEO, and deep research. One input, multiple outputs.',
-    images: ['/images/dattasable.com.webp'],
+    images: ['/images/datta-sable-og.webp'],
   },
   alternates: { canonical: 'https://dattasable.com/chains' },
 };

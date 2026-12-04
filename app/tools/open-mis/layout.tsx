@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Open MIS — Interactive Executive MIS & Analytics Simulation Engine | Datta Sable', description: 'Free executive MIS reporting and simulation tool by Datta Sable. Explore live corporate datasets, automated KPI modeling, revenue variance analysis, and audit trails.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Open MIS — Interactive Executive MIS & Analytics Simulation Engine | Datta Sable', description: 'Free executive MIS reporting and simulation tool by Datta Sable. Explore live corporate datasets, automated KPI modeling, revenue variance analysis, and audit trails.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

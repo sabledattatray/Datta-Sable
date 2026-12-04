@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Aura Capital & FinTech Group — Executive Sales Dashboard | Advanced Excel BI Project', description: 'Explore the interactive FinTech commercial intelligence model for Aura Capital & FinTech Group ($15.95M gross volume, 1,037 sample transactions). Download the master Excel workbook (.xlsx).', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Aura Capital & FinTech Group — Executive Sales Dashboard | Advanced Excel BI Project', description: 'Explore the interactive FinTech commercial intelligence model for Aura Capital & FinTech Group ($15.95M gross volume, 1,037 sample transactions). Download the master Excel workbook (.xlsx).', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function AuraCapitalLayout({ children }: { children: React.ReactNode }) {

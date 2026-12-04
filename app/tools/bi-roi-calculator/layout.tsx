@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'BI ROI Calculator — Estimate Reporting Capacity and Costs | Datta Sable', description: 'Free BI ROI Calculator by Datta Sable. Model reporting capacity, implementation costs, ongoing costs and illustrative first-year ROI using transparent assumptions.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'BI ROI Calculator — Estimate Reporting Capacity and Costs | Datta Sable', description: 'Free BI ROI Calculator by Datta Sable. Model reporting capacity, implementation costs, ongoing costs and illustrative first-year ROI using transparent assumptions.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

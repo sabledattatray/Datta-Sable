@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Context Optimizer — Maximize Your AI Context Window | Datta Sable', description: 'Free Context Optimizer tool by Datta Sable. Trim, structure, and prioritize your input to fit within AI model context limits. Get more out of ChatGPT, Claude, and Gemini by optimizing token usage without losing meaning.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Context Optimizer — Maximize Your AI Context Window | Datta Sable', description: 'Free Context Optimizer tool by Datta Sable. Trim, structure, and prioritize your input to fit within AI model context limits. Get more out of ChatGPT, Claude, and Gemini by optimizing token usage without losing meaning.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Global Sales Intelligence Dashboard — International Revenue Analytics | Datta Sable', description: 'Interactive global sales intelligence dashboard tracking international revenue performance, regional market share, cross-border deal analytics, currency-adjusted growth metrics, and territory-level KPIs.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Global Sales Intelligence Dashboard — International Revenue Analytics | Datta Sable', description: 'Interactive global sales intelligence dashboard tracking international revenue performance, regional market share, cross-border deal analytics, currency-adjusted growth metrics, and territory-level KPIs.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

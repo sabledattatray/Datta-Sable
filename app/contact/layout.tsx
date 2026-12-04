@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: "Contact Datta Sable | Web Dev, BI & Digital Marketing",
     description: 'Connect for full-stack web development, Power BI consulting, SEO audits, and digital marketing services.',
     url: 'https://dattasable.com/contact',
-    images: [{ url: 'https://dattasable.com/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Contact Datta Sable — Web Developer & Digital Marketing Expert' }],
+    images: [{ url: 'https://dattasable.com/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Contact Datta Sable — Web Developer & Digital Marketing Expert' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Datta Sable',
     description: 'Web development, BI consulting, SEO & digital marketing.',
-    images: ['https://dattasable.com/images/dattasable.com.webp'],
+    images: ['https://dattasable.com/images/datta-sable-og.webp'],
   },
 };
 

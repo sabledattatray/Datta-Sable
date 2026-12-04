@@ -473,7 +473,7 @@ export default function BlogPostContent({
                   <div className="card h-full flex flex-col" style={{ padding: '1.25rem', borderLeft: '2px solid var(--border)', background: 'var(--surface2)' }}>
                     <div className="relative aspect-video overflow-hidden" style={{ marginBottom: 16 }}>
                       <Image 
-                        src={p.image || '/images/dattasable.com.webp'} 
+                        src={p.image || '/images/datta-sable-og.webp'}
                         alt={p.title} 
                         fill 
                         unoptimized={Boolean(p.image && (p.image.startsWith('/images/') || p.image.startsWith('/uploads/') || p.image.startsWith('http')))}

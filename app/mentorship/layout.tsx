@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: 'https://dattasable.com/mentorship',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Engineering & Data Analytics Mentorship | Datta Sable', description: '1-on-1 technical mentorship, portfolio architecture reviews, and career coaching across Power BI, SQL, Python, and cloud data platforms.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Engineering & Data Analytics Mentorship | Datta Sable', description: '1-on-1 technical mentorship, portfolio architecture reviews, and career coaching across Power BI, SQL, Python, and cloud data platforms.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function MentorshipLayout({ children }: { children: React.ReactNode }) {

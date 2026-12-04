@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 
-  twitter: { card: 'summary_large_image', title: 'Demo — Interactive Tool Demos | Datta Sable', description: 'Explore live interactive demos of Datta Sable\'s AI and data tools. See the AI Prompt Generator, LinkedIn Formatter, SEO Meta Generator, and more in action before diving in.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Demo — Interactive Tool Demos | Datta Sable', description: 'Explore live interactive demos of Datta Sable\'s AI and data tools. See the AI Prompt Generator, LinkedIn Formatter, SEO Meta Generator, and more in action before diving in.', images: ['/images/datta-sable-og.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

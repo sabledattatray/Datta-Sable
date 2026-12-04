@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     description: 'Legal disclaimer for dattasable.com.',
     url: 'https://dattasable.com/disclaimer',
     type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
+    images: [{ url: '/images/datta-sable-og.webp', width: 1200, height: 630, alt: 'Datta Sable' }],
   },
-  twitter: { card: 'summary', title: 'Disclaimer | Datta Sable', description: 'Legal disclaimer for dattasable.com.', images: ['/images/dattasable.com.webp'] },
+  twitter: { card: 'summary', title: 'Disclaimer | Datta Sable', description: 'Legal disclaimer for dattasable.com.', images: ['/images/datta-sable-og.webp'] },
   alternates: { canonical: 'https://dattasable.com/disclaimer' },
   robots: { index: true, follow: true },
 };

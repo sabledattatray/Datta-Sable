@@ -76,7 +76,7 @@ const CONTENT = `
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0;">
   <article style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface2);">
-    <img src="/images/dattasable.com.webp" alt="DattaSable.com Next.js and PostgreSQL consulting platform" width="1200" height="675" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; object-position: top; display: block;" />
+    <img src="/images/datta-sable-og.webp" alt="DattaSable.com Next.js and PostgreSQL consulting platform" width="1200" height="675" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; object-position: top; display: block;" />
     <div style="padding: 1rem;">
       <p style="font-size: 0.75rem; font-weight: 700; color: var(--accent); margin: 0 0 0.25rem 0;">VERIFIED LIVE PRODUCTION</p>
       <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">DattaSable.com</h3>
