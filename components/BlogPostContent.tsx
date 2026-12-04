@@ -303,6 +303,11 @@ export default function BlogPostContent({
         </div>
         <PostMetadata readTime={post.readTime} date={post.date} updatedAt={post.updatedAt} />
 
+        <aside className={articleStyles.editorialNote} aria-label="Article standards">
+          <Link href="/editorial-policy">How these guides are maintained</Link>
+          <a href={`mailto:info@dattasable.com?subject=${encodeURIComponent(`Article correction: ${post.slug}`)}`}>Suggest a correction</a>
+        </aside>
+
         <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', lineHeight: 1.2, marginBottom: heroBanner ? '1.25rem' : '2rem' }}>{post.title}</h1>
 
         {heroBanner && <div style={{ marginBottom: '2rem' }}>{heroBanner}</div>}
@@ -323,7 +328,7 @@ export default function BlogPostContent({
             width={1200}
             height={675}
             priority
-            unoptimized={Boolean(post.image && (post.image.startsWith('/images/') || post.image.startsWith('/uploads/') || post.image.startsWith('http')))}
+            unoptimized={Boolean(post.image && (post.image.startsWith('/uploads/') || post.image.startsWith('http')))}
             style={{ width: '100%', height: 'auto', display: 'block' }}
             sizes="(max-width: 1099px) 100vw, 954px"
           />
@@ -365,7 +370,7 @@ export default function BlogPostContent({
           </button>
         </div>
 
-        <div ref={contentRef} className={articleStyles.content}>
+        <div ref={contentRef} className={articleStyles.content} data-typography-reference>
         {Array.isArray(post.blocks) && post.blocks.length > 0 ? (
           <BlockRenderer blocks={post.blocks} />
         ) : (

@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-04T13:03:36.493Z",
+  "scope": "Merged public source and CMS catalog after existing editorial corrections. Read-only. No factual certification or external-link availability check.",
+  "total": 130,
+  "errors": 0,
+  "review": 22,
+  "reviewFlags": {
+    "publication-date-needed": 22
+  },
+  "backlog": [
+    {
+      "slug": "video-sql-tuning-live",
+      "title": "SQL Tuning Live: Complete 2026 Video Guide from 10 Minutes to 10 Seconds",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "edge-first-era-web-performance-2026",
+      "title": "Edge-First Era Web Performance 2026: Complete Guide to Serverless Architecture",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "power-automate-financial-reporting-workflow",
+      "title": "Power Automate Financial Reporting: Complete Enterprise Automation Guide (2026)",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "cdo-playbook-2026-strategy",
+      "title": "CDO Playbook 2026 Strategy: Complete Enterprise Roadmap to High-ROI Data Products",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "saas-liquidity-trap-ai-strategy-2026",
+      "title": "SaaS Liquidity Trap: Complete AI Pricing & FinOps Optimization Guide (2026)",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "scaling-data-culture-enterprise",
+      "title": "Scaling Data Culture Enterprise: Complete Roadmap and Strategy Guide for 2026",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "global-data-privacy-regulations-2026",
+      "title": "Global Data Privacy Regulations 2026: Complete Enterprise Compliance Roadmap",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "agentic-shift-autonomous-intelligence-2026",
+      "title": "Agentic Shift Autonomous Intelligence 2026: Complete Guide to Enterprise AI Workflows",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "death-of-static-dashboards-decision-intelligence",
+      "title": "Decision Intelligence: Complete Enterprise Guide Beyond Static BI (2026)",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "data-mesh-adoption-trends-2026",
+      "title": "Data Mesh Adoption Trends 2026: Complete Enterprise Guide to Domain Contracts",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "measuring-bi-roi-financial-framework",
+      "title": "Measuring BI ROI: Complete Enterprise FinOps & Payback Guide (2026)",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "gartner-magic-quadrant-2026-bi",
+      "title": "Gartner Magic Quadrant 2026 BI: Complete Guide to Leading Enterprise Analytics Platforms",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "self-healing-etl-pipelines",
+      "title": "Self-Healing ETL Pipelines: Complete Guide to Automated Error Recovery in 2026",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "ai-driven-data-quality-2026",
+      "title": "AI-Driven Data Quality 2026: Complete Enterprise Guide to Autonomous Data Trust",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "sql-json-data-warehousing",
+      "title": "SQL JSON Data Warehousing: Complete Enterprise Hybrid Schema Guide 2026",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "sql-server-window-functions-advanced",
+      "title": "SQL Server Window Functions: Complete Enterprise Tuning Guide 2026",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "sql-deadlock-prevention-strategies",
+      "title": "SQL Deadlock Prevention: Complete High-Availability Tuning Guide 2026",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "real-time-streaming-analytics-power-bi",
+      "title": "Real-Time Streaming Analytics in Fabric & Power BI (2026): Complete Sub-Second Guide",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "video-fabric-end-to-end",
+      "title": "Fabric End-to-End Implementation Guide (2026): Complete OneLake, Spark & Direct Lake Blueprint",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "power-bi-fabric-integration-2026",
+      "title": "Power BI Fabric Integration 2026: Complete Direct Lake & Unified Architecture Guide",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "video-building-c-suite-dashboard",
+      "title": "C-Suite Dashboard: Complete Executive Power BI & DAX Architecture Guide (2026)",
+      "review": [
+        "publication-date-needed"
+      ]
+    },
+    {
+      "slug": "mastering-dax-patterns-2026",
+      "title": "Mastering DAX Patterns 2026: 12 Advanced High-Performance Calculation Guide for Microsoft Fabric",
+      "review": [
+        "publication-date-needed"
+      ]
+    }
+  ]
+}

@@ -1548,3 +1548,13 @@ body:has(.admin-layout-root) {
 /* One public brand palette, inherited by headers, drawers, footers and page CTAs. */
 :root{--brand-lime:var(--accent);--brand-ink:#09090b;--brand-hover:#b3e635;--accent-rgb:201,243,29}
 .light{--brand-lime:#0059B3;--brand-ink:#ffffff;--brand-hover:#00478F;--accent-rgb:0,89,179}
+
+/* Shared public UI primitives. Components opt in; these do not override dashboards. */
+:root{--ui-radius:12px;--ui-radius-small:8px;--ui-control-height:44px;--ui-focus:2px solid var(--accent);--ui-section-space:clamp(40px,6vw,72px);--ui-reading-size:16px}
+.site-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--ui-control-height);padding:12px 20px;border:1px solid var(--accent);border-radius:var(--ui-radius-small);background:var(--accent);color:var(--btn-primary-text);font:600 14px/1.5 var(--font-inter),sans-serif;text-decoration:none;cursor:pointer}
+.site-action-secondary{background:var(--surface);border-color:var(--border);color:var(--text)}
+.site-action:focus-visible{outline:var(--ui-focus);outline-offset:4px}
+.site-recovery{max-width:720px;margin:12vh auto;padding:32px 24px;color:var(--text)}.site-recovery>span{color:var(--accent);font-size:12px;letter-spacing:.1em}.site-recovery h1{font-size:clamp(30px,5vw,48px);line-height:1.2}.site-recovery p{font-size:16px;line-height:1.8;color:var(--muted)}.site-recovery>div{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.site-recovery>a{color:var(--accent);text-underline-offset:4px}.site-recovery small{display:block;margin-top:20px;color:var(--muted)}
+:where([data-site-header],footer,[data-typography-reference]) :is(a,button,input,textarea,select,summary):focus-visible{outline:var(--ui-focus);outline-offset:4px}
+:where(.blog-content) a{color:var(--accent)!important;text-decoration:underline!important;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}

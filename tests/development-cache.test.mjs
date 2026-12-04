@@ -9,13 +9,13 @@ const require = createRequire(import.meta.url);
 const { getPathMatch } = require('next/dist/shared/lib/router/utils/path-match');
 const { NextRequest } = require('next/server');
 function load(file, environment) {
-  const module = { exports: {} };
+  const fixtureModule = { exports: {} };
   const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  vm.runInNewContext(source, { module, exports: module.exports, require, URL, Headers, Buffer,
+  vm.runInNewContext(source, { module: fixtureModule, exports: fixtureModule.exports, require, URL, Headers, Buffer,
     process: { env: { NODE_ENV: environment } } });
-  return module.exports;
+  return fixtureModule.exports;
 }
 
 test('development page and script requests never receive public shared-cache headers', async () => {

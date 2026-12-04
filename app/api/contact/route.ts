@@ -59,6 +59,7 @@ export async function POST(req: NextRequest) {
     } catch {
       // Serverless local files are not durable message storage. Never report a
       // successful send when the database did not accept the message.
+      await logAudit({ action: 'CONTACT_FORM_SAVE_FAILURE', status: 'FAILURE', details: 'Durable inquiry storage unavailable.', req }).catch(() => {});
       return NextResponse.json(
         { message: "Your message could not be saved. Please try again or email info@dattasable.com." },
         { status: 503 }

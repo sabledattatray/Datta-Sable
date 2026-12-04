@@ -33,7 +33,7 @@ function BlogCardImage({ src, alt, fill, priority, sizes }: { src?: string | nul
       fill={fill}
       priority={priority}
       sizes={sizes}
-      unoptimized={Boolean(currentSrc && (currentSrc.startsWith('/images/') || currentSrc.startsWith('/uploads/') || currentSrc.endsWith('.svg')))}
+      unoptimized={Boolean(currentSrc && (currentSrc.startsWith('/uploads/') || currentSrc.endsWith('.svg')))}
       onError={() => {
         if (currentSrc !== '/images/editorial-placeholder.svg') {
           setCurrentSrc('/images/editorial-placeholder.svg');

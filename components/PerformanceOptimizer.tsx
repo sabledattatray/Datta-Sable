@@ -2,6 +2,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import AnalyticsTracker from './AnalyticsTracker';
 import GoogleAnalytics from './GoogleAnalytics';
+import WebVitals from './WebVitals';
 import { CONSENT_EVENT, hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { usePathname } from 'next/navigation';
 
@@ -18,6 +19,7 @@ export default function PerformanceOptimizer({ googleAnalyticsId, nonce }: Perfo
   }, []);
   if (!allowed || /^\/ebooks\/(library|access|download|order|checkout)(\/|$)/.test(pathname)) return null;
   return <>
+    <WebVitals />
     <Suspense fallback={null}><AnalyticsTracker /></Suspense>
     {googleAnalyticsId ? <GoogleAnalytics id={googleAnalyticsId} nonce={nonce} /> : null}
   </>;

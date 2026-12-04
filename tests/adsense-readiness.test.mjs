@@ -72,7 +72,8 @@ test('analytics consent fails closed without affirmative current-version consent
 const companion = load('content/editorial/dp600-practice-companion.ts');
 const revisionData = load('content/editorial/revisions.ts');
 const revisionEngine = load('lib/editorial-revisions.ts', { 'node:crypto': { createHash }, '@/content/editorial/revisions': revisionData });
-const editorial = load('lib/editorial-content.ts', { '@/content/editorial/dp600-practice-companion': companion, './editorial-revisions': revisionEngine });
+const notebook = load('app/blog/posts/dp600-study-companion-notebook.ts', { '@/content/editorial/dp600-practice-companion': companion });
+const editorial = load('lib/editorial-content.ts', { '@/app/blog/posts/dp600-study-companion-notebook': notebook, './editorial-revisions': revisionEngine });
 test('editorial correction removes only exact stock text and preserves useful neighboring sections', () => {
  const stock = 'Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes.';
  const content = '<h2 id="architectural-deepdive">Architecture</h2><p>A useful architecture explanation.</p>' +

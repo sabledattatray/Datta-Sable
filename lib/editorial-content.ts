@@ -1,4 +1,4 @@
-import { dp600PracticeCompanion } from '@/content/editorial/dp600-practice-companion';
+import { dp600StudyCompanionNotebookPost } from '@/app/blog/posts/dp600-study-companion-notebook';
 import { applyEditorialRevision } from './editorial-revisions';
 
 // Exact, reviewed stock paragraphs found verbatim across 26–59 published posts.
@@ -37,7 +37,8 @@ export function correctEditorialContent<T extends { slug: string; content?: stri
     'The Fabric trial is a time-limited capacity with specific feature and capacity conditions; it should not be described as the Power BI shared-capacity model. Check your assigned trial size and current restrictions, including AI-feature restrictions, in <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial">Microsoft’s trial documentation</a>. Compare a paid capacity using the same workload and the applicable offer terms rather than assuming a purchased F2 guarantees a particular performance result.');
   if (post.slug === 'dp-600-fabric-analytics-engineer-study-companion-notebook' &&
       content.includes('delta-store-mechanics')) {
-    content = dp600PracticeCompanion;
+    content = dp600StudyCompanionNotebookPost.content;
+    post = { ...post, updatedAt: dp600StudyCompanionNotebookPost.updatedAt, readTime: dp600StudyCompanionNotebookPost.readTime };
   } else {
     content = content.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi,
       paragraph => stockParagraphs.has(normalize(paragraph)) ? '' : paragraph);

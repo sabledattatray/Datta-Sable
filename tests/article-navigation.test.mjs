@@ -171,7 +171,7 @@ Use Azure Entra ID app registrations.`;
   assert.match(result.content, /<h2 id="introduction">Introduction<\/h2>/);
   assert.match(result.content, /<ul>/);
   assert.match(result.content, /<li>Automated testing is non-negotiable<\/li>/);
-  assert.match(result.content, /<pre><code class="language-sql">/);
+  assert.match(result.content, /<pre[^>]*tabindex="0"[^>]*><code class="language-sql">/);
 });
 
 

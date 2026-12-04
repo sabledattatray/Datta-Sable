@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
     '/api/ebooks/:path*': ['./storage/ebooks/imports/*'],
   },
   outputFileTracingExcludes: {
-    '/**': ['./storage/resumes/**', './resume-system/output/**', './resume-system/source/**', './resume-system/previews/**'],
+    '/**': ['./output/**', './.pnpm-store/**', './storage/resumes/**', './resume-system/output/**', './resume-system/source/**', './resume-system/previews/**'],
   },
   async redirects() {
     return [

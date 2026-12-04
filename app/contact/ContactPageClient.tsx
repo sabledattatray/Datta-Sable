@@ -57,6 +57,7 @@ export default function ContactPageClient() {
     if (submitting.current || form.honeypot) return;
     if (!form.name.trim() || !form.email.trim() || !form.subject || !form.message.trim()) {
       setErrorMessage('Please add your name, email address, project type, and requirements.');
+      trackBusinessEvent('inquiry_form_error', 'contact', 'validation');
       setStatus('error');
       return;
     }
@@ -76,6 +77,7 @@ export default function ContactPageClient() {
       trackBusinessEvent('inquiry_form_submit', 'contact', form.subject);
       setForm(current => ({ ...emptyForm, name: current.name, email: current.email }));
     } catch (error) {
+      trackBusinessEvent('inquiry_form_error', 'contact', 'delivery');
       setErrorMessage(error instanceof Error ? error.message : 'Could not connect. Please try again or email me directly.');
       setStatus('error');
     } finally {
@@ -95,10 +97,11 @@ export default function ContactPageClient() {
         <aside className={styles.details} aria-label="Contact details">
           <div className={styles.sectionLabel}>01 / REACH OUT DIRECTLY</div>
           <h2>A direct line.<br />A real conversation.</h2><p className={styles.detailsIntro}>Have a brief ready, or simply exploring an idea? Either is a good place to start.</p>
-          <a className={styles.emailCard} href="mailto:info@dattasable.com"><span className={styles.iconTile}><Mail size={20} /></span><span><small>DROP ME A NOTE</small><strong>info@dattasable.com</strong></span><ArrowUpRight size={18} /></a>
-          <div className={styles.contactRows}><a href="tel:+918010803756"><Phone size={17} /><span><small>Prefer a call?</small><strong>+91 80108 03756</strong></span><ArrowUpRight size={15} /></a><div><MapPin size={17} /><span><small>Based in</small><strong>Mumbai, Maharashtra, India</strong></span></div></div>
+          <a className={styles.emailCard} href="mailto:info@dattasable.com" onClick={() => trackBusinessEvent('email_click', 'contact_direct')}><span className={styles.iconTile}><Mail size={20} /></span><span><small>DROP ME A NOTE</small><strong>info@dattasable.com</strong></span><ArrowUpRight size={18} /></a>
+          <div className={styles.contactRows}><a href="tel:+918010803756" onClick={() => trackBusinessEvent('phone_click', 'contact_direct')}><Phone size={17} /><span><small>Prefer a call?</small><strong>+91 80108 03756</strong></span><ArrowUpRight size={15} /></a><div><MapPin size={17} /><span><small>Based in</small><strong>Mumbai, Maharashtra, India</strong></span></div></div>
           <div className={styles.socialSection}><div className={styles.sectionLabel}>CONNECT & EXPLORE</div><div className={styles.socialLinks}><a href="https://www.linkedin.com/in/dattasable/" target="_blank" rel="noopener noreferrer"><SocialIcon network="linkedin" /><span>LinkedIn</span><ArrowUpRight size={13} /></a><a href="https://github.com/sabledattatray" target="_blank" rel="noopener noreferrer"><SocialIcon network="github" /><span>GitHub</span><ArrowUpRight size={13} /></a></div><div className={styles.otherSocials}><a href="https://x.com/sabledattatray" target="_blank" rel="noopener noreferrer">Twitter / X <ArrowUpRight size={12} /></a><a href="https://t.me/sabledatta" target="_blank" rel="noopener noreferrer">Telegram <ArrowUpRight size={12} /></a></div></div>
           <div className={styles.approach}><span className={styles.iconTile}><ShieldCheck size={18} /></span><div><strong>Thoughtful from the first message.</strong><p>Your enquiry stays private. No mailing lists, no automated sales follow-ups.</p></div></div>
+          <div className={styles.proofLinks}><h3>See the work before we talk.</h3><Link href="/portfolio/quick-world-logistics">QuickWorld Logistics <span>Ongoing client project ↗</span></Link><Link href="/portfolio/fabric-master">Fabric Master <span>Independent engineering platform ↗</span></Link></div>
         </aside>
 
         <section id="contact-form" className={styles.formCard} aria-labelledby="contact-heading">

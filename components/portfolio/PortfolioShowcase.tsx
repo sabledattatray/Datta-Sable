@@ -3,6 +3,20 @@ import { ArrowDown, ArrowUpRight, Database, Workflow, Layers, Code2 } from 'luci
 import { WorkImage } from '@/components/showcase/Showcase';
 import { flagshipProjects, type ProjectData } from '@/app/portfolio/data';
 import styles from './PortfolioV2.module.css';
+import { repositoryProjects } from '@/lib/repository-projects';
+
+function RepositoryProjects() {
+  return <section id="open-source-work" className={styles.showcase} aria-labelledby="repository-title">
+    <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>OPEN SOURCE / SELECTED REPOSITORIES</span><h2 id="repository-title">More of the engineering.</h2></div><p>Three source-reviewed projects that extend the portfolio into local AI, research and workforce applications. Development status and evidence are explicit.</p></div>
+    <div className={styles.repositoryGrid}>{repositoryProjects.map(project => {
+      const url = `https://github.com/sabledattatray/${project.repo}`;
+      return <article key={project.repo} className={styles.repositoryCard}>
+        {project.image ? <WorkImage src={project.image} alt={`${project.name} repository interface preview; not a verified live deployment`} sizes="(max-width:760px) 90vw, 30vw" /> : <div className={styles.repositoryDiagram} aria-label="Architecture diagram: web application connects to the API and database"><Code2 size={28} aria-hidden="true" /><span>Web application</span><span aria-hidden="true">↓</span><span>NestJS API</span><span aria-hidden="true">↓</span><span>PostgreSQL</span></div>}
+        <div className={styles.repositoryBody}><span className={styles.eyebrow}>{project.category}</span><h3>{project.name}</h3><p>{project.description}</p><details><summary>Read the implementation notes</summary><h4>The challenge</h4><p>{project.problem}</p><h4>The approach</h4><p>{project.approach}</p><h4>Source evidence</h4><ul>{project.evidence.map(file => <li key={file}><a href={`${url}/tree/${project.commit}/${file}`} target="_blank" rel="noopener noreferrer">{file}</a></li>)}</ul></details><p className={styles.repositoryScope}>{project.limitation}</p><ul className={styles.tags}>{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul><a className={styles.repositorySource} href={url} target="_blank" rel="noopener noreferrer">Explore repository <ArrowUpRight size={15} aria-hidden="true" /></a><small>Source reviewed 4 Dec 2026 · {project.commit.slice(0, 7)}</small></div>
+      </article>;
+    })}</div>
+  </section>;
+}
 
 export function PortfolioHero() {
   return <section className={styles.hero} aria-labelledby="portfolio-title">
@@ -35,5 +49,5 @@ export function FlagshipCard({ project, lead = false }: { project: ProjectData; 
 }
 
 export function FeaturedProjectShowcase() {
-  return <section id="selected-work" className={styles.showcase} aria-labelledby="flagship-title"><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>01 / ENGINEERED TO BE EXPLORED</span><h2 id="flagship-title">The work. The thinking.<br /><span>The evidence.</span></h2></div><p>Five independent projects, from live engineering tools to documented analytics foundations. Open the case studies for implementation details, source material, and limitations.</p></div><div className={styles.featureGrid}>{flagshipProjects.map((project, index) => <FlagshipCard key={project.id} project={project} lead={index === 0} />)}</div><p className={styles.disclosure}>Evidence reviewed 29 October 2026. Demonstration datasets are synthetic. Repository test results and local benchmarks are attributed to their sources; design mockups are labeled separately from captured interfaces.</p></section>;
+  return <><section id="selected-work" className={styles.showcase} aria-labelledby="flagship-title"><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>01 / ENGINEERED TO BE EXPLORED</span><h2 id="flagship-title">The work. The thinking.<br /><span>The evidence.</span></h2></div><p>Six selected projects, including an ongoing logistics engagement, live engineering tools and documented analytics foundations. Open the case studies for implementation details, source material, and limitations.</p></div><div className={styles.featureGrid}>{flagshipProjects.map((project, index) => <FlagshipCard key={project.id} project={project} lead={index === 0} />)}</div><p className={styles.disclosure}>Evidence dates are recorded in each case study. QuickWorld is an ongoing client engagement; demonstration datasets are synthetic. Repository test results and local benchmarks are attributed to their sources; design mockups are labeled separately from captured interfaces.</p></section><RepositoryProjects /></>;
 }

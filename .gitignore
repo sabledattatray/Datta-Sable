@@ -86,3 +86,11 @@ docs/adsense/backups/
 
 # Local redesign verification artifacts
 /output/consulting-redesign/
+
+# Local quality tooling, reports and temporary evidence clones
+/output/quality*/
+/output/quality*
+/output/quickworld-evidence/
+/output/quickworld-live.html
+/output/*preview.png
+/output/push-ui-*.log

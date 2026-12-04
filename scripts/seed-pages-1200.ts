@@ -1542,7 +1542,7 @@ export function compilePageHtml(page: PageDef): string {
   const sectionsHtml = page.sections.map((sec, idx) => {
     const tag = idx === 0 ? 'h1' : 'h2';
     const id = `sec-${idx + 1}`;
-    let pList = [...sec.paragraphs];
+    const pList = [...sec.paragraphs];
 
     if (idx === 1) {
       pList.push(

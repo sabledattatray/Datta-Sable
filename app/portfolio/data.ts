@@ -56,7 +56,7 @@ export interface ProjectData {
 export interface ProjectMedia {
   src: string;
   alt: string;
-  classification: 'Real screenshot' | 'Design mockup' | 'Architecture diagram';
+  classification: 'Real screenshot' | 'Design mockup' | 'Architecture diagram' | 'Interface preview · demo data';
   source: string;
 }
 
@@ -69,6 +69,7 @@ export interface PremiumCapabilityCard {
 }
 
 export interface FlagshipDetail {
+  engagement?: { role: string; stage: string; proof: string };
   slug: string;
   order: number;
   evidence: { value: string; label: string; source: string }[];
@@ -936,26 +937,30 @@ export const flagshipProjects: ProjectData[] = [
     color: 'var(--accent)',
     tools: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'MySQL', 'Recharts', 'ExcelJS', 'BigQuery', 'Tailwind CSS'],
     client: 'Quick World Logistics (Churu, Rajasthan · PAN India)',
-    desc: 'A production full-stack logistics platform and MIS intelligence portal uniting PAN-India booking, quote requests, customer order visibility, transactional Excel ingestion, and live hub/agent performance reporting.',
+    desc: 'An ongoing client engagement connecting a live logistics website, booking and quote journeys, and a role-based operations workspace with shipment reporting.',
     problem: 'Regional and PAN-India logistics operators often juggle disconnected spreadsheets for hub conversion, field-agent delivery/pickup tracking, and customer order updates, leading to delayed MIS reporting and manual reconciliation errors.',
     solution: 'Engineered an end-to-end Next.js 15 + TypeScript platform backed by Prisma and MySQL (with optional read-only BigQuery history fallback). Built a customer-facing booking/quote portal alongside an authenticated role-based operations workspace featuring preview-before-write Excel ingestion and three live MIS intelligence reports.',
-    impact: 'Live in production at quickworldlogistics.in with three real-time monitoring reports (18-column Hub Performance MIS matrix, 30-second auto-refreshing WM Performance, and Hub CPS), transactional composite-key Excel imports, and full HR/finance/vendor operations modules.',
+    impact: 'The public website is live. Repository commit 3ff9f16 documents three shipment reports, preview-before-write workbook imports, and image/PDF report downloads. Dashboard previews use synthetic data; operational savings, customer adoption and client business results have not been measured here.',
     live: 'https://quickworldlogistics.in/',
     github: quickWorldRepo,
-    statusBadge: 'Live production · v1.0.0',
+    statusBadge: 'Client project · Ongoing development',
     flagship: {
+      engagement: { role: 'Full-stack developer · Public website, operations workspace and reporting', stage: 'Ongoing client engagement · Public site live', proof: 'Public website and repository README reviewed on 4 December 2026; repository commit 3ff9f16. Screenshots of staff reports use demo data. Client review pending.' },
       slug: 'quick-world-logistics',
       order: 6,
-      verifiedAt: '2026-12-01',
+      verifiedAt: '2026-12-04',
       cta: 'Visit Live Platform',
       evidence: [
         { value: 'Live', label: 'Production deployment (quickworldlogistics.in)', source: 'https://quickworldlogistics.in/' },
-        { value: '3 Reports', label: 'Hub MIS, WM & CPS live dashboards', source: 'https://quickworldlogistics.in/technology' },
+        { value: '3 Reports', label: 'Hub MIS, WM & CPS · documented interfaces', source: 'https://quickworldlogistics.in/technology' },
         { value: 'Next 15 + MySQL', label: 'App Router, Prisma & ExcelJS stack', source: quickWorldRepo },
       ],
       gallery: [
         media('quickworld-home', 'Quick World Logistics live homepage hero and PAN-India network overview', 'Real screenshot', 'https://quickworldlogistics.in/'),
         media('quickworld-services', 'Quick World Logistics B2C E-commerce, Express, First-Mile, Last-Mile & Reverse Logistics services view', 'Real screenshot', 'https://quickworldlogistics.in/services'),
+        media('quickworld-hub-demo', 'Hub Performance interface with six KPI cards and an 18-column matrix; synthetic demo data, not live client results', 'Interface preview · demo data', `${quickWorldRepo}/blob/main/docs/assets/readme/README.md`),
+        media('quickworld-wm-demo', 'WM Performance interface showing hub and associate summaries with synthetic demo data', 'Interface preview · demo data', `${quickWorldRepo}/blob/main/docs/assets/readme/README.md`),
+        media('quickworld-cps-demo', 'Hub CPS interface preview with runsheet and pickup counts from synthetic demo data', 'Interface preview · demo data', `${quickWorldRepo}/blob/main/docs/assets/readme/README.md`),
         media('quickworld-footer', 'Quick World Logistics partner onboarding CTA and enterprise footer', 'Real screenshot', 'https://quickworldlogistics.in/'),
       ],
       architecture: [
@@ -970,7 +975,7 @@ export const flagshipProjects: ProjectData[] = [
         'Automated Hostinger Node.js deployment verification (lint, Prisma migrations, production build, and hosting checks) plus dedicated test suites for report imports, MIS, WM, CPS, and shipment store.',
       ],
       limitations: [
-        'The GitHub repository (sabledattatray/quick-world-logistics) is private; public evidence is verified from the live production site and repository metadata.',
+        'Repository documentation was reviewed with owner-provided access. Staff workflows and production datasets were not exercised. Repository links may require access.',
         'Admin operations and live monitoring dashboards (/admin/monitoring/*) require authenticated role-based credentials and are not publicly exposed.',
         'Public shipment visibility on the website is account-scoped via Customer Login (/login -> /customer/orders).',
       ],

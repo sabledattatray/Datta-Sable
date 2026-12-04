@@ -87,6 +87,9 @@ export function prepareArticleNavigation<T extends ArticleInput>(post: T): T & {
   for (const { $ } of documents) $('h2[id],h3[id]').each((_, element) => { authoredIds.add($(element).attr('id')!); });
   const headings: ArticleHeading[] = [];
   for (const { $ } of documents) {
+    // Narrow screens contain wide examples; keyboard users must be able to scroll them.
+    $('pre').attr('tabindex', '0').attr('role', 'region').attr('aria-label', 'Code example');
+    $('table').attr('tabindex', '0');
     $('h2,h3').each((_, element) => {
       const heading = $(element);
       if (heading.parents('pre,code,script,style,[data-toc-ignore]').length || heading.is('[data-toc-ignore]')) return;

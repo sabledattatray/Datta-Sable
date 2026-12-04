@@ -140,3 +140,4 @@
 .costNote{max-width:none;margin:22px 0 0;padding:16px 20px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:12px;line-height:1.8;color:var(--muted)}
 @media(max-width:900px){.engagements{grid-template-columns:1fr;gap:16px}.engagements article{padding:25px}.engagementTop{margin-bottom:20px}.engagements article>strong{min-height:0}.engagements article h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.engagements article>a{transition:none}}
+.costNote a{ text-decoration:underline; text-underline-offset:3px }

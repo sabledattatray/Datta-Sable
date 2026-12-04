@@ -1,0 +1,521 @@
+{
+  "reviewedAt": "2026-12-04",
+  "environment": "Local Node 22 production build; Edge headless; unthrottled; reduced motion; optional analytics declined. These are lab snapshots, not production field metrics.",
+  "routes": [
+    "/",
+    "/contact",
+    "/blog",
+    "/portfolio",
+    "/portfolio/quick-world-logistics",
+    "/blog/microsoft-fabric-real-time-intelligence-guide"
+  ],
+  "views": 36,
+  "failures": 0,
+  "maxCLS": 0.055601064364115396,
+  "results": [
+    {
+      "route": "/",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 1208,
+        "transferBytes": 630588,
+        "ttfb": 138.59999990463257
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0,
+        "lcp": 256,
+        "transferBytes": 37539,
+        "ttfb": 11.599999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 472,
+        "transferBytes": 69549,
+        "ttfb": 35.799999713897705
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.0072048611111111115,
+        "lcp": 184,
+        "transferBytes": 134302,
+        "ttfb": 48.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 144,
+        "transferBytes": 57825,
+        "ttfb": 19.300000190734863
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 360,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 6144,
+        "transferBytes": 934232,
+        "ttfb": 5331.400000095367
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 244,
+        "transferBytes": 671274,
+        "ttfb": 12.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 180,
+        "transferBytes": 40982,
+        "ttfb": 11.799999713897705
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 144,
+        "transferBytes": 69560,
+        "ttfb": 11.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.0072048611111111115,
+        "lcp": 160,
+        "transferBytes": 137669,
+        "ttfb": 16
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 136,
+        "transferBytes": 57767,
+        "ttfb": 15.099999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 360,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 748,
+        "transferBytes": 938672,
+        "ttfb": 534.1999998092651
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 196,
+        "transferBytes": 674342,
+        "ttfb": 10.599999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 100,
+        "transferBytes": 41449,
+        "ttfb": 6.599999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 192,
+        "transferBytes": 95458,
+        "ttfb": 14
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.014889258808559841,
+        "lcp": 116,
+        "transferBytes": 160930,
+        "ttfb": 11.199999809265137
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 128,
+        "transferBytes": 57609,
+        "ttfb": 9.199999809265137
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 768,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.04791666666666667,
+        "lcp": 736,
+        "transferBytes": 950534,
+        "ttfb": 517.4000000953674
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 208,
+        "transferBytes": 674940,
+        "ttfb": 11.299999713897705
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 116,
+        "transferBytes": 41398,
+        "ttfb": 9.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 196,
+        "transferBytes": 95210,
+        "ttfb": 13.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.014889258808559841,
+        "lcp": 268,
+        "transferBytes": 160998,
+        "ttfb": 12
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 160,
+        "transferBytes": 57585,
+        "ttfb": 12.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 768,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.055601064364115396,
+        "lcp": 976,
+        "transferBytes": 951929,
+        "ttfb": 762.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 240,
+        "transferBytes": 957271,
+        "ttfb": 9.5
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 136,
+        "transferBytes": 126449,
+        "ttfb": 9.200000286102295
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 172,
+        "transferBytes": 225351,
+        "ttfb": 8.900000095367432
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.003471196492513021,
+        "lcp": 448,
+        "transferBytes": 261420,
+        "ttfb": 9.699999809265137
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 136,
+        "transferBytes": 130420,
+        "ttfb": 9.300000190734863
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "performance": {
+        "cls": 0.009555984622657054,
+        "lcp": 820,
+        "transferBytes": 1166428,
+        "ttfb": 489.90000009536743
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.0060561342592592585,
+        "lcp": 204,
+        "transferBytes": 954091,
+        "ttfb": 8.599999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 148,
+        "transferBytes": 126566,
+        "ttfb": 11.599999904632568
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 144,
+        "transferBytes": 225279,
+        "ttfb": 9
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.003471196492513021,
+        "lcp": 260,
+        "transferBytes": 261320,
+        "ttfb": 11.300000190734863
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/portfolio/quick-world-logistics",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.00952733075177228,
+        "lcp": 120,
+        "transferBytes": 130653,
+        "ttfb": 8
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "performance": {
+        "cls": 0.009555984622657054,
+        "lcp": 680,
+        "transferBytes": 1165393,
+        "ttfb": 475.2999997138977
+      },
+      "seriousOrCriticalAccessibilityIssues": 0,
+      "clientErrors": 0
+    }
+  ]
+}

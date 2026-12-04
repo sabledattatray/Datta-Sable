@@ -6,8 +6,8 @@ import { prisma } from './prisma';
 const profileSchema = z.object({
   available: z.boolean().default(true),
   availability: z.string().max(160).default('Available for freelance projects and remote contracts.'),
-  heading: z.string().min(1).max(160).default('Technology that moves your business forward.'),
-  introduction: z.string().max(500).default('I’m Datta Sable, an independent technology consultant specializing in modern web applications, business intelligence, data engineering and intelligent automation.'),
+  heading: z.string().min(1).max(160).default('Web applications. Clearer business data.'),
+  introduction: z.string().max(500).default('I help growing businesses replace disconnected websites, spreadsheets and manual workflows with reliable web applications, dashboards and automation. Work directly with me, from the first brief to handover.'),
   description: z.string().max(500).default('I help businesses build reliable digital systems, automate repetitive operations and turn complex data into practical decisions.'),
 });
 export type ConsultingProfile = z.infer<typeof profileSchema>;

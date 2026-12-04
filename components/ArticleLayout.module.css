@@ -15,3 +15,10 @@
   .content :is(h2,h3) { scroll-margin-top: 60px !important; }
 }
 @media (max-width: 540px) { .layout { padding: 0 18px; gap: 26px; } .section { padding-top: 18px; padding-bottom: 44px; } }
+
+.content :is(p,li,blockquote){font-size:var(--ui-reading-size,16px)!important;line-height:1.85}
+.content table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;font-size:14px}
+.content pre{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.content a{text-decoration:underline;text-underline-offset:3px}
+.editorialNote{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 24px;font-size:13px;line-height:1.7;color:var(--muted)}.editorialNote a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.content :is(pre,table):focus-visible{outline:var(--ui-focus);outline-offset:3px}

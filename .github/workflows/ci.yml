@@ -1,53 +1,72 @@
-name: CI/CD Pipeline
-
+name: Quality gates
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]
-
+    branches: [main]
 permissions:
   contents: read
-
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build-and-test:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: quality
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: quality
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
     env:
-      NEXTAUTH_SECRET: "${{secrets.NEXTAUTH_SECRET}}"
-      DATABASE_URL: "${{secrets.DATABASE_URL}}"
+      DATABASE_URL: postgresql://quality:local-ci-only@localhost:5432/quality
+      NEXTAUTH_SECRET: isolated-ci-build-secret-not-for-production
+      NEXTAUTH_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-          
-      - name: Install Dependencies
-        run: npm ci
-        
-      - name: Prisma Generate
-        run: npx prisma generate
-        
-      - name: Type Check
-        run: npx tsc --noEmit
-
-      - name: Lint
-        run: npm run lint
-        
-      - name: Regression Tests
-        run: npm test
-
-      - name: Build
-        run: npm run build
-
-
-  # Placeholder for Deployment (e.g., to Vercel or Cloud Run)
-  # deploy:
-  #   needs: build-and-test
-  #   if: github.ref == 'refs/heads/main'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Deploy to Production
-  #       run: echo "Deploying to production..."
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prisma generate
+      # This database is created for this job and never uses production credentials.
+      - run: pnpm exec prisma db push --skip-generate
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm test
+      - run: pnpm run audit:editorial
+      - run: pnpm run build
+      - name: Install isolated browser quality tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-quality" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1 @axe-core/playwright@4.14.1
+          node "$RUNNER_TEMP/browser-quality/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Production browser and accessibility checks
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-quality/node_modules/playwright
+          AXE_MODULE: ${{ runner.temp }}/browser-quality/node_modules/@axe-core/playwright
+          QUALITY_PERFORMANCE_BUDGETS: 'true'
+        run: |
+          pnpm start --hostname 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health; then break; fi
+            sleep 2
+          done
+          pnpm run test:browser
+      - name: Preserve review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: |
+            output/quality-browser/
+            output/quality-editorial/
+          retention-days: 14

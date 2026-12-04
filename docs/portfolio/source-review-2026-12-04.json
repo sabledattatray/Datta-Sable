@@ -1,0 +1,50 @@
+{
+  "scope": "Owner-provided repositories; no upstream applications, tests or benchmarks executed.",
+  "assets": [
+    {
+      "file": "/images/portfolio/quickworld-hub-demo.webp",
+      "source": "https://github.com/sabledattatray/quick-world-logistics/blob/3ff9f16/docs/assets/readme/README.md",
+      "classification": "Interface preview · synthetic demo data",
+      "width": 1440,
+      "height": 797,
+      "retrievedDate": "2026-12-04",
+      "captureDate": null
+    },
+    {
+      "file": "/images/portfolio/quickworld-wm-demo.webp",
+      "source": "https://github.com/sabledattatray/quick-world-logistics/blob/3ff9f16/docs/assets/readme/README.md",
+      "classification": "Interface preview · synthetic demo data",
+      "width": 1440,
+      "height": 937,
+      "retrievedDate": "2026-12-04",
+      "captureDate": null
+    },
+    {
+      "file": "/images/portfolio/quickworld-cps-demo.webp",
+      "source": "https://github.com/sabledattatray/quick-world-logistics/blob/3ff9f16/docs/assets/readme/README.md",
+      "classification": "Interface preview · synthetic demo data",
+      "width": 1440,
+      "height": 937,
+      "retrievedDate": "2026-12-04",
+      "captureDate": null
+    },
+    {
+      "file": "/images/portfolio/aurora-repository-preview.webp",
+      "source": "https://github.com/sabledattatray/Aurora-ai/blob/1c30d10398d4f4a04fb8e408f7553cf6dd3f7b0b/docs/assets/aurora-preview.png",
+      "classification": "Repository interface preview · deployment not independently verified",
+      "width": 1280,
+      "height": 714,
+      "retrievedDate": "2026-12-04",
+      "captureDate": null
+    },
+    {
+      "file": "/images/portfolio/aarohan-repository-preview.webp",
+      "source": "https://github.com/sabledattatray/aarohan-ai/blob/17300a72a40625b2ded39ade23435289f9e7246f/assets/screenshots/aarohan_chat_studio.png",
+      "classification": "Repository interface preview · research project",
+      "width": 1280,
+      "height": 730,
+      "retrievedDate": "2026-12-04",
+      "captureDate": null
+    }
+  ]
+}

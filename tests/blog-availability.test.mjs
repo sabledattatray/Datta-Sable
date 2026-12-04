@@ -5,18 +5,18 @@ import vm from 'node:vm';
 import ts from 'typescript';
 
 function load(file, dependencies = {}) {
-  const module = { exports: {} };
+  const fixtureModule = { exports: {} };
   const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   vm.runInNewContext(source, {
-    module, exports: module.exports, console: { warn() {} },
+    module: fixtureModule, exports: fixtureModule.exports, console: { warn() {} },
     require: name => {
       if (name in dependencies) return dependencies[name];
       throw new Error(`Unexpected dependency: ${name}`);
     },
   });
-  return module.exports;
+  return fixtureModule.exports;
 }
 
 function fixture() {
