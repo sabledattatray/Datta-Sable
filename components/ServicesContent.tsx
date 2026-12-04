@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import BusinessVisibility from '@/components/BusinessVisibility';
 import Crosshair from '@/components/Crosshair';
 import { servicesData, ServiceItem } from '@/data/servicesData';
 import {
@@ -280,6 +281,8 @@ export default function ServicesContent() {
         {/* ==========================================================================
             Service Offerings & Interactive Filter
             ========================================================================== */}
+        <BusinessVisibility />
+
         <section aria-labelledby="offerings-title" className={styles.offeringsSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.kicker}>

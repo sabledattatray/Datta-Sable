@@ -8,6 +8,7 @@ import { businessSolutions, clientFaqs, consultingServices, deliverySteps, engag
 import type { PublicBlogPost } from '@/lib/blog-posts';
 import BusinessLink from './BusinessLink';
 import ProjectPreview from './ProjectPreview';
+import DataLifecycle from './DataLifecycle';
 import Newsletter from './FinalCTA';
 import styles from './ConsultingHome.module.css';
 
@@ -79,10 +80,12 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
       <BusinessLink className={styles.textLink} href="/contact?project=Excel%20Automation" event="project_cta_click" location="home_automation">Automate your reporting</BusinessLink>
     </section>
 
+    <DataLifecycle />
+
     <section className={styles.section} aria-label="Business solution areas"><SectionHeading label="04 / BUSINESS SOLUTIONS" title="Different industries. Practical solutions." description="Solution areas we can explore together, shaped around your operations and priorities." /><div className={styles.industries}>{businessSolutions.map(([title, description], index) => {
         const Icon = [Truck, Landmark, Rocket, UsersRound, Store, Handshake][index];
         return <article key={title}><div className={styles.industryTop}><span className={styles.industryIcon}><Icon size={23} strokeWidth={1.5} aria-hidden="true" /></span><span className={styles.industryNumber}>0{index + 1}</span></div><h3>{title}</h3><p>{description}</p><span className={styles.industryDetail}>{['Visibility across operations', 'Clarity for financial decisions', 'From idea to working product', 'People and processes, connected', 'Everyday work, made simpler', 'Extra expertise for your team'][index]}</span></article>;
-      })}</div></section>
+      })}</div><p className={styles.costNote}><Link href="/services#business-visibility">Explore ten perspectives on business visibility <ArrowRight size={14} aria-hidden="true" /></Link></p></section>
 
     <section className={styles.section} aria-label="Project delivery process"><SectionHeading label="05 / HOW I WORK" title="A clear process. No unnecessary complexity." description="A shared understanding at every stage, from the first conversation to the final handover." /><ol className={styles.timeline}>{deliverySteps.map(([title, text], index) => {
         const Icon = [Search, Map, PenTool, CircleCheck, Send][index];
