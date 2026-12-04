@@ -163,13 +163,13 @@ importers:
         version: 15.5.29(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.108.2)
       next-auth:
         specifier: ^4.24.10
-        version: 4.24.15(next@15.5.29(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.108.2))(nodemailer@10.6.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        version: 4.24.15(next@15.5.29(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.108.2))(nodemailer@10.6.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       nodemailer:
-        specifier: ^10.1.7
-        version: 10.6.1
+        specifier: 10.6.3
+        version: 10.6.3
       otplib:
         specifier: ^13.5.0
         version: 13.6.0
@@ -3593,8 +3593,8 @@ packages:
     resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
     hasBin: true
 
-  nodemailer@10.6.1:
-    resolution: {integrity: sha512-d7kfFfS/tR4Aca+SBvRaQ+MXKNv7d2JiRe5TxaRcFT/kYMh4GGPnW9aKksTIEvyEbA7d/7HYWE4YPDEHxzJj/g==}
+  nodemailer@10.6.3:
+    resolution: {integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==}
     engines: {node: '>=20.0.0'}
 
   npm-run-path@4.0.1:
@@ -7717,7 +7717,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next-auth@4.24.15(next@15.5.29(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.108.2))(nodemailer@10.6.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  next-auth@4.24.15(next@15.5.29(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.108.2))(nodemailer@10.6.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
       '@babel/runtime': 7.29.15
       '@panva/hkdf': 1.2.1
@@ -7732,7 +7732,7 @@ snapshots:
       react-dom: 19.2.4(react@19.2.4)
       uuid: 11.1.1
     optionalDependencies:
-      nodemailer: 10.6.1
+      nodemailer: 10.6.3
 
   next-themes@0.4.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
@@ -7778,7 +7778,7 @@ snapshots:
 
   node-gyp-build@4.8.4: {}
 
-  nodemailer@10.6.1: {}
+  nodemailer@10.6.3: {}
 
   npm-run-path@4.0.1:
     dependencies:
