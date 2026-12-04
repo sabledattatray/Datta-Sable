@@ -116,7 +116,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const articleContent = (post as any).content || '';
   const articleWords = articleContent.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length;
   const isThinArticle = articleWords < 550;
-  const isPublished = Boolean((post as any).published);
+  // The public loader also accepts static articles without a publication flag.
+  const isPublished = (post as any).published !== false;
+  const canonicalUrl = (typeof seoMeta.canonicalUrl === 'string' && seoMeta.canonicalUrl.trim()) || `${baseUrl}/blog/${slug}`;
 
   return {
     title: { absolute: finalTitle },
@@ -128,9 +130,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? { index: false, follow: true }
         : { index: true, follow: true },
     alternates: {
-      canonical: (typeof seoMeta.canonicalUrl === 'string' && seoMeta.canonicalUrl.trim()) || `${baseUrl}/blog/${slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
+      url: canonicalUrl,
       title: baseTitle,
       description: seoDesc,
       images: [ogImage],

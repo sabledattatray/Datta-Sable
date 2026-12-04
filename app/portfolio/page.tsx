@@ -26,7 +26,7 @@ export default function PortfolioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioStructuredData).replace(/</g, '\\u003c') }}
       />
-      <Suspense fallback={<div className="min-h-screen bg-[#07090e]" />}>
+      <Suspense fallback={<><PortfolioHero /><FeaturedProjectShowcase /></>}>
         <PortfolioClientPage hero={<PortfolioHero />} showcase={<FeaturedProjectShowcase />} />
       </Suspense>
     </>

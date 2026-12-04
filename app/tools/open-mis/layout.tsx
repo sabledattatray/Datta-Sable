@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'Open MIS — Interactive Executive MIS & Analytics Simulation Engine | Datta Sable',
+  title: { absolute: 'Open MIS — Interactive Executive MIS & Analytics Simulation Engine | Datta Sable' },
   description:
     'Free executive MIS reporting and simulation tool by Datta Sable. Explore live corporate datasets, automated KPI modeling, revenue variance analysis, and audit trails.',
   keywords: ['MIS reporting tool', 'management information system', 'corporate analytics simulation', 'KPI reporting dashboard', 'business intelligence simulation'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Open MIS — Interactive Executive MIS & Analytics Simulation Engine | Datta Sable', description: 'Free executive MIS reporting and simulation tool by Datta Sable. Explore live corporate datasets, automated KPI modeling, revenue variance analysis, and audit trails.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

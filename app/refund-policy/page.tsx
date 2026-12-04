@@ -5,10 +5,13 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Refund & Cancellation Policy | Datta Sable',
+  title: { absolute: 'Refund & Cancellation Policy | Datta Sable' },
   description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.',
   alternates: { canonical: 'https://dattasable.com/refund-policy' },
   robots: { index: true, follow: true },
+
+  openGraph: { title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', url: 'https://dattasable.com/refund-policy', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Refund & Cancellation Policy | Datta Sable', description: 'Refund, cancellation, and dispute policies for digital products, templates, consulting retainers, and mentorship sessions by Datta Sable.', images: ['/images/dattasable.com.webp'] },
 };
 
 const standards = [

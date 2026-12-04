@@ -4,10 +4,13 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'AI Workflows and Agent Loops: A Decision Guide | Datta Sable',
+  title: { absolute: 'AI Workflows and Agent Loops: A Decision Guide | Datta Sable' },
   description: 'Compare fixed workflows and model-directed agent loops using task boundaries, failure recovery, cost controls, and a worked invoice example.',
   alternates: { canonical: 'https://dattasable.com/knowledge/comparisons' },
   robots: { index: false, follow: true },
+
+  openGraph: { title: 'AI Workflows and Agent Loops: A Decision Guide | Datta Sable', description: 'Compare fixed workflows and model-directed agent loops using task boundaries, failure recovery, cost controls, and a worked invoice example.', url: 'https://dattasable.com/knowledge/comparisons', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'AI Workflows and Agent Loops: A Decision Guide | Datta Sable', description: 'Compare fixed workflows and model-directed agent loops using task boundaries, failure recovery, cost controls, and a worked invoice example.', images: ['/images/dattasable.com.webp'] },
 };
 
 const comparisons = [

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'Context Optimizer — Maximize Your AI Context Window | Datta Sable',
+  title: { absolute: 'Context Optimizer — Maximize Your AI Context Window | Datta Sable' },
   description:
     'Free Context Optimizer tool by Datta Sable. Trim, structure, and prioritize your input to fit within AI model context limits. Get more out of ChatGPT, Claude, and Gemini by optimizing token usage without losing meaning.',
   keywords: ['context optimizer', 'AI context window', 'token optimizer', 'ChatGPT context', 'LLM token limit', 'AI prompt optimizer'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Context Optimizer — Maximize Your AI Context Window | Datta Sable', description: 'Free Context Optimizer tool by Datta Sable. Trim, structure, and prioritize your input to fit within AI model context limits. Get more out of ChatGPT, Claude, and Gemini by optimizing token usage without losing meaning.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

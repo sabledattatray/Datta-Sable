@@ -7,7 +7,7 @@ import {
   HelpCircle, User, Mail, Users, MessageSquare, PhoneCall
 } from 'lucide-react';
 
-export const navLinks = [
+export const legacyNavLinks = [
   { label: 'Start Here', href: '/start-here' },
   { label: 'Services',   href: '/services',   mega: true },
   { label: 'Pricing',    href: '/pricing' },
@@ -17,6 +17,15 @@ export const navLinks = [
   { label: 'Workspace',  href: '/tools',      mega: true },
   { label: 'Blog',       href: '/blog',       mega: true },
   { label: 'Connect',    href: '/contact',    mega: true },
+];
+
+export const navLinks = [
+  { label: 'Services', href: '/services', mega: true },
+  { label: 'Work', href: '/portfolio', mega: true },
+  { label: 'Products', href: '/products', mega: true },
+  { label: 'Resources', href: '/start-here', mega: true },
+  { label: 'Blog', href: '/blog', mega: true },
+  { label: 'About', href: '/about', mega: true },
 ];
 
 export const megaMenuData: Record<string, any> = {
@@ -140,3 +149,57 @@ export const megaMenuData: Record<string, any> = {
     ]
   }
 };
+
+// Focused commercial navigation; legacy destinations remain in the directory.
+megaMenuData.Work = {
+  ...megaMenuData.Portfolio,
+  items: [
+    { title: 'Selected Projects', desc: 'Applications, data platforms and automation.', href: '/portfolio', icon: <Code2 size={18} /> },
+    { title: 'Case Studies', desc: 'The problems, decisions and engineering behind the work.', href: '/portfolio/fabric-master', icon: <FileText size={18} /> },
+    { title: 'Dashboard Projects', desc: 'Explore the interactive analytics collection.', href: '/dashboards', icon: <BarChart3 size={18} /> },
+    { title: 'GitHub', desc: 'Public repositories and source code.', href: 'https://github.com/sabledattatray', icon: <Code2 size={18} /> },
+  ],
+};
+megaMenuData.Products = {
+  featured: { title: 'Fabric Master', desc: 'Independent Fabric planning and engineering tools.', href: 'https://fabric.dattasable.com/' },
+  items: [
+    { title: 'Fabric Master', desc: 'Independent capacity planning platform.', href: 'https://fabric.dattasable.com/', icon: <Database size={18} /> },
+    { title: 'Excel Dashboard Generator', desc: 'Browser-based dashboard and MIS workspace.', href: 'https://excel.dattasable.com/', icon: <BarChart3 size={18} /> },
+    { title: 'Digital Products', desc: 'Browse the existing product catalog.', href: '/products', icon: <ShoppingCart size={18} /> },
+    { title: 'eBooks', desc: 'Practical engineering guides.', href: '/ebooks', icon: <Book size={18} /> },
+  ],
+};
+megaMenuData.Resources = {
+  featured: { title: 'Start Here', desc: 'Find your next technical learning path.', href: '/start-here' },
+  items: [
+    { title: 'Start Here', desc: 'Curated pathways through the publication.', href: '/start-here', icon: <Book size={18} /> },
+    { title: 'Technical Blog', desc: 'Practical guides on data and engineering.', href: '/blog', icon: <FileText size={18} /> },
+    { title: 'Knowledge Hub', desc: 'Collections, reference shelf and deeper reading.', href: '/knowledge', icon: <Layers size={18} /> },
+    { title: 'Workspace & Tools', desc: 'Utilities, templates and practical workflows.', href: '/tools', icon: <LayoutGrid size={18} /> },
+    { title: 'Dashboards', desc: 'Interactive analytics demonstrations.', href: '/dashboards', icon: <BarChart3 size={18} /> },
+    { title: 'Certifications', desc: 'Professional learning and credentials.', href: '/certification', icon: <Sparkles size={18} /> },
+    { title: 'Newsletter', desc: 'Join the existing technical newsletter.', href: '/#newsletter', icon: <Mail size={18} /> },
+    ...megaMenuData.Workspace.items.filter((item: { href: string }) => !['/products', '/tools', '/knowledge'].includes(item.href)),
+  ],
+};
+megaMenuData.About = {
+  featured: { title: 'About Datta', desc: 'Independent by design. Business-first engineering.', href: '/about' },
+  items: [
+    { title: 'About', desc: 'Meet the consultant behind the work.', href: '/about', icon: <User size={18} /> },
+    { title: 'Professional Experience', desc: 'BI, MIS reporting and business analytics.', href: '/about#my-journey', icon: <FileText size={18} /> },
+    { title: 'Contact', desc: 'Discuss your business technology project.', href: '/contact', icon: <Mail size={18} /> },
+    { title: 'Certifications', desc: 'Verified professional credentials.', href: '/certification', icon: <Sparkles size={18} /> },
+    ...megaMenuData.Connect.items.filter((item: { href: string }) => !['/about', '/contact', '/certification'].includes(item.href)),
+  ],
+};
+megaMenuData.Services.items = [
+  { title: 'Web Development', desc: 'Business websites, e-commerce and SaaS MVPs.', href: '/services/web-solutions', icon: <Code2 size={18} /> },
+  { title: 'Custom Business Applications', desc: 'Portals, admin systems and connected workflows.', href: '/services/web-solutions', icon: <Monitor size={18} /> },
+  { title: 'Business Intelligence & Power BI', desc: 'Dashboards, semantic models and DAX.', href: '/services/dashboards', icon: <BarChart3 size={18} /> },
+  { title: 'Microsoft Fabric & Data Engineering', desc: 'Lakehouse, integration and capacity planning.', href: '/services/consulting', icon: <Database size={18} /> },
+  { title: 'AI & Business Automation', desc: 'APIs, orchestration and human-reviewed AI workflows.', href: '/services/automation', icon: <Workflow size={18} /> },
+  { title: 'Excel & MIS Automation', desc: 'Repeatable reporting around your business rules.', href: '/contact?project=Excel%20Automation', icon: <Activity size={18} /> },
+  { title: 'Technical Consulting', desc: 'Discovery, architecture and engineering support.', href: '/services/consulting', icon: <Cpu size={18} /> },
+  { title: 'Pricing & Engagements', desc: 'Existing plans and scoped project quotations.', href: '/pricing', icon: <FileText size={18} /> },
+  ...megaMenuData.Services.items.filter((item: { href: string }) => ['/services/web-design', '/services/seo-optimization', '/services/graphic-design'].includes(item.href)),
+];

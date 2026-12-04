@@ -1463,8 +1463,8 @@ body:has(.admin-layout-root) {
 
 @media(max-width:1099px){.boxed-wrapper>.crosshair{transform:scale(.5)}}
 
-:root { --site-frame-top:100px; --site-content-padding:40px; }
-:root:has([data-announcement-bar]) { --site-frame-top:138px; }
+:root { --site-frame-top:110px; --site-content-padding:40px; }
+:root:has([data-announcement-bar]) { --site-frame-top:148px; }
 @media(max-width:1099px) {
   :root { --site-frame-top:94px; --site-content-padding:28px; }
   :root:has([data-announcement-bar]) { --site-frame-top:130px; }
@@ -1536,3 +1536,15 @@ body:has(.admin-layout-root) {
 }
 @media(max-width:900px) { #main-content #home-hero-title { font-size:clamp(42px,8vw,64px)!important; } }
 @media(max-width:600px) { #main-content #home-hero-title { font-size:clamp(32px,10.5vw,46px)!important; line-height:1.1!important; } }
+
+:root{--brand-lime:#c9f31d;--brand-ink:#09090b}
+.consulting-skip-link{position:fixed;top:-100px;left:20px;z-index:12000;background:var(--brand-lime);color:var(--brand-ink);padding:12px 20px;border-radius:8px;font-size:16px}
+.consulting-skip-link:focus{top:12px}
+/* This homepage owns its display scale; publication/admin typography stays intact. */
+#main-content [data-consulting-home] #home-hero-title{font-size:clamp(38px,4.7vw,70px)!important;font-family:var(--font-inter),Arial,sans-serif!important;font-weight:600!important;line-height:1.08!important;letter-spacing:-.05em}
+#consulting-content{scroll-margin-top:145px}
+@media(max-width:480px){#main-content [data-consulting-home] #home-hero-title{font-size:40px!important}}
+@media(max-width:360px){#main-content [data-consulting-home] #home-hero-title{font-size:36px!important}}
+/* One public brand palette, inherited by headers, drawers, footers and page CTAs. */
+:root{--brand-lime:var(--accent);--brand-ink:#09090b;--brand-hover:#b3e635;--accent-rgb:201,243,29}
+.light{--brand-lime:#0059B3;--brand-ink:#ffffff;--brand-hover:#00478F;--accent-rgb:0,89,179}

@@ -7,7 +7,7 @@ import { getDynamicPage } from '@/lib/dynamic-page';
 import DynamicPageRenderer from '@/components/DynamicPageRenderer';
 
 export const metadata: Metadata = {
-  title: 'Creator Infrastructure Hub | Surgical AI Systems | Datta Sable',
+  title: { absolute: 'Creator Infrastructure Hub | Surgical AI Systems | Datta Sable' },
   description: 'The definitive hub for automation systems, AI content pipelines, and execution chains for modern technical creators.',
   openGraph: {
     title: 'Creator Infrastructure Hub | Surgical AI Systems',

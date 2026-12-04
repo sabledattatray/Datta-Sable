@@ -16,6 +16,15 @@ function load(file) {
 const { prepareArticleNavigation: prepare } = load('lib/article-navigation.ts');
 const { articleHeadingLabel, groupArticleHeadings, filterArticleHeadings } = load('lib/article-toc.ts');
 
+test('article body titles become navigable H2 headings while preserving authored anchors', () => {
+  const original = { content: '<h1 id="overview">Overview</h1><p>Article text.</p>' };
+  const result = prepare(original);
+  assert.match(result.content, /<h2 id="overview">Overview<\/h2>/);
+  assert.equal(result.headings[0].id, 'overview');
+  assert.equal(result.headings[0].level, 2);
+  assert.match(original.content, /<h1/);
+});
+
 test('legacy CMS captions receive a readability floor without changing headings or literal examples', () => {
   const original = { content: '<h2 style="font-size:40px;color:transparent;background-image:linear-gradient(red,blue)">Architecture</h2><div style="font-size:0.78rem;color:var(--muted)">Implementation guide</div><p style="font-size:.7em">Relative text</p><p style="font-size:18px">Body text</p><pre><code style="font-size:10px">font-size:10px</code></pre>' };
   const result = prepare(original);

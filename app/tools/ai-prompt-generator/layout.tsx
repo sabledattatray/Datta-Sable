@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'AI Prompt Generator — Engineer Perfect Prompts for Any AI | Datta Sable',
+  title: { absolute: 'AI Prompt Generator — Engineer Perfect Prompts for Any AI | Datta Sable' },
   description:
     'Free AI Prompt Generator by Datta Sable. Build precision-engineered prompts for ChatGPT, Claude, Gemini, and more. Choose persona, platform, tone, and style to craft prompts that consistently deliver great results.',
   keywords: ['AI prompt generator', 'ChatGPT prompt', 'prompt engineering', 'Claude prompt', 'Gemini prompt', 'AI writing tool'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'AI Prompt Generator — Engineer Perfect Prompts for Any AI | Datta Sable', description: 'Free AI Prompt Generator by Datta Sable. Build precision-engineered prompts for ChatGPT, Claude, Gemini, and more. Choose persona, platform, tone, and style to craft prompts that consistently deliver great results.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

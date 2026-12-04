@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "About Datta Sable | BI Expert & Data Architect",
+  title: { absolute: "About Datta Sable | BI Expert & Data Architect" },
   description: "Learn about Datta Sable's journey from data enthusiast to Business Intelligence Architect. Specialized in building elite analytics stacks for modern enterprises.",
   openGraph: {
     title: "The Architect | Datta Sable",

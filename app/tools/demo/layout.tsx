@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Demo — Interactive Tool Demos | Datta Sable',
+  title: { absolute: 'Demo — Interactive Tool Demos | Datta Sable' },
   description:
     'Explore live interactive demos of Datta Sable\'s AI and data tools. See the AI Prompt Generator, LinkedIn Formatter, SEO Meta Generator, and more in action before diving in.',
   keywords: ['tool demo', 'AI tools demo', 'data tools preview', 'Datta Sable demo', 'interactive demo'],
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Demo — Interactive Tool Demos | Datta Sable', description: 'Explore live interactive demos of Datta Sable\'s AI and data tools. See the AI Prompt Generator, LinkedIn Formatter, SEO Meta Generator, and more in action before diving in.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

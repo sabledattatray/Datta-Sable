@@ -1,3 +1,4 @@
+import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
 import "./globals.css";
@@ -18,14 +19,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dattasable.com'),
-  alternates: {
-    canonical: '/',
-  },
   title: {
     template: '%s | Datta Sable',
-    default: 'Datta Sable — Data Engineering, Microsoft Fabric & SEO',
+    default: 'Datta Sable — Technology Consulting & Engineering',
   },
-  description: "Datta Sable — Practical guides on Microsoft Fabric, Power BI, SQL, Data Engineering, Next.js, and SEO strategies for developers and creators.",
+  description: "Independent technology consulting, web applications, business intelligence, Microsoft Fabric and automation by Datta Sable.",
   keywords: [
     "Datta Sable",
     "Microsoft Fabric",
@@ -37,8 +35,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Datta Sable" }],
   openGraph: {
-    title: "Datta Sable — Data Engineering, Microsoft Fabric & SEO",
-    description: "Practical guides on Microsoft Fabric, Power BI, SQL, Data Engineering, Next.js, and SEO strategies.",
+    title: "Datta Sable — Technology Consulting & Engineering",
+    description: "Independent technology consulting, web applications, business intelligence, Microsoft Fabric and automation.",
     url: "https://dattasable.com",
     siteName: "Datta Sable",
     locale: "en_US",
@@ -54,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Datta Sable — Data Engineering, Microsoft Fabric & SEO",
-    description: "Practical guides on Microsoft Fabric, Power BI, SQL, Data Engineering, Next.js, and SEO strategies.",
+    title: "Datta Sable — Technology Consulting & Engineering",
+    description: "Independent technology consulting, web applications, business intelligence, Microsoft Fabric and automation.",
     images: ["/images/dattasable.com.webp"],
   },
   icons: {
@@ -95,139 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           type="application/ld+json"
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "@id": "https://dattasable.com/#website",
-                "name": "Datta Sable",
-                "url": "https://dattasable.com",
-                "potentialAction": {
-                  "@type": "SearchAction",
-                  "target": "https://dattasable.com/blog?q={search_term_string}",
-                  "query-input": "required name=search_term_string"
-                },
-                "publisher": { "@id": "https://dattasable.com/#organization" }
-              },
-              {
-                // Canonical Person node — referenced by all blog post TechArticle schemas
-                // via { "@id": "https://dattasable.com/#person" }
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "@id": "https://dattasable.com/#person",
-                "name": "Datta Sable",
-                "url": "https://dattasable.com",
-                "image": "https://dattasable.com/images/author.webp",
-                "jobTitle": "Business Intelligence Expert & Data Strategy Consultant",
-                "description": "Senior BI Developer & Data Architect with over 10 years of experience. Specializing in Microsoft Fabric, Power BI, SQL, Python data engineering, and AI workflows.",
-                "knowsAbout": ["Microsoft Fabric", "Power BI", "Business Intelligence", "Data Analytics", "SQL", "Python Data Engineering", "Data Strategy", "DP-600", "DP-700", "DP-800"],
-                // Canonical sameAs — used consistently across all schema on this site
-                "sameAs": [
-                  "https://www.linkedin.com/in/dattasable/",
-                  "https://github.com/sabledattatray",
-                  "https://x.com/sabledattatray",
-                  "https://dev.to/dattasable",
-                  "https://community.fabric.microsoft.com/t5/user/viewprofilepage/user-id/1594798"
-                ],
-                "worksFor": { "@id": "https://dattasable.com/#organization" }
-              },
-              {
-                // Organization node — enables Google logo rich results
-                // Referenced by blog posts via { "@id": "https://dattasable.com/#organization" }
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "@id": "https://dattasable.com/#organization",
-                "name": "Datta Sable | BI & Analytics Consulting",
-                "url": "https://dattasable.com",
-                "telephone": "+918010803756",
-                "email": "info@dattasable.com",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Mumbai",
-                  "addressLocality": "Mumbai",
-                  "addressRegion": "Maharashtra",
-                  "postalCode": "400001",
-                  "addressCountry": "IN"
-                },
-                "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://dattasable.com/favicon.svg",
-                  "width": 512,
-                  "height": 512
-                },
-                "image": "https://dattasable.com/images/dattasable.com.webp",
-                "founder": { "@id": "https://dattasable.com/#person" },
-                "hasOfferCatalog": {
-                  "@type": "OfferCatalog",
-                  "name": "Consulting & Analytics Services",
-                  "itemListElement": [
-                    {
-                      "@type": "Offer",
-                      "name": "Enterprise BI & Microsoft Fabric Architecture Consulting",
-                      "description": "Architectural reviews, migration from legacy SQL Server to Fabric/OneLake, and team upskilling.",
-                      "url": "https://dattasable.com/services/consulting",
-                      "price": "150.00",
-                      "priceCurrency": "USD",
-                      "availability": "https://schema.org/InStock",
-                      "priceValidUntil": "2026-12-31"
-                    },
-                    {
-                      "@type": "Offer",
-                      "name": "Executive Dashboard Suite Engineering",
-                      "description": "Bespoke Power BI and Tableau report suites tailored for C-suite and VP decision-making.",
-                      "url": "https://dattasable.com/services/dashboards",
-                      "price": "2500.00",
-                      "priceCurrency": "USD",
-                      "availability": "https://schema.org/InStock",
-                      "priceValidUntil": "2026-12-31"
-                    },
-                    {
-                      "@type": "Offer",
-                      "name": "Power BI & Fabric Masterclass Technical eBooks",
-                      "description": "Comprehensive downloadable guides and architectural blueprints.",
-                      "url": "https://dattasable.com/ebooks",
-                      "price": "29.00",
-                      "priceCurrency": "USD",
-                      "availability": "https://schema.org/InStock",
-                      "priceValidUntil": "2026-12-31"
-                    }
-                  ]
-                },
-                "sameAs": [
-                  "https://www.linkedin.com/in/dattasable/",
-                  "https://github.com/sabledattatray"
-                ]
-              },
-              {
-                // ProfessionalService — retained for local/consulting rich results
-                "@context": "https://schema.org",
-                "@type": "ProfessionalService",
-                "@id": "https://dattasable.com/#service",
-                "name": "Datta Sable BI & Analytics Consulting",
-                "url": "https://dattasable.com",
-                "logo": "https://dattasable.com/favicon.svg",
-                "image": "https://dattasable.com/images/author.webp",
-                "description": "Independent Business Intelligence and Data Strategy consulting practice operated by Datta Sable in Mumbai, India. Providing custom dashboard development, SQL automation, and Python ETL pipelines.",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Mumbai",
-                  "addressLocality": "Mumbai",
-                  "addressRegion": "Maharashtra",
-                  "postalCode": "400001",
-                  "addressCountry": "IN"
-                },
-                "geo": {
-                  "@type": "GeoCoordinates",
-                  "latitude": "19.0760",
-                  "longitude": "72.8777"
-                },
-                "telephone": "+918010803756",
-                "email": "info@dattasable.com",
-                "priceRange": "$$$",
-                "founder": { "@id": "https://dattasable.com/#person" },
-                "disambiguatingDescription": "Datta Sable is an independent Business Intelligence consulting practice and is not affiliated with, sponsored by, or related to the CodedThemes/AppSeed 'Datta Able' admin dashboard template."
-              }
-            ])
+            __html: JSON.stringify(siteStructuredData).replace(/</g, '\u003c')
           }}
         />
         <script

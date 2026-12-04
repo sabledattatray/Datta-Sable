@@ -1,0 +1,6 @@
+.graphic{display:contents}
+.graphic img{width:100%;height:auto}
+.light{display:none!important}
+.dark{display:block}
+:global(.light) .light{display:block!important}
+:global(.light) .dark{display:none!important}

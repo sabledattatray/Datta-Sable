@@ -18,7 +18,7 @@ export default function HeroDashboard() {
   const [period, setPeriod] = useState(1);
   const [channel, setChannel] = useState<number | null>(null);
   const [point, setPoint] = useState(7);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [engaged, setEngaged] = useState(false);
   const [tone, setTone] = useState('signature');
   const plotRef = useRef<HTMLDivElement>(null);

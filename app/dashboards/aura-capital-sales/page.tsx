@@ -4,7 +4,7 @@ import { EXCEL_PROJECTS } from '@/data/excelProjects';
 import ExcelProjectShowcase from '@/components/ExcelProjectShowcase';
 
 export const metadata: Metadata = {
-  title: 'Aura Capital & FinTech Group — Executive Sales Dashboard | Advanced Excel BI Project | Datta Sable',
+  title: { absolute: 'Aura Capital & FinTech Group — Executive Sales Dashboard | Advanced Excel BI Project | Datta Sable' },
   description:
     'Institutional FinTech commercial performance dashboard engineered in Microsoft Excel. Features dynamic multi-region slicers, gross profit analysis, and 1,036 sample transaction records. Available for direct .xlsx download.',
   keywords: [

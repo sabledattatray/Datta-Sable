@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'LinkedIn Formatter — Write Viral LinkedIn Posts That Get Engagement | Datta Sable',
+  title: { absolute: 'LinkedIn Formatter — Write Viral LinkedIn Posts That Get Engagement | Datta Sable' },
   description:
     'Free LinkedIn Formatter by Datta Sable. Format your LinkedIn posts for maximum readability and engagement. Add line breaks, emojis, hooks, and CTAs. Choose from proven post templates for data, tech, and career content.',
   keywords: ['LinkedIn formatter', 'LinkedIn post formatter', 'LinkedIn content tool', 'LinkedIn post generator', 'LinkedIn writing tool', 'viral LinkedIn posts'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'LinkedIn Formatter — Write Viral LinkedIn Posts That Get Engagement | Datta Sable', description: 'Free LinkedIn Formatter by Datta Sable. Format your LinkedIn posts for maximum readability and engagement. Add line breaks, emojis, hooks, and CTAs. Choose from proven post templates for data, tech, and career content.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Sales Pipeline Velocity Dashboard — B2B Revenue Analytics Case Study | Datta Sable',
+  title: { absolute: 'Sales Pipeline Velocity Dashboard — B2B Revenue Analytics Case Study | Datta Sable' },
   description:
     'Explore a browser-based sales pipeline interface with generated demonstration data, validation questions, and an illustrative weighted-pipeline calculation.',
   keywords: ['sales pipeline dashboard', 'B2B revenue analytics', 'Power BI sales dashboard', 'pipeline velocity', 'CRM analytics', 'sales performance BI'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Sales Pipeline Velocity Dashboard — B2B Revenue Analytics Case Study | Datta Sable', description: 'Explore a browser-based sales pipeline interface with generated demonstration data, validation questions, and an illustrative weighted-pipeline calculation.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function SalesPipelineDashboardPage() {

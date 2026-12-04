@@ -5,10 +5,13 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Digital Product Delivery Policy | Datta Sable',
+  title: { absolute: 'Digital Product Delivery Policy | Datta Sable' },
   description: 'Electronic delivery timelines, download access, software formats, and fulfillment standards for digital products and consulting services by Datta Sable.',
   alternates: { canonical: 'https://dattasable.com/delivery-policy' },
   robots: { index: true, follow: true },
+
+  openGraph: { title: 'Digital Product Delivery Policy | Datta Sable', description: 'Electronic delivery timelines, download access, software formats, and fulfillment standards for digital products and consulting services by Datta Sable.', url: 'https://dattasable.com/delivery-policy', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Digital Product Delivery Policy | Datta Sable', description: 'Electronic delivery timelines, download access, software formats, and fulfillment standards for digital products and consulting services by Datta Sable.', images: ['/images/dattasable.com.webp'] },
 };
 
 const standards = [

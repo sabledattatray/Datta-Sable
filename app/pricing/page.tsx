@@ -7,7 +7,7 @@ import { Check, ArrowRight, ShieldCheck, Zap, BookOpen, UserCheck, Layers, HelpC
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Pricing & Plans — Transparent Rates for BI, Mentorship & eBooks | Datta Sable',
+  title: { absolute: 'Pricing & Plans — Transparent Rates for BI, Mentorship & eBooks | Datta Sable' },
   description: 'Transparent pricing for Power BI architecture audits, Microsoft Fabric consulting, 1:1 technical mentorship, and practical engineering eBooks by Datta Sable.',
   alternates: {
     canonical: 'https://dattasable.com/pricing',
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable Pricing & Plans' }],
   },
+
+  twitter: { card: 'summary_large_image', title: 'Pricing & Plans — Transparent Rates for BI, Mentorship & eBooks | Datta Sable', description: 'Transparent pricing for Power BI architecture audits, Microsoft Fabric consulting, 1:1 technical mentorship, and practical engineering eBooks by Datta Sable.', images: ['/images/dattasable.com.webp'] },
 };
 
 const PRICING_PLANS = [

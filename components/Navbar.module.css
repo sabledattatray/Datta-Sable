@@ -107,3 +107,132 @@
 
 @media(max-width:1099px){.menuToggle{width:44px;min-width:44px;height:44px;padding:0;gap:0}}
 @media(max-width:1099px){.menuToggle svg{color:var(--accent)}.menuToggle{background:var(--surface);border-color:var(--border)}}
+
+/* Commercial navigation keeps one clear project action in both themes. */
+.projectCta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:8px;background:var(--accent);color:var(--btn-primary-text);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.projectCta:hover{background:var(--brand-hover)}.navLink{min-height:44px}.menuToggle{min-width:44px;min-height:44px}
+@media(min-width:1100px){.bar{gap:16px}.desktopNav{gap:2px}.navLink{padding-inline:12px}.signIn{width:42px;padding:10px}.signIn>span{display:none}}
+@media(max-width:600px){.projectCta{font-size:12px;padding:10px 11px}.bar{gap:8px;padding-inline:12px}.actions{gap:4px;padding-left:6px}.actions>.signIn{display:none}.theme{display:none}.mobileAccountRow{flex-wrap:wrap}.mobileAccountRow>div{margin-left:auto}}
+
+/* Mobile directory: editorial hierarchy, generous targets and a compact utility bar. */
+@media(max-width:1099px){
+ .mobileBackdrop{background:#07132380;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .mobilePanel{inset:max(10px,env(safe-area-inset-top)) auto 10px 10px;width:min(430px,calc(100vw - 20px));height:calc(100dvh - max(10px,env(safe-area-inset-top)) - 10px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top)) - 10px);border-radius:26px;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--accent) 6%,var(--surface)),transparent 55%),var(--surface);box-shadow:16px 0 80px #02061745}
+ .mobileIntro{padding:18px 22px;min-height:80px;border-bottom:0}
+ .mobileIntro:after{display:none}
+ .closeMobile{border-radius:50%;background:transparent;border-color:var(--border);color:var(--muted)}
+ .mobileScroll{padding:12px 22px 24px;overscroll-behavior:contain}
+ .mobileHeading{padding:8px 0 24px;margin:0}
+ .mobileHeading>span{font-size:10px;letter-spacing:.16em;line-height:1.6;color:var(--accent);font-weight:600}
+ .mobileHeading h2{margin-top:12px;font-size:clamp(29px,7.8vw,36px);line-height:1.12;letter-spacing:-.045em;font-weight:600;max-width:none}
+ .mobileSection{border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent)}
+ .mobileRow{min-height:76px;gap:8px}
+ .mobileLink{min-height:76px;padding:12px 0;gap:12px;font-size:21px;letter-spacing:-.025em;font-weight:500;align-items:center}
+ .mobileIndex{border:0;background:none;width:20px;height:auto;align-self:center;font-size:10px;letter-spacing:.04em;color:var(--muted);opacity:.7}
+ .mobileLabel{display:block;line-height:1.3}
+ .mobileLabel small{display:block;margin-top:4px;font-size:11px;line-height:1.5;font-weight:400;letter-spacing:0;color:var(--muted)}
+ .mobileExpandBtn{width:44px;height:44px;border-radius:50%;background:transparent;border-color:color-mix(in srgb,var(--border) 80%,transparent)}
+ .mobileExpandBtn svg{width:17px;height:17px}
+ .mobileLink[aria-current=page]{color:var(--accent)}
+ .mobileLink[aria-current=page] .mobileIndex{background:none;border:0;color:var(--accent);opacity:1}
+ .mobileSection[data-expanded=true]{padding-inline:12px;margin-inline:-12px;background:color-mix(in srgb,var(--accent) 4%,transparent);border-radius:16px;border-bottom-color:transparent}
+ .mobileSubmenu{margin-left:31px;margin-bottom:18px;padding:4px 0 0 12px}
+ .mobileSubmenu .destination{border-radius:10px;padding:10px 6px}
+ .mobileSubmenu .destination:hover{background:var(--surface2)}
+ .mobileSubmenu .destination h3{font-size:14px}
+ .mobileSubmenu .destination p{font-size:12px}
+ .mobileFooter{padding:16px 22px max(14px,env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -12px 28px color-mix(in srgb,var(--surface) 90%,transparent);border-top:1px solid var(--border)}
+ .mobileFooter .mobileContact{min-height:52px;padding:14px 18px;border-radius:14px;font-size:15px;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 15%,transparent)}
+ .mobileAccountRow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;margin-top:10px;align-items:center}
+ .mobileAccountRow>div{grid-column:2;grid-row:1;margin:0!important;display:grid;place-items:center;width:44px;height:44px;border-left:1px solid var(--border)}
+ .mobileAccountRow>a{grid-column:1;grid-row:1;justify-content:flex-start;font-size:12px;gap:8px;min-height:44px}
+ .mobileAccountRow>a svg:last-child{display:none}
+ .mobileAccountRow>span{grid-column:1/-1;text-align:left;font-size:10px;letter-spacing:.03em;padding-top:5px;color:var(--muted)}
+ .mobilePanel :is(a,button){-webkit-tap-highlight-color:transparent}
+ .mobilePanel :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+@media(max-width:360px){.mobileIntro{padding-inline:18px}.mobileScroll{padding-inline:18px}.mobileFooter{padding-inline:18px}.mobileHeading h2{font-size:29px}.mobileLink{font-size:19px}}
+@media(max-height:700px) and (max-width:1099px){.mobileIntro{min-height:68px;padding-block:12px}.mobileHeading{padding-bottom:14px}.mobileHeading h2{font-size:29px}.mobileRow,.mobileLink{min-height:68px}.mobileFooter{padding-top:12px}.mobileAccountRow>span{display:none}}
+
+/* Accent finish stays anchored to the popup while its contents scroll. */
+.mega{border-bottom:3px solid var(--accent);box-shadow:0 24px 64px #02061726,0 10px 28px -18px color-mix(in srgb,var(--accent) 65%,transparent)}
+.mega:after{content:'';position:absolute;pointer-events:none;inset:auto 0 0;height:42px;background:linear-gradient(to top,color-mix(in srgb,var(--accent) 7%,transparent),transparent);border-radius:0 0 16px 16px}
+@media(max-width:1099px){
+ .mobilePanel{border-bottom:3px solid var(--accent)}
+ .mobileSection[data-expanded=true]{border-bottom:2px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+}
+
+/* A centered desktop popup keeps the directory comfortably within the header. */
+@media(min-width:1100px){
+ .mega{left:50%;right:auto;width:min(1200px,100%);transform:translateX(-50%);animation:compactMenuEnter .2s ease-out}
+ .megaInner{grid-template-columns:240px minmax(0,1fr)}
+ .spotlight{padding:25px 24px}
+ .spotlight h2{font-size:27px}
+ .directory{padding:23px 22px 17px}
+ .menuGrid{gap:3px 8px}
+ .destination{padding:13px 7px}
+ .destination h3{font-size:13px;line-height:1.45}
+ .destination p{font-size:12px;line-height:1.6}
+}
+@keyframes compactMenuEnter{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.mega{animation:none}}
+
+@media(min-width:1100px){
+ .mega{overflow:visible}
+ .megaInner{border-radius:16px 16px 14px 14px}
+ .menuPointer{position:absolute;z-index:2;left:var(--menu-origin-x,50%);top:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:var(--bg);border-top:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-left:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:3px 0 0;pointer-events:none}
+}
+
+/* A softly lit notch connects the popup to its active navigation item. */
+@media(min-width:1100px){
+ .menuPointer{top:-9px;width:18px;height:18px;border-radius:5px 0 0;border-color:color-mix(in srgb,var(--accent) 70%,var(--border));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg) 65%);box-shadow:-3px -3px 12px -5px color-mix(in srgb,var(--accent) 60%,transparent)}
+ .menuPointer:after{content:'';position:absolute;inset:3px auto auto 3px;width:5px;height:5px;border-top:1px solid var(--accent);border-left:1px solid var(--accent);border-radius:2px 0 0;opacity:.7}
+ .navLink[aria-expanded=true]{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-color:color-mix(in srgb,var(--accent) 22%,var(--border));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 70%,transparent)}
+}
+
+/* Readable directory links, content-sized spotlights and clear location cues. */
+@media(min-width:1100px){
+ .megaInner{align-items:stretch}
+ .spotlight{padding:23px 22px}
+ .spotlight h2{font-size:25px;margin:14px 0 9px}
+ .atlas{min-height:66px;margin:12px 0}
+ .atlas svg{height:66px}
+ .featured{padding-top:13px;margin-top:8px}
+ .destination h3{font-size:14px;line-height:1.45}
+ .destination p{font-size:12.5px;line-height:1.55}
+ .destination{padding:12px 8px;gap:9px}
+ .destinationText{padding-right:7px}
+ .destinationIcon{transition:background .18s,border-color .18s,color .18s}
+ .destinationArrow{top:12px;right:5px;transform:translate(-2px,2px);transition:opacity .18s,transform .18s}
+ .destination:hover,.destination:focus-visible{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-color:color-mix(in srgb,var(--accent) 18%,var(--border))}
+ .destination:hover .destinationIcon,.destination:focus-visible .destinationIcon{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+ .destination:hover .destinationArrow,.destination:focus-visible .destinationArrow{opacity:1;transform:translate(0,0);color:var(--accent)}
+ .navLink[data-current=true]{color:var(--accent);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent)}
+ .serviceGroup{min-width:0}
+ .groupLabel{font-size:10px;font-weight:600;line-height:1.5;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:10px 8px 8px}
+}
+.destination[aria-current=page]{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-color:color-mix(in srgb,var(--accent) 25%,var(--border))}
+.destination[aria-current=page] h3{color:var(--accent)}
+@media(max-width:1099px){.mobileLink[data-current=true]{color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.destinationIcon,.destinationArrow{transition:none}.destinationArrow{transform:none}}
+
+/* Shared header: a softly illuminated frame with a quieter navigation rhythm. */
+.bar{border-color:color-mix(in srgb,var(--border) 85%,var(--accent) 15%);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 3%,var(--bg)),color-mix(in srgb,var(--bg) 96%,transparent) 38%);box-shadow:0 4px 24px #02061705,inset 0 1px 0 color-mix(in srgb,var(--surface) 85%,transparent)}
+.scrolled .bar{border-color:color-mix(in srgb,var(--accent) 20%,var(--border));box-shadow:0 12px 38px #02061712,inset 0 1px 0 var(--surface)}
+.projectCta{gap:10px;border:1px solid color-mix(in srgb,var(--accent) 75%,var(--text));background:linear-gradient(125deg,var(--accent),var(--brand-hover,var(--accent)));box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 15%,transparent),inset 0 1px 0 #ffffff26;transition:box-shadow .2s,transform .2s}
+.projectCta:hover{background:var(--accent);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 25%,transparent);transform:translateY(-1px)}
+@media(min-width:1100px){
+ .bar{min-height:76px;padding:0 20px;border-radius:20px;gap:18px}
+ .logoMark{width:39px;height:39px;border-radius:12px;border-color:color-mix(in srgb,var(--accent) 18%,var(--border));background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--accent) 6%,var(--surface)));box-shadow:0 3px 8px #02061705}
+ .desktopNav{gap:3px}
+ .navLink{position:relative;padding:11px 12px;border-radius:11px;font-size:12px;font-weight:500;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+ .navLink:hover,.navLink[aria-expanded=true]{background:color-mix(in srgb,var(--accent) 6%,var(--surface));border-color:color-mix(in srgb,var(--accent) 17%,var(--border));color:var(--accent)}
+ .navLink[data-current=true]{background:color-mix(in srgb,var(--accent) 5%,var(--surface));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent)}
+ .actions{gap:8px;padding-left:14px;border-left-color:color-mix(in srgb,var(--border) 75%,transparent)}
+ .projectCta{min-height:44px;padding:11px 16px;border-radius:12px;font-size:12px}
+ .theme{border-radius:12px}
+ .theme>button{border-radius:12px!important}
+ .signIn{width:40px;height:40px;border-radius:12px;background:var(--surface);border-color:var(--border)}
+}
+@media(min-width:1100px) and (max-width:1250px){.bar{gap:10px;padding-inline:15px}.navLink{padding-inline:8px}.actions{gap:5px;padding-left:10px}.projectCta{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.projectCta,.navLink{transition:none}.projectCta:hover{transform:none}}

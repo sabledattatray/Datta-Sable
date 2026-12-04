@@ -19,6 +19,37 @@ export default function ArticleToc({ headings, contentRef }: { headings: Article
   const activeHeading = headings.find(heading => heading.id === active);
 
   useEffect(() => {
+    const nav = navRef.current;
+    const rail = nav?.parentElement;
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    if (!nav || !rail || !header) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const top = Math.ceil(header.getBoundingClientRect().bottom) + 16;
+      rail.style.setProperty('--article-toc-top', `${top}px`);
+      const viewport = window.visualViewport;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      nav.style.setProperty('--toc-panel-space', `${Math.max(0, bottom - nav.getBoundingClientRect().bottom - 24)}px`);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(header);
+    observer.observe(nav);
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.visualViewport?.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.visualViewport?.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  useEffect(() => {
     if (query.trim()) return;
     const list = listRef.current;
     const link = list?.querySelector<HTMLElement>('[aria-current="location"]') ?? list?.querySelector<HTMLElement>('[data-active="true"] a');
@@ -37,7 +68,9 @@ export default function ArticleToc({ headings, contentRef }: { headings: Article
     let offsets: { id: string; top: number }[] = [];
     const update = () => {
       frame = 0;
-      const position = window.scrollY + (window.matchMedia('(max-width: 1099px)').matches ? 164 : 124);
+      const headerBottom = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 100;
+      const mobileBar = window.matchMedia('(max-width: 1099px)').matches ? (toggleRef.current?.offsetHeight ?? 60) + 16 : 0;
+      const position = window.scrollY + headerBottom + mobileBar + 32;
       let low = 0, high = offsets.length - 1, index = 0;
       while (low <= high) {
         const middle = (low + high) >>> 1;
@@ -92,7 +125,9 @@ export default function ArticleToc({ headings, contentRef }: { headings: Article
     window.history.pushState(window.history.state, '', `#${encodeURIComponent(heading.id)}`);
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const headerBottom = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 100;
+    const mobileBar = window.matchMedia('(max-width: 1099px)').matches ? (toggleRef.current?.offsetHeight ?? 60) + 16 : 0;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - headerBottom - mobileBar - 32, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 
   if (headings.length < 2) return null;

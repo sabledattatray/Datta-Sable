@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'SEO Meta Generator — Create Titles, Descriptions & Schema | Datta Sable',
+  title: { absolute: 'SEO Meta Generator — Create Titles, Descriptions & Schema | Datta Sable' },
   description:
     'Free SEO Meta Generator by Datta Sable. Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click. Built for bloggers, developers, and content creators targeting Google rich results.',
   keywords: ['SEO meta generator', 'meta description generator', 'title tag generator', 'JSON-LD generator', 'SEO tool', 'structured data generator'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'SEO Meta Generator — Create Titles, Descriptions & Schema | Datta Sable', description: 'Free SEO Meta Generator by Datta Sable. Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click. Built for bloggers, developers, and content creators targeting Google rich results.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

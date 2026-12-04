@@ -5,7 +5,7 @@ import { LayoutDashboard } from 'lucide-react';
 import WorkspaceClient from './WorkspaceClient';
 
 export const metadata: Metadata = {
-  title: 'AI Workspace — Your Command Center for Data & AI Tools | Datta Sable',
+  title: { absolute: 'AI Workspace — Your Command Center for Data & AI Tools | Datta Sable' },
   description:
     'The AI Workspace by Datta Sable is your personal command center for data analytics, AI prompt engineering, and LinkedIn content workflows. Access saved sessions, cross-tool pipelines, and recent blueprints all in one place.',
   keywords: [

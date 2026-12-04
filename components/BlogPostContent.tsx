@@ -325,7 +325,7 @@ export default function BlogPostContent({
             priority
             unoptimized={Boolean(post.image && (post.image.startsWith('/images/') || post.image.startsWith('/uploads/') || post.image.startsWith('http')))}
             style={{ width: '100%', height: 'auto', display: 'block' }}
-            sizes="(max-width: 768px) 100vw, 760px"
+            sizes="(max-width: 1099px) 100vw, 954px"
           />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.3))', pointerEvents: 'none' }} />
         </div>

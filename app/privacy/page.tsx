@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Datta Sable',
+  title: { absolute: 'Privacy Policy | Datta Sable' },
   description: 'Privacy Policy for dattasable.com — how we collect, use, and protect your personal data, including GDPR, CCPA, and Google AdSense disclosures.',
   openGraph: {
     title: 'Privacy Policy | Datta Sable',

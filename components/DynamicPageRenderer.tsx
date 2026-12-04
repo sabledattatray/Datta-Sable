@@ -10,7 +10,8 @@ interface Props {
 }
 
 export default function DynamicPageRenderer({ title, excerpt, content }: Props) {
-  const cleanContent = sanitizeHtml(content);
+  // The page title is the single primary heading; CMS section titles are subordinate.
+  const cleanContent = sanitizeHtml(content).replace(/<(\/?)h1\b/gi, '<$1h2');
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>

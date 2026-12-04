@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `https://dattasable.com/services/${service.slug}`;
 
   return {
-    title: service.metaTitle,
+    title: { absolute: service.metaTitle },
     description: service.metaDesc,
+    twitter: { card: 'summary_large_image', title: service.metaTitle, description: service.metaDesc, images: ['/images/dattasable.com.webp'] },
     alternates: {
       canonical: canonicalUrl,
     },
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'website',
       images: [
         {
-          url: '/images/datta.webp',
+          url: '/images/dattasable.com.webp',
           width: 1200,
           height: 630,
           alt: service.title,
@@ -77,12 +78,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       jobTitle: 'BI Expert & Data Engineer',
     },
     serviceType: service.title,
-    offers: {
-      '@type': 'Offer',
-      price: service.price.replace(/[^\d]/g, '') || '10000',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-    },
     url: `https://dattasable.com/services/${service.slug}`,
   };
 

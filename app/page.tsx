@@ -1,129 +1,42 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Crosshair from '@/components/Crosshair';
 import Hero from '@/components/home/Hero';
-import BelowTheFold from '@/components/home/BelowTheFold';
-import { getPublishedBlogPosts } from '@/lib/blog-posts';
-import { getCampaignSnapshot, INITIATIVE_POST_SLUG } from '@/lib/development-initiative/service';
+import ConsultingHome from '@/components/home/ConsultingHome';
+import { getPublishedBlogPostSummaries } from '@/lib/blog-posts';
+import { getCampaignSnapshot } from '@/lib/development-initiative/service';
+import { getConsultingProfile } from '@/lib/consulting-profile';
+import styles from '@/components/home/ConsultingHome.module.css';
 
-export const revalidate = 3600; // Cache and revalidate every 1 hour
-
+export const revalidate = 300;
+const title = 'Datta Sable | BI Consultant, Web Developer & Automation Specialist';
+const description = 'Independent technology consultant specializing in web development, Power BI, Microsoft Fabric, data engineering and business automation. Available for freelance and remote projects.';
 export const metadata: Metadata = {
-  title: 'Datta Sable — BI Expert, Data Engineer & Content Creator',
-  description: 'Datta Sable — Business Intelligence Expert based in Mumbai. Tutorials on Power BI, Tableau, SQL, Python data engineering, Microsoft Fabric, and AI workflows.',
-  openGraph: {
-    title: 'Datta Sable — BI Expert, Data Engineer & Content Creator',
-    description: 'Business Intelligence Expert based in Mumbai. Power BI, Tableau, SQL, Python data engineering, Microsoft Fabric, and AI workflows.',
-    url: 'https://dattasable.com',
-    type: 'website',
-    images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable — BI Expert & Content Creator' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Datta Sable — BI Expert, Data Engineer & Content Creator',
-    description: 'Business Intelligence Expert. Power BI, Tableau, SQL, Python, Microsoft Fabric & AI workflows.',
-    images: ['/images/dattasable.com.webp'],
-  },
+  title: { absolute: title }, description,
+  openGraph: { title, description, url: 'https://dattasable.com', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable — Independent Technology Consultant' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/images/dattasable.com.webp'] },
   alternates: { canonical: 'https://dattasable.com' },
 };
-
 export default async function HomePage() {
-  const [posts, campaign] = await Promise.all([
-    getPublishedBlogPosts().catch(() => []),
+  const [posts, campaign, profile] = await Promise.all([
+    getPublishedBlogPostSummaries().catch(() => []),
     getCampaignSnapshot().catch(() => null),
+    getConsultingProfile(),
   ]);
-
-  // Optimize token budget: pass only the top posts required by the homepage tabs (latest, bi, ai)
-  const biPosts = posts.filter(post => /\bfabric\b|power bi|\bdax\b|\bonelake\b/i.test(`${post.title} ${post.category}`)).slice(0, 6);
-  const aiPosts = posts.filter(post => /\bai\b|automation|\bn8n\b|\bllm\b|prompt|agent|workflow/i.test(`${post.title} ${post.category}`)).slice(0, 6);
-  const latestPosts = posts.slice(0, 6);
-
-  const selectedPosts = [...new Map([...latestPosts, ...biPosts, ...aiPosts].map(p => [p.slug, p])).values()];
-
-  const insightPosts = selectedPosts.map(({ slug, title, category, excerpt, image, readTime, date }) => ({
-    slug,
-    title,
-    category,
-    excerpt: excerpt?.length > 180 ? `${excerpt.slice(0, 180)}...` : excerpt,
-    image,
-    readTime: typeof readTime === 'number' || typeof readTime === 'string' ? readTime : null,
-    date,
-  }));
-
-  const homepageOfferSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Datta Sable',
-    url: 'https://dattasable.com',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Datta Sable Services and Digital Products',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Power BI & Microsoft Fabric Engineering eBooks',
-            description: 'Comprehensive digital practical guides on calculation groups, DAX architecture, and semantic models.',
-            url: 'https://dattasable.com/ebooks',
-          },
-          price: '499',
-          priceCurrency: 'INR',
-          availability: 'https://schema.org/InStock',
-          url: 'https://dattasable.com/pricing',
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: '1:1 BI & Data Engineering Mentorship',
-            description: 'Personalized 60-minute technical session on Power BI, SQL, and Fabric.',
-            url: 'https://dattasable.com/mentorship',
-          },
-          price: '1499',
-          priceCurrency: 'INR',
-          availability: 'https://schema.org/InStock',
-          url: 'https://dattasable.com/pricing',
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Power BI & Microsoft Fabric Architecture Audit',
-            description: 'Diagnostic performance and semantic model architecture review.',
-            url: 'https://dattasable.com/services',
-          },
-          price: '14999',
-          priceCurrency: 'INR',
-          availability: 'https://schema.org/InStock',
-          url: 'https://dattasable.com/pricing',
-        },
-      ],
-    },
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://dattasable.com/#home',
+    url: 'https://dattasable.com', name: title, description,
+    isPartOf: { '@id': 'https://dattasable.com/#website' }, about: { '@id': 'https://dattasable.com/#person' },
+    mainEntity: { '@type': 'Service', name: 'Independent technology consulting & engineering', provider: { '@id': 'https://dattasable.com/#person' }, serviceType: ['Web development', 'Business intelligence', 'Microsoft Fabric', 'Data engineering', 'Business automation'], url: 'https://dattasable.com/services' },
   };
-
-  return (
-    <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageOfferSchema) }}
-      />
-      <Navbar />
-
-      <div className="boxed-wrapper" style={{ position: 'relative', marginBottom: '40px' }}>
-        <Crosshair position="tl" />
-
-        {/* ── 1. HERO SECTION ── */}
-        <Hero />
-
-        {/* ── 2. BELOW THE FOLD COMPONENTS (DEFERRED HYDRATION) ── */}
-        <BelowTheFold posts={insightPosts} articleCount={posts.length} categoryCount={new Set(posts.map(post => post.category)).size} />
-
-        <Crosshair position="br" />
-      </div>
-      
-      <Footer />
+  return <div className={styles.page} data-typography-reference data-consulting-home>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\u003c') }} />
+    <a className="consulting-skip-link" href="#consulting-content">Skip to content</a>
+    <Navbar />
+    <div id="consulting-content" tabIndex={-1}>
+      <Hero profile={profile} />
+      <ConsultingHome posts={posts.slice(0, 3)} articleCount={posts.length} categoryCount={new Set(posts.map(post => post.category)).size} campaignActive={Boolean(campaign?.isActive && campaign.bannerEnabled)} />
     </div>
-  );
+    <Footer />
+  </div>;
 }

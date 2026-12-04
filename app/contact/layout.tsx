@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Contact Datta Sable | Let's Build Something Smarter",
+  title: { absolute: "Contact Datta Sable | Let's Build Something Smarter" },
   description: 'Ready to transform your web presence or data strategy? Get in touch with Datta Sable for Next.js development, Power BI consulting, SEO audits, or automation inquiries.',
   alternates: { canonical: 'https://dattasable.com/contact' },
   openGraph: {

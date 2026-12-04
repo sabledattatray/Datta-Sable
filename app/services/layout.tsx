@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "BI & Data Engineering Services | Datta Sable",
+  title: { absolute: "BI & Data Engineering Services | Datta Sable" },
   description: "Enterprise-grade Dashboard Development (Tableau, Power BI), Data Automation (Python, SQL), and Predictive Analytics consulting for data-driven organizations.",
   openGraph: {
     title: "BI Solutions & Technical Consulting",

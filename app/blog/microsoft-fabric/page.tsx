@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: 'https://dattasable.com/blog/microsoft-fabric' },
+
+  twitter: { card: 'summary_large_image', title: 'Microsoft Fabric Hub: Architecture, Pricing & Certification Guides', description: 'Master Microsoft Fabric. Complete guides to OneLake, Medallion architecture, capacity planning, cost optimization, and DP-600/700/800 exam preparation.', images: ['/images/dattasable.com.webp'] },
 };
 
 export const revalidate = 3600;

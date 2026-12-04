@@ -39,6 +39,8 @@ export function prepareArticleNavigation<T extends ArticleInput>(post: T): T & {
   const documents = fragments.map(fragment => ({ ...fragment, $: load(fragment.html, null, false) }));
 
   for (const { $ } of documents) {
+    // The article shell supplies the page title; authored content starts at H2.
+    $('h1').each((_, element) => { element.tagName = 'h2'; });
     // Older CMS articles can contain inline caption sizes below the shared
     // minimum. Adjust rendered text only; leave display headings and code alone.
     $('[style]').each((_, element) => {

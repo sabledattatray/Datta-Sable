@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'Mermaid Forge — Create Diagrams & Flowcharts with Mermaid.js | Datta Sable',
+  title: { absolute: 'Mermaid Forge — Create Diagrams & Flowcharts with Mermaid.js | Datta Sable' },
   description:
     'Free Mermaid Forge tool by Datta Sable. Create flowcharts, sequence diagrams, entity-relationship diagrams, Gantt charts, and more using Mermaid.js syntax. Live preview and export-ready output for documentation and presentations.',
   keywords: ['mermaid diagram tool', 'flowchart generator', 'mermaid.js editor', 'diagram creator', 'ER diagram tool', 'sequence diagram generator'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Mermaid Forge — Create Diagrams & Flowcharts with Mermaid.js | Datta Sable', description: 'Free Mermaid Forge tool by Datta Sable. Create flowcharts, sequence diagrams, entity-relationship diagrams, Gantt charts, and more using Mermaid.js syntax. Live preview and export-ready output for documentation and presentations.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

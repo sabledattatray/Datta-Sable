@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'Word Counter — Count Words, Characters & Reading Time | Datta Sable',
+  title: { absolute: 'Word Counter — Count Words, Characters & Reading Time | Datta Sable' },
   description:
     'Free Word Counter by Datta Sable. Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for blog posts, LinkedIn articles, essays, and SEO content.',
   keywords: ['word counter', 'character counter', 'reading time calculator', 'word count tool', 'text analyzer', 'free word counter'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Word Counter — Count Words, Characters & Reading Time | Datta Sable', description: 'Free Word Counter by Datta Sable. Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for blog posts, LinkedIn articles, essays, and SEO content.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

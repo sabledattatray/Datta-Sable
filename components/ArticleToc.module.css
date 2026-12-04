@@ -1,5 +1,5 @@
 .navigation { position: relative; color: var(--text); }
-.panel { display: flex; flex-direction: column; max-height: calc(100dvh - 190px); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 36px #0000000c; }
+.panel { display: flex; flex-direction: column; max-height: calc(100dvh - var(--article-toc-top, 154px) - 16px - env(safe-area-inset-bottom)); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 36px #0000000c; }
 .heading { display: flex; align-items: center; gap: 10px; padding: 20px 18px 16px; flex-shrink: 0; }
 .eyebrow { font-size: var(--text-small); text-transform: uppercase; letter-spacing: .13em; font-weight: 600; color: var(--accent); }
 .title { display: block; font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; margin: 5px 0 0; }
@@ -34,7 +34,7 @@
   .mobileLabel strong { font-size: var(--text-small); line-height: 1.4; font-weight: 600; }
   .mobileLabel > span { font-size: var(--text-small); font-weight: 500; line-height: 1.5; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .rotated { transform: rotate(180deg); }
-  .panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(65dvh, 540px); box-shadow: 0 18px 55px #00000030; }
+  .panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(var(--toc-panel-space, 50dvh), 540px); box-shadow: 0 18px 55px #00000030; }
   .navigation[data-open='true'] .panel { display: flex; }
   .close { display: grid; place-items: center; width: 36px; min-height: 36px; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; color: var(--text); cursor: pointer; }
   .linkRow a { font-size: var(--text-small); padding: 12px 9px; }

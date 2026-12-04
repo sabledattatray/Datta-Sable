@@ -29,11 +29,16 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const category = await categoryBySlug(slug);
   const hasPublishedBooks = (category?.books?.length ?? 0) > 0;
+  const title = category?.seoTitle || category?.name || 'eBook category';
+  const description = category?.seoDescription || category?.description;
+  const url = `https://dattasable.com/ebooks/category/${slug}`;
   return {
-    title: category?.seoTitle || category?.name || 'eBook category',
-    description: category?.seoDescription || category?.description,
+    title,
+    description,
+    openGraph: { title, description, url, type: 'website' as const },
+    twitter: { card: 'summary_large_image' as const, title, description },
     robots: hasPublishedBooks ? { index: true, follow: true } : { index: false, follow: true },
-    alternates: { canonical: `https://dattasable.com/ebooks/category/${slug}` },
+    alternates: { canonical: url },
   };
 }
 export default async function Page({ params }: Props) { if (!ebookEnabled()) notFound(); const { slug } = await params; const category = await categoryBySlug(slug); if (!category) notFound(); return <Catalog params={{ category: slug }} categoryName={category.name}/>; }

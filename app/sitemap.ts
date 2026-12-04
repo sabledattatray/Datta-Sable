@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://dattasable.com';
   // Deliberately exclude noindex utility, preview, category and custom-page routes.
   const routes = ['', '/blog', '/blog/microsoft-fabric', '/about', '/portfolio',
-    '/certification', '/services', '/services/consulting', '/services/dashboards',
+    '/certification', '/pricing', '/faq', '/glossary', '/services', '/services/consulting', '/services/dashboards',
     '/services/web-solutions', '/services/graphic-design', '/services/seo-optimization',
     '/services/automation', '/services/web-design', '/contact', '/start-here',
     '/dashboards', '/dashboards/world-business', '/dashboards/aura-capital-sales',

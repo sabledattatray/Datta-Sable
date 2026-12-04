@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer & Legal Disclosures | Datta Sable',
+  title: { absolute: 'Disclaimer & Legal Disclosures | Datta Sable' },
   description: 'Legal disclaimer for dattasable.com — technical advice, simulated demonstration metrics, benchmarks, brand disclosures, and external links.',
   openGraph: {
     title: 'Disclaimer | Datta Sable',

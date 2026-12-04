@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy & Tracking Technologies | Datta Sable',
+  title: { absolute: 'Cookie Policy & Tracking Technologies | Datta Sable' },
   description: 'Cookie Policy for dattasable.com — explaining how we use cookies, local storage, analytics, and Google AdSense preferences with full user control.',
   openGraph: {
     title: 'Cookie Policy | Datta Sable',

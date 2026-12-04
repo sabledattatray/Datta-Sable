@@ -139,8 +139,9 @@ export async function ensureDefaultCampaign() {
 export async function getCampaignSnapshot() {
   const campaign = await ensureDefaultCampaign();
   const now = new Date();
-  const isExpired = Boolean(campaign.expiresAt && campaign.expiresAt.getTime() < now.getTime());
-  const effectiveActive = campaign.isActive && !isExpired;
+  const isExpired = Boolean(campaign.expiresAt && campaign.expiresAt.getTime() <= now.getTime());
+  const isScheduled = Boolean(campaign.startsAt && campaign.startsAt.getTime() > now.getTime());
+  const effectiveActive = campaign.isActive && !isExpired && !isScheduled;
 
   const allocations = await prisma.campaignAllocation.groupBy({
     by: ['offerType'],
@@ -163,6 +164,7 @@ export async function getCampaignSnapshot() {
     slug: campaign.slug,
     isActive: effectiveActive,
     isExpired,
+    isScheduled,
     bannerEnabled: campaign.bannerEnabled && effectiveActive,
     bannerText: campaign.bannerText,
     bannerCta: campaign.bannerCta,
@@ -176,6 +178,7 @@ export async function getCampaignSnapshot() {
     currency: campaign.currency,
     waitlistEnabled: campaign.waitlistEnabled,
     expiresAt: campaign.expiresAt?.toISOString() || null,
+    startsAt: campaign.startsAt?.toISOString() || null,
     pricingTiers: Array.isArray(campaign.pricingConfig) ? (campaign.pricingConfig as typeof DEFAULT_PRICING_TIERS) : DEFAULT_PRICING_TIERS,
     faqs: Array.isArray(campaign.faqConfig) ? (campaign.faqConfig as typeof DEFAULT_CAMPAIGN_FAQS) : DEFAULT_CAMPAIGN_FAQS,
     paymentConfigured: isDiscoveryPaymentConfigured(),

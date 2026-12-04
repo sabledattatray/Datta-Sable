@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Surgical AI Dashboard — Enterprise Workflow Intelligence Prototype | Datta Sable',
+  title: { absolute: 'Surgical AI Dashboard — Enterprise Workflow Intelligence Prototype | Datta Sable' },
   description:
     'Interactive enterprise AI workflow intelligence dashboard. Explore AI-powered process automation, operational metrics, real-time system monitoring, and intelligent workflow orchestration in this live prototype.',
   keywords: ['AI workflow dashboard', 'enterprise AI analytics', 'workflow intelligence', 'AI operations dashboard', 'process automation BI', 'enterprise AI prototype'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Surgical AI Dashboard — Enterprise Workflow Intelligence Prototype | Datta Sable', description: 'Interactive enterprise AI workflow intelligence dashboard. Explore AI-powered process automation, operational metrics, real-time system monitoring, and intelligent workflow orchestration in this live prototype.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function SurgicalAIDashboardPage() {

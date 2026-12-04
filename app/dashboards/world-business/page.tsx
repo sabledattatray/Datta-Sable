@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'World Business & Commercial Intelligence Dashboard | Datta Sable',
+  title: { absolute: 'World Business & Commercial Intelligence Dashboard | Datta Sable' },
   description: 'Interactive commercial intelligence system auditing 3,000,000 global transactions, $18.72B GMV, and multi-currency metrics across 50 sovereign markets.',
   alternates: {
     canonical: 'https://dattasable.com/dashboards/world-business',
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     description: 'Interactive commercial intelligence system auditing 3,000,000 global transactions and $18.72B GMV.',
     url: 'https://dattasable.com/dashboards/world-business',
   },
+
+  twitter: { card: 'summary_large_image', title: 'World Business & Commercial Intelligence Dashboard | Datta Sable', description: 'Interactive commercial intelligence system auditing 3,000,000 global transactions, $18.72B GMV, and multi-currency metrics across 50 sovereign markets.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function WorldBusinessDashboardPage() {

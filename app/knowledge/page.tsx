@@ -3,12 +3,19 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { KNOWLEDGE_ARTICLES } from '@/data/knowledge';
+import BrowseCategories from '@/components/home/BrowseCategories';
+import FeaturedSeries from '@/components/home/FeaturedSeries';
+import AboutAuthor from '@/components/home/AboutAuthor';
+import ProjectsGrid from '@/components/home/ProjectsGrid';
 
 export const metadata: Metadata = {
-  title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable',
+  title: { absolute: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable' },
   description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.',
   alternates: { canonical: 'https://dattasable.com/knowledge' },
   robots: { index: true, follow: true },
+
+  openGraph: { title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', url: 'https://dattasable.com/knowledge', type: 'website', images: [{ url: '/images/dattasable.com.webp', width: 1200, height: 630, alt: 'Datta Sable technology consulting' }] },
+  twitter: { card: 'summary_large_image', title: 'Technical Knowledge: AI Workflows and Engineering Decisions | Datta Sable', description: 'Practical reading paths for preparing AI context, choosing workflow architecture, and explaining engineering work with evidence.', images: ['/images/dattasable.com.webp'] },
 };
 
 const references = [
@@ -57,6 +64,10 @@ export default function KnowledgeHub() {
             <p>Look up unfamiliar terms in the <Link className="underline" href="/glossary">glossary</Link>. See the <Link className="underline" href="/editorial-policy">editorial policy</Link> for how this site treats examples, evidence, and corrections.</p>
           </section>
         </div>
+        <BrowseCategories />
+        <FeaturedSeries />
+        <AboutAuthor />
+        <ProjectsGrid />
       </main>
       <Footer />
     </div>

@@ -83,3 +83,6 @@ docs/adsense/backups/
 
 # Generated local PDF.js worker; copied by dev/build scripts.
 /public/resume-worker/
+
+# Local redesign verification artifacts
+/output/consulting-redesign/

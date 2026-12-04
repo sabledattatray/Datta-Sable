@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Datta Sable',
+  title: { absolute: 'Terms of Service | Datta Sable' },
   description: 'Terms of Service for dattasable.com — rules governing use of this website, dashboards, digital templates, and consulting engagements.',
   openGraph: {
     title: 'Terms of Service | Datta Sable',

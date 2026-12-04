@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | Datta Sable',
+  title: { absolute: 'Cookie Policy | Datta Sable' },
   description: 'Cookie Policy for dattasable.com - how we use cookies for analytics, advertising, and site functionality.',
   openGraph: {
     title: 'Cookie Policy | Datta Sable',

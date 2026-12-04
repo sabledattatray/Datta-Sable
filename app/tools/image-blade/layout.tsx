@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'Image Blade — AI-Powered Image Processing Tool | Datta Sable',
+  title: { absolute: 'Image Blade — AI-Powered Image Processing Tool | Datta Sable' },
   description:
     'Free Image Blade tool by Datta Sable. Process, compress, and optimize images for the web. Convert formats, resize, and enhance images for better performance and SEO without losing quality.',
   keywords: ['image optimizer', 'image compressor', 'image processing tool', 'web image optimizer', 'image converter', 'free image tool'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'Image Blade — AI-Powered Image Processing Tool | Datta Sable', description: 'Free Image Blade tool by Datta Sable. Process, compress, and optimize images for the web. Convert formats, resize, and enhance images for better performance and SEO without losing quality.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

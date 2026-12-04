@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SchemaScript from '@/components/SchemaScript';
 
 export const metadata: Metadata = {
-  title: 'BI ROI Calculator — Measure the Value of Business Intelligence | Datta Sable',
+  title: { absolute: 'BI ROI Calculator — Measure the Value of Business Intelligence | Datta Sable' },
   description:
     'Free BI ROI Calculator by Datta Sable. Quantify the financial return of your Business Intelligence investments. Input team size, salary, manual hours, and error rates to calculate annual savings, hours reclaimed, and ROI percentage.',
   keywords: ['BI ROI calculator', 'business intelligence ROI', 'data analytics ROI', 'BI investment calculator', 'analytics value calculator'],
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     siteName: 'Datta Sable',
     type: 'website',
   },
+
+  twitter: { card: 'summary_large_image', title: 'BI ROI Calculator — Measure the Value of Business Intelligence | Datta Sable', description: 'Free BI ROI Calculator by Datta Sable. Quantify the financial return of your Business Intelligence investments. Input team size, salary, manual hours, and error rates to calculate annual savings, hours reclaimed, and ROI percentage.', images: ['/images/dattasable.com.webp'] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -43,3 +43,47 @@
 .metadata>.mobileDuration{display:none}.readLabel{font-size:var(--text-small);color:var(--accent);white-space:nowrap}.featureImage>img{padding:12px}
 @media(max-width:540px){.imageDuration{display:none}.metadata>.mobileDuration{display:flex}.readLabel{display:none}.card .imageArrow{width:25px;height:25px;right:10px;bottom:12px}.card .imageArrow svg{width:13px;height:13px}.thumbnail{width:calc(100% - 10px)}.cardImage::before{background-size:18px 18px}}
 @media(prefers-reduced-motion:reduce){.thumbnail,.card .imageArrow{transition:none}.card:hover .thumbnail,.card:focus-visible .thumbnail,.card:hover .imageArrow,.card:focus-visible .imageArrow{transform:none}}
+
+/* Image-led editorial cards, matching the homepage service compositions. */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;align-items:stretch}
+.grid>article{min-width:0;display:flex}
+.card{display:flex;flex-direction:column;width:100%;height:auto;min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;color:var(--text)}
+.card:hover,.card:focus-visible{transform:none;border-color:transparent;background:transparent;box-shadow:none}
+.cardImage{display:block;position:relative;width:100%;aspect-ratio:16/10;min-height:0;flex-shrink:0;border:1px solid var(--border);border-radius:4px;background:var(--surface2);overflow:hidden}
+.cardImage:before{display:none}
+.thumbnail{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;transform:none}
+.thumbnail img{object-fit:contain;padding:0}
+.card:hover .thumbnail,.card:focus-visible .thumbnail{transform:scale(1.025);box-shadow:none}
+.card .imageDuration,.card .imageArrow{display:none}
+.cardBody{display:flex;flex:1;flex-direction:column;padding:20px 0 0;min-width:0}
+.cardBody .category{display:block;width:100%;padding-bottom:10px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.12em;line-height:1.6}
+.cardBody h3{display:block;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.025em;margin:20px 0 12px;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+.card:hover h3,.card:focus-visible h3{color:var(--accent)}
+.cardBody>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 20px}
+.cardFooter{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:auto;padding:0;border:0}
+.cardFooter .metadata{font-size:11px;gap:6px 12px}
+.cardFooter .metadata>.mobileDuration{display:flex}
+.readLabel{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:13px;font-weight:500;color:var(--text);padding:0 0 16px;border-bottom:1px solid var(--border)}
+.readLabel svg{color:var(--accent);transition:transform .2s}
+.card:hover .readLabel{color:var(--accent)}
+.card:hover .readLabel svg{transform:translate(2px,-2px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.card{height:auto}.cardBody h3{font-size:20px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:34px}.card{height:auto}.cardBody{padding:18px 0 0}.cardBody h3{font-size:22px;margin-top:17px}.cardBody>p{font-size:14px}.readLabel{display:flex}.cardImage{aspect-ratio:16/10}.thumbnail{width:100%}}
+@media(prefers-reduced-motion:reduce){.readLabel svg{transition:none}.card:hover .thumbnail,.card:focus-visible .thumbnail,.card:hover .readLabel svg{transform:none}}
+
+/* Framed article cards with edge-to-edge, consistently sized thumbnails. */
+.card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 3px 12px #02061704;transition:border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:var(--surface);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 9%,transparent),inset 0 -2px 0 var(--accent)}
+.cardImage{aspect-ratio:16/9;border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--surface2)}
+.thumbnail{inset:0;width:100%;height:100%;border-radius:0}
+.thumbnail img{object-fit:cover;object-position:center;padding:0}
+.cardBody{padding:20px 20px 0}
+.readLabel{padding-bottom:20px;border-bottom:0}
+.card:focus-visible{outline-offset:4px;border-radius:16px}
+@media(max-width:600px){.cardBody{padding:18px 18px 0}.cardImage{aspect-ratio:16/9}.readLabel{padding-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Remove the legacy inner frame; crop whitespace embedded in this source artwork. */
+.thumbnail{border:0;background:transparent}
+.thumbnail img[src*="cybersecurity-cloud-security-guide-2026"]{object-view-box:inset(5.2% 0 13.5% 0)}

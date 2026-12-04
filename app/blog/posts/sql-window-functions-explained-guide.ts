@@ -8,7 +8,7 @@ export const sqlWindowFunctionsExplainedGuidePost = {
   readTime: 16,
   icon: "⚡",
   color: "var(--accent)",
-  image: "/images/blog/sql-window-functions-guide-2026.webp",
+  image: "/images/blog/sql-window-functions-guide-2026-v2.webp",
   tags: ["SQL", "Window Functions", "T-SQL", "Performance Tuning", "Database Architecture", "Microsoft Fabric", "PostgreSQL", "Analytics Engineering"],
   published: true,
   content: `<!-- BREADCRUMB_START -->

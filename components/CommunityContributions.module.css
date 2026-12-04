@@ -1,0 +1,40 @@
+.section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:40px;padding:48px 0;border-block:1px solid var(--border);color:var(--text)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.6;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+.intro h2{font-size:clamp(24px,2.3vw,32px);font-weight:600;letter-spacing:-.035em;line-height:1.25;margin:16px 0}
+.intro p,.article p{font-size:14px;line-height:1.8;color:var(--muted);margin:12px 0 20px}
+.profile,.read{display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:1.6;text-decoration:none;color:var(--accent)}
+.article{min-width:0;padding:26px;border:1px solid var(--border);border-bottom:2px solid var(--accent);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 4%,var(--surface)),var(--surface));}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--muted);font-size:11px;line-height:1.6}
+.meta>span{color:var(--accent)}
+.article h3{font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.4;margin:16px 0}
+.article h3 a{color:var(--text);text-decoration:none}
+.article h3 svg{display:inline;margin-left:8px;vertical-align:middle;color:var(--accent);flex-shrink:0}
+.topics{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);padding:15px 0;margin-bottom:15px;border-block:1px solid var(--border)}
+.topics svg,.topics i{color:var(--accent);font-style:normal}
+.section a:hover{text-decoration:underline;text-underline-offset:4px}.section a:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
+.compact{padding:28px 0;gap:32px;align-items:center;border-top:0}
+.compact .intro h2{font-size:22px;margin-bottom:0}
+.compact .article{padding:20px 24px}
+.compact .article h3{font-size:18px;margin:10px 0 14px}
+@media(max-width:760px){.section{grid-template-columns:1fr;gap:20px;padding:32px 0}.compact{padding-top:24px}.article,.compact .article{padding:20px}.intro h2{max-width:520px}.article h3{font-size:20px}.topics{gap:8px 10px}}
+
+/* Fabric-inspired mint and teal, scoped to the community publication card. */
+.article{background:linear-gradient(125deg,#e8fff6 0%,#d4f5eb 48%,#bce9df 100%);border-color:#9fd7c9;border-bottom-color:#078477;color:#073d36;box-shadow:0 8px 24px #087f6c0a}
+.article .meta,.article p,.article .topics{color:#37635c}
+.article .meta>span,.article h3 svg,.article .read,.article .topics svg,.article .topics i{color:#076c60}
+.article h3 a{color:#073d36}
+.article .topics{border-color:#9fd7c9}
+.article a:focus-visible{outline-color:#076c60}
+:global(.dark) .article{background:linear-gradient(125deg,#102f2c 0%,#10463e 55%,#145a4c 100%);border-color:#286f60;border-bottom-color:#67dbb7;color:#e7fff6;box-shadow:0 8px 24px #00000014}
+:global(.dark) .article .meta,:global(.dark) .article p,:global(.dark) .article .topics{color:#b5d8cd}
+:global(.dark) .article .meta>span,:global(.dark) .article h3 svg,:global(.dark) .article .read,:global(.dark) .article .topics svg,:global(.dark) .article .topics i{color:#87eac8}
+:global(.dark) .article h3 a{color:#e7fff6}
+:global(.dark) .article .topics{border-color:#347767}
+:global(.dark) .article a:focus-visible{outline-color:#87eac8}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #9fd7c9}
+.brand img{width:36px;height:36px;flex-shrink:0;object-fit:contain}
+.brand>span{font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.brand>span>span{display:block;font-size:10px;line-height:1.6;font-weight:400;letter-spacing:.04em;color:#37635c}
+:global(.dark) .brand{border-bottom-color:#347767}
+:global(.dark) .brand>span>span{color:#b5d8cd}
+.compact .brand{margin-bottom:12px;padding-bottom:12px}

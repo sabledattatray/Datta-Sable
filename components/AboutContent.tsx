@@ -1,3 +1,4 @@
+import CommunityContributions from '@/components/CommunityContributions';
 import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
@@ -66,6 +67,8 @@ export default function AboutContent() {
           <div className={styles.capabilities}>{capabilities.map(({icon:Icon,name,desc,tools,detail},i)=><details className={styles.capability} key={name} open={i===0}><summary><span className={styles.capabilityIcon}><Icon size={20} strokeWidth={1.5}/></span><span><h3>{name}</h3><span className={styles.capabilityDesc}>{desc}</span></span><Plus size={16} className={styles.plus}/></summary><div className={styles.capabilityDetail}><p>{detail}</p><div className={styles.tags}>{tools.map(t=><span key={t}>{t}</span>)}</div></div></details>)}</div>
         </div>
       </div></section>
+
+      <div className="container"><CommunityContributions /></div>
 
       <section id="my-journey" className={styles.section} aria-labelledby="journey-title"><div className="container"><div className={styles.journeyGrid}><div className={styles.journeyIntro}><span className={styles.eyebrow}>03 / THE JOURNEY</span><h2 className={styles.heading} id="journey-title">Built through<br/><span>real experience.</span></h2><p>A path from banking operations to analytics and reporting systems. Each role added a different way to see the same problem.</p><MasterResume/><div className={styles.journeyArt} aria-hidden="true"><span>OPERATIONS</span><i/><span>ANALYTICS</span><i/><span>CONNECTED SYSTEMS</span></div></div>
         <ol className={styles.timeline}>{experience.map(({date,role,company,desc,tags},i)=><li key={company}><span className={`${styles.timelineDot} ${i===0?styles.current:''}`}/><div className={styles.timelineTop}><span>{date}</span>{i===0&&<span className={styles.present}>MOST RECENT ROLE</span>}</div><h3>{role}</h3><span className={styles.company}>{company}</span><p>{desc}</p><div className={styles.tags}>{tags.map(t=><span key={t}>{t}</span>)}</div></li>)}</ol></div></div></section>

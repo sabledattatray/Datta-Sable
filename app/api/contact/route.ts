@@ -4,24 +4,42 @@ import { z } from 'zod';
 import { rateLimit, logAudit } from '@/lib/security';
 
 const contactSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  subject: z.string().nullish().or(z.literal("")),
-  message: z.string().min(1, "Message cannot be empty"),
+  name: z.string().trim().min(1, "Name is required").max(120),
+  email: z.string().trim().email("Invalid email address").max(254),
+  subject: z.string().trim().max(160).nullish().or(z.literal("")),
+  message: z.string().trim().min(1, "Message cannot be empty").max(10000),
+  business: z.string().trim().max(160).optional(),
+  phone: z.string().trim().max(40).optional(),
+  website: z.union([z.literal(''), z.string().url().max(300).refine(value => /^https?:\/\//i.test(value), 'Use an http or https website address')]).optional(),
+  budget: z.string().trim().max(100).optional(),
+  timeline: z.string().trim().max(100).optional(),
+  contactMethod: z.enum(['', 'Email', 'Phone', 'WhatsApp']).optional(),
+  attribution: z.string().max(300).regex(/^[\w .:=/-]*$/).optional(),
+  honeypot: z.string().max(200).optional(),
+  inquiry: z.boolean().optional(),
+}).superRefine((data, context) => {
+  if (data.inquiry && !data.subject?.trim()) context.addIssue({ code: 'custom', path: ['subject'], message: 'Please choose a project type.' });
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
     
     // Rate limit: 3 messages per minute
-    if (!rateLimit(ip, 3)) {
+    if (!rateLimit(`contact:${ip}`, 3)) {
       await logAudit({ action: 'CONTACT_FORM_ABUSE', status: 'FAILURE', details: `Rate limit exceeded for IP: ${ip}`, req });
       return NextResponse.json({ message: "Too many requests. Please try again in a minute." }, { status: 429 });
     }
 
     const body = await req.json();
     const validatedData = contactSchema.parse(body);
+    if (validatedData.honeypot) return NextResponse.json({ message: 'Unable to accept this submission.' }, { status: 400 });
+    const context = [
+      ['Business', validatedData.business], ['Phone / WhatsApp', validatedData.phone],
+      ['Existing website', validatedData.website], ['Budget', validatedData.budget],
+      ['Timeline', validatedData.timeline], ['Preferred contact', validatedData.contactMethod],
+      ['Campaign attribution', validatedData.attribution],
+    ].filter(([, value]) => Boolean(value)).map(([label, value]) => `${label}: ${value}`).join('\n');
 
     // Try Prisma first
     try {
@@ -30,7 +48,7 @@ export async function POST(req: NextRequest) {
           name: validatedData.name,
           email: validatedData.email,
           subject: validatedData.subject || "No Subject",
-          message: validatedData.message,
+          message: context ? `${validatedData.message}\n\n--- Project context ---\n${context}` : validatedData.message,
         },
       });
 

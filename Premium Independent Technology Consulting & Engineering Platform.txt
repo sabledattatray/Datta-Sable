@@ -1,0 +1,2043 @@
+# PRODUCT REQUIREMENTS DOCUMENT
+
+## DattaSable.com — Premium Independent Technology Consulting & Engineering Platform
+
+**Version:** 2.0
+
+**Project Type:** Existing website strategic redesign and conversion optimization
+
+**Platform:** Next.js
+
+**Brand:** Datta Sable
+
+**Primary Domain:** https://dattasable.com
+
+**Design Direction:** Premium, minimalist, engineering-led, business-focused, product-driven
+
+---
+
+## 1. Executive Summary
+
+Transform the existing DattaSable.com homepage from a predominantly educational and technical publication into a premium independent technology consulting, business intelligence, full-stack development and automation platform.
+
+The website must communicate the capabilities of an experienced independent consultant who can design, develop, deploy and maintain practical digital solutions for businesses, startups, entrepreneurs and enterprise clients.
+
+This is not a complete website rebuild.
+
+Preserve the existing brand identity, backend architecture, CMS, articles, products, tools, dashboards, authentication, integrations, database, SEO infrastructure and working functionality.
+
+The objective is to improve commercial positioning, visual hierarchy, client trust, project discovery, service visibility and qualified lead generation.
+
+The final website should feel like a premium independent engineering studio rather than a generic freelancer portfolio, digital marketing agency or educational blog.
+
+---
+
+## 2. Mandatory Pre-Implementation Audit
+
+Before writing or modifying code:
+
+1. Inspect the complete existing repository.
+2. Identify the current Next.js version and routing architecture.
+3. Inspect existing homepage components.
+4. Identify current typography, design tokens and theme implementation.
+5. Inspect global styles and Tailwind configuration.
+6. Review existing navigation, footer and announcement components.
+7. Identify reusable UI components.
+8. Review CMS and database integrations.
+9. Inspect portfolio, service, pricing, product and contact routes.
+10. Review current authentication and authorization.
+11. Review internationalization and translation architecture.
+12. Inspect metadata, canonical URLs, sitemap, robots.txt and structured data.
+13. Identify animation libraries and client-side dependencies.
+14. Review analytics, conversion tracking and existing forms.
+15. Investigate excessive blank space and potential scroll-animation issues.
+16. Record existing build, lint, type-check and test results.
+17. Produce a concise implementation plan before making structural changes.
+
+Do not assume that a new dependency or framework migration is required.
+
+Reuse existing infrastructure wherever possible.
+
+Do not delete existing routes or database records.
+
+Do not overwrite production environment variables.
+
+---
+
+## 3. Primary Business Objectives
+
+The redesigned website must:
+
+- Generate qualified freelance project inquiries.
+- Convert LinkedIn and social media traffic into business leads.
+- Showcase existing engineering capabilities.
+- Promote web development and business application services.
+- Generate Power BI and Microsoft Fabric consulting inquiries.
+- Generate Excel and MIS automation projects.
+- Attract international remote contracts.
+- Support agency collaborations.
+- Promote long-term maintenance and technology partnerships.
+- Maintain existing organic search visibility.
+- Preserve the value of the technical publication and knowledge library.
+
+Primary conversion action: Start a Project.
+
+Secondary conversion actions:
+
+- Discuss Requirements
+- View Selected Work
+- Book Project Discovery
+- Explore Services
+- Contact via WhatsApp
+- Send Email
+
+---
+
+## 4. Target Audience
+
+### Primary Audience
+
+- Small and medium business owners
+- Startup founders
+- Entrepreneurs
+- Operations managers
+- Business leaders
+- Logistics businesses
+- Financial services organizations
+- Recruitment and HR businesses
+- Organizations relying heavily on Excel
+- Businesses requiring custom software
+- Agencies seeking development partners
+
+### Secondary Audience
+
+- Data professionals
+- Microsoft Fabric engineers
+- Power BI developers
+- Recruiters
+- Hiring managers
+- Technical learners
+- Software engineers
+- Existing blog readers
+
+The homepage must prioritize primary audience requirements without removing access to secondary audience resources.
+
+---
+
+## 5. Brand Positioning
+
+Primary positioning:
+
+Independent Technology Consultant & Full-Stack Engineer
+
+Supporting positioning:
+
+Business Intelligence • Web Applications • Data Engineering • Intelligent Automation
+
+Professional positioning must communicate:
+
+- 10+ years of professional experience in BI, MIS and reporting.
+- Hands-on full-stack development capabilities.
+- Independent and direct client collaboration.
+- Business-first engineering.
+- Practical implementation.
+- Reliable and maintainable solutions.
+- Remote and international engagement availability.
+
+Do not imply 10+ years of full-stack development experience unless independently supported.
+
+Do not present the business as a large agency or imply a team of employees where none exists.
+
+Use first-person language where appropriate:
+
+- I build.
+- I design.
+- I help businesses.
+- Work directly with me.
+- Discuss your project with me.
+
+Avoid generic agency phrases such as "Our award-winning team."
+
+---
+
+## 6. Visual Design System
+
+### 6.1 Design Philosophy
+
+The website must feel:
+
+- Sophisticated
+- Minimal
+- Precise
+- Professional
+- Confident
+- Technical
+- Business-oriented
+- Calm
+- Premium
+- Accessible
+
+Avoid:
+
+- Excessive gradients
+- Neon overload
+- Heavy glassmorphism
+- Random decorative illustrations
+- Excessive glowing effects
+- Generic AI-generated backgrounds
+- Excessive rounded cards
+- Unnecessary animations
+- Crowded layouts
+- Repetitive section headings
+- Large empty sections
+- Decorative content without functional value
+
+### 6.2 Dark Theme Tokens
+
+Implement semantic design tokens using CSS custom properties or the existing theme system.
+
+| Token | Value |
+|---|---|
+| Background | #09090B |
+| Surface | #111114 |
+| Elevated surface | #18181C |
+| Primary text | #F4F4F5 |
+| Secondary text | #A1A1AA |
+| Muted text | #85858F |
+| Primary accent | #C7F94A |
+| Accent hover | #B3E635 |
+| Border | #27272A |
+| Strong border | #3F3F46 |
+| Success | #22C55E |
+| Warning | #F59E0B |
+| Error | #EF4444 |
+| Information | #60A5FA |
+
+Preserve the existing signature lime identity. If the existing brand uses a slightly different verified lime token, retain it where necessary for brand consistency.
+
+### 6.3 Light Theme Tokens
+
+| Token | Value |
+|---|---|
+| Background | #FAFAFA |
+| Surface | #FFFFFF |
+| Elevated surface | #F4F4F5 |
+| Primary text | #18181B |
+| Secondary text | #52525B |
+| Muted text | #71717A |
+| Border | #E4E4E7 |
+| Accent foreground | #3F6212 |
+| Accent button | #C7F94A |
+| Accent button text | #09090B |
+
+Ensure sufficient contrast in both themes.
+
+Use semantic tokens rather than hard-coded colors throughout components.
+
+### 6.4 Accent Usage
+
+Use signature lime for:
+
+- Primary CTA buttons
+- Active navigation indicators
+- Availability indicators
+- Important metrics
+- Selected interface states
+- Small section identifiers
+- Focus indicators where accessible
+
+Do not use lime on every heading, border, icon or decorative element.
+
+### 6.5 Typography
+
+Preferred font family: Geist Sans.
+
+Technical font family: Geist Mono.
+
+Use Next.js font optimization where compatible with the existing project.
+
+Typography requirements:
+
+- Hero heading: responsive 38–76px
+- Section headings: responsive 30–48px
+- Subheadings: 22–28px
+- Card headings: 18–24px
+- Body text: 16–18px
+- Small supporting text: 13–14px
+- Technical labels: 11–12px
+- Buttons: 14–16px
+
+Heading letter spacing: approximately -0.025em to -0.045em.
+
+Body line height: approximately 1.6–1.75.
+
+Avoid overly thin body text.
+
+Use Geist Mono only for technical labels, code, project metadata and numerical displays.
+
+Maintain appropriate font fallbacks for every existing supported language, including CJK scripts.
+
+### 6.6 Layout System
+
+Use:
+
+- Maximum content width: approximately 1280–1440px
+- Desktop horizontal padding: 40–64px
+- Tablet horizontal padding: 24–32px
+- Mobile horizontal padding: 20–24px
+- Desktop section spacing: 80–112px
+- Mobile section spacing: 48–64px
+- Card padding: 24–32px
+- Consistent 4px or 8px spacing system
+- 12-column desktop layout where useful
+
+Do not force every section to occupy the full viewport height.
+
+Avoid arbitrary fixed heights that create large blank areas.
+
+### 6.7 Border Radius
+
+- Buttons: 8–10px
+- Inputs: 8–10px
+- Standard cards: 12–16px
+- Large feature panels: 16–20px
+- Status pills: fully rounded where appropriate
+
+Do not wrap every page section in an unnecessary rounded container.
+
+### 6.8 Icons
+
+Use the existing icon library, preferably Lucide if already installed.
+
+Standard icon sizes:
+
+- Inline icons: 16px
+- Buttons: 16–18px
+- Feature icons: 20–24px
+- Large technical illustrations: custom SVG
+
+Maintain consistent stroke widths.
+
+Avoid mixing multiple unrelated icon styles.
+
+---
+
+## 7. Image and Visual Asset Strategy
+
+The website must not depend on stock photography.
+
+Create visual assets using:
+
+- Actual application screenshots
+- Real dashboard screenshots
+- Browser-window mockups
+- Responsive device mockups
+- CSS illustrations
+- SVG architecture diagrams
+- Workflow diagrams
+- Data visualizations
+- Technical interface previews
+- Existing blog cover images
+
+Use genuine screenshots from existing projects.
+
+Never generate fake screenshots and present them as completed client work.
+
+Label simulated data clearly.
+
+An authentic professional headshot may be added to the About section if available.
+
+If no professional photograph exists, use a typography-led identity panel, logo or engineering illustration.
+
+Do not use AI-generated photographs of the consultant or a fictional team.
+
+### Image Optimization
+
+- Use Next.js Image where appropriate.
+- Prefer AVIF or WebP.
+- Define explicit dimensions.
+- Avoid layout shifts.
+- Lazy-load below-the-fold images.
+- Prioritize only the actual LCP image where necessary.
+- Use descriptive alt text.
+- Use empty alt text for purely decorative imagery.
+- Preserve existing blog images and metadata.
+
+Create a reusable ProjectPreview component supporting:
+
+- Desktop screenshot
+- Mobile screenshot
+- Browser frame
+- Project status
+- Accessible alternative text
+- Optional live demo link
+- Optional case study link
+
+---
+
+## 8. Header and Navigation
+
+Replace the crowded primary navigation with a more focused structure.
+
+### Desktop Navigation
+
+Left:
+
+- Existing Datta Sable logo
+
+Center:
+
+- Services
+- Work
+- Products
+- Resources
+- About
+
+Right:
+
+- Theme switcher
+- Start a Project CTA
+
+### Services Dropdown
+
+- Web Development
+- Custom Business Applications
+- Business Intelligence
+- Power BI Consulting
+- Microsoft Fabric
+- Data Engineering
+- AI & Automation
+- Excel & MIS Automation
+- Pricing & Engagements
+
+### Work Dropdown
+
+- Selected Projects
+- Portfolio
+- Case Studies
+- Dashboard Projects
+- GitHub
+
+### Products Dropdown
+
+- Fabric Master
+- NexDial
+- ATS AI
+- BI Expert
+- Existing digital products
+
+Show only products that actually exist, with accurate development status.
+
+### Resources Dropdown
+
+- Start Here
+- Blog
+- Knowledge Hub
+- Workspace
+- Dashboards
+- Technical Guides
+- Certifications
+- Newsletter
+
+### About Dropdown
+
+- About
+- Professional Experience
+- Contact
+- Certifications
+
+Preserve all existing destination routes.
+
+Do not remove pages simply because they are no longer top-level navigation items.
+
+### Mobile Navigation
+
+Implement an accessible mobile menu.
+
+Requirements:
+
+- Clear menu button
+- Keyboard support
+- Focus management
+- Escape-to-close behavior
+- Scroll locking where appropriate
+- Expandable categories
+- Prominent Start a Project CTA
+- Theme switcher
+- No horizontal overflow
+
+### Header Behavior
+
+- Sticky navigation
+- Compact layout
+- Subtle bottom border
+- Optional background blur
+- No excessive animation
+- Do not obscure anchored sections
+
+---
+
+## 9. Announcement Bar
+
+Remove the Hostinger affiliate promotion from the primary homepage announcement bar.
+
+Preserve affiliate links in relevant hosting resources, articles or dedicated recommendation pages.
+
+During the active launch campaign, display:
+
+"Founder's Development Initiative 2026 — Applications open."
+
+CTA:
+
+"Explore the initiative →"
+
+Link to:
+
+/blog/free-website-development-launch-offer
+
+Requirements:
+
+- Dismissible
+- Accessible
+- CMS-configurable
+- Optional start and expiry dates
+- Automatic removal after campaign expiration
+- No continuously scrolling marquee
+- No multiple competing promotions
+
+If the free website opportunity is no longer available, update the campaign status immediately.
+
+Do not display false urgency or inaccurate remaining availability.
+
+---
+
+## 10. Hero Section
+
+### Primary Heading
+
+Technology that moves your business forward.
+
+### Supporting Copy
+
+I'm Datta Sable, an independent technology consultant specializing in modern web applications, business intelligence, data engineering and intelligent automation.
+
+I help businesses build reliable digital systems, automate repetitive operations and turn complex data into practical decisions.
+
+### Availability Indicator
+
+Available for freelance projects and remote contracts.
+
+Availability must be configurable and accurate.
+
+### Primary CTA
+
+Discuss Your Project
+
+### Secondary CTA
+
+View Selected Work
+
+### Supporting Trust Line
+
+10+ years in BI, MIS and analytics • Based in India • Working globally
+
+### Layout
+
+Desktop:
+
+- Approximately 52% text content
+- Approximately 48% visual showcase
+
+Mobile:
+
+- Headline
+- Supporting text
+- Primary CTA
+- Secondary CTA
+- Trust indicators
+- Interactive visual
+
+### Hero Visual
+
+Reuse the existing Clarity dashboard.
+
+Refine the component:
+
+- Reduce unnecessary vertical height.
+- Simplify controls visible by default.
+- Improve chart readability.
+- Maintain interactive functionality.
+- Clearly label simulated data.
+- Preserve theme personalization where useful.
+- Move advanced customization controls into an expandable area.
+- Prevent animation from delaying essential content.
+- Provide a static fallback.
+- Load expensive client-side functionality only when necessary.
+
+The hero visual must demonstrate technical capability without overpowering the business message.
+
+Retain the existing tagline "Complex data. Clear decisions." as a supporting brand phrase in analytics-related sections.
+
+---
+
+## 11. Professional Credibility Strip
+
+Immediately after the hero, display a compact credibility section.
+
+Suggested metrics:
+
+- 10+ years of professional experience
+- Published technical articles
+- Independent technology practice
+- Global remote engagements
+
+Use dynamic article counts from the existing CMS.
+
+The supplied homepage currently displays 130 published articles and 31 article categories. Do not hard-code these numbers if dynamic values are available.
+
+Only display verified project counts, client counts or performance results.
+
+Do not fabricate:
+
+- Revenue generated
+- Client satisfaction rates
+- Number of completed projects
+- Number of international clients
+- Hours saved
+- Testimonials
+- Awards
+
+---
+
+## 12. Services Section
+
+Section identifier:
+
+01 / SERVICES
+
+Heading:
+
+Built to solve real business problems.
+
+Description:
+
+From your first professional website to complex enterprise reporting systems, I build solutions around the way your business works.
+
+Create six primary service cards.
+
+### Service 1: Web Development & Business Applications
+
+Services:
+
+- Corporate websites
+- Professional business websites
+- E-commerce platforms
+- SaaS applications
+- Startup MVPs
+- Customer portals
+- Custom admin panels
+- CRM systems
+- HRMS platforms
+- Recruitment systems
+- Logistics applications
+
+Technology:
+
+Next.js, React, TypeScript, Node.js, PostgreSQL
+
+CTA: Explore Web Development
+
+### Service 2: Business Intelligence & Analytics
+
+Services:
+
+- Power BI dashboards
+- Executive reporting
+- KPI monitoring
+- Business performance analysis
+- Semantic models
+- DAX optimization
+- Financial reporting
+- Operational dashboards
+- Self-service analytics
+
+CTA: Explore BI Solutions
+
+### Service 3: Microsoft Fabric & Data Engineering
+
+Services:
+
+- Lakehouse architecture
+- Data warehouse solutions
+- ETL pipelines
+- SQL development
+- Data modeling
+- Data integration
+- OneLake architecture
+- Fabric capacity planning
+- Performance optimization
+
+CTA: Explore Data Solutions
+
+### Service 4: AI & Business Automation
+
+Services:
+
+- Workflow automation
+- AI-assisted applications
+- Document processing
+- Data extraction
+- API integrations
+- Intelligent reporting
+- Process orchestration
+- Human-reviewed AI workflows
+
+CTA: Explore Automation
+
+### Service 5: Excel & MIS Automation
+
+Services:
+
+- Advanced Excel dashboards
+- Power Query automation
+- Automated reporting
+- Folder-based data ingestion
+- Data reconciliation
+- Operational MIS
+- Excel-to-web dashboard integration
+- Manual reporting replacement
+
+CTA: Explore Excel Automation
+
+### Service 6: Technical Consulting
+
+Services:
+
+- Project discovery
+- Solution architecture
+- Technology selection
+- Application modernization
+- Technical audits
+- Performance improvement
+- Deployment planning
+- Ongoing engineering support
+
+CTA: Discuss Your Requirements
+
+### Card Design
+
+Each service card must include:
+
+- Minimal icon
+- Clear service title
+- Business-focused description
+- Relevant capabilities
+- Service-specific CTA
+
+Use a three-column desktop grid, two-column tablet grid and single-column mobile layout.
+
+Avoid excessive technology badges.
+
+Use business outcomes as the primary selling point.
+
+---
+
+## 13. Featured Portfolio Section
+
+Section identifier:
+
+02 / SELECTED WORK
+
+Heading:
+
+Real products. Practical engineering.
+
+Description:
+
+Explore selected applications, analytics platforms and automation solutions that demonstrate my approach to solving business problems.
+
+Create a reusable project showcase system.
+
+### Suggested Projects
+
+1. Fabric Master
+2. NexDial
+3. ATS AI
+4. BI Expert
+5. Quick World Logistics
+6. Excel Dashboard Generator
+7. Existing Power BI dashboard projects
+8. Existing fraud analytics project
+
+Before displaying each project:
+
+- Verify the project exists.
+- Verify the correct URL.
+- Verify current deployment status.
+- Verify ownership and disclosure permissions.
+- Determine whether it is a live product, prototype, independent project or client engagement.
+
+Do not describe unfinished products as completed production platforms.
+
+### Project Card Requirements
+
+- Real screenshot or approved preview
+- Project name
+- Project category
+- Business problem
+- Solution summary
+- Relevant technologies
+- Current project status
+- View project CTA
+- Case study CTA where available
+
+### Project Status Values
+
+- Live Product
+- Independent Project
+- Client Project
+- Prototype
+- In Development
+- Open Source
+
+Use only the accurate status.
+
+### Featured Project Layout
+
+Use one larger featured project followed by smaller project cards.
+
+Avoid displaying every project in an identical small card.
+
+Fabric Master may be the featured technical product if its current status and assets support this positioning.
+
+### Case Study Template
+
+Each detailed case study should include:
+
+- Project overview
+- Business context
+- Problem statement
+- Requirements
+- Solution architecture
+- Technology stack
+- Implementation approach
+- Screenshots
+- Challenges and trade-offs
+- Security considerations
+- Results, only where measured
+- Project status
+- Related services
+- Contact CTA
+
+Protect client confidentiality.
+
+---
+
+## 14. Business Automation Showcase
+
+Section identifier:
+
+03 / AUTOMATION IN PRACTICE
+
+Heading:
+
+Less manual work. More meaningful decisions.
+
+Create a visual demonstration of a realistic reporting automation workflow.
+
+Example:
+
+Daily CSV or Excel files → Validation → Transformation → Data model → Dashboard → Business decisions
+
+Use CSS and SVG for the workflow illustration.
+
+Show a before-and-after comparison.
+
+### Before
+
+- Manual file consolidation
+- Repetitive copy-paste operations
+- Multiple Excel workbooks
+- Inconsistent reporting
+- Delayed decision-making
+
+### After
+
+- Standardized ingestion
+- Automated transformations
+- Centralized reporting
+- Consistent business metrics
+- Repeatable refresh process
+
+Do not claim guaranteed cost savings or percentage improvements without evidence.
+
+CTA:
+
+Automate Your Reporting
+
+---
+
+## 15. Industries and Business Use Cases
+
+Section identifier:
+
+04 / BUSINESS SOLUTIONS
+
+Heading:
+
+Different industries. Practical solutions.
+
+Display solution areas for:
+
+### Logistics & Operations
+
+- Shipment reporting
+- Delivery performance
+- Pickup and delivery metrics
+- Operational dashboards
+- Workforce management
+- Vendor reporting
+
+### BFSI & Financial Services
+
+- Portfolio monitoring
+- Collection reporting
+- Risk analytics
+- Management reporting
+- Financial dashboards
+
+### Startups & SaaS
+
+- MVP development
+- Admin dashboards
+- Customer portals
+- Subscription applications
+- Workflow automation
+
+### Recruitment & HR
+
+- Recruitment platforms
+- Applicant management
+- HRMS
+- Employee portals
+- HR analytics
+
+### Small & Medium Businesses
+
+- Professional websites
+- Lead generation
+- Customer management
+- Excel automation
+- Custom business applications
+
+### Agencies & Technology Partners
+
+- Development partnerships
+- White-label engagements
+- BI implementation
+- Technical support
+
+Present these as supported solution areas, not as claims of completed work in every industry.
+
+---
+
+## 16. Project Delivery Process
+
+Section identifier:
+
+05 / HOW I WORK
+
+Heading:
+
+A clear process. No unnecessary complexity.
+
+Create a five-stage delivery timeline.
+
+### Stage 01 — Discover
+
+Understand the business, existing systems, requirements, budget and expected outcomes.
+
+### Stage 02 — Plan
+
+Define the scope, deliverables, architecture, milestones, estimated costs and responsibilities.
+
+### Stage 03 — Design
+
+Prepare user experience, interface direction, data models and technical structure.
+
+### Stage 04 — Build & Validate
+
+Develop the solution, test functionality, validate data and review progress with the client.
+
+### Stage 05 — Launch & Support
+
+Deploy the agreed solution, provide documentation, complete handover and arrange ongoing support where required.
+
+Each stage should have a short description and subtle visual indicator.
+
+Avoid heavy scroll-based animation.
+
+---
+
+## 17. About the Consultant
+
+Section identifier:
+
+06 / INDEPENDENT BY DESIGN
+
+Heading:
+
+Work directly with the person building your solution.
+
+Suggested copy:
+
+I'm Datta Sable, an independent technology consultant with more than 10 years of professional experience in Business Intelligence, MIS reporting and business analytics.
+
+My work combines business understanding with hands-on software development, data engineering and intelligent automation.
+
+I help organizations move beyond disconnected spreadsheets, manual workflows and outdated digital systems by building practical, maintainable technology solutions.
+
+From a professional business website to an advanced reporting platform, my focus remains the same: understand the problem, design the right solution and deliver with clarity.
+
+### Supporting Highlights
+
+- Business-first engineering
+- Direct communication
+- Practical architecture
+- Transparent project scope
+- Documented implementation
+- Independent collaboration
+
+### Visual Direction
+
+If an authentic headshot exists, display it in a clean, restrained portrait panel.
+
+Otherwise use:
+
+- Datta Sable logo
+- Technical identity card
+- Minimal architecture illustration
+- Professional experience timeline
+
+CTA:
+
+More About Me
+
+Secondary CTA:
+
+Connect on LinkedIn
+
+---
+
+## 18. Engagement Models and Pricing
+
+Section identifier:
+
+07 / WORK TOGETHER
+
+Heading:
+
+Flexible engagements, built around your needs.
+
+Create three engagement cards.
+
+### Fixed-Scope Projects
+
+Suitable for:
+
+- Business websites
+- Dashboard development
+- Defined automation projects
+- MVP development
+
+Pricing:
+
+Custom quotation based on approved scope.
+
+CTA: Request a Quote
+
+### Freelance & Remote Contracts
+
+Suitable for:
+
+- Power BI development
+- Microsoft Fabric consulting
+- Full-stack development
+- Data engineering
+- Ongoing project delivery
+
+Pricing:
+
+Hourly, daily or monthly engagement based on requirements.
+
+CTA: Discuss a Contract
+
+### Long-Term Technology Partnership
+
+Suitable for:
+
+- Application maintenance
+- Continuous improvement
+- Business automation
+- Technical consulting
+- Ongoing reporting support
+
+Pricing:
+
+Customized retainer or support agreement.
+
+CTA: Explore Partnership
+
+### Pricing Rules
+
+Reuse existing verified pricing plans.
+
+Do not invent pricing or automatically change current prices.
+
+Keep the existing pricing page accessible.
+
+Clearly distinguish:
+
+- Development fees
+- Hosting costs
+- Domain costs
+- Third-party subscriptions
+- Maintenance
+- Additional scope
+
+---
+
+## 19. Founder's Development Initiative
+
+Create a compact promotional section while the campaign remains active.
+
+Heading:
+
+Your next digital step starts here.
+
+Display:
+
+- Free starter website development for one selected eligible business.
+- ₹199 professional project discovery for the first three eligible applicants.
+- Consultation fee adjustable against the final development cost.
+
+CTA:
+
+Explore the Initiative
+
+Link:
+
+/blog/free-website-development-launch-offer
+
+Clearly disclose:
+
+- Selection criteria
+- Limited availability
+- Starter website scope
+- Domain and hosting exclusions
+- Third-party expenses
+- Eligibility
+- Applicable terms
+
+Do not allow the promotional campaign to dominate the permanent website identity.
+
+Make the section configurable from the existing CMS where practical.
+
+---
+
+## 20. Technology Stack Section
+
+Display a clean, compact technology ecosystem.
+
+Categories:
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend & Databases
+
+- Node.js
+- PostgreSQL
+- SQL Server
+- Python
+
+### Analytics
+
+- Power BI
+- Microsoft Fabric
+- Advanced Excel
+- Power Query
+
+### Automation
+
+- APIs
+- n8n
+- Python
+- AI integrations
+
+### Deployment
+
+Display only platforms actually supported or used.
+
+Use a static grid or compact grouped list.
+
+Avoid infinite logo marquees.
+
+Avoid implying official partnerships or certifications through technology logos.
+
+---
+
+## 21. Knowledge and Publication Section
+
+Preserve the existing technical publication.
+
+Consolidate the homepage's educational content into a smaller, stronger section.
+
+Section identifier:
+
+08 / INSIGHTS & RESOURCES
+
+Heading:
+
+Ideas worth building on.
+
+Display:
+
+- Three latest articles
+- Three selected evergreen resources
+- Knowledge Hub CTA
+- Browse All Articles CTA
+
+Reuse existing CMS queries.
+
+Preserve:
+
+- Article routes
+- Article images
+- Categories
+- Reading times
+- Published dates
+- Updated dates
+- Author information
+- Structured data
+- Internal links
+
+Move the existing extensive learning pathways, knowledge index, collections and reference shelf into relevant existing resource pages.
+
+Do not delete their content.
+
+The homepage should remain a discovery gateway, not duplicate the entire knowledge platform.
+
+---
+
+## 22. Testimonials and Social Proof
+
+Only display genuine testimonials with appropriate permission.
+
+Each testimonial may include:
+
+- Name
+- Role
+- Organization
+- Approved testimonial
+- Project type
+
+If genuine testimonials are unavailable, do not create fictional testimonials.
+
+Use alternative trust signals:
+
+- Real project screenshots
+- Public GitHub repositories
+- Technical articles
+- Demonstrable tools
+- Professional experience
+- Published case studies
+- Existing verified certifications
+
+Do not show fake star ratings or client logos.
+
+---
+
+## 23. Engineering Standards
+
+Retain the existing security and engineering standards section, but simplify its presentation.
+
+Use four compact principles:
+
+### Security-Conscious Development
+
+Appropriate input validation, access control and secure deployment practices.
+
+### Confidentiality
+
+Client data handling and NDA arrangements where agreed.
+
+### Quality Assurance
+
+Functional testing, responsive testing and data validation.
+
+### Maintainable Engineering
+
+Documented architecture, readable code and structured handover.
+
+Only make security claims supported by actual implementation.
+
+Avoid claiming end-to-end encryption, independent certification or formal compliance without verification.
+
+Use simple line icons instead of decorative certification-style seals.
+
+---
+
+## 24. Client-Focused FAQ
+
+Replace the homepage's predominantly educational FAQ with business-related questions.
+
+Suggested questions:
+
+1. What types of projects do you work on?
+2. Do you work with international clients?
+3. How much does a business website cost?
+4. How long does a project take?
+5. Can you automate existing Excel reports?
+6. Can you integrate with existing business systems?
+7. Do you provide hosting and deployment support?
+8. Who owns the source code after project completion?
+9. Do you provide maintenance and ongoing support?
+10. Can I hire you on a freelance or monthly contract?
+11. Do you work with confidential business data?
+12. How does the free website initiative work?
+
+Answers must reflect actual business policies and agreements.
+
+Do not invent legal or commercial commitments.
+
+Use accessible accordion components.
+
+Preserve educational FAQs on relevant knowledge and resource pages.
+
+Only include FAQ structured data when it accurately represents visible page content and complies with applicable search engine guidelines.
+
+---
+
+## 25. Final Conversion Section
+
+Create a premium, minimal final CTA.
+
+Heading:
+
+Have a business challenge worth solving?
+
+Supporting copy:
+
+Whether you need a professional website, a custom application, automated reporting or a modern data platform, let's discuss what the right solution could look like.
+
+Primary CTA:
+
+Start a Project
+
+Secondary CTA:
+
+Send an Email
+
+Additional contact:
+
+WhatsApp
+
+Visual design:
+
+- Dark elevated surface
+- Restrained lime accent
+- Subtle engineering grid
+- No excessive gradients
+- No decorative stock imagery
+- Clear button hierarchy
+
+---
+
+## 26. Project Inquiry Experience
+
+Create or improve the existing project inquiry flow.
+
+Prefer the existing contact route and backend rather than creating duplicate forms.
+
+Required fields:
+
+- Full name
+- Email address
+- Project type
+- Project requirements
+
+Optional fields:
+
+- Business name
+- Phone or WhatsApp
+- Existing website
+- Estimated budget
+- Preferred timeline
+- Preferred contact method
+- Relevant attachment, if securely supported
+
+### Project Types
+
+- Website Development
+- E-commerce
+- SaaS / MVP
+- Custom Business Application
+- Power BI
+- Microsoft Fabric
+- Data Engineering
+- Excel Automation
+- AI & Automation
+- Technical Consulting
+- Remote Contract
+- Other
+
+### Form Requirements
+
+- Client-side and server-side validation
+- Clear error messages
+- Loading state
+- Duplicate submission prevention
+- Spam protection
+- Rate limiting
+- Secure attachment handling
+- Accessible labels
+- Privacy consent where required
+- Clear success confirmation
+- Existing email or notification integration
+
+Do not collect unnecessary personal information.
+
+Do not send sensitive form content to analytics platforms.
+
+### Lead Management
+
+If an existing admin panel supports inquiries, extend it instead of building a separate CRM.
+
+Suggested inquiry statuses:
+
+- New
+- Contacted
+- Qualified
+- Discovery
+- Proposal Sent
+- Negotiation
+- Accepted
+- In Progress
+- Completed
+- Closed
+
+Only implement new lead-management functionality if it fits the existing backend and project scope.
+
+---
+
+## 27. WhatsApp Experience
+
+Retain WhatsApp contact functionality.
+
+Improve the floating button:
+
+- Smaller and less visually intrusive
+- Accessible label
+- Appropriate contrast
+- No repetitive pulsing animation
+- Respect mobile safe areas
+- Avoid covering buttons or form fields
+
+Suggested prefilled message:
+
+Hello, I visited your website and would like to discuss a business technology project.
+
+Do not automatically open WhatsApp without user interaction.
+
+Track contact initiation without collecting private message content.
+
+---
+
+## 28. Footer Redesign
+
+Simplify the existing footer into five clear groups.
+
+### Brand
+
+- Logo
+- Independent consultant description
+- Location
+- Global remote availability
+
+### Services
+
+- Web Development
+- Business Intelligence
+- Data Engineering
+- Automation
+- Consulting
+
+### Work
+
+- Portfolio
+- Case Studies
+- Products
+- GitHub
+
+### Resources
+
+- Blog
+- Knowledge Hub
+- Tools
+- Newsletter
+
+### Connect
+
+- Email
+- LinkedIn
+- WhatsApp
+- Contact
+
+Bottom row:
+
+- Copyright
+- Privacy
+- Terms
+- Refund Policy
+- Delivery Policy
+- Editorial Policy
+- Cookie Preferences
+
+Preserve existing legal pages.
+
+Preserve the independent brand disclaimer where necessary, but avoid allowing it to dominate the visual presentation.
+
+---
+
+## 29. Responsive Design Requirements
+
+Test at minimum:
+
+- 320px
+- 375px
+- 390px
+- 414px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+
+Requirements:
+
+- No horizontal overflow
+- No clipped headings
+- No inaccessible menus
+- No overlapping cards
+- No hidden form fields
+- No oversized blank sections
+- No text smaller than necessary
+- Comfortable touch targets
+- Responsive charts
+- Correct image aspect ratios
+- Proper keyboard navigation
+- Mobile-friendly project previews
+
+The mobile website must be intentionally designed, not merely a compressed desktop layout.
+
+---
+
+## 30. Animation and Micro-Interactions
+
+Use restrained animations.
+
+Recommended:
+
+- Button hover: 120–180ms
+- Card hover: 150–200ms
+- Menu transition: 150–200ms
+- Optional section entrance: 200–350ms
+- Subtle chart animation
+
+Avoid:
+
+- Long entrance delays
+- Excessive parallax
+- Scroll hijacking
+- Continuous glowing animations
+- Repetitive floating objects
+- Animation-dependent visibility
+- Large animated background canvases
+
+Respect prefers-reduced-motion.
+
+Content must remain visible and usable if animations fail or JavaScript is delayed.
+
+---
+
+## 31. SEO Requirements
+
+Protect existing organic search performance.
+
+Do not change existing URLs unnecessarily.
+
+Preserve:
+
+- Existing article URLs
+- Canonical URLs
+- Sitemap structure
+- Robots directives
+- Open Graph metadata
+- Social sharing images
+- Existing internal links
+- Breadcrumbs
+- Author pages
+- Existing internationalization metadata
+
+### Proposed Homepage Title
+
+Datta Sable | BI Consultant, Web Developer & Automation Specialist
+
+### Proposed Meta Description
+
+Independent technology consultant specializing in web development, Power BI, Microsoft Fabric, data engineering and business automation. Available for freelance and remote projects.
+
+Review existing search performance before replacing homepage metadata.
+
+### Heading Hierarchy
+
+- Exactly one primary H1
+- Logical H2 sections
+- Appropriate H3 card headings
+- No headings used solely for visual styling
+
+### Structured Data
+
+Review existing JSON-LD.
+
+Use accurate applicable schema types, such as:
+
+- Person
+- WebSite
+- WebPage
+- Service
+- BreadcrumbList
+- Article
+
+Do not fabricate reviews, ratings, organizations or business credentials.
+
+### Internal Linking
+
+Ensure homepage sections link to:
+
+- Service pages
+- Portfolio
+- Case studies
+- Products
+- Pricing
+- Contact
+- Relevant technical resources
+
+---
+
+## 32. Internationalization
+
+Preserve all existing supported languages.
+
+Every newly introduced visible string must integrate with the existing translation architecture.
+
+Requirements:
+
+- No hard-coded English-only UI strings where localization is supported.
+- Translate navigation, headings, descriptions, buttons and form validation.
+- Preserve existing locale routing.
+- Preserve hreflang and canonical behavior.
+- Ensure longer translated strings do not break layouts.
+- Support appropriate font fallbacks.
+- Preserve user language preferences.
+
+Do not remove languages as part of the redesign.
+
+---
+
+## 33. Performance Requirements
+
+Target excellent Core Web Vitals.
+
+At the 75th percentile of real-user measurements, target:
+
+- LCP: 2.5 seconds or less
+- CLS: 0.1 or less
+- INP: 200 milliseconds or less
+
+Aim for strong Lighthouse scores without sacrificing functionality or accessibility.
+
+Implementation requirements:
+
+- Server Components where appropriate
+- Minimal client-side JavaScript
+- Lazy loading of noncritical components
+- Optimized images
+- Optimized fonts
+- Stable component dimensions
+- Avoid unnecessary hydration
+- Avoid duplicate API requests
+- Appropriate caching
+- No render-blocking third-party scripts where avoidable
+- Dynamic imports for expensive interactive modules
+
+Measure before and after implementation.
+
+Do not claim target scores were achieved without testing.
+
+---
+
+## 34. Accessibility Requirements
+
+Target WCAG 2.2 AA.
+
+Requirements:
+
+- Accessible color contrast
+- Semantic HTML
+- Visible focus indicators
+- Keyboard navigation
+- Accessible forms
+- Screen-reader-friendly menus
+- Descriptive link labels
+- Accessible accordions
+- Accessible charts or text summaries
+- Reduced motion support
+- Meaningful alternative text
+- Appropriate touch target sizes
+- No color-only status indicators
+- Skip-to-content link
+
+Test both dark and light themes.
+
+---
+
+## 35. Analytics and Conversion Tracking
+
+Reuse the existing analytics implementation.
+
+Track meaningful business actions:
+
+- project_cta_click
+- service_view
+- portfolio_project_view
+- pricing_view
+- inquiry_form_start
+- inquiry_form_submit
+- whatsapp_click
+- email_click
+- initiative_view
+- initiative_apply
+- consultation_click
+
+Use appropriate event parameters:
+
+- Service category
+- CTA location
+- Project category
+- Campaign source
+- Landing page
+
+Do not send names, email addresses, phone numbers, project descriptions or other personal information to analytics.
+
+Support UTM attribution.
+
+For the LinkedIn campaign, preserve source attribution where technically and legally appropriate.
+
+Measure:
+
+- Qualified inquiries
+- Form completion rate
+- Service page engagement
+- Portfolio engagement
+- Consultation requests
+- Contact initiation
+- Campaign conversion rate
+
+Do not optimize exclusively for impressions or page views.
+
+---
+
+## 36. Suggested Component Architecture
+
+Adapt to the existing repository conventions.
+
+Suggested reusable components:
+
+- SiteHeader
+- DesktopNavigation
+- MobileNavigation
+- AnnouncementBar
+- ConsultantHero
+- ClarityDashboardPreview
+- CredibilityStrip
+- SectionHeading
+- ServiceCard
+- ServicesGrid
+- FeaturedProject
+- ProjectPreview
+- ProjectCard
+- AutomationWorkflow
+- IndustrySolutions
+- DeliveryTimeline
+- ConsultantAbout
+- EngagementCard
+- InitiativeBanner
+- TechnologyStack
+- FeaturedArticles
+- EngineeringStandards
+- ClientFAQ
+- ProjectInquiryForm
+- FinalProjectCTA
+- SiteFooter
+
+Avoid duplicating existing components unnecessarily.
+
+Use typed content models.
+
+Separate content from presentation.
+
+Keep the homepage server-rendered where practical.
+
+Use client components only for genuine interactive functionality.
+
+---
+
+## 37. CMS and Configuration Requirements
+
+Where the existing CMS supports it, make these items configurable:
+
+- Availability status
+- Hero copy
+- Featured services
+- Featured projects
+- Project status
+- Promotional announcements
+- Initiative availability
+- Featured articles
+- Contact CTA labels
+- Business FAQs
+- Engagement descriptions
+
+Do not introduce unnecessary database migrations.
+
+If a migration is required:
+
+- Explain the reason.
+- Preserve existing records.
+- Provide a rollback strategy.
+- Test against a safe environment.
+
+---
+
+## 38. Security and Data Protection
+
+Preserve existing security controls.
+
+Review:
+
+- Content Security Policy
+- Input validation
+- Authentication
+- Authorization
+- Rate limiting
+- Environment variables
+- Form endpoints
+- File uploads
+- External links
+- Third-party scripts
+- Error handling
+- Logging
+
+Never expose secrets in client-side code.
+
+Do not weaken security policies to make visual components work.
+
+Do not include confidential client information in screenshots.
+
+Sanitize and redact project data where necessary.
+
+---
+
+## 39. Implementation Phases
+
+### Phase 1 — Audit and Foundation
+
+- Repository audit
+- Baseline measurements
+- Design tokens
+- Typography
+- Layout primitives
+- Header simplification
+
+### Phase 2 — Commercial Homepage
+
+- Hero
+- Credibility strip
+- Services
+- Featured work
+- Project CTAs
+
+### Phase 3 — Trust and Business Content
+
+- Automation showcase
+- Industries
+- Delivery process
+- About
+- Engagement models
+- Engineering standards
+
+### Phase 4 — Resources and Conversion
+
+- Consolidated publication section
+- Business FAQ
+- Inquiry form
+- Campaign integration
+- Footer
+- Analytics events
+
+### Phase 5 — Quality Assurance
+
+- Responsive testing
+- Accessibility testing
+- SEO verification
+- Internationalization testing
+- Performance optimization
+- Form testing
+- Build and deployment validation
+
+Implement changes incrementally.
+
+Maintain a working website throughout the process.
+
+---
+
+## 40. Testing Requirements
+
+Run the existing project commands for:
+
+- Production build
+- Type checking
+- Linting
+- Unit tests
+- Integration tests
+- End-to-end tests, where available
+
+Manually verify:
+
+- Every navigation link
+- Every primary CTA
+- Contact forms
+- WhatsApp links
+- Theme switching
+- Language switching
+- Existing authentication
+- Portfolio pages
+- Pricing pages
+- Blog routes
+- Existing tools
+- Existing dashboards
+- Mobile navigation
+- Metadata
+- Structured data
+- Sitemap
+- Robots directives
+- Error states
+- Loading states
+
+Capture desktop and mobile screenshots of the redesigned homepage.
+
+Compare them against the previous homepage.
+
+---
+
+## 41. Acceptance Criteria
+
+The implementation is complete only when:
+
+1. Visitors immediately understand what the consultant offers.
+2. Freelance availability is clearly communicated.
+3. The primary project CTA is visible above the fold.
+4. Services appear before extensive educational content.
+5. Real projects are prominently showcased.
+6. The existing lime brand identity is preserved.
+7. The homepage looks premium without stock photography.
+8. Typography is consistent and readable.
+9. Dark and light themes function correctly.
+10. Existing language support is preserved.
+11. Existing routes and functionality remain available.
+12. Existing blog content and SEO infrastructure are preserved.
+13. Promotional campaigns do not dominate permanent branding.
+14. No false testimonials or unsupported business claims are introduced.
+15. Contact and inquiry flows work correctly.
+16. There are no unnecessary blank sections.
+17. Mobile layouts are fully usable.
+18. Performance is measured and documented.
+19. Accessibility issues are reviewed and addressed.
+20. The production build succeeds.
+
+---
+
+## 42. Final Deliverables
+
+Provide:
+
+- Repository audit summary
+- Implementation plan
+- Updated homepage
+- Updated design system
+- Simplified navigation
+- Refined interactive dashboard
+- Service showcase
+- Featured portfolio showcase
+- Business automation visualization
+- Consultant About section
+- Engagement models
+- Business FAQs
+- Improved project inquiry flow
+- Updated footer
+- Conversion tracking
+- Responsive screenshots
+- Accessibility report
+- Performance comparison
+- SEO preservation report
+- List of modified files
+- Testing results
+- Known limitations
+- Deployment instructions
+- Rollback instructions
+
+---
+
+## 43. Final Execution Instructions
+
+Act as a senior product designer, UX strategist, conversion optimization specialist, Next.js architect and full-stack engineer.
+
+Do not produce a generic template.
+
+Do not rebuild the website unnecessarily.
+
+Do not remove functioning systems.
+
+Do not invent business statistics.
+
+Do not add unnecessary dependencies.
+
+Do not replace genuine project assets with fictional content.
+
+Do not deploy directly to production without explicit approval.
+
+Make implementation decisions based on the existing repository.
+
+Where content or commercial policies are uncertain, preserve existing verified information or flag the requirement for confirmation.
+
+The final result must position DattaSable.com as a premium independent technology consulting platform capable of attracting serious business clients, international freelance opportunities, remote contracts and long-term engineering partnerships.
+
+The website must communicate business value first, demonstrate engineering capability second and provide educational resources third.
+
+Begin with the repository audit and implementation plan, then execute the approved redesign incrementally.

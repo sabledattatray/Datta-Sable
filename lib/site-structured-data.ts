@@ -1,0 +1,10 @@
+/** Public identity only; service prices and availability belong to their current offer pages. */
+export const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': 'https://dattasable.com/#website', name: 'Datta Sable', url: 'https://dattasable.com', inLanguage: 'en', publisher: { '@id': 'https://dattasable.com/#organization' } },
+    { '@type': 'Person', '@id': 'https://dattasable.com/#person', name: 'Datta Sable', url: 'https://dattasable.com/about', image: 'https://dattasable.com/images/author.webp', jobTitle: 'Independent Technology Consultant', description: 'Independent technology consultant with more than 10 years of experience in business intelligence, MIS reporting and analytics.', knowsAbout: ['Web development', 'Business intelligence', 'Microsoft Fabric', 'Power BI', 'Data engineering', 'Business automation'], sameAs: ['https://www.linkedin.com/in/dattasable/', 'https://github.com/sabledattatray'], worksFor: { '@id': 'https://dattasable.com/#organization' } },
+    { '@type': 'Organization', '@id': 'https://dattasable.com/#organization', name: 'Datta Sable', url: 'https://dattasable.com', logo: 'https://dattasable.com/apple-touch-icon.png', image: 'https://dattasable.com/images/author.webp', telephone: '+918010803756', email: 'info@dattasable.com', address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' }, founder: { '@id': 'https://dattasable.com/#person' }, sameAs: ['https://www.linkedin.com/in/dattasable/', 'https://github.com/sabledattatray'] },
+    { '@type': 'Service', '@id': 'https://dattasable.com/#service', name: 'Independent technology consulting & engineering', url: 'https://dattasable.com/services', description: 'Web applications, business intelligence, data engineering and business automation.', provider: { '@id': 'https://dattasable.com/#organization' }, areaServed: 'Worldwide', serviceType: ['Web development', 'Business intelligence', 'Microsoft Fabric', 'Data engineering', 'Business automation'] },
+  ],
+};

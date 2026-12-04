@@ -17,3 +17,18 @@
 @media(max-width:800px){.photoStorySection{padding:48px 0}.photoChapter{gap:35px;padding:0 0 40px 29px;grid-template-columns:.9fr 1.1fr}.photoTimeline:before{left:3px}.chapterMarker{left:3px;width:23px;height:23px;font-size:var(--text-small);box-shadow:0 0 0 5px var(--bg)}.photoChapter:nth-child(even) .storyPhoto{grid-column:1;justify-self:end}.photoChapter:nth-child(even) .photoStory{grid-column:2;justify-self:start}.photoStory h3{font-size:25px}.photoStory .eyebrow{font-size:var(--text-small);line-height:1.7}.photoStory>p{font-size:var(--text-small)}.storyTakeaway{font-size:var(--text-small);margin-top:17px;padding-top:15px}.storyPhoto figcaption{font-size:var(--text-small);gap:4px}.storyPhoto figcaption>span:last-child{font-size:15px}}
 @media(max-width:480px){.photoTimeline{margin-top:30px}.photoChapter{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding-left:27px;padding-bottom:43px}.storyPhoto{max-width:250px;align-self:center}.photoStory{max-width:none}.photoStory h3{font-size:27px;margin-bottom:14px}.photoStory>p{font-size:var(--text-small)}.photoStory .eyebrow{font-size:var(--text-small);margin-bottom:12px}.storyTakeaway{font-size:var(--text-small)}.chapterMarker{top:24px}.storyPhoto figcaption{font-size:var(--text-small)}.photoChapter:nth-child(even) .storyPhoto{align-self:center}.photoTimeline:before{bottom:20px}}
 @media(prefers-reduced-motion:reduce){.storyPhoto{transition:none}.photoChapter:hover .storyPhoto{transform:none}}
+
+/* Personal portraits use a consistent circular crop. */
+.portrait{aspect-ratio:1;border-radius:50%;clip-path:none;box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--border)}
+.portrait>img{object-fit:cover;object-position:center 30%}
+.portraitCaption{display:none}
+.storyPhoto{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.storyPhoto:before,.storyPhoto:after{display:none}
+.storyPhoto>div{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--border)}
+.storyPhoto img{object-fit:cover;object-position:center 35%;border-radius:50%}
+.storyPhoto figcaption{padding:20px 5px 0}
+.photoChapter .storyPhoto,.photoChapter:nth-child(even) .storyPhoto{border-radius:0;box-shadow:none;border:0}
+.photoChapter .storyPhoto>div,.photoChapter:nth-child(even) .storyPhoto>div{border-radius:50%;aspect-ratio:1}
+.portraitOrbit{inset:8px 15px 40px 8px;border-radius:50%;transform:none;aspect-ratio:1;height:auto}
+.storyPhoto img{object-position:center 15%}
+.storyPhoto img[alt="Datta Sable standing on an outdoor balcony"]{object-position:center top}

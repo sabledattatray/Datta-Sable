@@ -26,7 +26,7 @@ import {
 import styles from './StartHerePage.module.css';
 
 export const metadata: Metadata = {
-  title: 'Start Your Data Journey — Curated Pathways & Knowledge Hub | Datta Sable',
+  title: { absolute: 'Start Your Data Journey — Curated Pathways & Knowledge Hub | Datta Sable' },
   description:
     'A structured, battle-tested learning pathway from BI and SQL fundamentals to Microsoft Fabric lakehouses, high-performance DAX, and autonomous AI pipelines.',
   openGraph: {

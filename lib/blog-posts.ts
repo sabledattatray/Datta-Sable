@@ -11,6 +11,10 @@ type BlogPost = (typeof staticPosts)[number] | Record<string, any>;
 function serializeDbPost(dbPost: any) {
   if (!dbPost) return null;
   let image = dbPost.image;
+  // Replace the legacy cover without changing the stored article or CMS record.
+  if (image === '/images/blog/sql-window-functions-guide-2026.webp') {
+    image = '/images/blog/sql-window-functions-guide-2026-v2.webp';
+  }
   // Fallback to static post canonical image if DB image is missing or is an ephemeral /uploads/ link
   if (!image || image.startsWith('/uploads/')) {
     const staticPost = staticPosts.find((p) => p.slug === dbPost.slug);
