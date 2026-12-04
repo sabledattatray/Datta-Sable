@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { WorkImage } from '@/components/showcase/Showcase';
 import { flagshipProjects } from '../data';
 import styles from '@/components/portfolio/PortfolioV2.module.css';
+import planningStyles from '@/components/planning/Planning.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -69,6 +70,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
       </section>
     ))}
     <section className={styles.caseSection}><h2>Visual gallery</h2><p>Each asset is classified and linked to its source. Design references are not presented as completed application screens.</p><div className={styles.caseGallery}>{detail.gallery.map((item,index) => <figure key={item.src}><WorkImage src={item.src} alt={item.alt} sizes={index === 0 ? '(max-width: 1120px) 100vw, 1064px' : '(max-width: 650px) 100vw, 520px'} /><figcaption><strong>{item.classification}</strong>{item.alt}<br /><a href={item.source} target="_blank" rel="noopener noreferrer">View original source ↗</a></figcaption></figure>)}</div></section>
+    <section className={styles.caseSection} aria-labelledby="implementation-flow-heading"><h2 id="implementation-flow-heading">Follow the implementation</h2><p>A simplified reading map derived from the documented architecture. Review the source links below for implementation details and limitations.</p><ol className={planningStyles.flow}>{detail.architecture.map((step, index) => <li key={step}><span>STEP {String(index + 1).padStart(2, '0')}</span><strong>{['Inputs & entry point', 'Processing & controls', 'Delivery & use'][index] || 'Implementation detail'}</strong><p>{step}</p></li>)}</ol><p><Link href="/project-planner" className={planningStyles.link}>Plan a similar project with your own goals and constraints →</Link></p></section>
     <section id="evidence" className={styles.caseSection}><h2>Technical evidence</h2><p>{project.impact}</p><div className={styles.evidence}>{detail.evidence.map(item => <a key={item.label} href={item.source} target="_blank" rel="noopener noreferrer"><strong>{item.value}</strong><span>{item.label} ↗</span></a>)}</div><p>{detail.engagement?.proof || `Reviewed from public interfaces and repository documentation on ${detail.verifiedAt}. Upstream tests and benchmarks were not rerun as part of this website implementation.`}</p></section>
     <section id="scope" className={`${styles.caseSection} ${styles.limitation}`}><h2>Limitations &amp; scope</h2><ul>{detail.limitations.map(item => <li key={item}>{item}</li>)}</ul></section>
     <section className={styles.caseSection}><h2>Technology stack</h2><ul className={styles.tags}>{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></section>

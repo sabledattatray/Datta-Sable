@@ -40,16 +40,18 @@ export default function DataLifecycle() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !visible) return;
     let frame = 0;
     let last = 0;
+    let highlighted = -1;
     function tick(now: number) {
       const delta = last ? Math.min(now - last, 100) : 0;
       last = now;
       if (!document.hidden && visible) {
         phase.current = (phase.current + delta / 420) % 100;
         if (signal.current) signal.current.style.strokeDashoffset = String(14 - phase.current);
-        if (playing) setActive(Math.round(phase.current * stages.length / 100) % stages.length);
+        const next = Math.round(phase.current * stages.length / 100) % stages.length;
+        if (playing && next !== highlighted) { highlighted = next; setActive(next); }
       }
       frame = requestAnimationFrame(tick);
     }

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "automatedTests": 262,
+  "finalAffectedTests": 32,
+  "productionViews": 84,
+  "productionFailures": 0,
+  "narrow320Views": 6,
+  "narrowFailures": 0,
+  "maxLabCLS": 0.05562650210327573,
+  "largestRecordedLabLcpMs": 1788,
+  "discovery": {
+    "criticalPages": 14,
+    "additionalLinks": 69,
+    "brokenLinks": 0,
+    "sitemap": {
+      "status": 200,
+      "urls": 215,
+      "duplicates": 0,
+      "missing": []
+    },
+    "failures": 0
+  },
+  "aliases": {
+    "checked": 12,
+    "failures": 0
+  },
+  "limitations": [
+    "Local Edge laboratory measurements; real-user performance needs field data.",
+    "Search Console/Bing performance is unavailable until verified reports are connected.",
+    "GA4 key-event configuration requires access to the provider account.",
+    "Public deployment is not verified by local release validation."
+  ]
+}

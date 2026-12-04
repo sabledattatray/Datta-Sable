@@ -1,3 +1,4 @@
+import { servicesData } from '@/data/servicesData';
 import { flagshipProjects } from '@/app/portfolio/data';
 import { MetadataRoute } from 'next';
 import { getPublishedBlogPosts } from '@/lib/blog-posts';
@@ -47,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'surgical-prompt-architecture-framework',
   ]);
   const urls: MetadataRoute.Sitemap = [
-    ...routes.map(route => ({ url: baseUrl + route })),
+    ...[...new Set([...routes, '/project-planner', '/solutions', ...servicesData.map(service => '/services/' + service.slug)])].map(route => ({ url: baseUrl + route })),
     ...flagshipProjects.map(project => ({ url: `${baseUrl}/portfolio/${project.flagship!.slug}` })),
     ...EXCEL_PROJECTS.map(project => ({ url: baseUrl + '/dashboards/' + project.slug })),
     ...indexableProducts.map(p => {

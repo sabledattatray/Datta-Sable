@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 };
 
 const TOOLS = [
+  { id: 'project-planner', title: 'Project Discovery Planner', description: 'Choose your goal, review relevant work and download an editable project brief. No account needed.', icon: <LayoutDashboard size={24} />, category: 'Project planning', href: '/project-planner', status: 'Free', external: false },
   {
     id: 'excel-dashboard-generator',
     title: 'Excel to Dashboard Generator',

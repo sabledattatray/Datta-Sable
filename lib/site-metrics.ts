@@ -4,8 +4,8 @@ import { hasAnalyticsConsent } from './analytics-consent';
 export function publicRouteGroup(path: string): string | null {
   const clean = path.split(/[?#]/, 1)[0];
   if (clean === '/') return 'home';
-  if (/^\/(blog|portfolio|services|dashboards)(\/|$)/.test(clean)) return clean.split('/')[1];
-  return /^\/(contact|about|pricing)$/.test(clean) ? clean.slice(1) : null;
+  if (/^\/(tools|blog|portfolio|services|dashboards)(\/|$)/.test(clean)) return clean.split('/')[1];
+  return /^\/(contact|about|pricing|project-planner)$/.test(clean) ? clean.slice(1) : null;
 }
 
 export function reportWebVital(metric: { name: string; value: number; id: string; rating: string }) {

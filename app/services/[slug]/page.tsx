@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
+import ServiceGuidance from '@/components/planning/ServiceGuidance';
 import { servicesData, getServiceBySlug } from '@/data/servicesData';
 import { Check, ArrowRight, ArrowLeft, Shield, Clock, DollarSign, Sparkles, MessageSquare, ChevronRight, HelpCircle } from 'lucide-react';
 
@@ -66,6 +67,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  if (slug !== service.slug) permanentRedirect('/services/' + service.slug);
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -122,7 +125,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <Navbar />
 
-      <main className="boxed-wrapper" style={{ position: 'relative', marginBottom: '60px' }}>
+      <main id="main-content" className="boxed-wrapper" style={{ position: 'relative', marginBottom: '60px' }}>
         <Crosshair position="tl" />
 
         {/* ── Breadcrumb & Navigation Bar ── */}
@@ -210,7 +213,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <div>
                   <div style={{ fontSize: 'var(--text-small)', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--muted)', marginBottom: '0.25rem' }}>GOVERNANCE</div>
                   <div style={{ fontSize: '1.05rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <Shield size={16} style={{ color: 'var(--accent)' }} /> NDA Protected & Audited
+                    <Shield size={16} style={{ color: 'var(--accent)' }} /> Access & NDA agreed in scope
                   </div>
                 </div>
               </div>
@@ -218,7 +221,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {/* Action Buttons */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
                 <Link
-                  href={`/contact?service=${encodeURIComponent(service.title)}`}
+                  href={`/contact?service=${encodeURIComponent(service.slug)}`}
                   className="btn-primary inline-flex items-center gap-2"
                   style={{
                     padding: '0.9rem 2rem',
@@ -257,7 +260,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="container">
             <div className="label-tech mb-3" style={{ letterSpacing: '0.25em' }}>WHAT IS INCLUDED</div>
             <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 32px)', fontWeight: 600, marginBottom: '2.5rem' }}>
-              Standard Deliverables & Guarantees
+              Deliverables to agree in your scope
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -323,6 +326,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        <ServiceGuidance serviceId={service.id} />
 
         {/* ── Tools & Technologies ── */}
         <section className="section" style={{ paddingTop: '4rem', paddingBottom: '4rem', borderBottom: '1px solid var(--border)' }}>
@@ -400,7 +405,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem' }}>
               <Link
-                href={`/contact?service=${encodeURIComponent(service.title)}`}
+                href={`/contact?service=${encodeURIComponent(service.slug)}`}
                 className="btn-primary inline-flex items-center gap-2"
                 style={{
                   padding: '1rem 2.5rem',

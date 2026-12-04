@@ -101,47 +101,17 @@ const roadmapSteps = [
   {
     step: 'PHASE 04',
     title: 'Handover & Team Training',
-    desc: 'Complete schema documentation handbook, video walkthrough, and 30-day post-launch warranty support.',
+    desc: 'Document the implementation, review handover and agree any ongoing support separately.',
   },
 ];
 
 const comparisonData = [
-  {
-    feature: 'Engineering Ownership',
-    datta: 'Direct Senior Engineer (Datta Sable builds your system)',
-    agencies: 'Account manager translates to revolving junior contractors',
-    freelancers: 'Unverified skills, unpredictable availability',
-  },
-  {
-    feature: 'Data Modeling Standard',
-    datta: 'Kimball Star-Schema with audited dimensional relationships',
-    agencies: 'Often flat, unoptimized datasets with severe query lag',
-    freelancers: 'Brittle Excel formulas and ad-hoc calculated columns',
-  },
-  {
-    feature: 'Calculation Accuracy',
-    datta: '100% mathematical reconciliation against balance sheets',
-    agencies: 'Visual charts delivered without source accounting checks',
-    freelancers: 'Frequent metric discrepancies and unvalidated edge cases',
-  },
-  {
-    feature: 'Delivery Velocity',
-    datta: '1 - 2 weeks rapid production sprints with daily updates',
-    agencies: '6 - 12 weeks bloated timelines with heavy bureaucratic delay',
-    freelancers: 'Irregular schedules with risk of project abandonment',
-  },
-  {
-    feature: 'Handover Documentation',
-    datta: 'Complete schema handbook, measure catalog & video walkthrough',
-    agencies: 'Minimal documentation to force costly ongoing retainer contracts',
-    freelancers: 'Rarely provided, leaving internal teams stranded',
-  },
-  {
-    feature: 'Security & NDAs',
-    datta: 'Mutual enterprise NDA signed upfront; role-based RLS rules',
-    agencies: 'Generic agency terms with third-party offshore exposure',
-    freelancers: 'Reluctant or unprepared to sign formal legal agreements',
-  },
+  { feature: 'Ownership', datta: 'Work directly with the implementation lead.', agencies: 'Agree responsibilities and decision makers.' },
+  { feature: 'Data model', datta: 'Choose the model around the question and source grain.', agencies: 'Review relationships, definitions and source limitations.' },
+  { feature: 'Validation', datta: 'Reconcile agreed measures against available records.', agencies: 'Record test cases, discrepancies and acceptance results.' },
+  { feature: 'Delivery', datta: 'Break the work into reviewable milestones.', agencies: 'Agree dependencies, review dates and scope changes.' },
+  { feature: 'Handover', datta: 'Prepare documentation for the agreed implementation.', agencies: 'Confirm source access, runbooks and maintenance ownership.' },
+  { feature: 'Security', datta: 'Discuss confidentiality and least-privilege access.', agencies: 'Agree access boundaries before sensitive data is shared.' },
 ];
 
 const scopingChecklist = [
@@ -181,16 +151,16 @@ const generalFaqs = [
     a: 'Absolutely. I seamlessly embed into existing engineering workflows — collaborating directly with internal database administrators, business analysts, and product managers to accelerate project delivery.',
   },
   {
-    q: 'What is your guarantee on metric accuracy?',
-    a: 'Every dashboard, SQL model, and pipeline goes through a rigorous mathematical reconciliation protocol. Before handover, every KPI total is validated against your audited source accounting records to ensure zero discrepancy.',
+    q: 'How do you validate metric accuracy?',
+    a: 'Validation checks and acceptance criteria are agreed for the project. Where source records are available, totals are reconciled and discrepancies are documented for review before handover.',
   },
   {
     q: 'Do you offer ongoing maintenance after project delivery?',
-    a: 'Yes. Every project includes 30 days of post-handover warranty support. For teams requiring continuous updates, new metrics, and gateway monitoring, I offer flexible monthly sprint retainers.',
+    a: 'Ongoing updates, monitoring and support can be agreed separately. The project scope defines handover, any included support period and maintenance responsibilities.',
   },
   {
     q: 'How do you protect sensitive company data?',
-    a: 'Confidentiality is fundamental. I execute mutual Non-Disclosure Agreements (NDAs) before inspecting any architecture or datasets, follow strict least-privilege access rules, and never retain unmasked customer PII.',
+    a: 'Confidentiality is fundamental. NDA terms, access boundaries and data handling are agreed before sensitive work begins. Start discovery with anonymised samples and use least-privilege access for the implementation.',
   },
 ];
 
@@ -228,7 +198,7 @@ export default function ServicesContent() {
 
             <p className={styles.heroDesc}>
               Independent Business Intelligence Consultant, Data Architect & Full-Stack Engineer with 8+ years of enterprise experience. 
-              Delivering executive-ready Power BI & Tableau dashboards, automated Python ETL pipelines, and robust data platforms with guaranteed mathematical accuracy.
+              Delivering executive-ready Power BI & Tableau dashboards, automated Python ETL pipelines, and robust data platforms with documented validation and reconciliation checks.
             </p>
 
             <div className={styles.heroActions}>
@@ -253,24 +223,24 @@ export default function ServicesContent() {
             </div>
 
             {/* In-Hero Proof Numbers Bar */}
-            <div className={styles.proofRow} aria-label="Key delivery metrics">
+            <div className={styles.proofRow} aria-label="Delivery principles">
               <div className={styles.proofItem}>
-                <div className={styles.proofNumber}>50<span>+</span></div>
-                <div className={styles.proofLabel}>Production Dashboards</div>
-                <div className={styles.proofSub}>Delivered on-time with zero downtime</div>
+                <div className={styles.proofNumber}>Scope</div>
+                <div className={styles.proofLabel}>Defined before building</div>
+                <div className={styles.proofSub}>Milestones and acceptance checks agreed</div>
               </div>
               <div className={styles.proofItem}>
-                <div className={styles.proofNumber}>100<span>%</span></div>
-                <div className={styles.proofLabel}>Math Reconciliation</div>
-                <div className={styles.proofSub}>Verified against accounting balance sheets</div>
+                <div className={styles.proofNumber}>Checks</div>
+                <div className={styles.proofLabel}>Source reconciliation</div>
+                <div className={styles.proofSub}>Review totals against available records</div>
               </div>
               <div className={styles.proofItem}>
-                <div className={styles.proofNumber}>40-60<span>%</span></div>
-                <div className={styles.proofLabel}>Reporting Time Saved</div>
-                <div className={styles.proofSub}>Manual spreadsheet tasks eliminated</div>
+                <div className={styles.proofNumber}>Context</div>
+                <div className={styles.proofLabel}>Business-first planning</div>
+                <div className={styles.proofSub}>Measure the baseline and review outcomes</div>
               </div>
               <div className={styles.proofItem}>
-                <div className={styles.proofNumber}>8<span>+ Yrs</span></div>
+                <div className={styles.proofNumber}>10<span>+ Yrs</span></div>
                 <div className={styles.proofLabel}>Enterprise Experience</div>
                 <div className={styles.proofSub}>Fabric, Power BI, SQL, Python, Next.js</div>
               </div>
@@ -426,24 +396,23 @@ export default function ServicesContent() {
           <div className={styles.sectionHeader}>
             <div className={styles.kicker}>
               <span className={styles.kickerDot} aria-hidden="true" />
-              <span>PROVEN VALUE COMPARISON</span>
+              <span>CLEAR DELIVERY EXPECTATIONS</span>
             </div>
             <h2 id="comparison-heading" className={styles.sectionTitle}>
-              Why Forward-Thinking Teams Hire Datta Directly
+              What we agree before delivery
             </h2>
             <p className={styles.sectionDesc}>
-              Cut through agency bureaucracy and junior trial-and-error. Get enterprise data architecture delivered directly by an engineer who owns the result.
+              A useful engagement makes ownership, evidence and acceptance criteria clear before implementation.
             </p>
           </div>
 
-          <div className={styles.tableWrapper}>
+          <div className={styles.tableWrapper} role="region" aria-label="Delivery expectations" tabIndex={0}>
             <table className={styles.comparisonTable}>
               <thead>
                 <tr>
                   <th scope="col">Decision Criteria</th>
                   <th scope="col" className={styles.highlightTh}>Working With Datta</th>
-                  <th scope="col">Traditional Agencies</th>
-                  <th scope="col">Generic Freelancers</th>
+                  <th scope="col">What to verify together</th>
                 </tr>
               </thead>
               <tbody>
@@ -452,7 +421,6 @@ export default function ServicesContent() {
                     <td><strong>{row.feature}</strong></td>
                     <td className={styles.highlightTd}>{row.datta}</td>
                     <td>{row.agencies}</td>
-                    <td>{row.freelancers}</td>
                   </tr>
                 ))}
               </tbody>

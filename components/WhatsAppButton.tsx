@@ -14,6 +14,8 @@ export default function WhatsAppButton() {
     return () => clearTimeout(timer);
   }, []);
 
+  if (pathname === '/contact' || pathname === '/project-planner') return null;
+
   if (!isVisible || pathname === '/admin' || pathname?.startsWith('/admin/') || pathname === '/admin-design-preview' || pathname === '/campaign-design-preview') return null;
 
   return (

@@ -1558,3 +1558,6 @@ body:has(.admin-layout-root) {
 :where([data-site-header],footer,[data-typography-reference]) :is(a,button,input,textarea,select,summary):focus-visible{outline:var(--ui-focus);outline-offset:4px}
 :where(.blog-content) a{color:var(--accent)!important;text-decoration:underline!important;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+
+/* Keep floating shortcuts clear while consent is being decided. */
+body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden;pointer-events:none}

@@ -7,6 +7,7 @@ import { ArrowDownRight, ArrowUpRight, Check, CheckCircle2, Clock3, Loader2, Mai
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import styles from './Contact.module.css';
+import { budgetChoices, isPlanningGoal, planningBrief, planningGoals, systemChoices, timelineChoices } from '@/lib/project-planning';
 import { projectTypes } from '@/lib/consulting-content';
 import { trackBusinessEvent } from '@/lib/conversion-events';
 
@@ -29,8 +30,22 @@ export default function ContactPageClient() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const project = params.get('project');
-    if (project && projectTypes.some(item => item === project)) setForm(current => ({ ...current, subject: project }));
-    attribution.current = ['utm_source', 'utm_medium', 'utm_campaign'].map(key => {
+    const goal = params.get('goal') || '';
+    const service = params.get('service') || '';
+    const mappings: Record<string, string> = { consulting: 'Technical Consulting', dashboards: 'Power BI', 'fabric-architecture': 'Microsoft Fabric', automation: 'AI & Automation', 'web-solutions': 'Custom Business Application', 'database-optimization': 'Data Engineering', 'web-design': 'Website Development', 'graphic-design': 'Other', 'seo-optimization': 'Other', 'technical-seo-audit': 'Other' };
+    const system = systemChoices.find(value => value === params.get('system')) || systemChoices[0];
+    const timeline = timelineChoices.find(value => value === params.get('timeline')) || timelineChoices[0];
+    const budget = budgetChoices.find(value => value === params.get('budget')) || budgetChoices[0];
+    if (isPlanningGoal(goal)) {
+      setForm(current => ({ ...current, subject: planningGoals[goal].project, timeline, budget, message: planningBrief(goal, system, timeline, budget) }));
+    } else if (project && projectTypes.some(item => item === project)) {
+      setForm(current => ({ ...current, subject: project }));
+    } else if (Object.hasOwn(mappings, service)) {
+      setForm(current => ({ ...current, subject: mappings[service] }));
+    } else if (project?.startsWith('Business visibility — ')) {
+      setForm(current => ({ ...current, subject: 'Technical Consulting', message: 'I would like to discuss ' + project.slice(0, 100) + '.' }));
+    }
+    attribution.current = [ 'source', 'utm_source', 'utm_medium', 'utm_campaign'].map(key => {
       const value = params.get(key)?.replace(/[^\w .:/-]/g, '').slice(0, 70);
       return value ? `${key}=${value}` : '';
     }).filter(Boolean).join(' ');

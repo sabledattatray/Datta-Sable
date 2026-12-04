@@ -65,6 +65,7 @@ export default function BusinessVisibility() {
         <h3>{lens.question}</h3><p className={styles.description}>{lens.description}</p>
         <div className={styles.details}><div><h4>WHAT WE COULD EXAMINE</h4><ul>{lens.examples.map(example => <li key={example}>{example}</li>)}</ul></div><div><h4>INFORMATION TO CONNECT</h4><p>{lens.sources}</p></div></div>
         <div className={styles.deliverable}><span className={styles.eyebrow}>POSSIBLE DELIVERABLE</span><p>{lens.deliverable}</p></div>
+        <Link href="/project-planner" className={styles.action}>Not sure where to start? Build a project brief →</Link>
         <Link className={styles.action} href={`/contact?project=${encodeURIComponent(`Business visibility — ${lens.name}`)}`}>Discuss this perspective<ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </div>

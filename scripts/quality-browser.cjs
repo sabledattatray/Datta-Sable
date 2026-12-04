@@ -1,11 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const checkLifecycle = require('./check-lifecycle.cjs');
+const checkPlanning = require('./check-planning.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const AxeBuilder = require(process.env.AXE_MODULE || '@axe-core/playwright').default;
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3000';
 const directory = process.env.QUALITY_REPORT_DIR || 'output/quality-browser';
-const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(',') : ['/', '/contact', '/blog', '/portfolio', '/portfolio/quick-world-logistics', '/blog/microsoft-fabric-real-time-intelligence-guide'];
+const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(',') : ['/', '/solutions', '/project-planner', '/services/dashboards', '/services/fabric-architecture', '/services/automation', '/services/web-solutions', '/tools/bi-roi-calculator', '/contact', '/blog', '/portfolio', '/portfolio/quick-world-logistics', '/blog/microsoft-fabric-real-time-intelligence-guide'];
 
 (async () => {
   fs.mkdirSync(directory, { recursive: true });
@@ -22,6 +23,8 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__qualityVitals.lcp = entry.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
         });
         const page = await context.newPage();
+        page.setDefaultNavigationTimeout(90000);
+        page.setDefaultTimeout(90000);
         for (const route of routes) {
           const errors = [];
           const listener = error => errors.push(error.message);
@@ -37,6 +40,7 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           const name = `${route.replace(/[^a-z0-9]+/gi, '-') || 'home'}-${width}-${theme}`;
           await page.screenshot({ path: path.join(directory, name + '.png') });
           if (route === '/') await checkLifecycle(page);
+          if (route === '/project-planner') await checkPlanning(page, origin);
           results.push({ route, width, theme, status: response.status(), layout, performance, errors, violations });
           fs.writeFileSync(path.join(directory, 'report.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
           page.off('pageerror', listener);

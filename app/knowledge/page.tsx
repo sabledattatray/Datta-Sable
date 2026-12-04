@@ -39,6 +39,7 @@ export default function KnowledgeHub() {
             <h1 className="text-4xl md:text-5xl font-bold">Technical knowledge</h1>
             <p className="text-lg leading-relaxed text-[var(--muted)]">Choose a practical task, work through its example, and check the result. These guides focus on preparing useful AI context, choosing a workflow architecture, and explaining an engineering decision with evidence.</p>
           </header>
+          <p className="text-lg leading-relaxed">Looking for a business implementation? <Link className="underline" href="/solutions">Explore reporting, data platform, automation and application reading paths</Link>, with service scope and project evidence.</p>
           <section aria-labelledby="choose-path" className="space-y-6 leading-relaxed">
             <h2 id="choose-path" className="text-2xl font-bold">Choose a path by the problem you have</h2>
             <div className="grid md:grid-cols-3 gap-6">

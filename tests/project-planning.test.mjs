@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/project-planning.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,URLSearchParams});
+const {calculateRoi,planningGoals,planningBrief,plannerContactUrl,isPlanningGoal}=exports;
+const baseline={teamSize:5,annualSalary:600000,hoursPerWeek:5,reduction:50,implementation:150000,annualRunning:30000};
+test('ROI uses explicit costs and reports the documented first-year formula',()=>{const r=calculateRoi(baseline);assert.equal(r.hoursReclaimed,650);assert.equal(r.capacityValue,187500);assert.equal(r.firstYearNet,7500);assert.ok(Math.abs(r.roi-4.1666666667)<.0001);assert.ok(Math.abs(r.paybackMonths-11.4285714286)<.0001);});
+test('ROI preserves losses and avoids invented payback or divide-by-zero returns',()=>{let r=calculateRoi({...baseline,reduction:0});assert.equal(r.firstYearNet,-180000);assert.equal(r.roi,-100);assert.equal(r.paybackMonths,null);r=calculateRoi({...baseline,implementation:0,annualRunning:0});assert.equal(r.roi,null);assert.equal(r.paybackMonths,null);});
+test('ROI rejects incomplete, negative and impossible workload inputs',()=>{for(const patch of [{hoursPerWeek:41},{teamSize:0},{teamSize:1.5},{annualSalary:100000001},{implementation:100000001},{teamSize:10001},{reduction:101},{annualSalary:-1},{annualSalary:NaN},{implementation:Infinity}])assert.equal(calculateRoi({...baseline,...patch}),null);});
+test('every planning goal generates an editable brief and a bounded contact handoff',()=>{for(const goal of Object.keys(planningGoals)){const text=planningBrief(goal,'Spreadsheets','Exploring options','Not sure yet');assert.match(text,/Success measure:/);assert.match(text,/not a quotation/);const url=new URL(plannerContactUrl(goal,'Spreadsheets','Exploring options','Not sure yet'),'https://dattasable.com');assert.equal(url.pathname,'/contact');assert.equal(url.searchParams.get('goal'),goal);assert.equal(url.searchParams.get('source'),'project-planner');assert.ok(!url.searchParams.has('message'));}});
+test('unknown and prototype keys cannot choose a project goal',()=>{assert.equal(isPlanningGoal('reporting'),true);for(const key of ['__proto__','constructor','made-up'])assert.equal(isPlanningGoal(key),false);});

@@ -175,6 +175,8 @@ megaMenuData.Resources = {
   items: [
     { title: 'Start Here', desc: 'Curated pathways through the publication.', href: '/start-here', icon: <Book size={18} /> },
     { title: 'Technical Blog', desc: 'Practical guides on data and engineering.', href: '/blog', icon: <FileText size={18} /> },
+    { title: 'Business Solutions', desc: 'Connect a business problem to services, projects and guides.', href: '/solutions', icon: <Layers size={18} /> },
+    { title: 'Project Planner', desc: 'Find your starting point and download a discovery brief.', href: '/project-planner', icon: <Layers size={18} /> },
     { title: 'Knowledge Hub', desc: 'Collections, reference shelf and deeper reading.', href: '/knowledge', icon: <Layers size={18} /> },
     { title: 'Workspace & Tools', desc: 'Utilities, templates and practical workflows.', href: '/tools', icon: <LayoutGrid size={18} /> },
     { title: 'Dashboards', desc: 'Interactive analytics demonstrations.', href: '/dashboards', icon: <BarChart3 size={18} /> },

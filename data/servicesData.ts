@@ -129,7 +129,7 @@ export const servicesData: ServiceItem[] = [
       },
       {
         q: 'How do you ensure calculations match our financial statements?',
-        a: 'Every measure undergoes a 100% mathematical reconciliation protocol, validating results against audited source databases and accounting balance sheets.'
+        a: 'Agree validation cases and reconcile measures against available source records. Document discrepancies, data limitations and acceptance results before handover.'
       },
       {
         q: 'Can the dashboard automatically refresh without manual intervention?',
@@ -145,7 +145,7 @@ export const servicesData: ServiceItem[] = [
     image: '/images/blog/enterprise_web_unique.webp',
     title: 'Enterprise Web Solutions',
     tagline: 'High-performance Next.js and WordPress platforms tailored for data-heavy organizations.',
-    desc: 'Bespoke web development combining modern React/Next.js architectures with ultra-fast database backends. Built for businesses that need high SEO rankings, zero layout shift, and scalable digital infrastructure.',
+    desc: 'Bespoke web development combining modern React/Next.js architectures with ultra-fast database backends. Built for businesses that need accessible user journeys, search-friendly pages and maintainable digital infrastructure.',
     metaTitle: 'Enterprise Web Solutions & Next.js Development | Datta Sable',
     metaDesc: 'Enterprise web development with Next.js, React, and custom WordPress. High performance, sub-second load times, and custom API integrations.',
     price: 'Starting at ₹30,000',
@@ -569,7 +569,7 @@ export const servicesData: ServiceItem[] = [
       },
       {
         q: 'Do you need direct production write access to tune queries?',
-        a: 'No. I can review execution plans, schema DDL, and sanitized query logs on a staging replica or via screen share, ensuring zero production disruption.'
+        a: 'No. I can review execution plans, schema DDL, and sanitized query logs on a staging replica or via screen share, so the review can begin without making changes to production.'
       }
     ]
   }

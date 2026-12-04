@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "audit:editorial": "tsx scripts/editorial-audit.ts",
     "test:browser": "node scripts/quality-browser.cjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run audit:editorial"
+    "check": "npm run typecheck && npm run lint && npm test && npm run audit:editorial",
+    "audit:discovery": "node scripts/audit-discovery.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
