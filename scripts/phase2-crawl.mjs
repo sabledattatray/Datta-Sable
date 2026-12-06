@@ -21,7 +21,7 @@ const sitemapUrls = xml('url > loc').map((_, node) => xml(node).text()).get();
 const manifest = JSON.parse(await fs.readFile(build + '/server/app-paths-manifest.json', 'utf8'));
 const sourcePatterns = Object.keys(manifest).filter(p => p.endsWith('/page')).map(p => p.slice(0, -5) || '/');
 const paths = [...new Set([...sitemapUrls.map(u => new URL(u).pathname), ...sourcePatterns.filter(p => !p.includes('[')), '/search?q=sql', '/missing-phase2-route'])];
-const rows = [], linked = new Set();
+const rows = [], linked = new Set(), queued = new Set(paths);
 let cursor = 0;
 async function check(route) {
   let target = new URL(route, origin), response, chain = [], seen = new Set();
@@ -40,7 +40,7 @@ async function check(route) {
   $('template').each((_, node) => $(node).replaceWith($(node).html() || ''));
   const schemas = [], schemaErrors = [];
   $('script[type="application/ld+json"]').each((_, node) => { try { const value = JSON.parse($(node).text()); schemas.push(...(value['@graph'] || [value]).map(v => v['@type'])); } catch { schemaErrors.push('Invalid JSON-LD'); } });
-  $('a[href]').each((_, node) => { try { const url = new URL($(node).attr('href'), publicOrigin + target.pathname); if (url.origin === publicOrigin) linked.add(url.pathname); } catch { /* Reported separately by the link audit. */ } });
+  $('a[href]').each((_, node) => { try { const url = new URL($(node).attr('href'), publicOrigin + target.pathname); if (url.origin === publicOrigin) { linked.add(url.pathname); if (!queued.has(url.pathname) && paths.length < 1000 && !/^\/(api|admin|account|checkout)(\/|$)/.test(url.pathname) && !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) { queued.add(url.pathname); paths.push(url.pathname); } } } catch { /* Reported separately by the link audit. */ } });
   const robots = [$('meta[name="robots"]').attr('content'), response.headers.get('x-robots-tag')].filter(Boolean).join('; ');
   const canonical = $('link[rel="canonical"]').attr('href') || '';
   const title = $('title').text(), description = $('meta[name="description"]').attr('content') || '';
@@ -50,6 +50,7 @@ async function check(route) {
   const indexable = response.status === 200 && !/noindex/i.test(robots) && !chain.length;
   const inSitemap = sitemapUrls.some(u => new URL(u).pathname === route.split('?')[0]);
   const issues = [...schemaErrors];
+  if (response.status >= 400 && linked.has(route) && !/^\/(admin|account|checkout)(\/|$)/.test(route)) issues.push('Broken internal destination');
   if (indexable && !canonical) issues.push('Missing canonical');
   if (indexable && (!title || !description || h1.length !== 1)) issues.push('Indexable metadata/heading review');
   if (inSitemap && !indexable) issues.push('Sitemap eligibility review');

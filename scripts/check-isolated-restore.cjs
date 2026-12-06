@@ -1,0 +1,22 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+if (process.env.PHASE2_STAGING_CONFIRM !== 'isolated-synthetic-only') throw Error('An explicitly isolated synthetic database is required.');
+const container = process.env.QUALITY_POSTGRES_CONTAINER || '';
+if (!/^[a-f0-9]{12,64}$/.test(container)) throw Error('Expected the ephemeral CI PostgreSQL service container ID.');
+const temporary = process.env.RUNNER_TEMP;
+if (!temporary) throw Error('Expected the CI temporary directory.');
+const dump = path.join(temporary, 'phase2.dump');
+const run = (args, options = {}) => execFileSync('docker', ['exec', ...args], { maxBuffer: 20 * 1024 * 1024, ...options });
+// The service container supplies matching PostgreSQL client/server versions.
+fs.writeFileSync(dump, run([container, 'pg_dump', '--username=quality', '--dbname=quality', '--format=custom', '--no-owner', '--no-acl']));
+run([container, 'createdb', '--username=quality', 'quality_restore']);
+run(['-i', container, 'pg_restore', '--username=quality', '--dbname=quality_restore', '--no-owner', '--no-acl'], { input: fs.readFileSync(dump) });
+const query = `SELECT json_build_object('users', (SELECT COUNT(*) FROM "User"), 'posts', (SELECT COUNT(*) FROM "Post"), 'inquiries', (SELECT COUNT(*) FROM "ContactMessage"))`;
+const counts = database => JSON.parse(run([container, 'psql', '--username=quality', '--dbname=' + database, '-At', '-c', query], { encoding: 'utf8' }).trim());
+const source = counts('quality'), restored = counts('quality_restore');
+assert.deepEqual(restored, source);
+fs.mkdirSync('output/mission95-phase2', { recursive: true });
+fs.writeFileSync('output/mission95-phase2/restore.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'ephemeral synthetic CI databases only', source, restored, passed: true }, null, 2));
+console.log('Isolated database restore passed; user, article and inquiry counts agree.');

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import os from 'node:os';
+import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import ts from 'typescript';
 import { PGlite } from '@electric-sql/pglite';
@@ -60,4 +62,24 @@ test('an SQL total at order grain remains correct when different orders share th
 test('connected staging tools refuse unknown or production databases before writing', () => {
   const result = spawnSync(process.execPath, ['scripts/seed-isolated-staging.cjs'], { env: { ...process.env, PHASE2_STAGING_CONFIRM: 'isolated-synthetic-only', DATABASE_URL: 'postgresql://invalid:invalid@production.example.invalid/production' }, encoding: 'utf8' });
   assert.notEqual(result.status, 0); assert.match(result.stderr, /Only the explicitly named local quality database/);
+});
+
+test('standalone packaging excludes private resumes and paid ebook import sources', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'phase2-package-'));
+  try {
+    for (const folder of ['.next/standalone', '.next/static', 'public/resumes', 'public/assets/ebooks']) fs.mkdirSync(path.join(directory, folder), { recursive: true });
+    fs.writeFileSync(path.join(directory, '.next/standalone/server.js'), '// synthetic package fixture');
+    fs.writeFileSync(path.join(directory, 'public/resumes/private.pdf'), 'private synthetic fixture');
+    fs.writeFileSync(path.join(directory, 'public/assets/ebooks/paid.pdf'), 'private synthetic fixture');
+    fs.writeFileSync(path.join(directory, 'public/favicon.svg'), '<svg/>');
+    const result = spawnSync(process.execPath, [path.resolve('scripts/package-standalone.mjs')], { cwd: directory, env: { ...process.env, NEXT_BUILD_DIR: '.next' }, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.existsSync(path.join(directory, '.next/standalone/public/favicon.svg')), true);
+    assert.equal(fs.existsSync(path.join(directory, '.next/standalone/public/resumes')), false);
+    assert.equal(fs.existsSync(path.join(directory, '.next/standalone/public/assets/ebooks')), false);
+  } finally {
+    assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(directory).startsWith('phase2-package-'));
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
 });

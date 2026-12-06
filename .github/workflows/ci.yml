@@ -64,25 +64,19 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/api/health; then break; fi
             sleep 2
           done
-          pnpm run test:browser
-          node scripts/mission95-browser.cjs
-          pnpm run audit:discovery
+          node scripts/ci-checked-command.cjs node scripts/quality-browser.cjs
+          node scripts/ci-checked-command.cjs node scripts/mission95-browser.cjs
+          node scripts/ci-checked-command.cjs node scripts/audit-discovery.mjs
       - name: Connected isolated HTTP and database checks
         if: ${{ !cancelled() && steps.standalone.conclusion == 'success' }}
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-quality/node_modules/playwright
-        run: node scripts/connected-staging.cjs
+        run: node scripts/ci-checked-command.cjs node scripts/connected-staging.cjs
       - name: Non-destructive isolated database restore exercise
         if: ${{ !cancelled() && steps.standalone.conclusion == 'success' }}
         env:
-          PGPASSWORD: local-ci-only
-        run: |
-          pg_dump --host=localhost --username=quality --dbname=quality --format=custom --no-owner --no-acl > "$RUNNER_TEMP/phase2.dump"
-          createdb --host=localhost --username=quality quality_restore
-          pg_restore --host=localhost --username=quality --dbname=quality_restore --no-owner --no-acl "$RUNNER_TEMP/phase2.dump"
-          psql --host=localhost --username=quality --dbname=quality -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/source-users.txt"
-          psql --host=localhost --username=quality --dbname=quality_restore -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/restored-users.txt"
-          cmp "$RUNNER_TEMP/source-users.txt" "$RUNNER_TEMP/restored-users.txt"
+          QUALITY_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: node scripts/ci-checked-command.cjs node scripts/check-isolated-restore.cjs
       - name: Publish bounded verification failure annotations
         if: failure()
         run: |
