@@ -13,5 +13,6 @@ const prisma = new PrismaClient();
     const email = `phase2-${role.toLowerCase()}@example.test`;
     await prisma.user.upsert({ where: { email }, create: { email, name: 'Synthetic staging fixture', role, password, emailVerified: new Date() }, update: { role, password, emailVerified: new Date() } });
   }
+  await prisma.post.upsert({ where: { slug: 'free-website-development-launch-offer' }, create: { slug: 'free-website-development-launch-offer', title: 'Synthetic CI campaign article', category: 'Engineering', excerpt: 'An isolated fixture for the campaign discovery link.', content: '<h2>Isolated campaign fixture</h2><p>Synthetic content used only in the ephemeral CI database to verify that campaign navigation reaches a published article. No production content or customer data is copied.</p>', published: true, date: '6 December 2026' }, update: { published: true } });
   console.log('Isolated synthetic staging accounts prepared. No external email or payment provider called.');
 })().finally(() => prisma.$disconnect());

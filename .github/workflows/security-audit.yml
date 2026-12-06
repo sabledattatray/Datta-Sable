@@ -2,11 +2,12 @@ name: Security Audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop, codex/mission95-phase2]
   pull_request:
     branches: [main]
+  workflow_dispatch:
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
@@ -24,4 +25,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level=high
+      - run: node scripts/check-dependency-floors.cjs
+      - run: pnpm audit --audit-level=low
+      - run: npm audit --audit-level=low

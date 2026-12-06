@@ -39,6 +39,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-dependency-floors.cjs
       - run: pnpm exec prisma generate
       # This database is created for this job and never uses production credentials.
       - run: pnpm exec prisma db push --skip-generate

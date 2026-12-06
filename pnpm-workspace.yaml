@@ -20,7 +20,7 @@ minimumReleaseAgeExclude:
   - flatted
 
 overrides:
-  cross-spawn: ^7.1.0
+  cross-spawn: ^7.1.1
   flatted: ^3.5.0
   caniuse-lite: 1.0.30001827
   prosemirror-view: 1.43.1
@@ -30,3 +30,7 @@ overrides:
   postcss: 8.5.33
   glob: 14.0.6
   follow-redirects: 1.16.2
+
+  undici@^6.0.0: ^6.29.2
+  undici@^7.0.0: ^7.30.4
+  minimatch@^11.0.0: ^11.0.10
