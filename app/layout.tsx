@@ -60,11 +60,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico?v=ds-20261206', sizes: '32x32', type: 'image/x-icon' },
-      { url: '/favicon.svg?v=ds-20261206', sizes: 'any', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=ds-20261206b', sizes: '32x32', type: 'image/x-icon' },
+      { url: '/favicon.svg?v=ds-20261206b', sizes: 'any', type: 'image/svg+xml' },
     ],
-    shortcut: '/favicon.svg?v=ds-20261206',
-    apple: [{ url: '/apple-touch-icon.png?v=ds-20261206', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon.svg?v=ds-20261206b',
+    apple: [{ url: '/apple-touch-icon.png?v=ds-20261206b', sizes: '180x180', type: 'image/png' }],
   },
   verification: {
     google: "XV8qSN_qy63Tsmx3naTd1yXZr5CbLhaT22Xsmhf5cAw",

@@ -4,7 +4,7 @@ import CommunityContributions from '@/components/CommunityContributions';
 import HomeGraphic from './HomeGraphic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ShieldCheck, LockKeyhole, ClipboardCheck, Code2, Globe2, FileSpreadsheet, Workflow, BarChart3, ArrowRight, Truck, Landmark, Rocket, UsersRound, Store, Handshake, Search, Map, PenTool, CircleCheck, Send } from 'lucide-react';
+import { Check, ShieldCheck, LockKeyhole, ClipboardCheck, Code2, Database, Globe2, FileSpreadsheet, Workflow, BarChart3, ArrowRight, ArrowUpRight, BookOpen, Truck, Landmark, Rocket, UsersRound, Store, Handshake, Search, Map, PenTool, CircleCheck, Send } from 'lucide-react';
 import { flagshipProjects, featuredProjects } from '@/app/portfolio/data';
 import { businessSolutions, clientFaqs, consultingServices, deliverySteps, engagements } from '@/lib/consulting-content';
 import type { PublicBlogPost } from '@/lib/blog-posts';
@@ -40,11 +40,32 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
 
 <EngineeringProducts />
 
-<section className={styles.section} aria-labelledby="engineering-discovery"><SectionHeading label="ENGINEERING / EVIDENCE" title="Explore the question behind the implementation." description="Research, practical experiments and source code, with their assumptions and limitations visible." /><div className={styles.articles}>{[
-      { title: 'When averages hide the denominator', href: '/research/weighted-kpi-aggregation', text: 'A reproducible arithmetic investigation using two synthetic groups. Inspect the method and try the browser-local lab.' },
-      { title: 'Source code you can inspect', href: '/open-source', text: 'Explore reviewed repository snapshots, architecture decisions and known limitations.' },
-      { title: 'Publications and technical knowledge', href: '/publications', text: 'Community contributions linked to original sources, alongside practical engineering guides.' },
-    ].map(item => <article key={item.href} className={styles.service}><h3><Link href={item.href}>{item.title}</Link></h3><p>{item.text}</p></article>)}</div><p><Link href="/products/engineering">Engineering products</Link> · <Link href="/labs">Try an engineering lab</Link> · <Link href="/search">Search the platform</Link> · <Link href="/trust">Read the trust policies</Link></p></section>
+<section className={styles.section} aria-labelledby="engineering-discovery">
+      <SectionHeading label="ENGINEERING / EVIDENCE" title="Explore the question behind the implementation." description="Research, practical experiments and source code, with their assumptions and limitations visible." />
+      <div className={styles.evidenceGrid}>{[
+        { icon: BarChart3, tag: '01 / RESEARCH', title: 'When averages hide the denominator', href: '/research/weighted-kpi-aggregation', text: 'A reproducible arithmetic investigation using two synthetic groups. Inspect the method and try the browser-local lab.', cta: 'Inspect method' },
+        { icon: Code2, tag: '02 / OPEN SOURCE', title: 'Source code you can inspect', href: '/open-source', text: 'Explore reviewed repository snapshots, architecture decisions and known limitations.', cta: 'Explore snapshots' },
+        { icon: BookOpen, tag: '03 / PUBLICATIONS', title: 'Publications and technical knowledge', href: '/publications', text: 'Community contributions linked to original sources, alongside practical engineering guides.', cta: 'Browse guides' },
+      ].map(({ icon: Icon, tag, title, href, text, cta }) => (
+        <article key={href} className={styles.evidenceCard}>
+          <div className={styles.evidenceTop}>
+            <span className={styles.evidenceIcon} aria-hidden="true"><Icon size={20} strokeWidth={1.6} /></span>
+            <span className={styles.evidenceTag}>{tag}</span>
+          </div>
+          <h3><Link href={href}>{title}</Link></h3>
+          <p>{text}</p>
+          <Link href={href} className={styles.evidenceCta}><span>{cta}</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </article>
+      ))}</div>
+      <nav className={styles.evidenceLinks} aria-label="Engineering discovery links">{[
+        { label: 'Engineering products', href: '/products/engineering' },
+        { label: 'Try an engineering lab', href: '/labs' },
+        { label: 'Search the platform', href: '/search' },
+        { label: 'Read the trust policies', href: '/trust' },
+      ].map(link => (
+        <Link key={link.href} href={link.href}><span>{link.label}</span><ArrowUpRight size={13} aria-hidden="true" /></Link>
+      ))}</nav>
+    </section>
 
 <section id="selected-work" className={styles.section} aria-label="Selected work">
       <div className={styles.headingRow}><SectionHeading label="02 / SELECTED WORK" title="Real products. Practical engineering." description="A closer look at the systems I build, the problems behind them and the decisions that shape them." /><BusinessLink href="/portfolio" event="portfolio_project_view" location="home_work">Explore the portfolio</BusinessLink></div>
@@ -57,7 +78,28 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
 
 <section className={styles.section} aria-label="Interactive analytics demonstration"><SectionHeading label="LAB / ANALYTICS" title="Explore a synthetic reporting model." /><DeferredAnalytics /></section>
 
-<section className={styles.section} aria-label="Technology ecosystem"><div className={styles.stackHeading}><span className={styles.eyebrow}>THE ENGINEERING TOOLKIT</span><h2>Practical tools. Purposeful choices.</h2></div><div className={styles.stack}>{[['Frontend', 'Next.js · React · TypeScript · Tailwind CSS'], ['Backend & data', 'Node.js · PostgreSQL · SQL Server · Python'], ['Analytics', 'Power BI · Microsoft Fabric · Excel · Power Query'], ['Automation', 'n8n · APIs · Python · AI integrations']].map(([title, text]) => <div key={title}><strong>{title}</strong><p>{text}</p></div>)}</div></section>
+<section className={styles.section} aria-label="Technology ecosystem">
+      <div className={styles.stackHeading}>
+        <span className={styles.eyebrow}>THE ENGINEERING TOOLKIT</span>
+        <h2>Practical tools. Purposeful choices.</h2>
+      </div>
+      <div className={styles.stackGrid}>{[
+        { icon: Code2, tag: '01 / INTERFACE', title: 'Frontend', subtitle: 'Fast, accessible product UIs', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+        { icon: Database, tag: '02 / CORE', title: 'Backend & data', subtitle: 'Reliable schemas & pipelines', items: ['Node.js', 'PostgreSQL', 'SQL Server', 'Python'] },
+        { icon: BarChart3, tag: '03 / INTELLIGENCE', title: 'Analytics', subtitle: 'Executive BI & semantic models', items: ['Power BI', 'Microsoft Fabric', 'Excel', 'Power Query'] },
+        { icon: Workflow, tag: '04 / OPS', title: 'Automation', subtitle: 'Connected workflows & AI', items: ['n8n', 'APIs', 'Python', 'AI integrations'] },
+      ].map(({ icon: Icon, tag, title, subtitle, items }) => (
+        <article key={title} className={styles.stackCard}>
+          <div className={styles.stackCardTop}>
+            <span className={styles.stackIcon} aria-hidden="true"><Icon size={18} strokeWidth={1.6} /></span>
+            <span className={styles.stackTag}>{tag}</span>
+          </div>
+          <h3>{title}</h3>
+          <p className={styles.stackSubtitle}>{subtitle}</p>
+          <ul className={styles.stackPills}>{items.map(item => <li key={item}>{item}</li>)}</ul>
+        </article>
+      ))}</div>
+    </section>
 
 <CommunityContributions compact />
 
@@ -102,7 +144,22 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
 <section className={styles.section} aria-label="Business solution areas"><SectionHeading label="04 / BUSINESS SOLUTIONS" title="Different industries. Practical solutions." description="Solution areas we can explore together, shaped around your operations and priorities." /><div className={styles.industries}>{businessSolutions.map(([title, description], index) => {
         const Icon = [Truck, Landmark, Rocket, UsersRound, Store, Handshake][index];
         return <article key={title}><div className={styles.industryTop}><span className={styles.industryIcon}><Icon size={23} strokeWidth={1.5} aria-hidden="true" /></span><span className={styles.industryNumber}>0{index + 1}</span></div><h3>{title}</h3><p>{description}</p><span className={styles.industryDetail}>{['Visibility across operations', 'Clarity for financial decisions', 'From idea to working product', 'People and processes, connected', 'Everyday work, made simpler', 'Extra expertise for your team'][index]}</span></article>;
-      })}</div><p className={styles.costNote}><Link href="/services#business-visibility">Explore ten perspectives on business visibility <ArrowRight size={14} aria-hidden="true" /></Link> · <Link href="/project-planner">Build your project brief</Link></p></section>
+      })}</div><div className={styles.visibilityBar}>
+        <Link href="/services#business-visibility" className={styles.visibilityAction}>
+          <div>
+            <strong>Explore ten perspectives on business visibility</strong>
+            <span>Detailed industry &amp; reporting framework</span>
+          </div>
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+        <Link href="/project-planner" className={styles.visibilityAction}>
+          <div>
+            <strong>Build your project brief</strong>
+            <span>Scope your goals, timeline &amp; deliverables</span>
+          </div>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div></section>
 
 <section className={styles.section} aria-label="Project delivery process"><SectionHeading label="05 / HOW I WORK" title="A clear process. No unnecessary complexity." description="A shared understanding at every stage, from the first conversation to the final handover." /><ol className={styles.timeline}>{deliverySteps.map(([title, text], index) => {
         const Icon = [Search, Map, PenTool, CircleCheck, Send][index];

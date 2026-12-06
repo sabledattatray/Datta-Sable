@@ -9,10 +9,17 @@
 
 An independent platform for business intelligence consulting, reproducible research, engineering tools, and technical learning.
 
-[Website](https://dattasable.com/) · [Research](https://dattasable.com/research) · [Engineering products](https://dattasable.com/products/engineering) · [Start a project](https://dattasable.com/contact)
+[Website](https://dattasable.com/) · [Research](https://dattasable.com/research) · [Engineering products](https://dattasable.com/products/engineering) · [Labs](https://dattasable.com/labs) · [Start a project](https://dattasable.com/contact)
 
 [![Quality gates](https://github.com/sabledattatray/Datta-Sable/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sabledattatray/Datta-Sable/actions/workflows/ci.yml)
 [![Dependency audits](https://github.com/sabledattatray/Datta-Sable/actions/workflows/security-audit.yml/badge.svg?branch=main)](https://github.com/sabledattatray/Datta-Sable/actions/workflows/security-audit.yml)
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/images/home/hero-architecture-hd-dark.webp">
+  <img src="public/images/home/hero-architecture-hd.webp" alt="Datta Sable — End-to-end data engineering, lakehouse, semantic modeling, and BI analytics architecture" width="760">
+</picture>
 
 </div>
 
@@ -28,7 +35,7 @@ An independent platform for business intelligence consulting, reproducible resea
 | **Products and open source** | Product discovery, source-linked evidence, and technology/category filters. |
 | **Publishing and search** | Repository articles combined with published CMS content, public search, filters, and pagination. |
 | **Consulting and commerce** | Project inquiries, services, digital products, account access, and protected download workflows. |
-| **Shared interface** | Responsive navigation, light/dark themes, accessible controls, and one vector identity across header, footer, and icons. |
+| **Shared interface & brand** | Responsive floating navigation, Light (`#fcfcfc` / `#076d67`) and Dark (`#0d0d12` / `#5ed9cb`) themes, native **Syne** brand lockup, and the **D + Rising Analytics** vector mark across header, footer, OG cards, and favicons. |
 
 External applications such as [Fabric](https://fabric.dattasable.com/), [Excel](https://excel.dattasable.com/), and [DataVerity](https://dataverity.dattasable.com/) have independent repositories or deployment configurations. This repository contains their presentation within the main website.
 
@@ -46,12 +53,12 @@ flowchart LR
 | Layer | Technologies |
 | --- | --- |
 | Application | Next.js 15.5, React 19, TypeScript |
-| Interface | Tailwind CSS 4, CSS modules, Radix UI, Material UI, Framer Motion |
+| Interface & brand | Tailwind CSS 4, CSS Modules, Radix UI, Framer Motion, Syne & Inter |
 | Data and accounts | PostgreSQL, Prisma 5, NextAuth |
 | Interactive experiences | ECharts, Zustand, Mermaid |
 | Publishing and integrations | Tiptap, Razorpay, Nodemailer, Sharp |
 | Quality | Node test runner, ESLint, Playwright/axe verification, GitHub Actions |
-| Hosting | Hostinger Node.js application with the existing `main`-branch Git integration |
+| Hosting | Hostinger Node.js application with `main`-branch Git integration |
 
 Exact dependency ranges are maintained in [package.json](package.json); resolved versions are recorded in the lockfiles.
 

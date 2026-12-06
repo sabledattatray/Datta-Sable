@@ -193,25 +193,30 @@ input:-webkit-autofill:active {
 }
 
 :root {
-  --bg: #050508;
-  --surface: #0d0d12;
-  --surface2: #14141c;
-  --cta-bg: #09090d;
+  --bg: #0d0d12;
+  --surface: #13131b;
+  --surface2: #191924;
+  --cta-bg: #101017;
   --border: #1f1f2e;
   --color-brand-accent: #5ed9cb;
   --color-brand-hover: #8ae6dd;
   --color-on-accent: #102337;
+  --logo-d: #ffffff;
+  --logo-bar-1: #fbbf24;
+  --logo-bar-2: #a3e635;
+  --logo-bar-3: #38bdf8;
+  --logo-trend: #5ed9cb;
   --accent: var(--color-brand-accent);
   --accent2: #42bfb1;
   --accent3: #2da89d;
   --text: #ffffff;
   --muted: #b3bdcc;
   --tag-bg: #161622;
-  --navbar-bg: rgba(5, 5, 8, 0.85);
-  --hero-overlay-start: #050508;
-  --hero-overlay-mid: rgba(5, 5, 8, 0.85);
-  --hero-overlay-end: rgba(5, 5, 8, 0.4);
-  --grid-color: #12121a;
+  --navbar-bg: rgba(13, 13, 18, 0.85);
+  --hero-overlay-start: #0d0d12;
+  --hero-overlay-mid: rgba(13, 13, 18, 0.85);
+  --hero-overlay-end: rgba(13, 13, 18, 0.4);
+  --grid-color: #161620;
   --radius: 12px;
   --content-width: 1440px;
   --page-gutter: 48px;
@@ -222,16 +227,16 @@ input:-webkit-autofill:active {
   --btn-primary-bg: var(--accent);
   --btn-primary-text: var(--color-on-accent);
   --hero-img-overlay: transparent; /* Completely clear for all themes */
-  --hero-gradient-color: #050508; /* Dark base color */
+  --hero-gradient-color: #0d0d12; /* Dark base color */
   --hero-gradient-solid: 25%;     /* Solid core */
   --hero-gradient-end: 90%;       /* Extended gradient */
   --hero-mobile-opacity: 0.35;    /* Opacity adjustment */
-  --footer-bg: #050508;
-  --footer-card-bg: #0b0b10;
+  --footer-bg: #0d0d12;
+  --footer-card-bg: #13131b;
   --footer-card-border: rgba(255, 255, 255, 0.08);
-  --footer-bottom-bg: #050508;
+  --footer-bottom-bg: #0d0d12;
   --footer-shapes-display: none;                    /* Remove shapes in dark mode */
-  --playstore-bg: #050508;
+  --playstore-bg: #0d0d12;
   --playstore-border: var(--border);
   --playstore-text: #ffffff;
   --footer-ring-1-from: rgba(var(--accent-rgb),0.35);   /* Deep dark neon lime glow */
@@ -258,6 +263,11 @@ input:-webkit-autofill:active {
   --color-brand-accent: #076d67;
   --color-brand-hover: #076d67;
   --color-on-accent: #ffffff;
+  --logo-d: #17212f;
+  --logo-bar-1: #f59e0b;
+  --logo-bar-2: #65a30d;
+  --logo-bar-3: #0284c7;
+  --logo-trend: #076d67;
   --accent: var(--color-brand-accent);
   --accent2: #09756f;
   --accent3: #07645e;
