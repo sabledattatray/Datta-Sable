@@ -1,6 +1,9 @@
 {
-  "crons": [
-    { "path": "/api/commerce/worker", "schedule": "17 3 * * *" },
-    { "path": "/api/ebooks/worker", "schedule": "22 3 * * *" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "github": {
+    "silent": true
+  }
 }

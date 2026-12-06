@@ -128,7 +128,7 @@ The original Mission 95+ program remains partially complete. The documented rubr
 
 ## Build and deployment
 
-The default build produces standalone output for Linux hosting. Its build pipeline checks dependency floors and audits private resume tracing.
+The default build produces standalone output for Linux hosting. Its build pipeline checks dependency floors and audits private resume tracing. Hostinger is the production host; `vercel.json` explicitly disables Vercel Git deployments for all branches so the connected Vercel integration does not launch a second deployment pipeline.
 
 ```bash
 pnpm run build
