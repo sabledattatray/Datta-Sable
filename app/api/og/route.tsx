@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
                 letterSpacing: '0.05em',
               }}
             >
-              <LogoIcon size={60} className="" color="#c9f31d" />
+              <LogoIcon size={60} className="" color="#5ed9cb" />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '20px' }}>
               <div style={{ display: 'flex', color: '#fff', fontSize: '24px', fontWeight: 700 }}>Datta Sable</div>

@@ -277,3 +277,6 @@
  .mobileFooter .mobileContact{font-size:14px;min-height:48px}
 }
 @media(max-width:380px){.mobileHeading h2{font-size:25px}.mobileLabel,.mobileLink{font-size:16px}.mobileLink{min-height:60px}.mobileLabel small{font-size:10px}}
+
+/* Keep the monogram readable on narrow phones; the drawer retains the project CTA. */
+@media(max-width:360px){.projectCta{display:none}}

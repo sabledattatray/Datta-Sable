@@ -187,7 +187,7 @@ export default function Navbar() {
         <div id="mobile-navigation" className={styles.mobilePanel} role="dialog" aria-modal="true" aria-labelledby="mobile-navigation-title">
           <div className={styles.mobileIntro}>
             <Link href="/" className={styles.mobileLogo} onClick={closeAll} title="Datta Sable — Home">
-              <BrandLockup />
+              <BrandLockup variant="menu" />
             </Link>
             <button ref={closeMobile} type="button" className={styles.closeMobile} aria-label="Close navigation panel" onClick={closeAll}>
               <X size={17}/>
