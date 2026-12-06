@@ -1,7 +1,14 @@
 import type { NextConfig } from 'next';
 
+// Local Windows verification can use next start without creating deployment symlinks.
+// Linux deployment and CI retain the default standalone package.
+const buildOutput = process.env.NEXT_BUILD_OUTPUT;
+if (buildOutput && !['standalone', 'server'].includes(buildOutput)) {
+  throw new Error('NEXT_BUILD_OUTPUT must be standalone or server.');
+}
+
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  output: buildOutput === 'server' ? undefined : 'standalone',
   distDir: process.env.NEXT_BUILD_DIR || ".next",
   // Keep development bundles separate from previously cached public asset URLs.
   ...(process.env.NODE_ENV === 'development' ? { assetPrefix: '/__dev-assets' } : {}),
@@ -180,7 +187,7 @@ const nextConfig: NextConfig = {
       },
       ...(process.env.NODE_ENV === 'production' ? [{
         // Framework scripts have their own cache policy; never cache dev chunks here.
-        source: '/((?!_next(?:/|$)|api(?:/|$)|admin(?:/|$)|account(?:/|$)|checkout(?:/|$)|ebooks/(?:library|access|download)(?:/|$)).*)',
+        source: '/((?!_next(?:/|$)|api(?:/|$)|admin(?:/|$)|account(?:/|$)|checkout(?:/|$)|sign-in(?:/|$)|sign-up(?:/|$)|ebooks/(?:library|access|download|order|checkout)(?:/|$)).*)',
         headers: [
           {
             key: 'Cache-Control',

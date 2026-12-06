@@ -1,42 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import crypto from 'crypto';
+import { rateLimit } from '@/lib/security';
+import { analyticsPath, referrerOrigin } from '@/lib/analytics-url';
+import { z } from 'zod';
+import crypto from 'node:crypto';
 
+const payload = z.object({
+  url: z.string().max(1000),
+  referrer: z.string().max(2000).nullish(),
+});
+const headers = { 'Cache-Control': 'private, no-store' };
 export async function POST(req: NextRequest) {
+  const origin = req.headers.get('origin');
+  if (origin && origin !== req.nextUrl.origin) return NextResponse.json({ success: false }, { status: 403, headers });
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim().slice(0,128) || 'unknown';
+  if (!rateLimit(`analytics:${ip}`, 100)) return NextResponse.json({ success: false }, { status: 429, headers });
   try {
-    const body = await req.json();
-    const { url, referrer } = body;
-    
-    const userAgent = req.headers.get('user-agent') || 'unknown';
-    const ip = req.headers.get('x-forwarded-for') || (req as any).ip || '127.0.0.1';
-    
-    // Hash IP for privacy compliance (GDPR)
-    const ipHash = crypto.createHash('sha256').update(ip).digest('hex').substring(0, 16);
-
-    // Try to save to database using model or raw SQL fallback
-    try {
-      if ((prisma as any).pageView) {
-        await (prisma as any).pageView.create({
-          data: {
-            url,
-            referrer,
-            userAgent,
-            ipHash,
-          }
-        });
-      } else {
-        // Fallback: Use raw SQL because the Prisma client is out of sync with the schema
-        const id = 'pv_' + Math.random().toString(36).substring(2, 15);
-        const refVal = referrer || null;
-        await prisma.$executeRaw`INSERT INTO "PageView" (id, url, referrer, "userAgent", "ipHash", "createdAt") VALUES (${id}, ${url}, ${refVal}, ${userAgent}, ${ipHash}, NOW())`;
-      }
-    } catch (dbError) {
-      console.warn('Tracking database write failed (silent fallback):', dbError);
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error('Tracking endpoint exception:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 200 });
+    const input = payload.safeParse(await req.json());
+    if (!input.success) return NextResponse.json({ success: false }, { status: 400, headers });
+    const url = analyticsPath(input.data.url);
+    // Private routes and arbitrary destinations are not visit records.
+    if (!url) return NextResponse.json({ success: true, recorded: false }, { headers });
+    await prisma.pageView.create({ data: {
+      url,
+      referrer: referrerOrigin(input.data.referrer || '') || null,
+      userAgent: req.headers.get('user-agent')?.slice(0,500) || null,
+      ipHash: crypto.createHash('sha256').update(ip).digest('hex').slice(0,16),
+    } });
+    return NextResponse.json({ success: true }, { headers });
+  } catch (error) {
+    // Do not send database messages or request contents to clients or logs.
+    return NextResponse.json({ success: false }, { status: error instanceof SyntaxError ? 400 : 503, headers });
   }
 }

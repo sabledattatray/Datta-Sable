@@ -65,3 +65,13 @@ test('database outages cannot cache the partial 99-post catalog or a missing CMS
   assert.equal((await api.getPublishedBlogPosts()).length, 130);
   assert.ok(await api.getPublishedBlogPost('free-website-development-launch-offer'));
 });
+
+test('build-time blog slugs remain available without a database or request scope', async () => {
+  const {api,setOnline,uncached}=fixture();
+  const online=await api.getPublishedBlogSlugs();
+  setOnline(false);
+  const offline=await api.getPublishedBlogSlugs();
+  assert.deepEqual(online,offline);
+  assert.equal(offline.length,99);
+  assert.equal(uncached(),0,'Static route discovery must not call connection()');
+});

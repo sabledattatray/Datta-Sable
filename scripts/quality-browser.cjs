@@ -2,11 +2,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const checkLifecycle = require('./check-lifecycle.cjs');
 const checkPlanning = require('./check-planning.cjs');
+const checkExecutiveDashboard = require('./check-executive-dashboard.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const AxeBuilder = require(process.env.AXE_MODULE || '@axe-core/playwright').default;
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3000';
 const directory = process.env.QUALITY_REPORT_DIR || 'output/quality-browser';
-const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(',') : ['/', '/solutions', '/project-planner', '/services/dashboards', '/services/fabric-architecture', '/services/automation', '/services/web-solutions', '/tools/bi-roi-calculator', '/contact', '/blog', '/portfolio', '/portfolio/quick-world-logistics', '/blog/microsoft-fabric-real-time-intelligence-guide'];
+const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(',') : ['/', '/solutions', '/project-planner', '/services/dashboards', '/services/fabric-architecture', '/services/automation', '/services/web-solutions', '/tools/bi-roi-calculator', '/contact', '/blog', '/dashboards', '/portfolio', '/portfolio/quick-world-logistics', '/blog/microsoft-fabric-real-time-intelligence-guide'];
 
 (async () => {
   fs.mkdirSync(directory, { recursive: true });
@@ -32,6 +33,12 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded', timeout: 90000 });
           await page.locator('[data-site-header]').waitFor();
           await page.evaluate(() => document.fonts.ready);
+          // Wait for the client handler before exercising the first keyboard action.
+          await page.waitForFunction(() => { const link = document.querySelector('.site-skip-link'); const marker = document.querySelector('[data-site-content-start]'); return link && marker && Object.keys(link).some(key => key.startsWith('__reactProps')) && Object.keys(marker).some(key => key.startsWith('__reactFiber')); });
+          // The first keyboard action must bypass the shared navigation.
+          await page.keyboard.press('Tab');
+          await page.getByRole('link', { name: 'Skip to content', exact: true }).press('Enter');
+          if (!await page.evaluate(() => document.activeElement?.hasAttribute('data-site-content-start'))) throw Error('Skip link did not focus page content: ' + JSON.stringify(await page.evaluate(() => ({ active: document.activeElement?.tagName, id: document.activeElement?.id, markers: document.querySelectorAll('[data-site-content-start]').length }))));
           await page.waitForTimeout(700);
           const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, title: document.title }));
           const performance = await page.evaluate(() => ({ ...window.__qualityVitals, transferBytes: performance.getEntriesByType('resource').reduce((sum, entry) => sum + entry.transferSize, 0), ttfb: performance.getEntriesByType('navigation')[0]?.responseStart }));
@@ -41,6 +48,7 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           await page.screenshot({ path: path.join(directory, name + '.png') });
           if (route === '/') await checkLifecycle(page);
           if (route === '/project-planner') await checkPlanning(page, origin);
+          if (route === '/dashboards') await checkExecutiveDashboard(page, width);
           results.push({ route, width, theme, status: response.status(), layout, performance, errors, violations });
           fs.writeFileSync(path.join(directory, 'report.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
           page.off('pageerror', listener);
@@ -69,7 +77,10 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           if (submissions !== 2) throw Error('Unexpected inquiry request count');
           await page.unroute('**/api/contact');
         }
-        await page.goto(origin + '/blog/microsoft-fabric-real-time-intelligence-guide', { waitUntil: 'domcontentloaded' });
+        const articleResponse = await page.goto(origin + '/blog/microsoft-fabric-real-time-intelligence-guide', { waitUntil: 'domcontentloaded' });
+        if (articleResponse.status() !== 200) throw Error('Article recovery check returned HTTP ' + articleResponse.status());
+        await page.locator('[data-site-header]').waitFor();
+        await page.locator('[aria-label="Article table of contents"]').waitFor({ state: 'attached' });
         await page.evaluate(() => scrollTo(0, 1200));
         await page.waitForTimeout(200);
         const spacing = await page.evaluate(() => {

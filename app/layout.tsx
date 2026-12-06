@@ -11,6 +11,7 @@ import PerformanceOptimizer from "@/components/PerformanceOptimizer";
 import { getPublicTypography } from '@/lib/site-typography-store';
 import PublicTypography from '@/components/PublicTypography';
 import WebMcpProvider from '@/components/WebMcpProvider';
+import SkipToContent from '@/components/SkipToContent';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -126,11 +127,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body suppressHydrationWarning style={{ background: 'var(--bg)' }}>
+        <SkipToContent />
         <PublicTypography settings={typography} />
         <Providers ebooksEnabled={process.env.EBOOK_STORE_ENABLED === 'true' && process.env.EBOOK_STORE_NAV_ENABLED === 'true'}>
           <WebMcpProvider />
           <ThemeProvider>
-            <main id="main-content">
+            <main id="main-content" tabIndex={-1}>
               {children}
             </main>
             <ClientOnlyWrapper />

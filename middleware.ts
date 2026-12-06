@@ -13,28 +13,13 @@ export function middleware(request: NextRequest) {
   }
 
   // Serve Markdown representation when an AI agent requests Accept: text/markdown
+  const isPrivatePage = /^\/(?:admin|account|checkout|sign-in|sign-up)(?:\/|$)|^\/ebooks\/(?:library|access|download|order|checkout)(?:\/|$)/.test(path);
   const acceptHeader = request.headers.get('accept') || '';
-  if (acceptHeader.includes('text/markdown')) {
+  if (!isPrivatePage && acceptHeader.includes('text/markdown')) {
     const markdownUrl = new URL('/api/markdown', request.url);
     markdownUrl.searchParams.set('path', path);
     return NextResponse.rewrite(markdownUrl);
   }
-
-  const userAgent = request.headers.get('user-agent') || '';
-  const lowerPath = path.toLowerCase();
-  
-  // Exclude static assets from middleware checks if they bypass matcher configuration
-  const isStaticAsset = !!lowerPath.match(/\.(png|jpg|jpeg|webp|gif|svg|ico|css|js|woff2?)$/i);
-
-  // Friendly crawlers and social media bots
-  const isFriendlyBot = /google|bing|yahoo|duckduck|baidu|yandex|linkedin|twitter|facebook|slack|discord|apple|pinterest|whatsapp|telegram|ahrefs|semrush|openai|claudebot/i.test(userAgent);
-
-  // Malicious or aggressive scraping/vulnerability scanning tools (not using generic "bot" word to avoid false positives)
-  // const suspiciousBots = /scrapy|headlesschrome|selenium|puppeteer|playwright|curl|postman|python|go-http|sqlmap|nikto|burp|metasploit|nmap|acunetix|wget|lynx|perl|php|libwww|apachebench|gobuster|dirbuster|mj12bot|dotbot|rogerbot|exabot|gigabot|siteexplorer|openlinkprofiler|spyonweb|petalbot|ia_archiver/i;
-
-  // if (process.env.NODE_ENV === 'production' && suspiciousBots.test(userAgent) && !isFriendlyBot && !isStaticAsset) {
-  //   return new NextResponse('Access Denied: Malicious traffic detected.', { status: 403 });
-  // }
 
   // Safely generate a base64-encoded nonce without using Node.js Buffer (which causes ReferenceErrors in the Edge Runtime)
   const uuid = typeof globalThis.crypto !== 'undefined' && typeof globalThis.crypto.randomUUID === 'function'
@@ -66,7 +51,7 @@ export function middleware(request: NextRequest) {
       headers: requestHeaders,
     },
   });
-  if (path === '/admin/resumes' || path.startsWith('/admin/resumes/')) {
+  if (isPrivatePage) {
     response.headers.set('Cache-Control', 'private, no-store');
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   }
@@ -127,7 +112,7 @@ export function middleware(request: NextRequest) {
   response.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
 
   // 8. Cache Headers for Public Static & Incremental Routes (LiteSpeed & Edge CDN)
-  const isPublicRoute =
+  const isPublicRoute = !isPrivatePage &&
     request.method === 'GET' &&
     !path.startsWith('/admin') &&
     !path.startsWith('/api') &&

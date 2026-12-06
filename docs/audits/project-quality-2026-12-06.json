@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-06",
+  "scope": {
+    "pageFiles": 139,
+    "apiFiles": 64,
+    "browserRoutes": [
+      "/",
+      "/dashboards",
+      "/portfolio",
+      "/services",
+      "/contact",
+      "/project-planner",
+      "/tools/bi-roi-calculator",
+      "/blog"
+    ]
+  },
+  "verification": {
+    "regressionTests": {
+      "passed": 281,
+      "failed": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 348
+    },
+    "productionServerBuild": "passed",
+    "standaloneWindowsBuild": "compiled and generated routes; packaging requires symlink privileges",
+    "browser": {
+      "matrixViews": 48,
+      "homeFollowUpViews": 6,
+      "seriousOrCriticalViolations": 0,
+      "browserErrors": 0,
+      "largestLocalCLS": 0.048467853996488786
+    },
+    "discovery": {
+      "seedPages": 14,
+      "linkedDestinations": 68,
+      "brokenLinks": 0,
+      "sitemapUrls": 134
+    },
+    "productionDependencyAudit": "No known vulnerabilities reported",
+    "editorial": {
+      "repositoryArticles": 99,
+      "structuralErrors": 0,
+      "articlesWithReviewFlags": 80
+    }
+  },
+  "limitations": [
+    "Configured database unreachable in the sandbox; CMS-only and live integrations require staging verification.",
+    "Default standalone deployment packaging needs Linux CI verification.",
+    "348 lint warnings and 80 article-review flags remain."
+  ],
+  "followUp": {
+    "localBlog": {
+      "cause": "Development-server network sandbox blocked PostgreSQL connectivity.",
+      "resolution": "Restarted localhost-only server with authorized database connectivity.",
+      "databasePublishedArticles": 130,
+      "localBlogArticles": 130,
+      "health": "UP",
+      "cmsOnlyArticleHttpStatus": 200,
+      "catalogWritesPerformed": false
+    }
+  }
+}

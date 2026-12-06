@@ -74,7 +74,7 @@ To maintain architectural precision, the platform explicitly distinguishes betwe
       <a href="https://dattasable.com/dashboards">
         <img src="./docs/assets/readme/dashboards.webp" alt="Live Interactive BI Dashboards" width="100%"/>
       </a>
-      <p align="center"><b>Live Telemetry Dashboards</b><br/><sub>Interactive analytics: World Business, Helios CleanEnergy, and RiderOps.</sub></p>
+      <p align="center"><b>Interactive Dashboard Studies</b><br/><sub>Illustrative analytics models: World Business, Helios CleanEnergy, and RiderOps.</sub></p>
     </td>
   </tr>
 </table>
@@ -239,13 +239,13 @@ All dependencies and runtime packages are verified directly against `package.jso
 
 ## 07 / Security, Reliability & Quality Assurance
 
-The platform enforces factual, code-supported engineering practices to ensure security, data integrity, and compliance:
+The platform includes the following engineering controls. Test results describe the checks performed; they do not certify security or regulatory compliance:
 
 - **Autonomous Publishing Safeguard:** All automated publishing workers are hard-locked (`AI_PUBLISHING_DISABLED=true`) to eliminate unreviewed content generation. Publishing requires explicit editorial validation.
 - **Protected Product Delivery:** Digital product downloads (`/ebooks`) use single-use, time-expiring cryptographically signed tokens. Unauthorized path traversal requests fail closed without leaking storage destinations.
 - **Administrative Path Cloaking:** Protected admin routes require active administrator sessions; unauthenticated requests receive a clean Next.js `notFound` (404) response rather than exposing authentication challenges or administrative route existence.
-- **Automated Regression Suite:** **210 test cases passing** across unit, integration, and readiness test suites (`npm test`), validating commerce webhooks, sitemap XML integrity, session recovery, and campaign throttling.
-- **Google AdSense Policy Compliance:** Fully aligned with AdSense policy requirements, including verified `ads.txt` (`pub-4242010382827250`), dynamic sitemaps, semantic H1 heading hierarchies, and dedicated legal trust pages (`/privacy`, `/terms`, `/disclaimer`).
+- **Automated Regression Suite:** Unit, integration, and readiness test suites (`npm test`), validating commerce webhooks, sitemap XML integrity, session recovery, and campaign throttling.
+- **Publisher Readiness:** Includes `ads.txt` (`pub-4242010382827250`), dynamic sitemaps, semantic H1 heading hierarchies, and dedicated legal trust pages (`/privacy`, `/terms`, `/disclaimer`).
 - **Verified SEO Audit (October 2026):** Complete crawl of all 272 inventory routes confirmed **zero HTTP 500 errors**, 259 HTTP 200 responses, 5 permanent 301/308 redirects, and 8 legacy draft/preview routes cleanly isolated to HTTP 404.
 
 ---
@@ -255,9 +255,9 @@ The platform enforces factual, code-supported engineering practices to ensure se
 Follow these verified instructions to set up the development environment:
 
 ### 1. Prerequisites
-- **Node.js:** `v20.x` or higher (Tested and verified on Node v24 LTS)
+- **Node.js:** 22, matching the CI build environment
 - **Database:** Local or hosted PostgreSQL instance (PostgreSQL 14+)
-- **Package Manager:** `npm` (v10+)
+- **Package Manager:** pnpm 11, matching CI and the committed `pnpm-lock.yaml`
 
 ### 2. Clone the Repository
 ```bash
@@ -267,7 +267,7 @@ cd Datta-Sable
 
 ### 3. Install Dependencies
 ```bash
-npm install
+pnpm install --frozen-lockfile
 ```
 
 ### 4. Configure Environment Variables
@@ -303,7 +303,7 @@ npx prisma migrate dev
 
 ### 6. Run the Test Suite & Quality Checks
 ```bash
-# Execute all 210 regression test assertions
+# Execute the regression suites
 npm test
 
 # Run TypeScript type check
@@ -319,6 +319,18 @@ npm run dev
 # The application will be accessible at http://localhost:3000
 ```
 
+### Quality and browser verification
+
+Run `npm run check` for type checking, lint, regression tests and the offline editorial audit. Browser verification uses Playwright and axe-core; the isolated installation and environment variables are documented in [.github/workflows/ci.yml](.github/workflows/ci.yml). It checks desktop/mobile layouts, both themes, keyboard navigation, inquiry retry, project planning and dashboard cross-filtering. Fixture form submissions are intercepted rather than delivered.
+
+The offline editorial audit validates structure and local references. It does not independently verify technical claims, CMS-only content, external links or advertising approval.
+
+### Blog catalog troubleshooting
+
+The blog merges repository articles with the published CMS catalog. If the local page shows only the repository catalog, check `/api/health`: the database check must be `UP`. A reduced fallback count is not a pagination limit or evidence that CMS articles were deleted.
+
+The development-server process must be able to reach the PostgreSQL endpoint in its existing environment configuration. A network-restricted process can serve source articles while failing every CMS query, even when the credentials are valid. Restart the server with the appropriate authorized database connectivity after resolving that environment restriction. Do not change the displayed count or duplicate CMS articles into source to conceal a failed connection.
+
 ### 8. Production Build Verification
 ```bash
 npm run build
@@ -327,12 +339,23 @@ npm run start
 
 ---
 
+For Windows machines without symlink privileges, use the standard server output for local verification (PowerShell):
+
+```powershell
+$env:NEXT_BUILD_OUTPUT = 'server'
+$env:NEXT_BUILD_DIR = '.next-quality-review'
+npm run build
+npm run start -- --port 3100
+```
+
+Keep these variables in that terminal only. Linux hosting and CI use the default `standalone` output; the local server build does not validate standalone packaging. A different build directory also keeps verification separate from an active development server.
+
 ## 09 / Repository Architecture
 
 ```text
 Datta-Sable/
 ├── app/                      # Next.js 15 App Router pages, layouts & API handlers
-│   ├── (public)/             # Core public views (about, contact, privacy, terms)
+│   ├── about/, contact/      # Public pages alongside services and trust pages
 │   ├── admin/                # Secure administrative workspace & publishing studio
 │   ├── api/                  # REST endpoints (auth, commerce, webhooks, tools)
 │   ├── blog/                 # Technical publication routes & slug rendering
@@ -341,7 +364,6 @@ Datta-Sable/
 │   ├── portfolio/            # Enterprise analytics case studies & filters
 │   ├── products/             # Digital storefront & product catalog
 │   ├── tools/                # Flagship interactive utilities (Open MIS, ROI Calc)
-│   ├── robots.ts             # Dynamic search engine directives
 │   └── sitemap.ts            # Dynamic search index generator
 ├── components/               # Modular UI components (Navbar, Footer, ECharts, Tiptap)
 ├── content/                  # Curated editorial revisions & technical deep dives
@@ -353,9 +375,9 @@ Datta-Sable/
 ├── prisma/                   # Database schema definitions & committed migrations
 │   ├── migrations/           # Committed Prisma migration history
 │   └── schema.prisma         # Relational schema specification
-├── public/                   # Static assets, fonts (Syne, JetBrains Mono), ads.txt
+├── public/                   # Static assets, fonts, robots.txt and ads.txt
 ├── scripts/                  # Operational audits, staging crawlers & test harnesses
-└── tests/                    # Automated regression test suites (210 passing tests)
+└── tests/                    # Automated regression test suites
 ```
 
 ---

@@ -127,7 +127,10 @@ export const getPublishedBlogPost = cache(async function getPublishedBlogPost(sl
 });
 
 export async function getPublishedBlogSlugs() {
-  return (await getPublishedBlogPostSummaries()).map(post => post.slug);
+  // generateStaticParams runs without a request scope. Seed it from the local
+  // catalog; CMS-only slugs still render on demand and each page read checks
+  // the authoritative publication state. Never call connection() during this step.
+  return mergePublishedPosts(staticPosts, []).map(post => post.slug);
 }
 
 export function filterPostsByCategory(posts: BlogPost[], categoryName: string, slug: string) {

@@ -1,69 +1,42 @@
 'use client';
 
 import * as React from 'react';
+import { readLocalStorage, writeLocalStorage } from '@/lib/browser-storage';
 
 type Theme = 'dark' | 'light';
-
-interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-}
-
+interface ThemeContextType { theme: Theme; setTheme: (theme: Theme) => void; }
 const ThemeContext = React.createContext<ThemeContextType | undefined>(undefined);
+const validTheme = (value: unknown): Theme => value === 'dark' ? 'dark' : 'light';
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle('light', theme === 'light');
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>('light');
-  const [mounted, setMounted] = React.useState(false);
-
   React.useEffect(() => {
-    // Determine initial theme safely
-    let savedTheme: Theme | null = null;
-    try {
-      savedTheme = localStorage.getItem('theme') as Theme;
-    } catch (e) {
-      console.warn('LocalStorage access denied:', e);
-    }
-
-    const initialTheme = savedTheme || 'light';
-    
-    setThemeState(initialTheme);
-    document.documentElement.classList.toggle('light', initialTheme === 'light');
-    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
-    setMounted(true);
+    const initial = validTheme(readLocalStorage('theme'));
+    setThemeState(initial);
+    applyTheme(initial);
+    const sync = (event: StorageEvent) => {
+      if (event.key !== 'theme' && event.key !== null) return;
+      const next = validTheme(readLocalStorage('theme'));
+      setThemeState(next);
+      applyTheme(next);
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
   }, []);
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    try {
-      localStorage.setItem('theme', newTheme);
-    } catch (e) {
-      console.warn('LocalStorage setItem failed:', e);
-    }
-    document.documentElement.classList.toggle('light', newTheme === 'light');
-    document.documentElement.classList.toggle('dark', newTheme === 'dark');
-  };
-
-  // Provide a stable context value
-  const value = React.useMemo(() => ({
-    theme,
-    setTheme
-  }), [theme]);
-
-  return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const setTheme = React.useCallback((value: Theme) => {
+    const next = validTheme(value);
+    setThemeState(next);
+    writeLocalStorage('theme', next);
+    applyTheme(next);
+  }, []);
+  const value = React.useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
-
 export function useTheme() {
   const context = React.useContext(ThemeContext);
-  if (context === undefined) {
-    // Provide a default that doesn't crash
-    return { 
-      theme: 'light' as Theme, 
-      setTheme: (t: Theme) => console.warn('ThemeProvider not found') 
-    };
-  }
-  return context;
+  return context ?? { theme: 'light' as Theme, setTheme: () => console.warn('ThemeProvider not found') };
 }

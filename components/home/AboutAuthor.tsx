@@ -6,7 +6,7 @@ const resources = [
   ['Microsoft Fabric roadmap', 'Architecture & certification', '/blog/microsoft-fabric-certification-roadmap-2026'],
   ['DP-600 study guide', 'Analytics engineering', '/blog/dp-600-study-guide-2026'],
   ['Beyond the SELECT', 'SQL patterns & query design', '/blog/beyond-the-select-advanced-sql-for-bi'],
-  ['DAX performance patterns', 'Sharper analytical models', '/blog/mastering-dax-patterns-2026'],
+  ['DAX & star-schema guide', 'Sales performance modeling', '/blog/sales-performance-ecosystem-2026'],
   ['Next.js performance guide', 'Rendering & discoverability', '/blog/nextjs-15-react-19-performance-manifesto-2026'],
 ];
 

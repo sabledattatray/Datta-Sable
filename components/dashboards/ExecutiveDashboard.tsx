@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDownRight, ArrowUpRight, BarChart3, ChevronRight, RotateCcw, SlidersHorizontal, Maximize2, Minimize2 } from 'lucide-react';
 import { CHANNELS, MARKETS, VIEWS, filterRecords, formatValue, metricValue, summarize, periodSeries, budgetSeries, chartCeiling } from './executive-model';
@@ -9,13 +9,33 @@ import styles from './ExecutiveDashboard.module.css';
 const periods = ['YTD', 'QTD', 'MTD'];
 export default function ExecutiveDashboard() {
   const [expanded, setExpanded] = useState(false);
+  const reportRoot = useRef<HTMLDivElement>(null);
+  const wasExpanded = useRef(false);
   useEffect(() => {
-    if (!expanded) return;
+    if (!expanded) {
+      if (wasExpanded.current) reportRoot.current?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus();
+      wasExpanded.current = false;
+      return;
+    }
+    wasExpanded.current = true;
+    const report = reportRoot.current;
+    const background = document.getElementById('main-content');
+    const wasInert = background?.inert ?? false;
+    if (background) background.inert = true;
+    report?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setExpanded(false); };
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setExpanded(false); return; }
+      if (event.key !== 'Tab' || !report) return;
+      const controls = [...report.querySelectorAll<HTMLElement>('button:not(:disabled), select, a[href], [tabindex="0"]')].filter(element => element.getClientRects().length > 0);
+      const first = controls[0], last = controls.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
     window.addEventListener("keydown", close);
-    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); };
+    return () => { document.body.style.overflow = previous; if (background) background.inert = wasInert; window.removeEventListener("keydown", close); };
   }, [expanded]);
   const [view, setView] = useState(0);
   const [period, setPeriod] = useState(0);
@@ -50,7 +70,7 @@ export default function ExecutiveDashboard() {
     { label: 'Operating margin', value: `${margin.toFixed(1)}%`, change: margin - totals.priorProfit / totals.priorRevenue * 100, note: 'vs. prior year', data: trend.map(t => t.total.profit / t.total.revenue) },
     { label: 'Orders fulfilled', value: totals.orders.toLocaleString('en-US'), change: 12.4, note: 'vs. prior year', data: trend.map(t => t.total.orders) },
   ];
-  const dashboard = <div className={styles.panel} data-expanded={expanded}>
+  const dashboard = <div ref={reportRoot} className={styles.panel} data-expanded={expanded} role={expanded ? "dialog" : "region"} aria-modal={expanded || undefined} aria-label="Executive performance report">
     <header className={styles.topbar}><div className={styles.brand}><span className={styles.brandMark}><BarChart3 size={19} /></span><strong>clarity<span> / performance intelligence</span></strong></div><div className={styles.headerActions}><span className={styles.demo}>A study by <span>Datta Sable</span></span><button className={styles.expandButton} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? <Minimize2 size={12} /> : <Maximize2 size={12} />}{expanded ? "Exit focus" : "Focus view"}</button></div></header>
     <div className={styles.workspace}>
       <div className={styles.heading}><div><span className={styles.eyebrow}>THE EXECUTIVE BRIEF / FY 2026</span><h2>{report.title}</h2><p>Growth, profitability and business performance.</p></div><div className={styles.horizon}><span>REPORTING HORIZON</span><div className={styles.periods} role="group" aria-label="Reporting horizon">{periods.map((name,i) => <button key={name} aria-pressed={period === i} onClick={() => {setPeriod(i);setSelected(null);}}>{name}</button>)}</div></div></div>
@@ -60,7 +80,7 @@ export default function ExecutiveDashboard() {
       <div className={styles.visualGrid}>
         <section className={`${styles.visual} ${styles.trendVisual}`} aria-label="Performance trend"><div className={styles.visualHeading}><div><span className={styles.eyebrow}>01 / PERFORMANCE OVER TIME</span><h3>{report.name} · {period === 0 ? "monthly trend" : period === 1 ? "weekly trend" : "daily trend"}</h3></div><span className={styles.visualUnit}>{report.measure === 'orders' ? 'Orders' : period === 0 ? 'USD · monthly' : period === 1 ? 'USD · weekly' : 'USD · daily'}</span></div>
           <div className={styles.chartLegend}><span><i /> Actual</span><span><i /> Prior year</span><strong>{trend[focus].name} <b>{formatValue(metricValue(trend[focus].total,report.measure),report.measure)}</b></strong></div>
-          <svg className={styles.chart} viewBox="0 0 680 205" role="img" aria-label={`${report.name} ${period === 0 ? "monthly" : period === 1 ? "weekly" : "daily"} actual and prior year comparison`}><defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--studio-accent)" stopOpacity=".15" /><stop offset="1" stopColor="var(--studio-accent)" stopOpacity="0" /></linearGradient></defs>{[0,.5,1].map(f => <g key={f}><line x1="55" x2="655" y1={170-f*140} y2={170-f*140} className={styles.grid} /><text x="43" y={174-f*140} textAnchor="end" className={styles.axis}>{formatValue(max*f, report.measure)}</text></g>)}{points.length > 1 && <path d={`${path} L ${points.at(-1)![0]} 170 L 60 170 Z`} fill={`url(#${id}-area)`} />}<path d={trend.map((item,i) => `${i ? 'L' : 'M'} ${points[i][0]} ${170-metricValue(item.total,report.measure,'prior')/max*140}`).join(' ')} className={styles.comparison} /><path d={path} className={styles.trend} /><line x1={points[focus][0]} x2={points[focus][0]} y1="20" y2="170" className={styles.crosshair} />{points.map(([x,y],i) => <g key={trend[i].name}>{(period !== 2 || i === 0 || i === trend.length-1 || ((i+1) % 5 === 0 && i < trend.length-3)) && <text x={x} y="194" textAnchor="middle" className={styles.axis}>{period !== 2 ? trend[i].label : trend[i].label}</text>}<circle cx={x} cy={y} r={i === focus ? 4 : period === 0 ? 2.3 : 0} fill="var(--studio-accent)" />{trend.length === 1 && <circle cx={x} cy={170-metricValue(trend[i].total,report.measure,'prior')/max*140} r="4" fill="var(--muted)" />}<rect x={x-(period === 2 ? 9 : 25)} y="15" width={period === 2 ? 18 : 50} height="160" fill="transparent" tabIndex={0} role="button" aria-label={`Inspect ${trend[i].name}`} aria-pressed={focus === i} onPointerEnter={() => setSelected(i)} onFocus={() => setSelected(i)} onClick={() => setSelected(i)} onKeyDown={e => {if(e.key === 'Enter' || e.key === ' '){e.preventDefault();setSelected(i);}}} /></g>)}</svg>
+          <svg className={styles.chart} viewBox="0 0 680 205" role="group" aria-label={`${report.name} ${period === 0 ? "monthly" : period === 1 ? "weekly" : "daily"} actual and prior year comparison`}><defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--studio-accent)" stopOpacity=".15" /><stop offset="1" stopColor="var(--studio-accent)" stopOpacity="0" /></linearGradient></defs>{[0,.5,1].map(f => <g key={f}><line x1="55" x2="655" y1={170-f*140} y2={170-f*140} className={styles.grid} /><text x="43" y={174-f*140} textAnchor="end" className={styles.axis}>{formatValue(max*f, report.measure)}</text></g>)}{points.length > 1 && <path d={`${path} L ${points.at(-1)![0]} 170 L 60 170 Z`} fill={`url(#${id}-area)`} />}<path d={trend.map((item,i) => `${i ? 'L' : 'M'} ${points[i][0]} ${170-metricValue(item.total,report.measure,'prior')/max*140}`).join(' ')} className={styles.comparison} /><path d={path} className={styles.trend} /><line x1={points[focus][0]} x2={points[focus][0]} y1="20" y2="170" className={styles.crosshair} />{points.map(([x,y],i) => <g key={trend[i].name}>{(period !== 2 || i === 0 || i === trend.length-1 || ((i+1) % 5 === 0 && i < trend.length-3)) && <text x={x} y="194" textAnchor="middle" className={styles.axis}>{period !== 2 ? trend[i].label : trend[i].label}</text>}<circle cx={x} cy={y} r={i === focus ? 4 : period === 0 ? 2.3 : 0} fill="var(--studio-accent)" />{trend.length === 1 && <circle cx={x} cy={170-metricValue(trend[i].total,report.measure,'prior')/max*140} r="4" fill="var(--muted)" />}<rect x={x-(period === 2 ? 9 : 25)} y="15" width={period === 2 ? 18 : 50} height="160" fill="transparent" tabIndex={0} role="button" aria-label={`Inspect ${trend[i].name}`} aria-pressed={focus === i} onPointerEnter={() => setSelected(i)} onFocus={() => setSelected(i)} onClick={() => setSelected(i)} onKeyDown={e => {if(e.key === 'Enter' || e.key === ' '){e.preventDefault();setSelected(i);}}} /></g>)}</svg>
           <div className={styles.chartFoot}><span>{period === 0 ? 'Monthly totals · Jan–Nov 2026' : period === 1 ? 'Q4 · Oct–Nov · modeled weekly totals' : 'November MTD · modeled daily values'}</span><span>{delta(growth)} YoY <ArrowUpRight size={11} /></span></div>
         </section>
         <section className={styles.visual} aria-label="Market contribution"><div className={styles.visualHeading}><div><span className={styles.eyebrow}>02 / GEOGRAPHY</span><h3>{report.name} by market</h3></div></div><div className={styles.marketBars}>{markets.map(item => {const value=metricValue(item.total,report.measure);return <button key={item.name} aria-pressed={market === item.name} onClick={() => setMarket(market === item.name ? 'All markets' : item.name)}><span>{item.name}<strong>{formatValue(value,report.measure)}</strong></span><span className={styles.barTrack}><i style={{width:`${value/actual*100}%`}} /></span><small>{(value/actual*100).toFixed(0)}% of selected total</small></button>;})}</div></section>

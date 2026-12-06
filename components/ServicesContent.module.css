@@ -288,269 +288,54 @@
   color: var(--text);
 }
 
-/* ==========================================================================
-   Service Cards Grid
-   ========================================================================== */
-/* ==========================================================================
-   Service Cards Grid - Landscape 2-column layout matching Blog page
-   ========================================================================== */
+/* Shared editorial card treatment comes from BlogList.module.css. */
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 26px;
   margin-bottom: 72px;
 }
-
-.cardItem {
-  min-width: 0;
-}
-
-.card {
-  display: grid;
-  grid-template-columns: 35% minmax(0, 1fr);
-  height: 238px;
-  overflow: hidden;
+.cardItem { display: flex; min-width: 0; }
+.popularBadge {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 999px;
   background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
-  position: relative;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--text) 5%, transparent);
-}
-
-/* Left Graphic / Thumbnail Box */
-.cardImage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%), var(--surface2);
-  border-right: 1px solid var(--border);
-  min-width: 0;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.cardImage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: linear-gradient(color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px),
-                    linear-gradient(90deg, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(transparent, black 25%, black 75%, transparent);
-}
-
-.thumbnail {
-  position: relative;
-  width: calc(100% - 12px);
-  aspect-ratio: 16/9;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--text) 10%, transparent);
-  transition: transform .3s, box-shadow .3s;
-  overflow: hidden;
-  background: var(--bg);
-  z-index: 1;
-}
-
-.thumbnail img {
-  object-fit: cover;
-}
-
-.card:hover .thumbnail,
-.card:focus-visible .thumbnail {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-.imageDuration {
-  position: absolute;
-  top: 15px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--text-small);
-  font-family: var(--font-mono);
-  color: var(--muted);
-  white-space: nowrap;
-  z-index: 1;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: .04em;
 }
-
-.imageDuration svg {
-  color: var(--accent);
-}
-
-.card .imageArrow {
-  position: absolute;
-  left: auto;
-  right: 12px;
-  bottom: 12px;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent);
-  transition: background .2s, border-color .2s, transform .2s;
-  z-index: 1;
-}
-
-.card:hover .imageArrow,
-.card:focus-visible .imageArrow {
-  transform: translate(1px, -1px);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-}
-
-/* Right Content Body */
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 18px 20px 16px;
-}
-
-.categoryRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.category {
-  font-size: var(--text-small);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.popularBadge {
-  font-size: var(--text-small);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.cardBody h3 {
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -.025em;
-  margin: 0 0 6px;
-  font-family: var(--font-syne);
-  color: var(--text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: color .2s;
-}
-
-.card:hover .cardBody h3 {
-  color: var(--accent);
-}
-
-.cardBody > p {
-  font-size: var(--text-small);
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0 0 10px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.techStrip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: auto;
-}
-
+.techStrip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
 .techPill {
-  font-size: var(--text-small);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  padding: 2px 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface2);
   color: var(--muted);
-  border: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.6;
 }
-
-.cardFooter {
+.serviceMeta {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-
-.cardPricing {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.priceTag { font-size: 12px; font-weight: 600; color: var(--accent); }
+.deliveryTime { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+@media (max-width: 1200px) {
+  .servicesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
 }
-
-.priceTag {
-  font-size: var(--text-small);
-  font-weight: 700;
-  font-family: var(--font-syne);
-  color: var(--accent);
-}
-
-.readLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-  transition: transform .2s;
-}
-
-.card:hover .readLabel svg {
-  transform: translateX(3px);
-}
-
-.readLabel svg {
-  transition: transform .2s;
+@media (max-width: 600px) {
+  .servicesGrid { grid-template-columns: 1fr; gap: 34px; }
 }
 
 /* ==========================================================================
@@ -829,13 +614,6 @@
    Responsive Adaptations
    ========================================================================== */
 @media (max-width: 1080px) {
-  .servicesGrid {
-    grid-template-columns: 1fr;
-  }
-  .card {
-    height: 228px;
-    grid-template-columns: 32% minmax(0, 1fr);
-  }
   .proofRow {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -881,56 +659,5 @@
   }
   .ctaButtons a {
     width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
-  .card {
-    grid-template-columns: 125px minmax(0, 1fr);
-    height: 215px;
-  }
-  .imageDuration {
-    display: none;
-  }
-  .cardBody {
-    padding: 14px 14px 12px;
-  }
-  .cardBody h3 {
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-  .cardBody > p {
-    font-size: var(--text-small);
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    margin-bottom: 6px;
-  }
-  .techStrip {
-    display: none;
-  }
-  .priceTag {
-    font-size: var(--text-small);
-  }
-  .readLabel {
-    font-size: var(--text-small);
-  }
-  .card .imageArrow {
-    width: 24px;
-    height: 24px;
-    right: 8px;
-    bottom: 8px;
-  }
-  .card .imageArrow svg {
-    width: 13px;
-    height: 13px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card, .thumbnail, .card .imageArrow, .readLabel svg {
-    transition: none;
-  }
-  .card:hover, .card:hover .thumbnail, .card:hover .imageArrow, .card:hover .readLabel svg {
-    transform: none;
   }
 }

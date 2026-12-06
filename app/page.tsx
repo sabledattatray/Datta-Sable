@@ -31,7 +31,6 @@ export default async function HomePage() {
   };
   return <div className={styles.page} data-typography-reference data-consulting-home>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\u003c') }} />
-    <a className="consulting-skip-link" href="#consulting-content">Skip to content</a>
     <Navbar />
     <div id="consulting-content" tabIndex={-1}>
       <Hero profile={profile} />

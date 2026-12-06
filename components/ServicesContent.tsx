@@ -31,6 +31,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import styles from './ServicesContent.module.css';
+import cardStyles from './BlogList.module.css';
 
 // Map icon string or category to Lucide component
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -284,7 +285,7 @@ export default function ServicesContent() {
             ))}
           </div>
 
-          {/* Service Cards Grid - 2-column landscape cards matching Blog layout */}
+          {/* Service cards share the editorial styles used by the blog */}
           <div className={styles.servicesGrid} role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
             {filteredServices.map(service => {
               const kicker = serviceKickers[service.id] || 'ENTERPRISE SERVICE';
@@ -292,42 +293,26 @@ export default function ServicesContent() {
                 <article key={service.id} className={styles.cardItem}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className={styles.card}
+                    className={cardStyles.card}
                     id={service.id}
                     aria-labelledby={`service-title-${service.id}`}
                   >
-                    {/* Landscape Left Column: Visual Thumbnail Box */}
-                    <div className={styles.cardImage}>
-                      {service.deliveryTime && (
-                        <span className={styles.imageDuration}>
-                          <Clock3 size={11} aria-hidden="true" />
-                          <span>{service.deliveryTime}</span>
-                        </span>
-                      )}
-
-                      <div className={styles.thumbnail}>
+                    <div className={cardStyles.cardImage}>
+                      <div className={cardStyles.thumbnail}>
                         <Image
                           src={service.image || '/images/editorial-placeholder.svg'}
                           alt=""
                           fill
-                          sizes="(max-width: 540px) 110px, (max-width: 1024px) 240px, 220px"
-                          priority={false}
+                          style={{ objectFit: 'cover', objectPosition: 'center' }}
+                          sizes="(max-width: 600px) 90vw, (max-width: 1200px) 44vw, 30vw"
                         />
                       </div>
-
-                      <span className={styles.imageArrow} aria-hidden="true">
-                        <ArrowUpRight size={15} />
-                      </span>
+                      {service.popular && (
+                        <span className={styles.popularBadge}>Most Requested</span>
+                      )}
                     </div>
-
-                    {/* Landscape Right Column: Service Details */}
-                    <div className={styles.cardBody}>
-                      <div className={styles.categoryRow}>
-                        <span className={styles.category}>{kicker}</span>
-                        {service.popular && (
-                          <span className={styles.popularBadge}>Most Requested</span>
-                        )}
-                      </div>
+                    <div className={cardStyles.cardBody}>
+                      <span className={cardStyles.category}>{kicker}</span>
 
                       <h3 id={`service-title-${service.id}`}>
                         {service.title}
@@ -343,14 +328,20 @@ export default function ServicesContent() {
                       </div>
 
                       {/* Card Footer with Price and Explore Scope link */}
-                      <div className={styles.cardFooter}>
-                        <div className={styles.cardPricing}>
+                      <div className={cardStyles.cardFooter}>
+                        <div className={styles.serviceMeta}>
                           <span className={styles.priceTag}>{service.price}</span>
+                          {service.deliveryTime && (
+                            <span className={styles.deliveryTime}>
+                              <Clock3 size={13} aria-hidden="true" />
+                              {service.deliveryTime}
+                            </span>
+                          )}
                         </div>
 
-                        <span className={styles.readLabel}>
+                        <span className={cardStyles.readLabel}>
                           <span>Explore Scope</span>
-                          <ArrowRight size={12} aria-hidden="true" />
+                          <ArrowUpRight size={16} aria-hidden="true" />
                         </span>
                       </div>
                     </div>

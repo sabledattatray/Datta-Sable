@@ -179,6 +179,7 @@ export default function Navbar() {
         </div>
       </div>}
     </header>
+    <span id="page-content" data-site-content-start tabIndex={-1} className="site-content-start" />
 
     {mobileOpen && (
       <div ref={mobilePanelRef}>
