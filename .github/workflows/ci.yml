@@ -30,7 +30,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
       PHASE2_STAGING_CONFIRM: isolated-synthetic-only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 11
