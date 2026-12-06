@@ -121,6 +121,7 @@
     "safari >= 15"
   ],
   "overrides": {
+    "js-yaml": "4.3.3",
     "zod": "^4.6.7",
     "postcss": "^8.5.33",
     "glob": "^14.0.6",

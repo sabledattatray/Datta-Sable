@@ -20,6 +20,7 @@ minimumReleaseAgeExclude:
   - flatted
 
 overrides:
+  js-yaml: 4.3.3
   cross-spawn: ^7.1.1
   flatted: ^3.5.0
   caniuse-lite: 1.0.30001827

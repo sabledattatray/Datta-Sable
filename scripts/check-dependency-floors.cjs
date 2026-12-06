@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const floors = { undici: { 6: [6,29,2], 7: [7,30,4], 8: [8,14,1] }, minimatch: { 7: [11,0,10], 8: [11,0,10], 9: [11,0,10], 10: [11,0,10], 11: [11,0,10] }, next: { 15: [15,5,29] }, dompurify: { 3: [3,5,0] }, 'cross-spawn': { 7: [7,1,1] } };
+const floors = { 'js-yaml': { 3: [3,15,3], 4: [4,3,3] }, undici: { 6: [6,29,2], 7: [7,30,4], 8: [8,14,1] }, minimatch: { 7: [11,0,10], 8: [11,0,10], 9: [11,0,10], 10: [11,0,10], 11: [11,0,10] }, next: { 15: [15,5,29] }, dompurify: { 3: [3,5,0] }, 'cross-spawn': { 7: [7,1,1] } };
 const found = [], failures = [];
 function check(name, version, source) {
   const parts = version.split('.').map(Number), floor = floors[name]?.[parts[0]];
@@ -8,8 +8,8 @@ function check(name, version, source) {
   if (parts.some(Number.isNaN) || parts[0] < floor[0] || parts[0] === floor[0] && (parts[1] < floor[1] || parts[1] === floor[1] && parts[2] < floor[2])) failures.push(name + '@' + version + ' in ' + source + ' is below the security floor ' + floor.join('.'));
 }
 const lock = fs.readFileSync('pnpm-lock.yaml','utf8');
-for (const match of lock.matchAll(/^  ['"]?(undici|minimatch|next|dompurify|cross-spawn)@(\d+\.\d+\.\d+)/gm)) check(match[1],match[2],'pnpm-lock.yaml');
+for (const match of lock.matchAll(/^  ['"]?(js-yaml|undici|minimatch|next|dompurify|cross-spawn)@(\d+\.\d+\.\d+)/gm)) check(match[1],match[2],'pnpm-lock.yaml');
 const npm = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
-for (const [entry,value] of Object.entries(npm.packages)) { const match=entry.match(/(?:^|\/)node_modules\/(undici|minimatch|next|dompurify|cross-spawn)$/); if(match) check(match[1],value.version,'package-lock.json'); }
+for (const [entry,value] of Object.entries(npm.packages)) { const match=entry.match(/(?:^|\/)node_modules\/(js-yaml|undici|minimatch|next|dompurify|cross-spawn)$/); if(match) check(match[1],value.version,'package-lock.json'); }
 if (!found.some(x=>x.name==='undici'&&x.source==='pnpm-lock.yaml')) failures.push('No production undici entries were inspected in the pnpm lockfile.');
 if (failures.length) { console.error(failures.join('\n')); process.exitCode=1; } else console.log('Known vulnerable dependency versions excluded from both lockfiles: ' + [...new Set(found.map(x=>x.name+'@'+x.version))].join(', '));

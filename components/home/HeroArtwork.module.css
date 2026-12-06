@@ -1,0 +1,55 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.5;
+  isolation: isolate;
+  --art-frame: #131313;
+  --art-board: #0b0b0b;
+  --art-ink: #f4f4f5;
+  --art-outline: #292929;
+  --art-muted: #858585;
+  --art-cube-top: #262626;
+  --art-cube-left: #151515;
+  --art-cube-right: #1d1d1d;
+}
+
+:global(.light) .stage {
+  --art-frame: #8792b3;
+  --art-board: #f5f7fc;
+  --art-ink: #111827;
+  --art-outline: #d4dbe8;
+  --art-muted: #8792a7;
+  --art-cube-top: #ffffff;
+  --art-cube-left: #dce3f0;
+  --art-cube-right: #bbc6dd;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.floatA { animation: floatA 7s ease-in-out infinite; }
+.floatB { animation: floatB 8s ease-in-out infinite; }
+.floatC { animation: floatC 9s ease-in-out infinite; }
+
+@keyframes floatA {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes floatB {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes floatC {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatA, .floatB, .floatC { animation: none; }
+}

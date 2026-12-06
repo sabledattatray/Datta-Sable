@@ -11,7 +11,7 @@ const UserEngagementChart = () => {
   }, []);
 
   const currentTheme = mounted ? (theme === 'system' ? resolvedTheme : theme) : 'dark';
-  const accentColor = currentTheme === 'light' ? '#0059B3' : '#c9f31d';
+  const accentColor = currentTheme === 'light' ? '#0A66C2' : '#C9F31D';
 
   const option = {
     xAxis: {

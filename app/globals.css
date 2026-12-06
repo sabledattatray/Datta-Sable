@@ -193,65 +193,68 @@ input:-webkit-autofill:active {
 }
 
 :root {
-  --bg: #0d0d12;
-  --surface: #13131b;
-  --surface2: #191924;
-  --cta-bg: #101017;
-  --border: #1f1f2e;
-  --color-brand-accent: #5ed9cb;
-  --color-brand-hover: #8ae6dd;
-  --color-on-accent: #102337;
+  --bg: #070707;
+  --surface: #131313;
+  --surface2: #222222;
+  --cta-bg: #131313;
+  --border: #2b2b2b;
+  --color-brand-accent: #C9F31D;
+  --color-brand-hover: #b9df18;
+  --color-on-accent: #070707;
+  --boxed-bg: #070707;
+  --boxed-frame: color-mix(in srgb, #C9F31D 12%, #2b2b2b);
+  --boxed-shadow: 0 24px 72px rgba(0, 0, 0, 0.38);
   --logo-d: #ffffff;
-  --logo-bar-1: #fbbf24;
-  --logo-bar-2: #a3e635;
-  --logo-bar-3: #38bdf8;
-  --logo-trend: #5ed9cb;
+  --logo-bar-1: #C9F31D;
+  --logo-bar-2: #b9df18;
+  --logo-bar-3: #94b510;
+  --logo-trend: #C9F31D;
   --accent: var(--color-brand-accent);
-  --accent2: #42bfb1;
-  --accent3: #2da89d;
+  --accent2: #b9df18;
+  --accent3: #94b510;
   --text: #ffffff;
-  --muted: #b3bdcc;
-  --tag-bg: #161622;
-  --navbar-bg: rgba(13, 13, 18, 0.85);
-  --hero-overlay-start: #0d0d12;
-  --hero-overlay-mid: rgba(13, 13, 18, 0.85);
-  --hero-overlay-end: rgba(13, 13, 18, 0.4);
-  --grid-color: #161620;
+  --muted: #b1b1b1;
+  --tag-bg: #1b1b1b;
+  --navbar-bg: rgba(19, 19, 19, 0.92);
+  --hero-overlay-start: #070707;
+  --hero-overlay-mid: rgba(19, 19, 19, 0.86);
+  --hero-overlay-end: rgba(19, 19, 19, 0.4);
+  --grid-color: #1e1e1e;
   --radius: 12px;
   --content-width: 1440px;
   --page-gutter: 48px;
   --grid-size: 100px;
   --crosshair-offset: -20px;
-  --hero-title-bg: linear-gradient(135deg, var(--accent) 0%, #fff134 30%, #00f0ff 70%);
+  --hero-title-bg: linear-gradient(135deg, var(--accent) 0%, #ffffff 80%);
   --hero-title-color: transparent;
   --btn-primary-bg: var(--accent);
   --btn-primary-text: var(--color-on-accent);
   --hero-img-overlay: transparent; /* Completely clear for all themes */
-  --hero-gradient-color: #0d0d12; /* Dark base color */
+  --hero-gradient-color: #070707; /* Dark base color */
   --hero-gradient-solid: 25%;     /* Solid core */
   --hero-gradient-end: 90%;       /* Extended gradient */
   --hero-mobile-opacity: 0.35;    /* Opacity adjustment */
-  --footer-bg: #0d0d12;
-  --footer-card-bg: #13131b;
+  --footer-bg: #070707;
+  --footer-card-bg: #191919;
   --footer-card-border: rgba(255, 255, 255, 0.08);
-  --footer-bottom-bg: #0d0d12;
+  --footer-bottom-bg: #101010;
   --footer-shapes-display: none;                    /* Remove shapes in dark mode */
-  --playstore-bg: #0d0d12;
+  --playstore-bg: #070707;
   --playstore-border: var(--border);
   --playstore-text: #ffffff;
   --footer-ring-1-from: rgba(var(--accent-rgb),0.35);   /* Deep dark neon lime glow */
   --footer-ring-1-via: rgba(var(--accent-rgb),0.10);    /* Subtle lime mid-tone */
-  --footer-ring-2-from: rgba(59, 130, 246, 0.35);   /* Deep dark electric blue */
-  --footer-ring-2-via: rgba(147, 51, 234, 0.10);    /* Subtle purple mid-tone */
-  --footer-ring-3-from: rgba(6, 182, 212, 0.35);    /* Deep dark neon cyan */
-  --footer-ring-3-via: rgba(var(--accent-rgb),0.10);    /* Subtle lime mid-tone */
+  --footer-ring-2-from: rgba(var(--accent-rgb), 0.24);
+  --footer-ring-2-via: rgba(var(--accent-rgb), 0.08);
+  --footer-ring-3-from: rgba(var(--accent-rgb), 0.18);
+  --footer-ring-3-via: rgba(var(--accent-rgb), 0.08);
   --footer-orb-border: transparent;                 /* No sharp border in dark mode */
   --footer-orb-blur: blur(8px);                     /* Blurry melting nebula edges */
   --footer-orb-box-shadow: 0 0 50px rgba(var(--accent-rgb),0.25), inset 0 0 35px rgba(var(--accent-rgb),0.2);
   --footer-orb-1-from: rgba(var(--accent-rgb),0.40);    /* Mysterious dark lime core */
-  --footer-orb-1-via: rgba(59, 130, 246, 0.20);     /* Deep space blue */
+  --footer-orb-1-via: rgba(var(--accent-rgb), 0.14);
   --footer-orb-2-border: transparent;               /* No sharp border in dark mode */
-  --footer-orb-2-from: rgba(6, 182, 212, 0.40);     /* Mysterious dark cyan core */
+  --footer-orb-2-from: rgba(var(--accent-rgb), 0.22);
 }
 
 .light {
@@ -260,17 +263,20 @@ input:-webkit-autofill:active {
   --surface2: #f4f4f5;
   --cta-bg: #f4f4f5;
   --border: #d1d5db;
-  --color-brand-accent: #076d67;
-  --color-brand-hover: #076d67;
+  --color-brand-accent: #0A66C2;
+  --color-brand-hover: #004182;
   --color-on-accent: #ffffff;
+  --boxed-bg: var(--bg);
+  --boxed-frame: var(--border);
+  --boxed-shadow: none;
   --logo-d: #17212f;
-  --logo-bar-1: #f59e0b;
-  --logo-bar-2: #65a30d;
-  --logo-bar-3: #0284c7;
-  --logo-trend: #076d67;
+  --logo-bar-1: #0A66C2;
+  --logo-bar-2: #0055A4;
+  --logo-bar-3: #004182;
+  --logo-trend: #0A66C2;
   --accent: var(--color-brand-accent);
-  --accent2: #09756f;
-  --accent3: #07645e;
+  --accent2: #0055A4;
+  --accent3: #004182;
   --text: #17212f;
   --muted: #475569;
   --label-opacity: 1;
@@ -391,8 +397,10 @@ body {
   max-width: var(--content-width);
   margin: 90px auto 40px;
   min-height: calc(100vh - 90px);
-  background: var(--bg);
-  border: 0;
+  background: var(--boxed-bg, var(--bg));
+  border: 1px solid var(--boxed-frame, transparent);
+  border-radius: 18px;
+  box-shadow: var(--boxed-shadow, none);
   position: relative;
   overflow: hidden;
 }
@@ -1562,8 +1570,8 @@ body:has(.admin-layout-root) {
 @media(max-width:480px){#main-content [data-consulting-home] #home-hero-title{font-size:40px!important}}
 @media(max-width:360px){#main-content [data-consulting-home] #home-hero-title{font-size:36px!important}}
 /* One public brand palette, inherited by headers, drawers, footers and page CTAs. */
-:root{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:94,217,203}
-.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:8,127,120}
+:root{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:201,243,29}
+.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:10,102,194}
 
 /* Shared public UI primitives. Components opt in; these do not override dashboards. */
 :root{--ui-radius:12px;--ui-radius-small:8px;--ui-control-height:44px;--ui-focus:2px solid var(--accent);--ui-section-space:clamp(40px,6vw,72px);--ui-reading-size:16px}
@@ -1588,7 +1596,7 @@ body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden
 .btn-primary:hover,.light .btn-primary:hover{background:var(--brand-hover);color:var(--color-on-accent);box-shadow:0 5px 20px rgba(var(--accent-rgb),.18)}
 :where(a,button,input,select,textarea):focus-visible{outline-color:var(--accent)}
 
-:root{--accent-ink:var(--accent)}.light{--accent-ink:#076d67}
+:root{--accent-ink:var(--accent)}.light{--accent-ink:#0A66C2}
 
 /* Remove decorative body frames; interactive focus indicators remain intact. */
 .boxed-wrapper>.crosshair{display:none}
