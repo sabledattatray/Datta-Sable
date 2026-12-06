@@ -187,10 +187,8 @@ export default function MermaidForge() {
             </div>
           </div>
         </section>
-      </main>
             <section style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', padding: '5rem 0', marginTop: '4rem' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 2rem' }}>
-          {"/* ── About This Tool Header ── */"}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
             <span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', flexShrink: 0 }} />
             <span style={{ fontFamily: 'monospace', fontSize: 'var(--text-small)', letterSpacing: '0.25em', color: 'var(--accent)', textTransform: 'uppercase' }}>ABOUT_THIS_TOOL</span>
@@ -208,7 +206,6 @@ export default function MermaidForge() {
             Visual system architectures are essential for technical communication and documentation. However, drawing diagrams manually is time-consuming and hard to maintain under git version control. By writing diagrams as code, developers can version-control, update, and render visual architectures dynamically, keeping documentation in sync with active repositories.
           </p>
 
-          {"/* ── Core Features Grid ── */"}
           <h3 style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1.25rem', fontFamily: 'monospace' }}>CORE_CAPABILITIES</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
             <div style={{ padding: '1.5rem', background: 'var(--surface2)', borderRadius: '8px', border: '1px solid var(--border)', minWidth: 0 }}>
@@ -229,7 +226,6 @@ export default function MermaidForge() {
             </div>
           </div>
 
-          {"/* ── Deep Technical Sections ── */"}
           <div style={{ marginBottom: '3rem', borderLeft: '3px solid var(--border)', paddingLeft: '1.5rem' }}>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Diagrams-as-Code: Version Control and Documentation</h3>
             <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8 }} className="font-sans">
@@ -243,7 +239,6 @@ export default function MermaidForge() {
             </p>
           </div>
 
-          {"/* ── Comprehensive FAQs ── */"}
           <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text)', marginTop: '4rem', marginBottom: '2rem' }}>Frequently Asked Questions</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginBottom: '1rem' }}>
             <div style={{ paddingBottom: '1.5rem', borderBottom: '1px solid var(--border)' }}>
@@ -281,6 +276,7 @@ export default function MermaidForge() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
 
