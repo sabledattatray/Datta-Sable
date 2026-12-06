@@ -1,41 +1,64 @@
-# Mission 95 test results
+# Mission 95 final verification results
 
-## Baseline
-
-- npm test: 281 passed, zero failures. Log: output/mission95-baseline-tests.log.
-- PRD copy hash matches the original attachment exactly.
-
-## Focused regressions
-
-- node --test tests/adsense-readiness.test.mjs tests/mission95.test.mjs: 23 passed, zero failures (prior to adding the final body-search assertion).
-- Covers actual arithmetic and invalid counts, ranking/filtering, private routes, no-body upload rejection, sitemap canonical routes and exclusion of search.
-
-## Initial verification and corrections
-
-- First source check found a sitemap test loader missing the new real topic registry. Corrected loader and added new route assertions.
-- A later lint pass found the reserved module variable in the test helper. Renamed it; no rule suppressed.
-- First Windows server-output build passed: 261 pages; resume packaging guard passed. Final settled-source rebuild is recorded below when finished.
-- Development browser passes exposed contrast and header crowding, both corrected. Concurrent file watching/builds also produced intermittent JSON-cache errors and hydration-test timeouts. These exploratory runs are not final passing evidence.
-
-## Final evidence
+Updated 2026-12-06T12:25:42.176Z. Historical Phase I evidence remains in ignored output/mission95-* files. The original pre-implementation suite had 281 tests; Phase I ended with 287; the current suite has 294. Counts refer to different source snapshots.
 
 | Check | Executed result | Evidence |
 |---|---|---|
-| Final npm run check | Passed: TypeScript, ESLint (0 errors, 347 warnings), 287 tests (0 failures), editorial structure (99 articles, 0 errors, 80 review flags) | output/mission95-check-final.log |
-| Final Windows production build | Passed: 262 pages, resume guard passed (237 traces / 437 chunks); original documents unchanged | output/mission95-build-final.log |
-| Production browser matrix | Passed: 48 views across 12 routes at 360/1440px in light/dark; HTTP 200, one H1, correct canonical, no overflow/runtime errors or serious/critical axe findings | output/mission95-browser-production/report.json |
-| Lab interactions | Passed in four view/theme combinations: edit, 13.64% expected result, invalid denominator and reset to 17.27% | scripts/mission95-browser.cjs and production run log |
-| Mobile navigation and search | Passed: menu opens, search is discoverable, Escape closes; empty search state and noindex verified | output/mission95-browser-production.log |
-| Production discovery | Passed: 14 seed pages, 89 linked destinations, 0 broken links; sitemap 154 unique URLs with no missing seeds; robots passed | output/mission95-discovery.json |
-| Dependency advisory audit | Passed: no known production vulnerabilities reported | output/mission95-dependency-audit-network.log |
-| Production upload failure | HTTP 503, no-store, explicit UPLOAD_UNAVAILABLE; no body accepted | Manual localhost fetch plus regression test |
-| Final browser script lint | Passed | node node_modules/eslint/bin/eslint.js scripts/mission95-browser.cjs |
-| PRD preservation | Attachment and saved file SHA-256 identical | 23f6a03fdb8542a00bdcfd4a40f338faa62cd7c60568d78db06483ddcfd85bbc |
+| Regression suite | 294 passed; 0 failed | output/mission95-phase2/release-regressions.log |
+| Complete source check | TypeScript passed; ESLint 0 errors / 11 warnings; editorial structure 99 articles / 0 errors / 80 review flags | output/mission95-phase2/complete-check.* |
+| Windows server build | Passed; 264 generated pages; private resume guard 238 traces / 441 chunks; original documents unchanged | output/mission95-phase2/linkfix-build.* |
+| Cross-browser matrix | 220 unique views; 0 unresolved failures; Chromium 140, Firefox 40, WebKit 40 | output/mission95-phase2/browser/combined-report.json |
+| Keyboard and interactive checks | Mobile navigation and Escape in both themes; synthetic analytics load, totals, table reconciliation and reset passed | Browser interaction records |
+| ROI layout regression | Focused final-source dev review: six size/theme combinations; maximum CLS 0.0051, below 0.1 | output/mission95-phase2/planning-spacing-review.json |
+| Route reconciliation | 324 requests; 156 sitemap URLs; 0 duplicates; 0 remaining non-CMS issues | docs/seo/INDEXABILITY-MATRIX.md |
+| CMS-dependent destinations | 10 HTTP 404s correspond to independently read-only-verified published CMS slugs; local runtime database unavailable | output/mission95-phase2/published-content.json (public articles only) |
+| Linux / standalone / connected workflows / restore | completed; overall success. Individual steps below. | https://github.com/sabledattatray/Datta-Sable/actions/runs/47648238717 |
+| Private asset packaging | Synthetic package regression excludes resumes and paid ebook import sources while retaining public favicon | tests/phase2.test.mjs |
+| Dependency advisory audit | Fresh patched pnpm and npm audits: zero known vulnerabilities across all severities; time-bound, not a penetration test. | output/mission95-phase2/pnpm-audit-final.json and npm-audit-final.json |
+| Security guardrails | Known-vulnerable versions rejected by CI and production build; daily audits for both lockfiles and Dependabot update PRs configured | docs/audits/DEPENDENCY-AUDIT.md |
+| PRD preservation | Original and Phase II requests copied byte-for-byte; original SHA-256 unchanged | docs/MISSION-95-PRD.md; docs/MISSION-95-PHASE-II.md |
 
-The production test initially treated the browser-normalized homepage canonical trailing slash as a mismatch. Its expected URL now uses URL normalization; the full 48-view rerun passed. No application canonical was altered to satisfy that assertion.
+## Linux execution
 
-Local production origin was http://127.0.0.1:3013. Screenshots for every tested view are in output/mission95-browser-production. Historical screenshots are not controlled before captures. These passing checks establish the scoped increment, not the full PRD acceptance or deployment readiness.
+[Public CI run](https://github.com/sabledattatray/Datta-Sable/actions/runs/47648238717), source 3d5cb441e2741abb9627ce98bf2977b46fbcd50f.
 
-## Scope limits
+| Step | Observed conclusion |
+|---|---|
+| Set up job | success |
+| Initialize containers | success |
+| Run actions/checkout@v4 | success |
+| Run pnpm/action-setup@v4 | success |
+| Run actions/setup-node@v4 | success |
+| Run pnpm install --frozen-lockfile | success |
+| Run node scripts/check-dependency-floors.cjs | success |
+| Run pnpm exec prisma generate | success |
+| Run pnpm exec prisma db push --skip-generate | success |
+| Run node scripts/seed-isolated-staging.cjs | success |
+| Run pnpm run typecheck | success |
+| Run pnpm run lint | success |
+| Run pnpm test | success |
+| Run pnpm run audit:editorial | success |
+| Run pnpm run build | success |
+| Run node scripts/package-standalone.mjs | success |
+| Install isolated browser quality tools | success |
+| Production browser and accessibility checks | success |
+| Connected isolated HTTP and database checks | success |
+| Non-destructive isolated database restore exercise | success |
+| Publish bounded verification failure annotations | skipped |
+| Preserve review artifacts | success |
+| Stop containers | success |
+| Complete job | success |
 
-No production customer messages, newsletter subscriptions, purchases, CMS records, external repositories or data migrations were created. Configured database connectivity was unavailable; connected service success is unverified. Production field vitals, Lighthouse, manual screen-reader/zoom, Firefox/WebKit and comprehensive penetration testing were not performed.
+## Browser scope and retained failures
+
+Chromium covered 320, 375, 390, 768, 1024, 1440 and 1920px in both themes across ten representative routes. Firefox and WebKit covered 375/1440px in both themes. Browser versions and per-view results are in the combined report. Firefox required execution outside the restricted sandbox with an isolated profile. WebKit required local HTTPS because the production CSP upgrades HTTP asset requests; the temporary self-signed certificate was accepted only by the isolated loopback test context, without installing trust in the operating system.
+
+The first WebKit HTTPS run recorded one external Google ad-service CORS error. A native, unintercepted recheck of that exact research view passed with no errors or serious/critical axe violations. The initial error and retry remain in evidence. This does not certify advertising delivery. No optional provider is reported as verified by a mocked response.
+
+Original exploratory failures are retained: missing inline link underlines, insufficient light accent contrast, inaccessible code scrolling, absent dashboard H1, incorrect template ID link, Firefox startup/crash, plain-HTTP WebKit asset upgrades, truncated CI diagnostics and ROI CLS above 0.1. Fixes and environment corrections were checked separately; failed runs are not passing evidence.
+
+The ten known CMS article requests could not render from the restricted local server. Their published status was checked through a separate read-only database transaction; no redirect or fake successful page was introduced. Connected synthetic CMS publishing was tested in isolated Linux CI.
+
+## Limits
+
+Automated axe coverage is not manual WCAG certification. Screen-reader/zoom review, real provider email/payment delivery, production restore, live Search Console indexing, field INP, DataVerity verification and full technical review of 130 published CMS articles remain unverified or separate program work. No production database mutation, deployment, DNS change, purchase or campaign send was performed.

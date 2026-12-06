@@ -1,16 +1,16 @@
 # Mission 95 implementation roadmap
 
-Source: MISSION-95-PRD.md. This is an incremental implementation, not a declaration that the full program is complete.
+Sources: MISSION-95-PRD.md and MISSION-95-PHASE-II.md. Release verification establishes the scoped implementation, not completion of every editorial, commercial or authority objective.
 
-| Phase | Acceptance | Current scope |
+| Phase | Implemented / checked | Remaining scope |
 |---|---|---|
-| 0 Discovery | Inventories, baseline tests, observed benchmark with limitations | Source inventory and baseline tests complete; full production/screenshots/field metrics outstanding |
-| 1 Foundation | Honest API behavior, protected data, existing URLs, checks | Upload corrected; existing boundaries retained; no migration |
-| 2 Brand | Shared editorial tokens, six primary destinations, usable mobile navigation | New page system and home brand increment; global consolidation outstanding |
-| 3 Core pages | Product ecosystem and existing workflows preserved | Product directory linked to existing screenshots/case studies; broad homepage reordering outstanding |
-| 4 Authority | Research/lab/publications/topics/search discoverable | Implemented initial increment; complete product indexing and CMS authoring outstanding |
-| 5 Trust | Policy discovery and reporting; tested conversion | Trust pages implemented; existing contact/newsletter retained; connected staging verification outstanding |
-| 6 Verification | Source/build/browser evidence and independent manual reviews | See TEST-RESULTS.md for actual executions |
-| 7 Release | Linux artifact, staging signoff, backups and rollback | Not released; see RELEASE-READINESS-REPORT.md |
+| Discovery | Source/CMS inventories, baseline tests, public competitor text observations, 130 published article structural review | Independent technical/editorial review and external adoption evidence |
+| Foundation | Honest unavailable-upload response, preserved routes, draft/private search filtering, stable persistence callbacks, lint cleanup | External security assessment and long-term maintenance |
+| Brand | Shared teal tokens for both themes, neutral header, soft CTA tab, footer icons, compact mobile navigation, body frame removal | Periodic manual visual review of new content |
+| Core pages | Product-first homepage order, historical product images with disclosure, editorial research center, removed lifecycle section | Independently verify DataVerity and broader product maturity |
+| Authority | Three reproducible studies, downloadable fixtures, eleven distinct learning paths, repository filters, public CMS/search catalog | Peer review, full topic curricula, publication program and live repository release metadata |
+| Trust and conversion | Corrected unsupported privacy claims; consent controls; isolated authentication, CMS, inquiry and newsletter workflows | Email confirmation/delivery, payment/provider reconciliation and operator retention review |
+| Verification | Full source checks, production builds, cross-browser/SEO/performance tooling, isolated Linux job and restore tooling | Final evidence is recorded in TEST-RESULTS.md; manual assistive technology and field vitals remain separate |
+| Release | Branch pushed; private-asset packaging guards and rollback runbook | No merge, deployment, DNS change or production database mutation performed |
 
-Continue by verifying services in staging, reviewing editorial claims, verifying DataVerity and external product maturity, deepening topic guides, improving search coverage and adding CMS research entities only after model review. Deployment and external account changes require explicit authorization under the PRD.
+The existing CMS owns articles and commerce; executable research stays repository-backed so changes are reviewed with their fixtures. Additional CMS research authoring is an optional schema change requiring its own migration plan, not a prerequisite invented for this release.

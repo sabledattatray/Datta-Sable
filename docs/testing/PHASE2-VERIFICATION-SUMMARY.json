@@ -1,0 +1,273 @@
+{
+  "reviewedAt": "2026-12-06T12:25:42.176Z",
+  "sourceCommit": "3d5cb441e2741abb9627ce98bf2977b46fbcd50f",
+  "ci": {
+    "url": "https://github.com/sabledattatray/Datta-Sable/actions/runs/47648238717",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Initialize containers",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm/action-setup@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm install --frozen-lockfile",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run node scripts/check-dependency-floors.cjs",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm exec prisma generate",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm exec prisma db push --skip-generate",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run node scripts/seed-isolated-staging.cjs",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm run typecheck",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm run lint",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm test",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm run audit:editorial",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pnpm run build",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run node scripts/package-standalone.mjs",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install isolated browser quality tools",
+        "conclusion": "success"
+      },
+      {
+        "name": "Production browser and accessibility checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "Connected isolated HTTP and database checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "Non-destructive isolated database restore exercise",
+        "conclusion": "success"
+      },
+      {
+        "name": "Publish bounded verification failure annotations",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Preserve review artifacts",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run pnpm/action-setup@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Stop containers",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "browser": {
+    "uniqueViews": 220,
+    "unresolvedFailures": 0,
+    "historicalExternalErrors": 1,
+    "unavailable": []
+  },
+  "crawl": {
+    "requests": 324,
+    "sitemapUrls": 156,
+    "duplicates": 0,
+    "unresolvedKnownCmsDestinations": 10,
+    "otherIssues": 0
+  },
+  "performance": [
+    {
+      "route": "/",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 94,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 2862.921,
+      "cls": 0,
+      "tbtMs": 126.14474999999993,
+      "transferBytes": 557451
+    },
+    {
+      "route": "/research",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 90,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3263.4004000000014,
+      "cls": 0,
+      "tbtMs": 153.00000000000023,
+      "transferBytes": 506726
+    },
+    {
+      "route": "/blog/microsoft-fabric-real-time-intelligence-guide",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 76,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 4691.527,
+      "cls": 0.09951689284918266,
+      "tbtMs": 172.5,
+      "transferBytes": 794388
+    },
+    {
+      "route": "/knowledge/sql",
+      "browser": "Downloaded Chromium",
+      "validRuns": 3,
+      "performance": 76,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3567.7605,
+      "cls": 0,
+      "tbtMs": 374.73800000000006,
+      "transferBytes": 495483
+    },
+    {
+      "route": "/products/engineering",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 87,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3709.692815040213,
+      "cls": 0.003012416337468086,
+      "tbtMs": 169.99999999999932,
+      "transferBytes": 500727
+    },
+    {
+      "route": "/research/sql-join-aggregation",
+      "browser": "Downloaded Chromium",
+      "validRuns": 3,
+      "performance": 71,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3483.6440000000002,
+      "cls": 0,
+      "tbtMs": 1324.5000000000005,
+      "transferBytes": 525610
+    },
+    {
+      "route": "/services/dashboards",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 88,
+      "accessibility": 98,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3502.6104,
+      "cls": 0,
+      "tbtMs": 140.49999999999955,
+      "transferBytes": 544046
+    },
+    {
+      "route": "/search?q=sql",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 92,
+      "accessibility": 100,
+      "seo": 66,
+      "bestPractices": 96,
+      "lcpMs": 2880.228,
+      "cls": 0.0001248634233542339,
+      "tbtMs": 126.5,
+      "transferBytes": 499469
+    },
+    {
+      "route": "/dashboards/global-sales-intelligence",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 89,
+      "accessibility": 100,
+      "seo": 66,
+      "bestPractices": 96,
+      "lcpMs": 3472.4618,
+      "cls": 0,
+      "tbtMs": 142.00000000000045,
+      "transferBytes": 482482
+    },
+    {
+      "route": "/contact",
+      "browser": "Installed Edge",
+      "validRuns": 3,
+      "performance": 90,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3325.8466000000003,
+      "cls": 0.0002136326187756973,
+      "tbtMs": 103.00000000000045,
+      "transferBytes": 469667
+    }
+  ],
+  "tests": {
+    "passed": 294,
+    "failed": 0
+  },
+  "lint": {
+    "initialWarnings": 347,
+    "currentWarnings": 11,
+    "errors": 0
+  }
+}

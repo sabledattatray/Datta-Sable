@@ -431,3 +431,5 @@ Datta Sable © 2026 · All Rights Reserved
 ## Mission 95 engineering platform
 
 The supplied [Mission 95 PRD](docs/MISSION-95-PRD.md) is preserved in full. See the [implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md), [requirements matrix](docs/REQUIREMENTS-TRACEABILITY-MATRIX.md) and [release readiness report](docs/RELEASE-READINESS-REPORT.md) for implementation scope, evidence and open requirements. The initial increment adds research, a browser-local KPI lab, engineering product discovery, publications, trust and public search while retaining established routes and commerce/CMS workflows.
+
+Phase II adds executed SQL/profiling studies, downloadable fixtures, distinct learning paths, broader public search, shared light/dark accents and isolated Linux/PostgreSQL verification. The [Phase II request](docs/MISSION-95-PHASE-II.md), [verification checklist](docs/testing/VERIFICATION-CHECKLIST.md), [lint inventory](docs/audits/LINT-WARNING-INVENTORY.md) and [isolated release runbook](docs/testing/ISOLATED-RELEASE-RUNBOOK.md) document evidence and remaining limits.

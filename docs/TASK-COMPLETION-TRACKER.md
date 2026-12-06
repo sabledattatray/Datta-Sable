@@ -1,20 +1,23 @@
 # Task completion tracker
 
-- [x] Preserve the supplied PRD byte-for-byte as docs/MISSION-95-PRD.md.
-- [x] Read repository instructions, baseline configuration, route patterns, models and existing quality report.
-- [x] Run baseline regressions: 281 passed.
-- [x] Inventory source routes and CMS entities without data mutation.
-- [x] Record observed competitive information architecture and failed source access.
-- [x] Correct false upload-processing response and add regression coverage.
-- [x] Implement editorial research/lab/publications/open-source/trust/search/topic discovery.
-- [x] Preserve established portfolio, products, account and administrative routes.
-- [x] Add deterministic calculation, search and unavailable-upload tests.
-- [x] Complete scoped final build, source and 48-view production browser verification; see docs/testing/TEST-RESULTS.md.
-- [ ] Validate CMS, contact delivery, newsletter and payment workflows with isolated staging services.
-- [ ] Verify external product maturity, licenses, release history and DataVerity evidence.
-- [ ] Complete advanced topic lessons, repository filtering and CMS research authoring.
-- [ ] Complete manual accessibility, cross-browser and production performance review.
-- [ ] Validate the entire PRD acceptance list, calculate an evidence-based weighted score and prepare release signoff.
-- [ ] Deploy only when release gates are satisfied and authorized.
+## Verified implementation and release preparation
 
-No partial phase is presented as Verified Complete. See the traceability matrix for section-level status.
+- [x] Preserve both supplied requests as Markdown with original text intact.
+- [x] Implement research, labs, learning paths, product evidence, public search, repository filters and trust discovery.
+- [x] Apply shared light/dark accents, neutral header, soft project CTA, footer icons and compact mobile menu; remove decorative body frame/lifecycle section.
+- [x] Correct observed accessibility, template-link and planner layout defects.
+- [x] Complete 294 tests, production builds, 220-view browser matrix, Lighthouse and recursive route crawl.
+- [x] Execute Linux standalone, synthetic connected workflows and non-destructive isolated database restore.
+- [x] Patch reported dependency vulnerabilities; both lockfile audits now show zero known vulnerabilities.
+- [x] Enforce dependency floors during builds, daily audits and Dependabot updates.
+- [x] Update traceability, lint inventory, scorecard and scoped release evidence.
+- [x] Read Hostinger production target and existing main-branch automatic deployment configuration.
+
+## Broader program outcomes still open
+
+- [ ] Independent correctness/source and duplicate-intent review of the full published catalog.
+- [ ] Manual assistive-technology certification, real field vitals and live indexing outcomes.
+- [ ] Controlled real payment/email delivery and production disaster-recovery exercise.
+- [ ] Independent product maturity/credential/adoption verification and optional CMS research authoring.
+
+The verified acceptance rubric awards 68/100 scoped evidence points; no 95+ or complete 46-section transformation is claimed. Production deployment follows this verification snapshot and is recorded separately in its release Git tag.

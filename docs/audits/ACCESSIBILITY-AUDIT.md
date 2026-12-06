@@ -1,9 +1,11 @@
-# Accessibility audit
+# Accessibility verification — 6 December 2026
 
-New editorial pages use semantic sections/headings, native labeled search controls, keyboard links, table captions/scope, live calculation feedback and a reset control. Header search moves into the mobile navigation at narrow widths. Existing skip link, mobile dialog and theme controls retained.
+The final representative matrix covers 220 unique browser/viewport/theme combinations: Chromium at seven widths and Firefox/WebKit at 375/1440px. All checked views have one H1, no horizontal overflow and no unresolved serious/critical axe findings for the selected WCAG 2/2.1/2.2 tags. The exact route list, browser versions, screenshots and retained retries are in output/mission95-phase2/browser/combined-report.json.
 
-The first local browser pass identified three homepage engagement links with insufficient contrast after the teal update. Their text now uses the primary text token. Initial inspection also found header crowding; narrow header search moved to the mobile menu. A full rerun is recorded in TEST-RESULTS.md when completed.
+Mobile navigation opens and closes with Escape in both themes. The analytics example is loaded on request, offers a data table, reconciles its whole-number pipeline allocation and resets correctly. Footer icons remain decorative to assistive technology while their link text provides the name. Keyboard focus outlines remain despite removal of the decorative body frame.
 
-Target: WCAG 2.2 AA; conformance is not claimed. Manual screen-reader, 200–400% zoom, legacy dashboard and Firefox/WebKit review remain outstanding. Public limitations and assistance channel are at /trust/accessibility.
+Corrections include underlined inline research links, darker light-theme accent text, focusable horizontally scrollable code blocks, a proper synthetic dashboard heading, visible brand text as its accessible name and sequential service FAQ headings. The latter two Lighthouse findings were rechecked against the final development source with zero heading-order or label-content-name-mismatch violations.
 
-Final production rerun: all 48 route/view/theme combinations passed with no serious/critical automated axe findings, overflow or browser runtime errors. Lab editing/validation/reset and mobile menu/search access passed. This remains a subset of WCAG verification. See docs/testing/TEST-RESULTS.md.
+Firefox required an isolated profile outside the restricted sandbox. WebKit used a temporary loopback HTTPS proxy because production CSP upgrades insecure asset requests. One external Google ad-service CORS error occurred in the first HTTPS run; the same native view passed on recheck and the error remains recorded. Advertising delivery is not certified.
+
+This is scoped automation and representative visual/keyboard inspection. It is not complete WCAG conformance certification. Manual screen-reader and zoom review remain open, as do accessible alternatives for every legacy chart outside the tested scope. The original Phase I 48-view result is historical and is superseded by the matrix above.
