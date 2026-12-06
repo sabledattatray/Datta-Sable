@@ -83,3 +83,9 @@ test('standalone packaging excludes private resumes and paid ebook import source
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('landing page template links resolve by their public slug', () => {
+  const { TEMPLATES } = load('data/templates.ts');
+  const { LANDING_PAGES } = load('data/landing-pages.ts');
+  for (const page of LANDING_PAGES) if (page.associatedTemplate) assert.ok(TEMPLATES.some(template => template.slug === page.associatedTemplate), page.slug);
+});

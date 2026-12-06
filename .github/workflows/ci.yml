@@ -2,6 +2,7 @@ name: Quality gates
 on:
   push:
     branches: [main, develop, codex/mission95-phase2]
+    paths-ignore: ['docs/**', 'README.md']
   pull_request:
     branches: [main]
 permissions:

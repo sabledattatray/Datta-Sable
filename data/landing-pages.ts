@@ -41,7 +41,7 @@ export const LANDING_PAGES: LandingPage[] = [
     description: 'The precision-engineered system to announce your software launch without sounding like a generic sales pitch.',
     persona: 'SaaS Founders',
     intent: 'Execution',
-    associatedTemplate: 'li-viral-hook-1',
+    associatedTemplate: 'viral-linkedin-hooks-pack',
     associatedTool: '/tools/linkedin-formatter',
     benefitPoints: [
       'Product Hunt launch frameworks',

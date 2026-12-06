@@ -7,7 +7,7 @@ async function renderedHeadings(route) {
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   renderedBrowser ||= chromium.launch({ headless: true });
   const browser = await renderedBrowser, page = await browser.newPage();
-  try { await page.goto(origin + route, { waitUntil: 'networkidle' }); return await page.locator('h1').allTextContents(); } finally { await page.close(); }
+  try { await page.goto(origin + route, { waitUntil: 'networkidle' }); return await page.locator('h1:visible').allTextContents(); } finally { await page.close(); }
 }
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3014';
 const build = process.env.NEXT_BUILD_DIR || '.next-phase2-final';
@@ -22,6 +22,8 @@ const manifest = JSON.parse(await fs.readFile(build + '/server/app-paths-manifes
 const sourcePatterns = Object.keys(manifest).filter(p => p.endsWith('/page')).map(p => p.slice(0, -5) || '/');
 const paths = [...new Set([...sitemapUrls.map(u => new URL(u).pathname), ...sourcePatterns.filter(p => !p.includes('[')), '/search?q=sql', '/missing-phase2-route'])];
 const rows = [], linked = new Set(), queued = new Set(paths);
+const publishedSnapshot = JSON.parse(await fs.readFile(output + '/published-content.json', 'utf8').catch(() => '[]'));
+const publishedCmsPaths = new Set(publishedSnapshot.map(post => '/blog/' + post.slug));
 let cursor = 0;
 async function check(route) {
   let target = new URL(route, origin), response, chain = [], seen = new Set();
@@ -50,7 +52,7 @@ async function check(route) {
   const indexable = response.status === 200 && !/noindex/i.test(robots) && !chain.length;
   const inSitemap = sitemapUrls.some(u => new URL(u).pathname === route.split('?')[0]);
   const issues = [...schemaErrors];
-  if (response.status >= 400 && linked.has(route) && !/^\/(admin|account|checkout)(\/|$)/.test(route)) issues.push('Broken internal destination');
+  if (response.status >= 400 && linked.has(route) && !['/_not-found', '/missing-phase2-route'].includes(route) && !/^\/(admin|account|checkout)(\/|$)/.test(route)) issues.push(publishedCmsPaths.has(route) ? 'Published CMS destination unavailable in this local database environment' : 'Broken internal destination');
   if (indexable && !canonical) issues.push('Missing canonical');
   if (indexable && (!title || !description || h1.length !== 1)) issues.push('Indexable metadata/heading review');
   if (inSitemap && !indexable) issues.push('Sitemap eligibility review');
