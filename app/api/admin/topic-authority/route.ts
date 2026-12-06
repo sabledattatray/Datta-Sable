@@ -72,7 +72,7 @@ function parsePostFile(fileContent: string): PostMeta | null {
       tags,
       content
     };
-  } catch (e) {
+  } catch {
     return null;
   }
 }

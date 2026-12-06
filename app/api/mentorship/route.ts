@@ -8,7 +8,7 @@ import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { put } from '@vercel/blob';
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const tracks = await prisma.careerTrack.findMany({
       orderBy: { name: 'asc' }

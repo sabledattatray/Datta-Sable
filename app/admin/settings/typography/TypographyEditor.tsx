@@ -42,7 +42,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
       if (stored && JSON.stringify(stored) !== JSON.stringify(initialSettings)) setRecovered(stored);
     } catch { /* Editing and publishing still work without browser storage. */ }
     setReady(true);
-  }, []);
+  }, [initialSettings]);
 
   useEffect(() => {
     if (!ready || !valid || (recovered && !dirty)) return;
@@ -220,12 +220,12 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
                 <p style={{ fontSize: 16, lineHeight: 1.75 }}>Practical guides for curious minds. Build your knowledge of <strong>Microsoft Fabric</strong>, Power BI, and modern data engineering.</p>
                 <h2 style={{ fontSize: 32, fontWeight: 700, fontFamily: 'Syne, sans-serif' }}>A clearer perspective</h2>
                 <h3 style={{ fontSize: 24, fontWeight: 600 }}>Turn knowledge into action</h3>
-                <p style={{ fontSize: 16, lineHeight: 1.75 }}>Good typography makes every article easier to explore. <a href="#typography-preview" onClick={event => event.preventDefault()} style={{ color: previewTheme === 'dark' ? '#c9f31d' : '#0059b3', textDecoration: 'underline' }}>Explore a practical guide</a> and discover what you can create.</p>
+                <p style={{ fontSize: 16, lineHeight: 1.75 }}>Good typography makes every article easier to explore. <a href="#typography-preview" onClick={event => event.preventDefault()} style={{ color: previewTheme === 'dark' ? 'var(--accent)' : 'var(--accent)', textDecoration: 'underline' }}>Explore a practical guide</a> and discover what you can create.</p>
                 <div className={styles.sampleDivider} />
                 <h4 style={{ fontSize: 22, fontWeight: 600 }}>H4 · The details matter</h4><h5 style={{ fontSize: 18, fontWeight: 600 }}>H5 · Designed for reading</h5><h6 style={{ fontSize: 16, fontWeight: 600 }}>H6 · One step further</h6>
                 <small style={{ fontSize: 'var(--text-small)' }}>A small caption · Updated weekly · 8 minute read</small>
                 <pre><code style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 'var(--text-small)' }}>SELECT insight FROM ideas;</code></pre>
-                <button type="button" style={{ background: previewTheme === 'dark' ? '#c9f31d' : '#0059b3', color: previewTheme === 'dark' ? '#000' : '#fff', fontSize: 14, fontWeight: 600, border: 0, padding: '12px 20px', borderRadius: 10 }}>Start learning ↗</button>
+                <button type="button" style={{ background: previewTheme === 'dark' ? 'var(--accent)' : 'var(--accent)', color: previewTheme === 'dark' ? '#000' : '#fff', fontSize: 14, fontWeight: 600, border: 0, padding: '12px 20px', borderRadius: 10 }}>Start learning ↗</button>
               </div>
             </div>
             <p className={styles.previewNote}>This sample updates as you edit. “Preview website” opens your actual homepage with the unpublished draft and keeps it synced in this browser.</p>

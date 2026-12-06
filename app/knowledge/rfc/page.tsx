@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { FileText, GitPullRequest, ShieldCheck, Zap, Activity, ChevronRight, Share2, Download } from 'lucide-react';
+import { GitPullRequest, ChevronRight, Download } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RFCHub() {

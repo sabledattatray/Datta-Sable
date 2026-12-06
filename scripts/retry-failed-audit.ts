@@ -1,5 +1,5 @@
 import fs from 'fs';
-import path from 'path';
+
 import * as cheerio from 'cheerio';
 import { prisma } from '../lib/prisma';
 
@@ -9,7 +9,7 @@ const CANONICAL_ORIGIN = 'https://dattasable.com';
 async function fixFailedItems() {
   const jsonPath = 'docs/adsense/raw-crawl-results.json';
   const data: any[] = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
-  const sitemapUrls = new Set(data.filter(d => d.inSitemap).map(d => d.url));
+  
 
   const failedIndices = data.map((d, i) => d.status === 500 && d.evidence.includes('Crawl fetch failed') ? i : -1).filter(i => i !== -1);
   console.log(`Found ${failedIndices.length} items that failed due to dev server restart. Re-auditing sequentially...`);

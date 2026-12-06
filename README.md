@@ -427,3 +427,7 @@ Whether you are seeking enterprise business intelligence architecture, custom da
 Datta Sable © 2026 · All Rights Reserved
 
 </div>
+
+## Mission 95 engineering platform
+
+The supplied [Mission 95 PRD](docs/MISSION-95-PRD.md) is preserved in full. See the [implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md), [requirements matrix](docs/REQUIREMENTS-TRACEABILITY-MATRIX.md) and [release readiness report](docs/RELEASE-READINESS-REPORT.md) for implementation scope, evidence and open requirements. The initial increment adds research, a browser-local KPI lab, engineering product discovery, publications, trust and public search while retaining established routes and commerce/CMS workflows.

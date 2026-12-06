@@ -1,10 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  TrendingUp, CheckCircle2, RefreshCw, Globe,
-  Search, Link as LinkIcon, FileText, ArrowUpRight, Zap, ShieldCheck, Sparkles, AlertCircle
-} from 'lucide-react';
+import { CheckCircle2, RefreshCw, Globe, Link as LinkIcon, FileText, ShieldCheck } from 'lucide-react';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 export default function SeoIntelligencePage() {
@@ -26,7 +23,7 @@ export default function SeoIntelligencePage() {
       } else {
         setActionOutput({ message: data.error || 'Failed to execute action' });
       }
-    } catch (err) {
+    } catch {
       setActionOutput({ message: 'Network error while executing action' });
     } finally {
       setLoadingAction(null);

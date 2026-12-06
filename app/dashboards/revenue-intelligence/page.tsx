@@ -1,21 +1,9 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useTheme } from '@/components/ThemeProvider';
-import { 
-  TrendingUp, 
-  Users, 
-  DollarSign, 
-  ShoppingCart, 
-  ArrowUpRight, 
-  ArrowDownRight,
-  ChevronRight,
-  Globe,
-  Zap,
-  LayoutDashboard,
-  Target
-} from 'lucide-react';
+import { Users, DollarSign, Zap, LayoutDashboard, Target } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -299,7 +287,7 @@ export default function RevenueIntelligence() {
             <div className="bg-[var(--surface2)] border border-[var(--border)] p-6">
               <h3 className="text-xs font-black uppercase tracking-widest text-[var(--muted)] mb-6">Conversion Funnel</h3>
               <div className="space-y-4">
-                {data.funnel.map((f: any, idx: number) => (
+                {data.funnel.map((f: any) => (
                   <div key={f.n} className="relative">
                     <div className="flex justify-between text-[length:var(--text-small)] mono mb-1 relative z-10">
                       <span className="text-[var(--muted)]">{f.n}</span>
@@ -310,7 +298,7 @@ export default function RevenueIntelligence() {
                         initial={{ width: 0 }}
                         animate={{ width: `${f.pct}%` }}
                         className="h-full opacity-30"
-                        style={{ background: '#c9f31d' }}
+                        style={{ background: 'var(--accent)' }}
                       />
                       <div className="absolute inset-0 flex items-center justify-center text-[length:var(--text-small)] mono font-bold opacity-40">
                         {f.pct}%

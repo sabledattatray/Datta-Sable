@@ -3,19 +3,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  Copy, 
-  Check, 
-  Wand2, 
-  Trash2, 
-  Sparkles, 
-  ArrowLeft,
-  Cpu,
-  Target,
-  ShieldCheck,
-  RotateCcw,
-  ArrowUpRight
-} from 'lucide-react';
+import { Copy, Check, Wand2, Sparkles, ArrowLeft, Cpu, Target, ShieldCheck, RotateCcw, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { useSurgicalPersistence } from '@/lib/hooks/useSurgicalPersistence';
@@ -63,7 +51,7 @@ function PromptGeneratorContent() {
   }, [profile.persona]);
   
   // Save global state for workspace
-  const [_, setGlobalState] = useSurgicalPersistence('prompt-state', { topic: '', persona: '', platform: '' });
+  const [, setGlobalState] = useSurgicalPersistence('prompt-state', { topic: '', persona: '', platform: '' });
 
   useEffect(() => {
     // Check for template injection via native URL search params to avoid build-time CSR bailout
@@ -79,11 +67,11 @@ function PromptGeneratorContent() {
         }
       }
     }
-  }, []);
+  }, [setTopic, setPlatform]);
 
   useEffect(() => {
     setGlobalState({ topic, persona, platform });
-  }, [topic, persona, platform]);
+  }, [topic, persona, platform, setGlobalState]);
 
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   const [copied, setCopied] = useState(false);
@@ -95,7 +83,7 @@ function PromptGeneratorContent() {
     }
 
     const personaLabel = PERSONAS.find(p => p.id === persona)?.label;
-    const platformLabel = PLATFORMS.find(p => p.id === platform)?.label;
+    
 
     let prompt = `Act as a ${personaLabel} highly specialized in my request. `;
     prompt += `Your primary goal is ${profile.intent} and your communication style is ${profile.style}. `;

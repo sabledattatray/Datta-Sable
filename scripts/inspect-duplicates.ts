@@ -1,5 +1,5 @@
 import { prisma } from '../lib/prisma';
-import * as fs from 'fs';
+
 
 async function inspectDuplicates() {
   const slugs = [

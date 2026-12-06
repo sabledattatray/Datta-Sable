@@ -22,7 +22,7 @@ export default function BlockRenderer({ blocks }: BlockRendererProps) {
 
 function BlockNode({ block }: { block: EditorBlock }) {
   const { type, content } = block;
-  const metadata = (block.metadata || {}) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const metadata = (block.metadata || {}) as Record<string, any>; 
 
   // Apply contextual styling
   const customStyles: React.CSSProperties = {

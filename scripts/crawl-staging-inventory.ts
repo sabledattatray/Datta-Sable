@@ -1,5 +1,5 @@
 import fs from 'fs';
-import path from 'path';
+
 import * as cheerio from 'cheerio';
 
 interface CrawlResult {
@@ -64,7 +64,7 @@ async function runStagingCrawl() {
   // 2. Read existing 01-route-inventory.csv
   const rawCsv = fs.readFileSync('docs/adsense/01-route-inventory.csv', 'utf-8');
   const lines = rawCsv.split('\n').filter(l => l.trim().length > 0);
-  const header = parseCsvLine(lines[0]);
+  parseCsvLine(lines[0]);
   console.log(`Loaded ${lines.length - 1} routes from 01-route-inventory.csv`);
 
   const results: CrawlResult[] = [];

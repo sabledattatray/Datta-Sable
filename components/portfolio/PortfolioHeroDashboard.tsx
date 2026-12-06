@@ -2,22 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
-import {
-  Activity,
-  ArrowUpRight,
-  BarChart3,
-  CheckCircle2,
-  Cpu,
-  Database,
-  Filter,
-  Layers,
-  Pause,
-  Play,
-  Server,
-  Sparkles,
-  TrendingUp,
-  Zap,
-} from 'lucide-react';
+import { Activity, ArrowUpRight, CheckCircle2, Cpu, Filter, Layers, Pause, Play, Server, Sparkles, TrendingUp, Zap } from 'lucide-react';
 import styles from './PortfolioHeroDashboard.module.css';
 
 interface ScenarioData {

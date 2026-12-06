@@ -1,0 +1,12 @@
+export const engineeringTopics = [
+  { slug: 'microsoft-fabric', name: 'Microsoft Fabric', keywords: ['fabric', 'onelake', 'lakehouse'], prerequisite: 'Basic SQL, data modeling and familiarity with cloud workspaces.', exercise: 'Map source, ingestion, storage and semantic-model boundaries before selecting a workload.' },
+  { slug: 'power-bi', name: 'Power BI', keywords: ['power bi', 'semantic model'], prerequisite: 'Tabular data and basic measures.', exercise: 'Define the grain of a fact table and document every relationship before adding visuals.' },
+  { slug: 'dax', name: 'DAX', keywords: ['dax', 'calculation group'], prerequisite: 'Power BI relationships, measures and filter context.', exercise: 'Write a measure and verify totals using a small table with known answers.' },
+  { slug: 'sql', name: 'SQL', keywords: ['sql', 'warehouse'], prerequisite: 'Tables, keys and elementary relational concepts.', exercise: 'Check join cardinality and count records before and after each transformation.' },
+  { slug: 'python', name: 'Python', keywords: ['python', 'pyspark'], prerequisite: 'Variables, functions and a local interpreter.', exercise: 'Validate a small input dataset and return explicit errors for missing fields.' },
+  { slug: 'excel', name: 'Excel', keywords: ['excel', 'spreadsheet', 'mis'], prerequisite: 'Tables, formulas and basic spreadsheet navigation.', exercise: 'Reconcile a source table with its summary and inspect denominator definitions.' },
+  { slug: 'power-query', name: 'Power Query', keywords: ['power query', 'dataflow'], prerequisite: 'Tables, data types and refresh concepts.', exercise: 'Combine two sample tables and test the behavior when a column is missing.' },
+  { slug: 'data-quality', name: 'Data quality', keywords: ['quality', 'validation', 'reconciliation'], prerequisite: 'Counts, keys and business definitions.', exercise: 'Write rules for required fields, uniqueness and valid ranges before profiling data.' },
+  { slug: 'automation', name: 'Automation', keywords: ['automation', 'workflow', 'pipeline'], prerequisite: 'A documented manual process and its exception cases.', exercise: 'Define retries, duplicate handling and a human review step for one workflow.' },
+  { slug: 'full-stack-engineering', name: 'Full-stack engineering', keywords: ['next.js', 'full-stack', 'api'], prerequisite: 'HTML, JavaScript and HTTP basics.', exercise: 'Trace a validated request from the form through authorization to storage.' },
+] as const;

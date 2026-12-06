@@ -1,13 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import {
-  FileText, Plus, Search, Trash2, Edit2,
-  ChevronLeft, Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight,
-  Type, Highlighter, Save, Settings, Image as ImageIcon,
-  Eye, EyeOff, Columns, Globe, Laptop, Smartphone, CheckCircle2, XCircle, AlertCircle, Sparkles, Megaphone,
-  BookOpen, TrendingUp, CheckCheck, ExternalLink
-} from 'lucide-react';
-import { posts as mainPosts } from '@/app/blog/data';
+import { FileText, Plus, Search, Trash2, Edit2, ChevronLeft, Save, Image as ImageIcon, Eye, Columns, Globe, Laptop, Smartphone, CheckCircle2, XCircle, AlertCircle, Sparkles, Megaphone, BookOpen, TrendingUp, CheckCheck, ExternalLink } from 'lucide-react';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTheme } from '@/components/ThemeProvider';
@@ -78,7 +72,7 @@ function getDbKeyword(post: any): string {
     try {
       const parsed = JSON.parse(post.blocks);
       kw = parsed.focusedKeyword || '';
-    } catch (e) {}
+    } catch {}
   }
   return kw;
 }
@@ -180,29 +174,7 @@ function getKeyword(post: any): string {
   return getDbKeyword(post) || getFallbackKeyword(post.title, post.slug || '');
 }
 
-const initialPosts = mainPosts.map((p, idx) => {
-  const content = p.content || '';
-  const wordCount = calculateWordCount(content);
-  const dbKw = getDbKeyword(p);
-  const kw = dbKw || getFallbackKeyword(p.title, p.slug || '');
-  const isFallback = !dbKw;
-  const seoResult = calculateSeoScore(p.title, p.slug || '', content, p.excerpt || '', kw, [], isFallback);
 
-  return {
-    id: idx + 1,
-    title: p.title,
-    slug: p.slug,
-    category: p.category,
-    status: 'Published',
-    date: p.date,
-    views: Math.floor(Math.random() * 2000).toString(),
-    excerpt: p.excerpt,
-    content: p.content,
-    image: p.image,
-    wordCount,
-    seoScore: seoResult.score,
-  };
-});
 
 function calculateSeoScore(title: string, slug: string, content: string, excerpt: string, keyword: string, otherPosts: any[] = [], isFallback: boolean = false) {
   if (!keyword) return {
@@ -344,7 +316,7 @@ function calculateSeoScore(title: string, slug: string, content: string, excerpt
       try {
         const parsed = JSON.parse(p.blocks);
         otherKwStr = parsed.focusedKeyword || '';
-      } catch (e) {}
+      } catch {}
     }
     return otherKwStr.toLowerCase().split(',').map((s: string) => s.trim()).includes(kw);
   });
@@ -460,8 +432,8 @@ export default function AdminBlog() {
   });
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
-  const [showTextColorPicker, setShowTextColorPicker] = useState(false);
-  const [showHighlightPicker, setShowHighlightPicker] = useState(false);
+  
+  
   const [showCategoryManager, setShowCategoryManager] = useState(false);
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
@@ -471,12 +443,12 @@ export default function AdminBlog() {
   // Phase 1: Writer Experience Foundation States
   const [isSlugManual, setIsSlugManual] = useState(false);
   const [slugError, setSlugError] = useState('');
-  const [imageTab, setImageTab] = useState<'upload' | 'url' | 'library'>('upload');
-  const [urlInput, setUrlInput] = useState('');
-  const [libraryImages, setLibraryImages] = useState<any[]>([]);
-  const [loadingLibrary, setLoadingLibrary] = useState(false);
-  const [isDraggingImage, setIsDraggingImage] = useState(false);
-  const [showRecoveryModal, setShowRecoveryModal] = useState(false);
+  
+  
+  
+  
+  
+  const [, setShowRecoveryModal] = useState(false);
   const triggerAutosaveRef = useRef<(() => void) | null>(null);
 
   // Rank Math SEO states
@@ -794,8 +766,8 @@ export default function AdminBlog() {
     );
   };
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [, setLoading] = useState(true);
+  const [, setError] = useState('');
 
   const fetchPosts = async () => {
     setLoading(true);
@@ -820,9 +792,9 @@ export default function AdminBlog() {
         };
       });
       setPosts(mapped);
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      setError(err.message || 'An error occurred while loading posts.');
+      setError(err instanceof Error ? err.message : 'An error occurred while loading posts.');
     } finally {
       setLoading(false);
     }
@@ -840,9 +812,12 @@ export default function AdminBlog() {
     }
   }, [posts]);
 
+  const editorSnapshot = useRef({ formData, editingPost });
+  useEffect(() => { editorSnapshot.current = { formData, editingPost }; });
+
   useEffect(() => {
-    if (isEditing && editorRef.current && editorRef.current.innerHTML !== formData.content) {
-      editorRef.current.innerHTML = formData.content;
+    if (isEditing && editorRef.current && editorRef.current.innerHTML !== editorSnapshot.current.formData.content) {
+      editorRef.current.innerHTML = editorSnapshot.current.formData.content;
     }
   }, [isEditing]);
 
@@ -1044,7 +1019,7 @@ export default function AdminBlog() {
             timestamp: Date.now()
           })
         );
-      } catch (e) {}
+      } catch {}
 
       if (!editingPost) {
         setEditingPost(mappedPost);
@@ -1062,7 +1037,7 @@ export default function AdminBlog() {
   // Keep triggerAutosaveRef updated
   useEffect(() => {
     triggerAutosaveRef.current = triggerAutosave;
-  }, [formData, isEditing, originalData, editingPost, saveStatus]);
+  });
 
   // Debounced trigger for typing autosave (keeps UI responsive)
   useEffect(() => {
@@ -1082,7 +1057,7 @@ export default function AdminBlog() {
             timestamp: Date.now()
           })
         );
-      } catch (e) {}
+      } catch {}
 
       const timer = setTimeout(() => {
         if (triggerAutosaveRef.current) triggerAutosaveRef.current();
@@ -1092,7 +1067,7 @@ export default function AdminBlog() {
     } else {
       setSaveStatus('saved');
     }
-  }, [formData, isEditing, originalData]);
+  }, [formData, isEditing, originalData, editingPost]);
 
   // Interval trigger for autosave (every 20 seconds)
   useEffect(() => {
@@ -1103,8 +1078,9 @@ export default function AdminBlog() {
     return () => clearInterval(interval);
   }, [isEditing]);
 
-  // Auto-recovery check when entering editing mode
+  // Check recovery once on entry, using the latest committed snapshot.
   useEffect(() => {
+    const { formData, editingPost } = editorSnapshot.current;
     if (!isEditing) {
       setHasAutosaveToRestore(null);
       setShowRecoveryModal(false);
@@ -1175,12 +1151,7 @@ export default function AdminBlog() {
       return 0;
     });
 
-  const handleAddCategory = () => {
-    if (newCat && !categories.includes(newCat)) {
-      setCategories([...categories, newCat]);
-      setNewCat('');
-    }
-  };
+  
 
   const handleRenameCategory = async (oldName: string, newName: string) => {
     if (!newName.trim() || oldName === newName) {
@@ -1324,7 +1295,7 @@ export default function AdminBlog() {
 
       try {
         localStorage.removeItem('admin_blog_autosave');
-      } catch (e) {}
+      } catch {}
       
       setOriginalData(null);
       setIsEditing(false);
@@ -1392,10 +1363,7 @@ export default function AdminBlog() {
     });
   };
 
-  const execCommand = (cmd: string, val = '') => {
-    document.execCommand(cmd, false, val);
-    handleEditorChange();
-  };
+  
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -2136,7 +2104,7 @@ export default function AdminBlog() {
                   setShowUnsavedModal(false);
                   try {
                     localStorage.removeItem('admin_blog_autosave');
-                  } catch (e) {}
+                  } catch {}
                   setOriginalData(null);
                   setIsEditing(false);
                 }}
@@ -2508,7 +2476,7 @@ export default function AdminBlog() {
                         onClick={() => {
                           try {
                             localStorage.removeItem('admin_blog_autosave');
-                          } catch (e) {}
+                          } catch {}
                           setHasAutosaveToRestore(null);
                         }}
                         style={{
@@ -2877,15 +2845,12 @@ export default function AdminBlog() {
                 const activeIdx = activeKeywordIndex >= keywords.length ? 0 : activeKeywordIndex;
                 const activeAnalysis = keywordAnalyses[activeIdx];
                 if (!activeAnalysis) return null;
-
-                const radius = 26;
-                const circumference = 2 * Math.PI * radius;
-                const strokeDashoffset = circumference - (activeAnalysis.analysis.score / 100) * circumference;
+                
                 const scoreColor = activeAnalysis.analysis.score >= 80 ? '#10b981' : activeAnalysis.analysis.score >= 50 ? '#f59e0b' : '#ef4444';
 
                 const googleBg = isDark ? '#171717' : '#ffffff';
                 const googleTitleColor = isDark ? '#8ab4f8' : '#1a0dab';
-                const googleUrlColor = isDark ? '#bdc1c6' : '#202124';
+                
                 const googleSnippetColor = isDark ? '#bdc1c6' : '#4d5156';
 
                 const getLengthColor = (len: number, min: number, max: number) => {

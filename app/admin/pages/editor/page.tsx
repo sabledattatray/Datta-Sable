@@ -1,7 +1,7 @@
 'use client';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
-import { useState, useEffect, useRef, Suspense } from 'react';
-import { ArrowLeft, Save, Eye, EyeOff, AlertCircle, CheckCircle2, ChevronRight, Layers, X, Globe, FileText, Columns, Sparkles, XCircle, ChevronLeft } from 'lucide-react';
+import { useState, useEffect, Suspense } from 'react';
+import { Save, Eye, AlertCircle, CheckCircle2, X, Globe, FileText, Columns, XCircle, ChevronLeft } from 'lucide-react';
 import { useTheme } from '@/components/ThemeProvider';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';

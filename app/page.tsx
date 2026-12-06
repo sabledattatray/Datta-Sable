@@ -9,7 +9,7 @@ import { getConsultingProfile } from '@/lib/consulting-profile';
 import styles from '@/components/home/ConsultingHome.module.css';
 
 export const revalidate = 300;
-const title = 'Datta Sable | BI Consultant, Web Developer & Automation Specialist';
+const title = 'Datta Sable | Independent BI, Data Engineering & Automation Consultant';
 const description = 'Independent technology consultant specializing in web development, Power BI, Microsoft Fabric, data engineering and business automation. Available for freelance and remote projects.';
 export const metadata: Metadata = {
   title: { absolute: title }, description,

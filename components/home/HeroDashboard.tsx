@@ -52,11 +52,17 @@ export default function HeroDashboard() {
   const points = data.map((value, i) => [34 + i * step, 130 - value / max * 105]);
   const line = points.map(([x,y],i) => i === 0 ? `M ${x} ${y}` : `C ${x-step/2} ${points[i-1][1]}, ${x-step/2} ${y}, ${x} ${y}`).join(' ');
   const stages = ['Discovery', 'Qualified', 'Proposal', 'Closing'];
-  const stageRates = [.36, .28, .22, .14];
+  const stageWeights = [.36, .28, .22, .14];
   const ringColors = ['var(--accent)', 'var(--accent2)', 'var(--muted)', 'color-mix(in srgb,var(--text) 75%,var(--border))'];
   const circumference = 2 * Math.PI * 61;
   const stageIndex = Math.min(point, 3);
   const opportunityCount = Math.max(1, Math.round(64 * factor * periodFactor));
+  const stageCounts = stageWeights.map(weight => Math.floor(weight * opportunityCount));
+  const remainder = opportunityCount - stageCounts.reduce((sum, count) => sum + count, 0);
+  stageWeights.map((weight, index) => ({ index, fraction: weight * opportunityCount - stageCounts[index] })).sort((a,b) => b.fraction - a.fraction).slice(0, remainder).forEach(item => stageCounts[item.index]++);
+  const stageRates = stageCounts.map(count => count / opportunityCount);
+  const seriesTotal = data.reduce((sum, value) => sum + value, 0);
+  const formatValue = (value: number) => viewIndex === 0 ? '$' + (value * 1000).toLocaleString('en-US', { maximumFractionDigits: 0 }) : value.toLocaleString('en-US', { maximumFractionDigits: 1 });
   const chooseView = (index: number) => { setViewIndex(index); setChannel(null); setPoint(7); setPlaying(false); };
   return (
     <div className={styles.scene} data-tone={tone} onPointerEnter={() => setEngaged(true)} onPointerLeave={() => setEngaged(false)} onFocusCapture={() => setEngaged(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }}>
@@ -72,14 +78,14 @@ export default function HeroDashboard() {
             <div className={styles.periods} role="group" aria-label="Reporting period">{periods.map((item,index) => <button key={item} aria-pressed={period === index} className={period === index ? styles.periodSelected : ''} onClick={() => { setPeriod(index); setPlaying(false); }}>{item}</button>)}</div>
           </div>
           <div className={styles.metrics}>
-            <div className={styles.primaryMetric}><span>{view.metric}</span><div><strong>{viewIndex === 1 ? Math.round(12486 * factor * periodFactor).toLocaleString('en-US') : '$' + Math.round((viewIndex === 0 ? 284620 : 426800) * factor * periodFactor).toLocaleString('en-US')}</strong><em><ArrowUpRight size={12} />{view.change}</em></div><small>{channel === null ? 'All channels' : channels[viewIndex][channel]} · {periods[period]} sample</small></div>
-            <div className={styles.miniMetric}><span>{view.secondary[1]}</span><strong>{viewIndex === 1 ? view.secondary[0] : Math.max(1, Math.round((viewIndex === 0 ? 1842 : 64) * factor * periodFactor)).toLocaleString('en-US')}</strong><svg viewBox="0 0 80 22" aria-hidden="true">{viewIndex === 0 ? <path d="M1 20 13 14 24 16 36 7 48 12 60 4 79 1" /> : viewIndex === 1 ? <><circle cx="13" cy="11" r="9" stroke="var(--border)" strokeWidth="3" /><circle cx="13" cy="11" r="9" strokeWidth="3" strokeDasharray="55.6 56.55" transform="rotate(-90 13 11)" /><path d="m34 11 4 4 8-9" /></> : <><rect x="1" y="3" width="75" height="3" rx="1.5" fill="var(--accent)" opacity=".35" /><rect x="1" y="10" width="51" height="3" rx="1.5" fill="var(--accent)" opacity=".65" /><rect x="1" y="17" width="27" height="3" rx="1.5" fill="var(--accent)" /></>}</svg></div>
-            <div className={styles.miniMetric}><span>{view.third[1]}</span><strong>{view.third[0]}</strong><small>Illustrative data</small></div>
+            <div className={styles.primaryMetric}><span>{view.metric}</span><div><strong>{viewIndex === 2 ? opportunityCount + ' opportunities' : formatValue(seriesTotal)}</strong><em>Synthetic data</em></div><small>{channel === null ? 'All channels' : channels[viewIndex][channel]} · {periods[period]} sample</small></div>
+            <div className={styles.miniMetric}><span>{viewIndex === 2 ? 'Pipeline stages' : 'Displayed points'}</span><strong>{viewIndex === 2 ? stages.length : data.length}</strong><small>Disclosed below</small></div>
+            <div className={styles.miniMetric}><span>{viewIndex === 2 ? 'Qualified share' : 'Mean per point'}</span><strong>{viewIndex === 2 ? (stageRates[1]*100).toFixed(1)+'%' : formatValue(seriesTotal/data.length)}</strong><small>Calculated from this view</small></div>
           </div>
           <div className={styles.chartSurface}>
           <div className={styles.chartHeader}>
             <span><i />{viewIndex === 0 ? 'Revenue performance' : viewIndex === 1 ? 'Workflow throughput' : 'Opportunity mix'}</span>
-            <strong>{viewIndex === 2 ? stages[stageIndex] : labels[period][point]} <span>{viewIndex === 2 ? Math.max(1, Math.round(opportunityCount * stageRates[stageIndex])) + ' deals' : view.unit + data[point] + view.suffix + (viewIndex === 1 ? ' / ' + planned[point] + ' planned' : '')}</span></strong>
+            <strong>{viewIndex === 2 ? stages[stageIndex] : labels[period][point]} <span>{viewIndex === 2 ? stageCounts[stageIndex] + ' deals' : view.unit + data[point] + view.suffix + (viewIndex === 1 ? ' / ' + planned[point] + ' planned' : '')}</span></strong>
           </div>
           <div className={styles.plotStage} ref={plotRef}>
           {viewIndex === 2 ? (
@@ -89,7 +95,7 @@ export default function HeroDashboard() {
                 <circle cx="90" cy="90" r="61" className={styles.ringTrack} />
                 {stages.map((stage,index) => <circle key={stage} cx="90" cy="90" r="61" className={styles.ringSegment} stroke={ringColors[index]} strokeWidth={stageIndex === index ? 22 : 17} strokeDasharray={`${stageRates[index]*circumference-5} ${circumference}`} strokeDashoffset={-stageRates.slice(0,index).reduce((sum,share)=>sum+share,0)*circumference} transform="rotate(-90 90 90)" tabIndex={0} role="button" aria-label={`${stage}: ${Math.round(stageRates[index]*100)} percent`} onPointerEnter={() => setPoint(index)} onFocus={() => setPoint(index)} onClick={() => {setPoint(index);setPlaying(false);}} onKeyDown={event => {if(event.key === 'Enter' || event.key === ' '){event.preventDefault();setPoint(index);setPlaying(false);}}} />)}
               </svg>
-              <div className={styles.ringCenter} aria-live="polite"><span>{stages[stageIndex]}</span><strong>{Math.max(1,Math.round(opportunityCount*stageRates[stageIndex]))}</strong><small>deals</small></div>
+              <div className={styles.ringCenter} aria-live="polite"><span>{stages[stageIndex]}</span><strong>{stageCounts[stageIndex]}</strong><small>deals</small></div>
               </div>
               <div className={styles.stageList} role="group" aria-label="Pipeline stages">
                 {stages.map((stage,index) => <button key={stage} className={stageIndex === index ? styles.mixSelected : ''} aria-pressed={stageIndex === index} onPointerEnter={() => setPoint(index)} onFocus={() => setPoint(index)} onClick={() => {setPoint(index);setPlaying(false);}}><i style={{background:ringColors[index]}} /><span>{stage}</span><strong>{Math.round(stageRates[index]*100)}<small>%</small></strong></button>)}
@@ -123,6 +129,7 @@ export default function HeroDashboard() {
         </div>
         <details className={styles.exploreDetails}>
           <summary><span><Layers size={15}/> Explore &amp; personalize</span><ChevronDown size={16}/></summary>
+        <div className={styles.dataTable}><details><summary>View the displayed sample data</summary><table><caption>{viewIndex === 2 ? 'Synthetic opportunity allocation; whole counts sum to the displayed total' : 'Synthetic series used for the headline total and chart'}</caption><thead><tr><th scope="col">{viewIndex === 2 ? 'Stage' : 'Point'}</th><th scope="col">{viewIndex === 2 ? 'Count' : 'Value'}</th><th scope="col">{viewIndex === 2 ? 'Share' : 'Synthetic target'}</th></tr></thead><tbody>{(viewIndex === 2 ? stages : labels[period]).map((label,index)=><tr key={label}><th scope="row">{label}</th><td>{viewIndex === 2 ? stageCounts[index] : formatValue(data[index])}</td><td>{viewIndex === 2 ? (stageRates[index]*100).toFixed(1)+'%' : formatValue(planned[index])}</td></tr>)}</tbody></table></details><button type="button" onClick={()=>{chooseView(0);setPeriod(1);setTone('signature');}}>Reset demonstration</button></div>
         <div className={styles.appearance}>
           <span><Layers size={15}/> Make it yours</span>
           <div className={styles.swatches} role="group" aria-label="Preview accent color">
@@ -131,7 +138,7 @@ export default function HeroDashboard() {
         </div>
           <div className={styles.channelControls}>
             <div className={styles.channelHeader}><span>Channel contribution</span><button onClick={() => { setChannel(null); setPlaying(false); }} disabled={channel === null}>Reset filter</button></div>
-            <div className={styles.channels}>{channels[viewIndex].map((name,index) => <button key={name} aria-pressed={channel === index} className={channel === index ? styles.channelSelected : ''} onClick={() => {setChannel(channel === index ? null : index);setPlaying(false);}}><span>{name}<ArrowUpRight size={11} /></span><div><i style={{width: `${[76,49,30][index]}%`,opacity:[1,.65,.35][index]}} /></div><strong>{[52,30,18][index]}<small>%</small></strong></button>)}</div>
+            <div className={styles.channels}>{channels[viewIndex].map((name,index) => <button key={name} aria-pressed={channel === index} className={channel === index ? styles.channelSelected : ''} onClick={() => {setChannel(channel === index ? null : index);setPlaying(false);}}><span>{name}<ArrowUpRight size={11} /></span><div><i style={{width: `${[52,30,18][index]}%`,opacity:[1,.65,.35][index]}} /></div><strong>{[52,30,18][index]}<small>%</small></strong></button>)}</div>
           </div>
         </details>
         <div className={styles.status}><span><Database size={13} /> Simulated data · No account needed</span><span>Built to explore <ArrowUpRight size={14}/></span></div>

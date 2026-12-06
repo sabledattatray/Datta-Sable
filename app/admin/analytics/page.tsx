@@ -1,16 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  BarChart3, TrendingUp, Users, Eye, Clock,
-  Globe, Smartphone, Laptop, PieChart
-} from 'lucide-react';
+import { TrendingUp, Users, Eye, Clock, Globe, Smartphone, Laptop, PieChart } from 'lucide-react';
 import Link from 'next/link';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 export default function AnalyticsOverviewPage() {
   const [metrics, setMetrics] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     fetch('/api/admin/stats')

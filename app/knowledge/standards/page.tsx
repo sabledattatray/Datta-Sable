@@ -5,7 +5,7 @@ import KnowledgePractice from '@/components/KnowledgePractice';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Lock, Terminal, CheckCircle2, Zap, AlertTriangle, FileCode, Cpu, Link as LinkIcon } from 'lucide-react';
+import { ShieldCheck, Lock, Link as LinkIcon } from 'lucide-react';
 import Link from 'next/link';
 
 export default function StandardsPage() {

@@ -1,10 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { 
-  Users, Calendar, FileText, CheckCircle, Search, 
-  Trash2, ChevronRight, ExternalLink, X, Sparkles, Download, CheckCheck, BookOpen, Layers
-} from 'lucide-react';
-import Link from 'next/link';
+import { Users, Calendar, FileText, Search, Trash2, ExternalLink, X, Sparkles, Download, CheckCheck } from 'lucide-react';
+
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 interface Cohort {
@@ -155,7 +152,7 @@ export default function AdminMentorship() {
       await fetch(`/api/admin/mentorship/requests/${id}`, { method: 'DELETE' });
       loadData();
       if (selectedRequest?.id === id) setSelectedRequest(null);
-    } catch (err) {}
+    } catch {}
   };
 
   const handleCreateCohort = async (e: React.FormEvent) => {
@@ -184,7 +181,7 @@ export default function AdminMentorship() {
     try {
       await fetch(`/api/admin/mentorship/cohorts?id=${id}`, { method: 'DELETE' });
       loadData();
-    } catch (err) {}
+    } catch {}
   };
 
   const handleCreateResource = async (e: React.FormEvent) => {
@@ -224,7 +221,7 @@ export default function AdminMentorship() {
     try {
       await fetch(`/api/admin/mentorship/resources?id=${id}`, { method: 'DELETE' });
       setResources(resources.filter(r => r.id !== id));
-    } catch (err) {}
+    } catch {}
   };
 
   const handleToggleWeekProgress = (week: number) => {

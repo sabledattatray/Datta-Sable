@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Layers, Zap, GitBranch, Share2, Download, Code2, Database, Workflow } from 'lucide-react';
+import { Layers, Zap, GitBranch, Share2, Download, Database, Workflow } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getDynamicPage } from '@/lib/dynamic-page';

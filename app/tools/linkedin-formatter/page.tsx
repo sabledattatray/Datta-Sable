@@ -3,16 +3,7 @@
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  Copy, 
-  Check, 
-  Share2, 
-  Trash2, 
-  Sparkles, 
-  ArrowLeft,
-  ArrowUpRight,
-  Minimize2
-} from 'lucide-react';
+import { Copy, Check, Share2, Trash2, Sparkles, ArrowLeft, ArrowUpRight, Minimize2 } from 'lucide-react';
 import Link from 'next/link';
 
 import { useEffect } from 'react';
@@ -31,7 +22,7 @@ function LinkedInFormatterContent() {
   const [copied, setCopied] = useState(false);
   
   // Save global state for workspace
-  const [_, setGlobalState] = useSurgicalPersistence('linkedin-draft', { title: '' });
+  const [, setGlobalState] = useSurgicalPersistence('linkedin-draft', { title: '' });
 
   useEffect(() => {
     // Check for template injection via native URL search params to avoid build-time CSR bailout
@@ -45,11 +36,11 @@ function LinkedInFormatterContent() {
         }
       }
     }
-  }, []);
+  }, [setText]);
 
   useEffect(() => {
     setGlobalState({ title: text.slice(0, 50) + (text.length > 50 ? '...' : '') });
-  }, [text]);
+  }, [text, setGlobalState]);
 
   const formatText = (type: 'hooks' | 'spacing' | 'bullets') => {
     let formatted = text;

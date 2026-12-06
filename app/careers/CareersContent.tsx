@@ -1,14 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
-import { 
-  Send, CheckCircle, AlertCircle, FileText, Briefcase, Award, 
-  MapPin, DollarSign, Calendar, Search, X, ChevronRight, Info, Phone
-} from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, Search, ChevronRight, Phone } from 'lucide-react';
 
 interface Job {
   id: string;
@@ -26,7 +23,7 @@ interface Job {
 
 export default function CareersContent({ defaultJobTitle }: { defaultJobTitle?: string }) {
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [loadingJobs, setLoadingJobs] = useState(true);
+  const [, setLoadingJobs] = useState(true);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
 
   // Pre-select job if passed as prop
@@ -40,7 +37,7 @@ export default function CareersContent({ defaultJobTitle }: { defaultJobTitle?: 
       }
     }
   }, [defaultJobTitle, jobs]);
-  const [showApplyForm, setShowApplyForm] = useState(false);
+  const [, setShowApplyForm] = useState(false);
   
   // Multi-step form state
   const [formStep, setFormStep] = useState(1);
@@ -1006,7 +1003,7 @@ export default function CareersContent({ defaultJobTitle }: { defaultJobTitle?: 
                       const currentIdx = statuses.indexOf(trackResult.recruitmentStatus);
                       const stepIdx = statuses.indexOf(step.status);
                       const isActive = !isTerminalRejected && stepIdx <= currentIdx;
-                      const isUpcoming = !isTerminalRejected && stepIdx > currentIdx;
+                      
 
                       return (
                         <div key={idx} style={{ position: 'relative' }}>

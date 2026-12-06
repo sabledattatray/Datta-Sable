@@ -7,9 +7,9 @@ const destPath = path.join(__dirname, '../app/blog/posts/microsoft-fabric-archit
 const md = fs.readFileSync(srcPath, 'utf8');
 
 // Parse metadata
-const metaLines = md.split('\n').slice(0, 11);
-const title = "Microsoft Fabric Architecture Explained: The Complete 2026 Guide";
-const excerpt = "A complete technical guide to Microsoft Fabric architecture: OneLake, Lakehouse, Warehouse, Direct Lake, governance, security, and certification paths.";
+md.split('\n').slice(0, 11);
+
+
 
 // Split metadata from content - starts at ## Introduction to keep the introduction text!
 const contentStartIndex = md.indexOf('## Introduction');

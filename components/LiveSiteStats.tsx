@@ -94,7 +94,7 @@ export default function LiveSiteStats() {
         marginBottom: '2rem',
         overflow: 'hidden'
       }}>
-        {dynamicStats.map((item, index) => (
+        {dynamicStats.map((item) => (
           <div 
             key={item.label} 
             style={{ background: 'var(--bg)', padding: '2rem', position: 'relative', overflow: 'hidden' }}

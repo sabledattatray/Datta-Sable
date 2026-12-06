@@ -5,7 +5,7 @@ import KnowledgePractice from '@/components/KnowledgePractice';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { UserCog, Target, Fingerprint, GitMerge, FileCheck, Layers, Link as LinkIcon, Download, CheckCircle2, Share2 } from 'lucide-react';
+import { Fingerprint, Link as LinkIcon, Download, CheckCircle2, Share2 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ProtocolsPage() {

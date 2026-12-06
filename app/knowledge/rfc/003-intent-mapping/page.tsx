@@ -4,8 +4,8 @@ import Navbar from '@/components/Navbar';
 import KnowledgePractice from '@/components/KnowledgePractice';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
-import { motion } from 'framer-motion';
-import { FileText, UserCog, Zap, Activity, Info, AlertTriangle, Code, Download, Share2, Copy, Target } from 'lucide-react';
+
+import { Copy } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RFC003() {

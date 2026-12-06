@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { Book, Search, Hash, Link as LinkIcon, ExternalLink, ArrowLeft, ChevronRight } from 'lucide-react';
+import { Search, Hash, ExternalLink, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { GLOSSARY_TERMS } from '@/data/glossary';

@@ -1,12 +1,12 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+
+
 
 export default function NotificationManager() {
-  const [permission, setPermission] = useState<NotificationPermission>('default');
-  const [showPrompt, setShowPrompt] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
+  const [, setPermission] = useState<NotificationPermission>('default');
+  
+  
 
   useEffect(() => {
     const triggerNativePrompt = async () => {

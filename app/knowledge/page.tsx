@@ -1,3 +1,4 @@
+import { engineeringTopics } from '@/lib/engineering-topics';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -48,7 +49,7 @@ export default function KnowledgeHub() {
               <div className="card p-6 space-y-4"><h3 className="text-xl font-bold">You need to explain what your team built</h3><p>Turn a technical change into a useful account of the problem, decision, tradeoff, and evidence. Use the publication checklist to avoid unsupported results and confidential details.</p><Link className="underline" href="/knowledge/technical-storytelling-for-founders">Draft an evidence-based engineering post</Link></div>
             </div>
           </section>
-          <section aria-labelledby="guides" className="space-y-6">
+          <section aria-labelledby="topic-hubs" className="space-y-6"><h2 id="topic-hubs" className="text-2xl font-bold">Data engineering learning paths</h2><p>Start with prerequisites and a small verifiable exercise, then explore published guides.</p><ul className="grid md:grid-cols-3 gap-4">{engineeringTopics.map(topic => <li key={topic.slug}><Link className="underline" href={'/knowledge/' + topic.slug}>{topic.name}</Link></li>)}<li><Link className="underline" href="/knowledge/data-engineering">Data engineering reference</Link></li></ul></section><section aria-labelledby="guides" className="space-y-6">
             <h2 id="guides" className="text-2xl font-bold">Worked guides</h2>
             <div className="grid md:grid-cols-2 gap-6">{KNOWLEDGE_ARTICLES.map(article => <div key={article.id} className="card p-6 space-y-4"><span className="label-tech">{article.category}</span><h3 className="text-xl font-bold"><Link href={`/knowledge/${article.slug}`} className="underline">{article.title}</Link></h3><p className="leading-relaxed text-[var(--muted)]">{article.description}</p><span className="text-sm">{article.readingTime} read</span></div>)}</div>
           </section>

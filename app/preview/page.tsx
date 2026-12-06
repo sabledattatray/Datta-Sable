@@ -1,6 +1,6 @@
 'use client';
-import { motion } from 'framer-motion';
-import { Shield, Zap, Target, Database, BarChart3, Layers, Code2, Globe, Cpu } from 'lucide-react';
+
+import { Database, BarChart3, Layers, Code2, Globe } from 'lucide-react';
 import Image from 'next/image';
 
 export default function OGPreviewPage() {
@@ -87,7 +87,7 @@ export default function OGPreviewPage() {
             padding: '4px 12px',
             fontSize: 'var(--text-small)',
             fontWeight: 700,
-            color: '#C9F31D',
+            color: 'var(--accent)',
             letterSpacing: '0.1em'
           }}>
             STRATEGIC_ARCHITECT
@@ -123,7 +123,7 @@ export default function OGPreviewPage() {
       <div style={{ flex: 1, padding: '60px', position: 'relative', zIndex: 2 }}>
         {/* Top: Tech Arsenal */}
         <div style={{ marginBottom: '50px' }}>
-          <div style={{ fontSize: 'var(--text-small)', color: '#C9F31D', letterSpacing: '0.3em', marginBottom: '20px' }}>TECHNICAL_ARSENAL</div>
+          <div style={{ fontSize: 'var(--text-small)', color: 'var(--accent)', letterSpacing: '0.3em', marginBottom: '20px' }}>TECHNICAL_ARSENAL</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
             {[
               { icon: <Database size={18} />, label: 'SQL' },

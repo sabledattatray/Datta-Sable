@@ -5,22 +5,7 @@ import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
 
-export default function GlobalSalesIntelligencePage() {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  
-  const [mounted, setMounted] = useState(false);
-  const [timeRange, setTimeRange] = useState('M');
-  const [mapPoints, setMapPoints] = useState<{x: number, y: number, size: number, pulse: number}[]>([]);
-  
-  const revenueCanvasRef = useRef<HTMLCanvasElement>(null);
-  const regionCanvasRef = useRef<HTMLCanvasElement>(null);
-  const mapCanvasRef = useRef<HTMLCanvasElement>(null);
-  const conversionCanvasRef = useRef<HTMLCanvasElement>(null);
-  const categoryCanvasRef = useRef<HTMLCanvasElement>(null);
-  const bubbleCanvasRef = useRef<HTMLCanvasElement>(null);
-
-  const dataSets: Record<string, any> = {
+const dataSets: Record<string, any> = {
     D: {
       kpis: [
         { label: 'Daily Revenue', val: '$0.8', unit: 'M', delta: '+2.4%', color: '#00d4ff', icon: '📈' },
@@ -78,6 +63,26 @@ export default function GlobalSalesIntelligencePage() {
     }
   };
 
+export default function GlobalSalesIntelligencePage() {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  
+  const [mounted, setMounted] = useState(false);
+  const [timeRange, setTimeRange] = useState('M');
+  const [mapPoints, setMapPoints] = useState<{x: number, y: number, size: number, pulse: number}[]>([]);
+  
+  const mapPointsRef = useRef(mapPoints);
+  useEffect(() => { mapPointsRef.current = mapPoints; }, [mapPoints]);
+
+  const revenueCanvasRef = useRef<HTMLCanvasElement>(null);
+  const regionCanvasRef = useRef<HTMLCanvasElement>(null);
+  const mapCanvasRef = useRef<HTMLCanvasElement>(null);
+  const conversionCanvasRef = useRef<HTMLCanvasElement>(null);
+  useRef<HTMLCanvasElement>(null);
+  useRef<HTMLCanvasElement>(null);
+
+  
+
   const C = {
     cyan: '#00d4ff',
     blue: '#0066ff',
@@ -122,7 +127,7 @@ export default function GlobalSalesIntelligencePage() {
       }
 
       // Draw active nodes
-      mapPoints.forEach(p => {
+      mapPointsRef.current.forEach(p => {
         const x = (p.x / 100) * W;
         const y = (p.y / 100) * H;
         
@@ -270,20 +275,18 @@ export default function GlobalSalesIntelligencePage() {
       buildRegion();
       buildConversion();
       
-      let frame = 0;
+      let frame = 0, animationId = 0, stopped = false;
       const animate = () => {
+        if (stopped) return;
         frame++;
-        setMapPoints(prev => prev.map(p => ({
-          ...p,
-          pulse: (Math.sin(frame * 0.05 + p.x) + 1) / 2
-        })));
+        mapPointsRef.current = mapPointsRef.current.map(p => ({ ...p, pulse: (Math.sin(frame * 0.05 + p.x) + 1) / 2 }));
         buildMap();
-        requestAnimationFrame(animate);
+        animationId = requestAnimationFrame(animate);
       };
-      const animId = requestAnimationFrame(animate);
-      return () => cancelAnimationFrame(animId);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) animationId = requestAnimationFrame(animate);
+      return () => { stopped = true; cancelAnimationFrame(animationId); };
     }
-  }, [mounted, mapPoints.length, timeRange, resolvedTheme]);
+  }, [mounted, mapPoints.length, timeRange, resolvedTheme, isDark, C.blue, C.cyan, C.green, C.purple, C.t1, C.t2, C.t3]);
 
   useEffect(() => {
     setMounted(true);

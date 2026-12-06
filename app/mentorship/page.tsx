@@ -4,15 +4,10 @@ import LogoIcon from '@/components/LogoIcon';
 import React, { useState, useEffect, FormEvent } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ThemeToggle from '@/components/ThemeToggle';
+
 import { useTheme } from '@/components/ThemeProvider';
 import Link from 'next/link';
-import { 
-  CheckCircle, ChevronDown, ChevronRight, 
-  Download, HelpCircle, Lock, 
-  ArrowRight, ShieldCheck, Heart, Sparkles, Code,
-  Users, BookOpen, AlertTriangle, Mail, Calendar, Award
-} from 'lucide-react';
+import { CheckCircle, ChevronDown, ChevronRight, Download, HelpCircle, Lock, ArrowRight, Heart, Sparkles, Code, BookOpen, AlertTriangle, Award } from 'lucide-react';
 
 interface Track {
   id: string;

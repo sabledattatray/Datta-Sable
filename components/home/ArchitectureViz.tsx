@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, Variants } from 'framer-motion';
-import { Database, Cpu, GitBranch, Zap, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Database, Cpu, GitBranch, Zap, CheckCircle2 } from 'lucide-react';
 
 const NODE_VARIANTS: Variants = {
   initial: { opacity: 0, scale: 0.9 },

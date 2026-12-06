@@ -1,0 +1,343 @@
+{
+  "microsoft-fabric": {
+    "objectives": [
+      "Separate capacity, workspace and workload decisions.",
+      "Explain a source-to-semantic-model architecture."
+    ],
+    "concepts": [
+      "Capacity and workspaces",
+      "Lakehouse and warehouse grain",
+      "Refresh and access boundaries"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Draw a source → ingestion → storage → semantic-model path.",
+        "acceptance": "A diagram with every data owner and boundary named."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Compare two workload designs using explicit concurrency and refresh assumptions.",
+        "acceptance": "An assumptions table with the reason for each design choice."
+      },
+      {
+        "level": "Advanced",
+        "task": "Write a capacity trial protocol recording workload, correctness, runtime and competing jobs.",
+        "acceptance": "A reproducible tenant experiment plan; do not label it executed without capacity access."
+      }
+    ],
+    "reference": "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview",
+    "service": "/services/fabric-architecture",
+    "research": "/research/weighted-kpi-aggregation"
+  },
+  "power-bi": {
+    "objectives": [
+      "Design a model at a documented fact-table grain.",
+      "Explain the difference between a measure and a visual aggregation."
+    ],
+    "concepts": [
+      "Fact and dimension tables",
+      "Relationships and filter paths",
+      "Refresh and report permissions"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Model orders and order lines as distinct grains.",
+        "acceptance": "A relationship diagram with one-to-many cardinalities."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Reconcile a report total against independently grouped source records.",
+        "acceptance": "A reconciliation table showing counts and amounts."
+      },
+      {
+        "level": "Advanced",
+        "task": "Design a controlled model optimization test with unchanged expected results.",
+        "acceptance": "A repeatable test dataset and measured plan rather than an assumed speed improvement."
+      }
+    ],
+    "reference": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+    "service": "/services/dashboards",
+    "research": "/research/sql-join-aggregation"
+  },
+  "dax": {
+    "objectives": [
+      "Describe which filters a measure receives.",
+      "Verify totals against the population the business question names."
+    ],
+    "concepts": [
+      "Filter context",
+      "Row context and iterators",
+      "Additive and nonadditive measures"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Calculate 19 completions across 110 eligible records.",
+        "acceptance": "A manually checked 17.27% overall rate."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Compare DIVIDE(SUM(Completed), SUM(Eligible)) with an average of group rates.",
+        "acceptance": "An explanation of why 50% answers the average-team question."
+      },
+      {
+        "level": "Advanced",
+        "task": "Design test cases for totals, empty filters and zero denominators before introducing calculation groups.",
+        "acceptance": "A small expected-results table, tested in your own Power BI environment."
+      }
+    ],
+    "reference": "https://learn.microsoft.com/en-us/dax/dax-overview",
+    "service": "/services/dashboards",
+    "research": "/research/weighted-kpi-aggregation"
+  },
+  "sql": {
+    "objectives": [
+      "Track the grain before and after a join.",
+      "Explain why grouping and filtering order affect a result."
+    ],
+    "concepts": [
+      "Keys and cardinality",
+      "Join multiplicity",
+      "Grouping and existence tests"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Run the two-order, three-line join fixture.",
+        "acceptance": "A naive total of 250 and an order-grain total of 150."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Rewrite the total at order grain using EXISTS or preaggregation.",
+        "acceptance": "SQL and expected row counts for every step."
+      },
+      {
+        "level": "Advanced",
+        "task": "Add duplicate amounts and missing-detail cases to challenge an incorrect SUM(DISTINCT) repair.",
+        "acceptance": "A regression suite covering equal amounts and unmatched records."
+      }
+    ],
+    "reference": "https://www.postgresql.org/docs/current/tutorial.html",
+    "service": "/services/consulting",
+    "research": "/research/sql-join-aggregation"
+  },
+  "python": {
+    "objectives": [
+      "Validate inputs before aggregation.",
+      "Separate a pure transformation from file and network effects."
+    ],
+    "concepts": [
+      "Sequences and dictionaries",
+      "Exceptions and validation",
+      "Deterministic functions"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Validate a small list of records with required ID and email fields.",
+        "acceptance": "Explicit errors for a missing email without silently dropping the row."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Extract the validation rule into a function returning record-level errors.",
+        "acceptance": "A repeatable input/output fixture."
+      },
+      {
+        "level": "Advanced",
+        "task": "Test idempotence, invalid types and stable output ordering before scheduling a pipeline.",
+        "acceptance": "Tests proving that a second run does not duplicate records."
+      }
+    ],
+    "reference": "https://docs.python.org/3/tutorial/",
+    "service": "/services/automation",
+    "research": "/research/exact-versus-sampled-profiling"
+  },
+  "excel": {
+    "objectives": [
+      "Reconcile a summary with source rows.",
+      "Distinguish count-weighted ratios from averages of percentages."
+    ],
+    "concepts": [
+      "Structured tables",
+      "Aggregation grain",
+      "Formula auditing"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Enter completed counts 9 and 10 and eligible counts 10 and 100.",
+        "acceptance": "A 17.27% overall rate and a separate 50% average-team rate."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Compare SUM(completed)/SUM(eligible) with AVERAGE(group percentages).",
+        "acceptance": "Labeled formulas and visible denominators."
+      },
+      {
+        "level": "Advanced",
+        "task": "Build a workbook check sheet covering blanks, duplicate keys and refresh assumptions.",
+        "acceptance": "A checks sheet that flags exceptions rather than hiding them."
+      }
+    ],
+    "reference": "https://support.microsoft.com/en-us/excel/",
+    "service": "/services/automation",
+    "research": "/research/weighted-kpi-aggregation"
+  },
+  "power-query": {
+    "objectives": [
+      "Make type conversions explicit.",
+      "Specify how schema changes affect a refresh."
+    ],
+    "concepts": [
+      "Source steps",
+      "Data types and errors",
+      "Repeatable transformations"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Combine two synthetic tables with identical column names.",
+        "acceptance": "A combined row count that matches the two inputs."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Introduce a missing column and choose an explicit error or fallback policy.",
+        "acceptance": "A recorded expected response to the missing column."
+      },
+      {
+        "level": "Advanced",
+        "task": "Document source credentials, folding assumptions and refresh verification in your own environment.",
+        "acceptance": "A refresh runbook with correctness checks; no unexecuted timing claim."
+      }
+    ],
+    "reference": "https://learn.microsoft.com/en-us/power-query/",
+    "service": "/services/automation",
+    "research": "/research/sql-join-aggregation"
+  },
+  "data-quality": {
+    "objectives": [
+      "State a quality rule as a testable predicate.",
+      "Explain what a sample does and does not establish."
+    ],
+    "concepts": [
+      "Completeness",
+      "Uniqueness and valid ranges",
+      "Exact versus sampled checks"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Run the 1,000-record nonempty-email fixture.",
+        "acceptance": "One defect found by the full scan."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Compare the exact check with the deliberately nonrandom prefix sample.",
+        "acceptance": "Zero defects in the first 100 rows, with record 901 explicitly outside that sample."
+      },
+      {
+        "level": "Advanced",
+        "task": "Design a randomized sampling study with recorded seed, sampling frame and uncertainty method.",
+        "acceptance": "A study protocol that separates observed results from extrapolation."
+      }
+    ],
+    "reference": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "service": "/services/consulting",
+    "research": "/research/exact-versus-sampled-profiling"
+  },
+  "automation": {
+    "objectives": [
+      "Define retryable and nonretryable failures.",
+      "Preserve a durable record before reporting success."
+    ],
+    "concepts": [
+      "Idempotency",
+      "Retries and backoff",
+      "Human review and auditability"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Describe one manual reporting task, its inputs and expected output.",
+        "acceptance": "A task contract with a verifiable output."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Add an idempotency key and an explicit failure state to a synthetic job.",
+        "acceptance": "A repeated request that creates one durable job."
+      },
+      {
+        "level": "Advanced",
+        "task": "Test ambiguous delivery, expired leases and recovery before enabling a scheduled workflow.",
+        "acceptance": "A failure/recovery matrix; test messages must use controlled recipients."
+      }
+    ],
+    "reference": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs",
+    "service": "/services/automation",
+    "research": "/research/sql-join-aggregation"
+  },
+  "data-engineering": {
+    "objectives": [
+      "Model a pipeline around data contracts and ownership.",
+      "Reconcile records across each transformation boundary."
+    ],
+    "concepts": [
+      "Source contracts",
+      "Keys and grain",
+      "Incremental processing"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Document the schema and grain of an orders feed.",
+        "acceptance": "A versioned schema with required fields."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Reconcile source and transformed totals, including duplicates and missing keys.",
+        "acceptance": "An exceptions table with no silent record loss."
+      },
+      {
+        "level": "Advanced",
+        "task": "Design incremental loading, replay, backfill and rollback tests using isolated data.",
+        "acceptance": "A replayable migration and rollback protocol; production execution requires separate approval."
+      }
+    ],
+    "reference": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "service": "/services/consulting",
+    "research": "/research/sql-join-aggregation"
+  },
+  "full-stack-engineering": {
+    "objectives": [
+      "Trace a request through validation, authorization and persistence.",
+      "Separate browser convenience from server-enforced access."
+    ],
+    "concepts": [
+      "HTTP boundaries",
+      "Server validation",
+      "Rendering and private caching"
+    ],
+    "stages": [
+      {
+        "level": "Beginner",
+        "task": "Build a form with labels and a bounded server-side schema.",
+        "acceptance": "Field-level feedback and a truthful success response."
+      },
+      {
+        "level": "Intermediate",
+        "task": "Verify anonymous, ordinary-user and administrator responses separately.",
+        "acceptance": "A permission matrix tested at the API boundary."
+      },
+      {
+        "level": "Advanced",
+        "task": "Exercise storage failure, duplicate submission and private-cache behavior in staging.",
+        "acceptance": "A test log showing failures do not masquerade as successful writes."
+      }
+    ],
+    "reference": "https://nextjs.org/docs/15/app/getting-started",
+    "service": "/services/web-solutions",
+    "research": "/research/weighted-kpi-aggregation"
+  }
+}

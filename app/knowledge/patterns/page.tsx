@@ -5,7 +5,7 @@ import KnowledgePractice from '@/components/KnowledgePractice';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { LayoutGrid, Share2, Download, Link as LinkIcon, FileJson, Cpu, Zap, Activity } from 'lucide-react';
+import { LayoutGrid, Share2, Download, Link as LinkIcon, Cpu, Zap } from 'lucide-react';
 import Link from 'next/link';
 
 export default function PatternsPage() {

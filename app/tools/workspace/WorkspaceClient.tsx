@@ -1,16 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { 
-  LayoutDashboard, 
-  Clock, 
-  Zap, 
-  ArrowRight,
-  ExternalLink,
-  Save,
-  Sparkles,
-  Search
-} from 'lucide-react';
+import { Clock, Zap, ArrowRight, ExternalLink, Save, Sparkles, Search } from 'lucide-react';
 import Link from 'next/link';
 
 export default function WorkspaceClient() {
@@ -28,7 +19,7 @@ export default function WorkspaceClient() {
             data,
             timestamp: new Date().toLocaleDateString()
           });
-        } catch (e) {}
+        } catch {}
       }
     }
     setHistory(items);

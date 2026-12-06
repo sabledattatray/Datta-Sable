@@ -1,0 +1,43 @@
+{
+  "executedAt": "2026-12-06T06:18:53.292Z",
+  "node": "v24.15.0",
+  "engine": "PostgreSQL 18.7 (PGlite 0.5.17) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "classification": "Executed deterministic synthetic experiments; not performance benchmarks or peer-reviewed research",
+  "profiling": {
+    "population": 1000,
+    "invalid": 1,
+    "sampled": 100,
+    "sampleInvalid": 0,
+    "rule": "email must be nonempty",
+    "selection": "First 100 rows; deliberately nonrandom",
+    "plantedInvalidId": 901
+  },
+  "sql": {
+    "orders": [
+      {
+        "id": 1,
+        "amount": 100
+      },
+      {
+        "id": 2,
+        "amount": 50
+      }
+    ],
+    "lines": [
+      {
+        "id": 1,
+        "order_id": 1
+      },
+      {
+        "id": 2,
+        "order_id": 1
+      },
+      {
+        "id": 3,
+        "order_id": 2
+      }
+    ],
+    "naiveTotal": 250,
+    "correctTotal": 150
+  }
+}

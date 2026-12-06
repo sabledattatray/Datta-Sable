@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Plus, Search, Edit2, Trash2, Eye, X, Save, Loader2, AlertCircle, FolderKanban, CheckCircle2, TrendingUp } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, X, Save, Loader2, AlertCircle, FolderKanban, CheckCircle2, TrendingUp } from 'lucide-react';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 const toolColors: Record<string, { bg: string; color: string; border: string }> = {

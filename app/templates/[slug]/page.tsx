@@ -1,17 +1,7 @@
 import { TEMPLATES } from '@/data/templates';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Copy, 
-  Sparkles,
-  Share2,
-  Wand2,
-  Search,
-  Layout,
-  Cpu
-} from 'lucide-react';
+import { ArrowLeft, ChevronRight, Sparkles, Share2, Wand2, Search, Layout, Cpu } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';

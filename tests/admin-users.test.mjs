@@ -81,7 +81,7 @@ test('admin users PATCH updates user name, email, and role', async () => {
       findUnique: async ({ where }) => where.id === 'user-2' ? mockUser : null,
       findFirst: async () => null,
       count: async () => 2,
-      update: async ({ where, data }) => {
+      update: async ({ data }) => {
         updatedData = data;
         return {
           ...mockUser,

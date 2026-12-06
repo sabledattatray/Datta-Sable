@@ -1,9 +1,10 @@
 'use client';
 
+import { useCallback } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck, Globe2, MessagesSquare, UserRound, Layers3, FileCheck2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck, Globe2, MessagesSquare, UserRound, Layers3, FileCheck2 } from 'lucide-react';
 import styles from './FoundersInitiative.module.css';
 import applicationStyles from './InitiativeApplication.module.css';
 
@@ -220,6 +221,19 @@ export default function FoundersInitiativeView({
   const pricingRef = useRef<HTMLElement | null>(null);
   const pricingTracked = useRef(false);
 
+  const jumpToForm = useCallback((offer: typeof selectedOffer, category?: string) => {
+    setSelectedOffer(offer);
+    if (category) setSelectedCategory(category);
+    if (offer === 'FREE_PROJECT') {
+      setForm(f => ({ ...f, budgetRange: 'Free initiative' }));
+      trackEvent('free_project_cta_click', { freeRemaining: campaign.freeRemaining });
+    } else if (offer === 'DISCOVERY_199') {
+      setForm(f => ({ ...f, budgetRange: 'Below ₹5,000' }));
+      trackEvent('discovery_cta_click', { discoveryRemaining: campaign.discoveryRemaining });
+    }
+    document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+  }, [campaign.freeRemaining, campaign.discoveryRemaining]);
+
   useEffect(() => {
     trackEvent('campaign_view', { campaign: campaign.slug });
 
@@ -259,7 +273,7 @@ export default function FoundersInitiativeView({
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('click', onHashOrClick);
     };
-  }, [campaign.slug]);
+  }, [campaign.slug, jumpToForm]);
 
   function refreshSnapshot() {
     fetch('/api/development-initiative')
@@ -270,18 +284,7 @@ export default function FoundersInitiativeView({
       .catch(() => {});
   }
 
-  function jumpToForm(offer: typeof selectedOffer, category?: string) {
-    setSelectedOffer(offer);
-    if (category) setSelectedCategory(category);
-    if (offer === 'FREE_PROJECT') {
-      setForm((f) => ({ ...f, budgetRange: 'Free initiative' }));
-      trackEvent('free_project_cta_click', { freeRemaining: campaign.freeRemaining });
-    } else if (offer === 'DISCOVERY_199') {
-      setForm((f) => ({ ...f, budgetRange: 'Below ₹5,000' }));
-      trackEvent('discovery_cta_click', { discoveryRemaining: campaign.discoveryRemaining });
-    }
-    document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
-  }
+  
 
   function markStarted() {
     if (!formStarted) {
@@ -496,7 +499,7 @@ export default function FoundersInitiativeView({
   };
 
   return (
-    <div className={embedOnly ? styles.rootEmbed : styles.root}>
+    <div className={embedOnly ? styles.rootEmbed : styles.root}>{isDraftPreview && <aside role="status" className={styles.previewNotice}>Draft preview · This version has not been published.</aside>}
       {!embedOnly && (
         <>
           <script

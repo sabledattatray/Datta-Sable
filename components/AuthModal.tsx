@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 
 export default function AuthModal() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {

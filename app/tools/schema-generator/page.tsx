@@ -3,17 +3,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  FileJson, 
-  Copy, 
-  Check, 
-  ArrowLeft,
-  Settings,
-  Code,
-  Globe,
-  Database,
-  Trash2
-} from 'lucide-react';
+import { FileJson, Copy, Check, ArrowLeft, Settings, Code, Globe } from 'lucide-react';
 import Link from 'next/link';
 
 const SCHEMA_TYPES = [

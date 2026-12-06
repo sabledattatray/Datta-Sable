@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  Layers, Calculator, Cpu, Activity, TrendingUp, Zap
-} from 'lucide-react';
+import { Layers, Calculator, Cpu, TrendingUp, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { FabricTelemetryDTO } from '@/lib/admin/services/fabric.service';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 export default function FabricMasterPage() {
   const [telemetry, setTelemetry] = useState<FabricTelemetryDTO | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     fetch('/api/admin/stats')

@@ -47,7 +47,7 @@ export async function GET() {
           });
         }
         return NextResponse.json(mapped);
-      } catch (err) {
+      } catch {
         // Directory may not exist yet if no uploads occurred locally
         return NextResponse.json([]);
       }

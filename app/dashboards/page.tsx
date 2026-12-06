@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Check, ChevronDown, Download, FileSpreadsheet, Grid2X2, Layers, LayoutDashboard, ListFilter, Search, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, FileSpreadsheet, Grid2X2, Layers, LayoutDashboard, ListFilter, Search, ShieldCheck } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
-import { SectionHeading, WorkDialog, WorkImage, WorkLink } from '@/components/showcase/Showcase';
+import { SectionHeading, WorkImage, WorkLink } from '@/components/showcase/Showcase';
 import styles from '@/components/showcase/Showcase.module.css';
 import gallery from './Gallery.module.css';
 import { dashboards, type DashboardItem } from './catalog';
@@ -28,7 +28,7 @@ export default function DashboardsPage() {
   const [tool, setTool] = useState('All tools');
   const [search, setSearch] = useState('');
   const [visible, setVisible] = useState(8);
-  const [preview, setPreview] = useState<DashboardItem | null>(null);
+  const [, setPreview] = useState<DashboardItem | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtered = useMemo(() => {
     const rows = filterDashboards(dashboards, { scope, category, tool, search });

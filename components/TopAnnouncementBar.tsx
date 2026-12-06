@@ -28,13 +28,12 @@ export default function TopAnnouncementBar() {
   }, []);
   const hasCapacity = campaign && (campaign.freeRemaining > 0 || campaign.discoveryRemaining > 0);
   const showCampaign = campaign?.isActive && campaign.bannerEnabled && (!campaign.expiresAt || Date.parse(campaign.expiresAt) > now) && (hasCapacity || campaign.waitlistEnabled);
-  if (dismissed) return null;
+  if (dismissed || !showCampaign) return null;
   const customCopy = campaign?.bannerText?.trim();
   const headline = campaign && campaign.freeRemaining > 0 && campaign.discoveryRemaining > 0 && customCopy && customCopy.length <= 180 && !customCopy.startsWith("Launching My Founder's Development Initiative")
     ? customCopy : 'Founder’s Development Initiative 2026';
   const messages = (duplicate = false) => <>
     {showCampaign && <Link tabIndex={duplicate ? -1 : undefined} className={styles.message} href="/blog/free-website-development-launch-offer" onClick={() => trackBusinessEvent('initiative_view', 'announcement')}><span>{headline} — {hasCapacity ? 'Applications open.' : 'Waitlist open.'}</span><strong>{campaign?.bannerCta || 'Explore the initiative'} ↗</strong></Link>}
-    <a tabIndex={duplicate ? -1 : undefined} className={styles.message} href="https://www.hostinger.com/in?REFERRALCODE=GFOSABLEDYIO" target="_blank" rel="sponsored noopener noreferrer"><span>Build your next website with Hostinger.</span><strong>Get 20% off ↗</strong><small>Referral link</small></a>
   </>;
   return <div className={styles.wrap} data-announcement-bar data-paused={paused} role="region" aria-label="Announcements">
     <div className={styles.viewport}><div className={styles.track}><div className={styles.group}>{messages()}</div><div className={styles.group} aria-hidden="true" inert>{messages(true)}</div></div></div>

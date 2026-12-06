@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, Eye, X, Layers, AlertCircle, CheckCircle2, Globe, EyeOff, FileText, CheckCheck, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
-import { analyzeSeoContent, countSeoWords } from '@/lib/admin/seo-analysis';
+import { analyzeSeoContent } from '@/lib/admin/seo-analysis';
 
 const KEYWORD_STOP_WORDS = new Set([
   'the', 'and', 'for', 'with', 'your', 'how', 'why', 'what', 'here', 'from',

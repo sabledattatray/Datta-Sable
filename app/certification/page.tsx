@@ -4,28 +4,7 @@ import Link from 'next/link';
 import React, { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {
-  ArrowUpRight,
-  BarChart3,
-  Sparkles,
-  ShieldCheck,
-  Cpu,
-  FileText,
-  Layers,
-  Search,
-  X,
-  Award,
-  Lock,
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
-  Minimize2,
-  RefreshCw,
-  Copy,
-  Check,
-  CheckCircle2,
-  Certificate as CertificateIcon
-} from "lucide-react";
+import { ArrowUpRight, BarChart3, Sparkles, ShieldCheck, Cpu, FileText, Layers, Search, X, Award, Lock, ZoomIn, ZoomOut, Maximize2, Minimize2, RefreshCw, Copy, Check, CheckCircle2 } from "lucide-react";
 import Crosshair from "@/components/Crosshair";
 import styles from "./Certification.module.css";
 

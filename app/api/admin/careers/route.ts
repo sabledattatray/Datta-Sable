@@ -5,7 +5,7 @@ import { authOptions } from '@/lib/auth';
 import { logAudit } from '@/lib/security';
 
 // Auth checker helper
-async function checkAuth(_req: NextRequest): Promise<boolean> {
+async function checkAuth(): Promise<boolean> {
   const session = await getServerSession(authOptions);
   const isAdmin = (session?.user as any)?.role === 'ADMIN';
   return !!isAdmin;
@@ -14,7 +14,7 @@ async function checkAuth(_req: NextRequest): Promise<boolean> {
 
 export async function GET(req: NextRequest) {
   try {
-    if (!(await checkAuth(req))) {
+    if (!(await checkAuth())) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
@@ -72,7 +72,7 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
-    if (!(await checkAuth(req))) {
+    if (!(await checkAuth())) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 

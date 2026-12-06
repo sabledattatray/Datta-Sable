@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronLeft, Share2 } from 'lucide-react';
@@ -58,7 +58,7 @@ const parseSafeDate = (dateStr: any, fallbackStr?: any): string => {
         return new Date(Date.UTC(year, monthIndex, day)).toISOString();
       }
     }
-  } catch (e) {
+  } catch {
     // ignore
   }
 

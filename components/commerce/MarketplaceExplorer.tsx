@@ -14,8 +14,8 @@ const collectionIcons = { Award, Package, FileSpreadsheet, BarChart3, Database, 
 export type SerializedProduct = CatalogItem & { image: string | null };
 export default function MarketplaceExplorer({ initialProducts, categoryCounts, unavailable = false }: { initialProducts: SerializedProduct[]; categoryCounts: Record<string, number>; unavailable?: boolean }) {
   const params = useSearchParams();
-  const filters = { q: params.get('q') || '', category: params.get('category') || 'all', technology: params.get('technology') || 'all', availability: params.get('availability') || 'all', sort: params.get('sort') || 'newest' };
-  const products = filterProducts(initialProducts, filters);
+  const filters = useMemo(() => ({ q: params.get('q') || '', category: params.get('category') || 'all', technology: params.get('technology') || 'all', availability: params.get('availability') || 'all', sort: params.get('sort') || 'newest' }), [params]);
+  const products = useMemo(() => filterProducts(initialProducts, filters), [initialProducts, filters]);
   const technologies = useMemo(() => [...new Set(initialProducts.flatMap(p => p.technologies))].sort(), [initialProducts]);
   const viewed = useRef('');
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function MarketplaceExplorer({ initialProducts, categoryCounts, u
     window.addEventListener(CONSENT_EVENT, consent);
     return () => window.removeEventListener(CONSENT_EVENT, consent);
   // URL state controls both the visible list and tracking.
-  }, [params, initialProducts]);
+  }, [filters, products]);
   function update(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
     if (!value || value === 'all' || (key === 'sort' && value === 'newest')) next.delete(key); else next.set(key, value);

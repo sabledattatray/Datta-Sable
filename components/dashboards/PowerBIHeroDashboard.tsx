@@ -1,21 +1,7 @@
 'use client';
 
 import { useState, useEffect, useId, useMemo } from 'react';
-import {
-  Activity,
-  ArrowUpRight,
-  BarChart3,
-  Calendar,
-  CheckCircle2,
-  Globe2,
-  Layers,
-  PieChart,
-  Play,
-  Pause,
-  RotateCcw,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, Calendar, CheckCircle2, Globe2, PieChart, Play, Pause, RotateCcw, TrendingUp } from 'lucide-react';
 import styles from './PowerBIHeroDashboard.module.css';
 import { WORLD_MAP_VIEWBOX, WORLD_MAP_PATHS } from './WorldMapData';
 import { useTheme } from '@/components/ThemeProvider';

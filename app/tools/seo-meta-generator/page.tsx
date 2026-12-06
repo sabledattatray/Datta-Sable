@@ -3,19 +3,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  Copy, 
-  Check, 
-  Search, 
-  Trash2, 
-  Sparkles, 
-  ArrowLeft,
-  ArrowRight,
-  Code,
-  Eye,
-  AlertCircle,
-  Minimize2
-} from 'lucide-react';
+import { Copy, Check, Search, Trash2, ArrowLeft, ArrowRight, Code, Eye, AlertCircle, Minimize2 } from 'lucide-react';
 import Link from 'next/link';
 
 import { useSurgicalPersistence } from '@/lib/hooks/useSurgicalPersistence';
@@ -29,11 +17,11 @@ export default function SEOMetaGenerator() {
   const [copiedType, setCopiedType] = useState<string | null>(null);
 
   // Save global state for workspace
-  const [_, setGlobalState] = useSurgicalPersistence('seo-meta', { title: '', description: '' });
+  const [, setGlobalState] = useSurgicalPersistence('seo-meta', { title: '', description: '' });
 
   useEffect(() => {
     setGlobalState({ title, description });
-  }, [title, description]);
+  }, [title, description, setGlobalState]);
 
   const shipToLinkedIn = () => {
     // Set the LinkedIn draft state directly

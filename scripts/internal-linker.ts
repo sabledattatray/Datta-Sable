@@ -543,18 +543,13 @@ function executeAdvancedLinking(post: PostMeta, allPosts: PostMeta[]): string {
 
   const allowedSelector = 'p, li, td, th';
   const matchingParagraphs = $(allowedSelector);
-  const totalParagraphsCount = matchingParagraphs.length;
   
   const anchorRotationIndices: Record<string, number> = {};
 
   matchingParagraphs.each((paragraphIndex, element) => {
     if (insertedCount >= linkBudget) return;
     
-    // Position Weighting calculation
-    let positionWeight = 0.8;
-    const relativePosition = paragraphIndex / totalParagraphsCount;
-    if (relativePosition <= 0.15) positionWeight = 1.0;
-    else if (relativePosition >= 0.85) positionWeight = 0.6;
+
 
     const children = $(element).contents();
     children.each((_, node) => {

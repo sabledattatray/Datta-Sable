@@ -3,38 +3,8 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Crosshair from '@/components/Crosshair';
-import {
-  BarChart3,
-  ShieldCheck,
-  Cpu,
-  FileSpreadsheet,
-  Zap,
-  TrendingUp,
-  Lock,
-  Download,
-  ArrowRight,
-  ExternalLink,
-  Sparkles,
-  Layers,
-  Activity,
-  CheckCircle2,
-  Database,
-  Users,
-  PieChart,
-  Table,
-  Check,
-  HelpCircle,
-  Clock,
-  ChevronDown,
-  ChevronUp,
-  FileText,
-  Workflow,
-  XCircle,
-  CheckCircle,
-  Terminal,
-  Share2
-} from 'lucide-react';
+
+import { BarChart3, ShieldCheck, Cpu, FileSpreadsheet, TrendingUp, Lock, Download, ArrowRight, ExternalLink, Sparkles, CheckCircle2, Database, PieChart, Check, ChevronDown, ChevronUp, Terminal } from 'lucide-react';
 
 interface SampleDataset {
   id: string;

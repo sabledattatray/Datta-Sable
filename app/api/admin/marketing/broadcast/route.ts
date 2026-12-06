@@ -29,7 +29,7 @@ async function publishedPosts(){
 export async function GET(){
  if(!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:403});
  try{const [posts,totalRecipients,campaigns]=await Promise.all([publishedPosts(),campaignAudience(),campaignHistory()]);return NextResponse.json({posts,totalRecipients,campaigns,delivery:emailConfiguration()},{headers:{'Cache-Control':'no-store'}});}
- catch{console.error('Campaign dashboard data could not be loaded.');return NextResponse.json({error:'Campaign storage could not be loaded. Check database connectivity and campaign table permissions.'},{status:503});}
+ catch {console.error('Campaign dashboard data could not be loaded.');return NextResponse.json({error:'Campaign storage could not be loaded. Check database connectivity and campaign table permissions.'},{status:503});}
 }
 export async function POST(req:Request){
  if(!await isAdmin())return NextResponse.json({error:'Unauthorized'},{status:403});

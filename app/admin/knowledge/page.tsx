@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  Zap, Network, Activity, Sparkles, ArrowUpRight
-} from 'lucide-react';
+import { Zap, Network, Activity, Sparkles, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { KnowledgeGraphDTO } from '@/lib/admin/dto/metrics.dto';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 export default function KnowledgeGraphPage() {
   const [metrics, setMetrics] = useState<KnowledgeGraphDTO | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     fetch('/api/admin/stats')

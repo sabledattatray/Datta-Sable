@@ -1,0 +1,56 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { request } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { PrismaClient } = require('@prisma/client');
+if (process.env.PHASE2_STAGING_CONFIRM !== 'isolated-synthetic-only') throw Error('Refusing to run without explicit isolated staging authorization.');
+const database = new URL(process.env.DATABASE_URL || '');
+if (!['localhost', '127.0.0.1', 'postgres'].includes(database.hostname) || !/^\/(quality|phase2_staging)$/.test(database.pathname)) throw Error('Refusing a remote or unknown database.');
+const baseURL = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3000';
+if (!['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error('Only a local staging HTTP origin is permitted.');
+if (process.env.RESEND_API_KEY || process.env.RAZORPAY_KEY_SECRET || process.env.EMAIL_SERVER_PASSWORD) throw Error('External delivery/payment secrets must be absent from this synthetic staging exercise.');
+const prisma = new PrismaClient(), evidence = [];
+const record = (workflow, result) => evidence.push({ workflow, result, checkedAt: new Date().toISOString() });
+async function login(role) {
+  const client = await request.newContext({ baseURL });
+  const csrf = await (await client.get('/api/auth/csrf')).json();
+  await client.post('/api/auth/callback/credentials', { form: { csrfToken: csrf.csrfToken, email: `phase2-${role}@example.test`, password: 'QualityOnly-Passphrase-2026!', json: 'true', callbackUrl: baseURL + '/admin' } });
+  const session = await (await client.get('/api/auth/session')).json();
+  assert.equal(session.user.role, role.toUpperCase());
+  record(role + ' credential authentication', 'passed over HTTP with real isolated PostgreSQL');
+  return client;
+}
+(async () => {
+  const anonymous = await request.newContext({ baseURL });
+  assert.ok([401, 403].includes((await anonymous.get('/api/admin/blog')).status()));
+  const admin = await login('admin'), user = await login('user');
+  assert.ok([401, 403].includes((await user.get('/api/admin/blog')).status()));
+  assert.equal((await admin.get('/api/admin/blog')).status(), 200);
+  record('Administrative authorization', 'anonymous and ordinary user denied; administrator accepted');
+  const payload = { title: 'Isolated Phase II synthetic CMS fixture', slug: 'phase2-isolated-fixture', category: 'Engineering', excerpt: 'Synthetic test data in an ephemeral CI database.', content: '<p>This is a synthetic staging fixture, not a published client or research claim.</p>', published: false, readTime: 1, date: '6 December 2026' };
+  const created = await admin.post('/api/admin/blog', { data: payload });
+  assert.ok([200, 201].includes(created.status()));
+  const post = await created.json();
+  assert.equal((await anonymous.get('/blog/' + payload.slug)).status(), 404);
+  const updated = await admin.put('/api/admin/blog/' + post.id, { data: { ...payload, title: payload.title + ' edited', published: true } });
+  assert.equal(updated.status(), 200);
+  assert.equal((await anonymous.get('/blog/' + payload.slug)).status(), 200);
+  await admin.put('/api/admin/blog/' + post.id, { data: { published: false } });
+  record('CMS create/edit/publish', 'draft hidden; edited publication returned HTTP 200; fixture returned to draft');
+  const contact = await anonymous.post('/api/contact', { data: { name: 'Synthetic staging inquiry', email: 'phase2-inquiry@example.test', subject: 'CI storage verification', message: 'Synthetic test only; no customer data.' } });
+  assert.equal(contact.status(), 201);
+  const saved = await contact.json();
+  assert.ok(await prisma.contactMessage.findUnique({ where: { id: saved.id } }));
+  record('Contact persistence', 'real HTTP submission stored in isolated PostgreSQL; external notification delivery unverified');
+  const email = 'phase2-newsletter@example.test';
+  assert.equal((await anonymous.post('/api/newsletter/subscribe', { data: { email } })).status(), 200);
+  assert.ok(await prisma.subscriber.findUnique({ where: { email } }));
+  assert.equal((await anonymous.post('/api/unsubscribe', { data: { email } })).status(), 200);
+  assert.equal(await prisma.subscriber.findUnique({ where: { email } }), null);
+  record('Newsletter subscription/unsubscribe', 'real HTTP and database persistence verified; email confirmation not implemented by this endpoint');
+  record('Payment provider, email delivery, media upload, draft preview UI, campaign send', 'not exercised; require separately configured isolated services and controlled destinations');
+  await Promise.all([anonymous.dispose(), admin.dispose(), user.dispose()]);
+})().catch(error => { record('Failure', error.message); process.exitCode = 1; }).finally(async () => {
+  await prisma.$disconnect();
+  fs.mkdirSync('output/mission95-phase2', { recursive: true });
+  fs.writeFileSync('output/mission95-phase2/connected-staging.json', JSON.stringify({ scope: 'isolated synthetic HTTP/PostgreSQL only', evidence }, null, 2));
+});

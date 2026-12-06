@@ -254,7 +254,7 @@ export function parseArticleDraftJson(rawText: string, topic: string, category: 
         suggestedKeywords: Array.isArray(parsed.suggestedKeywords) ? parsed.suggestedKeywords : [category],
       };
     }
-  } catch (err) {
+  } catch {
     // Proceed to resilient fallback
   }
 

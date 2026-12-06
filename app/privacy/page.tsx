@@ -43,7 +43,7 @@ const standards = [
         <ul>
           <li><strong>Identity Data:</strong> Includes your first name, last name, and profile username (collected when signing in via Google One-Tap or NextAuth).</li>
           <li><strong>Contact Data:</strong> Includes your email address and telephone numbers provided via the contact form or checkout portal.</li>
-          <li><strong>Financial &amp; Transaction Data:</strong> When purchasing digital products, financial transactions are processed securely through PCI-DSS Level 1 compliant payment gateways (Razorpay, Stripe). We <strong>never</strong> store or have access to raw credit card numbers, CVVs, or bank account credentials on our servers.</li>
+          <li><strong>Financial &amp; Transaction Data:</strong> Digital purchases use the configured Razorpay checkout. This application stores order details, provider transaction identifiers and delivery entitlements. Enter payment credentials only in the provider checkout; do not include card numbers or banking credentials in public forms.</li>
           <li><strong>Technical Data:</strong> Includes your internet protocol (IP) address, browser type and version, time zone setting, operating system, and hardware identifiers.</li>
           <li><strong>Usage Data:</strong> Aggregated information regarding pages viewed, session durations, technical articles read, and interactive dashboard filters exercised.</li>
         </ul>
@@ -132,7 +132,7 @@ const standards = [
     content: (
       <>
         <p>All data transmitted between your browser and <strong>dattasable.com</strong> is strictly encrypted in transit using Transport Layer Security (TLS 1.3) with modern cryptographic cipher suites. Our database infrastructure enforces encrypted storage, strict access control lists, and automated vulnerability scanning.</p>
-        <p>We retain personal information only for as long as strictly necessary to fulfill the operational purposes documented in this policy, satisfy accounting and audit regulations, or comply with statutory retention mandates under Indian law.</p>
+        <p>The application does not currently apply one automated deletion schedule to every data category. The operator reviews retention and deletion requests, and some transaction records may require continued retention for accounting or legal purposes. Contact info@dattasable.com to discuss a specific record or request.</p>
       </>
     ),
   },
@@ -152,13 +152,13 @@ export default function PrivacyPage() {
             <span>and personal data protection.</span>
           </h1>
           <p className={styles.intro}>
-            How Datta Sable collects, processes, and safeguards your personal information in full compliance with GDPR, CCPA, and global privacy standards.
+            How this site handles account, inquiry, newsletter and order information, with controls for optional analytics and advertising.
           </p>
           <div className={styles.updated}>
             <CalendarDays size={15} aria-hidden="true" />
             <span>Updated <time dateTime="2026-10-22">October 22, 2026</time></span>
             <span className={styles.divider} aria-hidden="true" />
-            <span>GDPR &amp; CCPA compliant. Google AdSense disclosure. Zero data selling.</span>
+            <span>Privacy choices. Data handling. Advertising disclosure.</span>
           </div>
         </header>
 
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
           <div>
             <h2>Your privacy is fundamental to our practice.</h2>
             <p>
-              We treat visitor data with the same rigorous engineering discipline we apply to enterprise data systems. We collect only what is strictly necessary, never sell user data, and provide complete self-service controls over consent.
+              Use Cookie preferences to change optional analytics choices. Advertising privacy choices appear when the advertising provider makes its consent controls available. Contact info@dattasable.com for account or other data requests.
             </p>
           </div>
         </div>

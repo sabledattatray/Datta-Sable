@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, CalendarDays, Download, FileCode, Globe, HelpCircle, Layers, Mail, ShieldCheck, Truck, UserCheck, Zap } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Download, FileCode, Globe, HelpCircle, Layers, Mail, Truck, UserCheck, Zap } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const checkLifecycle = require('./check-lifecycle.cjs');
+
 const checkPlanning = require('./check-planning.cjs');
 const checkExecutiveDashboard = require('./check-executive-dashboard.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -46,7 +46,7 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           const violations = axe.violations.filter(item => ['critical', 'serious'].includes(item.impact)).map(item => ({ id: item.id, impact: item.impact, help: item.help, nodes: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary })) }));
           const name = `${route.replace(/[^a-z0-9]+/gi, '-') || 'home'}-${width}-${theme}`;
           await page.screenshot({ path: path.join(directory, name + '.png') });
-          if (route === '/') await checkLifecycle(page);
+          if (route === '/' && await page.locator('#data-lifecycle').count()) throw Error('The removed homepage lifecycle section must not render.');
           if (route === '/project-planner') await checkPlanning(page, origin);
           if (route === '/dashboards') await checkExecutiveDashboard(page, width);
           results.push({ route, width, theme, status: response.status(), layout, performance, errors, violations });

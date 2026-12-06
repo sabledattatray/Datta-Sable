@@ -7,7 +7,7 @@ function getWordCount(html: string): number {
 }
 
 // Preserve existing metadata (sourceHashes, sourceTitles, reviewedAt)
-const existingMap = new Map(editorialRevisions.map(r => [r.slug, r]));
+
 
 interface RemediatedArticle {
   slug: string;

@@ -2,15 +2,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CHAINS } from '@/data/chains';
-import { 
-  Zap, 
-  ArrowRight, 
-  Layers, 
-  Cpu, 
-  Activity, 
-  ShieldCheck,
-  LayoutDashboard
-} from 'lucide-react';
+import { Zap, ArrowRight, Layers, Cpu, Activity, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {

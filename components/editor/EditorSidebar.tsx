@@ -83,7 +83,7 @@ export default function EditorSidebar() {
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = css.border}
               >
                 {postMetadata.featuredImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+                  
                   <img src={postMetadata.featuredImage} alt="Featured" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
                   <>

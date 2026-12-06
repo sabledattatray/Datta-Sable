@@ -45,13 +45,16 @@ test('news sitemap uses original publication date, a two-day window and explicit
 test('main sitemap deduplicates real routes and omits invalid or future modification dates', async () => {
  const productDetails = load('lib/commerce/product-details.ts', { zod: createRequire(import.meta.url)('zod') });
  const ready = { id:'ready', slug:'real-product', status:'PUBLISHED', salesEnabled:true, deliveryReady:true, excerpt:'Original resource', resources:[{title:'Real guide'}], updatedAt:new Date() };
- const route = load('app/sitemap.ts', { '@/data/servicesData': load('data/servicesData.ts'), '@/app/portfolio/data': load('app/portfolio/data.ts'), '@/lib/commerce/product-details': productDetails, '@/lib/commerce/product-settings': { productDetailsMap: async () => new Map([['ready',productDetails.productDetailsSchema.parse({readiness:'READY_FOR_SALE'})]]) }, '@/lib/prisma': { prisma: { commerceProduct: { findMany: async () => [ready,{...ready,id:'test',slug:'dummy-product',excerpt:'TEST ONLY dummy'}] } } }, '@/data/excelProjects': { EXCEL_PROJECTS: [{ slug: 'world-business' }] },
+ const route = load('app/sitemap.ts', { '@/data/research/studies': load('data/research/studies.ts', { './verified-experiments.json': { default: JSON.parse(fs.readFileSync('data/research/verified-experiments.json', 'utf8')) } }), '@/lib/engineering-topics': load('lib/engineering-topics.ts'), '@/data/servicesData': load('data/servicesData.ts'), '@/app/portfolio/data': load('app/portfolio/data.ts'), '@/lib/commerce/product-details': productDetails, '@/lib/commerce/product-settings': { productDetailsMap: async () => new Map([['ready',productDetails.productDetailsSchema.parse({readiness:'READY_FOR_SALE'})]]) }, '@/lib/prisma': { prisma: { commerceProduct: { findMany: async () => [ready,{...ready,id:'test',slug:'dummy-product',excerpt:'TEST ONLY dummy'}] } } }, '@/data/excelProjects': { EXCEL_PROJECTS: [{ slug: 'world-business' }] },
  '@/lib/blog-posts': { getPublishedBlogPosts: async () => [
  { slug: 'bad-date', updatedAt: 'bad' }, { slug: 'future', updatedAt: new Date(Date.now()+86400000) } ] } });
  assert.equal(route.dynamic, 'force-dynamic');
  const entries = await route.default();
  assert.equal(entries.length, new Set(entries.map(x => x.url)).size);
  assert.ok(entries.some(x => x.url.endsWith('/editorial-policy')));
+ assert.ok(entries.some(x => x.url.endsWith('/research/weighted-kpi-aggregation')));
+ assert.ok(entries.some(x => x.url.endsWith('/knowledge/sql')));
+ assert.ok(entries.every(x => !x.url.includes('/search')));
  assert.ok(entries.some(x => x.url.endsWith('/products/real-product')));
  assert.ok(entries.every(x => !x.url.endsWith('/products/dummy-product')));
  assert.ok(entries.filter(x => /blog\/(bad-date|future)$/.test(x.url)).every(x => !('lastModified' in x)));

@@ -1,28 +1,17 @@
 'use client';
 
+import { useCallback } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  Zap, 
-  Trash2, 
-  Copy, 
-  Check, 
-  ArrowLeft,
-  Layout,
-  Share2,
-  Download,
-  Maximize2,
-  Code2,
-  Sparkles
-} from 'lucide-react';
+import { Zap, Trash2, Copy, Check, ArrowLeft, Layout, Share2, Maximize2, Code2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useSurgicalPersistence } from '@/lib/hooks/useSurgicalPersistence';
 import OperatorPanel from '@/components/tools/OperatorPanel';
 import { useTheme } from '@/components/ThemeProvider';
 
 // Mermaid CDN initialization
-const MERMAID_CDN = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
 
 export default function MermaidForge() {
   const [input, setInput] = useSurgicalPersistence('mermaid-input', 'graph TD\n  A[Input] --> B{Surgical AI}\n  B --> C[Blueprint]\n  B --> D[Execution]\n  C --> E[Output]\n  D --> E');
@@ -31,11 +20,11 @@ export default function MermaidForge() {
   const [error, setError] = useState<string | null>(null);
   const { theme } = useTheme();
 
-  useEffect(() => {
-    renderDiagram();
-  }, [input, theme]);
 
-  const renderDiagram = async () => {
+
+  const renderVersion = useRef(0);
+  const renderDiagram = useCallback(async () => {
+    const version = ++renderVersion.current;
     if (!previewRef.current) return;
     setError(null);
     
@@ -74,11 +63,17 @@ export default function MermaidForge() {
 
       const id = `mermaid-forge-svg-${theme}`;
       const { svg } = await mermaid.render(id, input);
-      previewRef.current.innerHTML = svg;
-    } catch (err: any) {
-      setError('Invalid Mermaid Syntax. Check your structure.');
+      if (version === renderVersion.current && previewRef.current) previewRef.current.innerHTML = svg;
+    } catch {
+      if (version === renderVersion.current) setError('Invalid Mermaid Syntax. Check your structure.');
     }
-  };
+  }, [input, theme]);
+
+  useEffect(() => {
+    const versionRef = renderVersion;
+    void renderDiagram();
+    return () => { versionRef.current++; };
+  }, [renderDiagram]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(input);

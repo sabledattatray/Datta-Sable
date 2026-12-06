@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { ebookEnabled } from '@/lib/ebooks/validation';
 import Catalog from '@/components/ebooks/Catalog';
 import { localBooks } from '@/lib/ebooks/local-catalog';
-import { publicBookWhere } from '@/lib/ebooks/visibility';
+
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
 async function categoryBySlug(slug: string) {

@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             publishDate = new Date(year, months[monthStr], day).toISOString();
           }
         }
-      } catch (e) {}
+      } catch {}
     }
   }
 

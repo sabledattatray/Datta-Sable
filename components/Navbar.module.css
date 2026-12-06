@@ -216,9 +216,9 @@
 @media(max-width:1099px){.mobileLink[data-current=true]{color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.destinationIcon,.destinationArrow{transition:none}.destinationArrow{transform:none}}
 
-/* Shared header: a softly illuminated frame with a quieter navigation rhythm. */
-.bar{border-color:color-mix(in srgb,var(--accent) 38%,var(--border));background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 58%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 54%),color-mix(in srgb,var(--bg) 96%,transparent);box-shadow:0 6px 28px color-mix(in srgb,var(--accent) 11%,transparent),inset 0 1px 0 color-mix(in srgb,var(--accent) 18%,var(--surface));transition:border-color .25s,box-shadow .25s}
-.scrolled .bar{border-color:color-mix(in srgb,var(--accent) 46%,var(--border));box-shadow:0 10px 32px color-mix(in srgb,var(--accent) 11%,transparent),inset 0 1px 0 color-mix(in srgb,var(--accent) 22%,var(--surface))}
+/* Neutral header surface; accent remains on interactive controls. */
+.bar{border-color:var(--border);background:var(--surface);box-shadow:0 6px 24px #0206170a;transition:border-color .25s,box-shadow .25s}
+.scrolled .bar{border-color:var(--border);background:var(--surface);box-shadow:0 10px 30px #02061712}
 .projectCta{gap:10px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));border-radius:11px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));color:var(--accent);font-family:var(--font-syne),sans-serif;font-weight:500;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent);transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
 .projectCta:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-color:color-mix(in srgb,var(--accent) 28%,var(--border));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent)}
 .projectCta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -249,3 +249,31 @@
 .announcementSlot{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - var(--page-gutter));max-width:var(--content-width);z-index:1001}
 .header{padding-top:calc(12px + var(--announcement-offset,0px))}
 @media(max-width:1099px){.announcementSlot{top:max(10px,env(safe-area-inset-top))}.header{padding-top:calc(max(10px,env(safe-area-inset-top)) + var(--announcement-offset,0px))}}
+
+.searchLink{font-size:13px;color:var(--text);text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.searchLink{display:none}}
+
+/* Primary project action shares the global brand pair. */
+.projectCta{background:var(--accent);color:var(--color-on-accent);border-color:var(--accent);box-shadow:none;font-weight:600}.projectCta:hover{background:var(--brand-hover);color:var(--color-on-accent);border-color:var(--brand-hover);box-shadow:none}.projectCta:active{background:var(--brand-hover)}
+
+/* Soft editorial tab treatment requested for the project inquiry action. */
+.projectCta{background:color-mix(in srgb,var(--accent) 5%,var(--surface));color:var(--accent-ink,var(--accent));border:1px solid transparent;border-radius:12px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent);font-weight:500;transition:background .18s ease,box-shadow .18s ease,color .18s ease}
+.projectCta:hover{background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent-ink,var(--accent));border-color:transparent;box-shadow:inset 0 -2px 0 var(--accent)}
+.projectCta:active{background:color-mix(in srgb,var(--accent) 13%,var(--surface));box-shadow:inset 0 -2px 0 var(--accent)}
+.projectCta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.projectCta{transition:none}}
+
+/* Smaller editorial type preserves hierarchy and comfortable mobile hit areas. */
+@media(max-width:1099px){
+ .mobileHeading{padding-top:17px;padding-bottom:18px}
+ .mobileHeading>span{font-size:9px;letter-spacing:.15em}
+ .mobileHeading h2{font-size:27px;line-height:1.18;letter-spacing:-.035em;margin-top:14px}
+ .mobileLink{font-size:17px;line-height:1.35;padding-block:15px;gap:14px;min-height:62px}
+ .mobileLabel{font-size:17px;line-height:1.35;font-weight:500;letter-spacing:-.02em}
+ .mobileLabel small{font-size:10px;line-height:1.55;letter-spacing:0;margin-top:4px}
+ .mobileIndex{font-size:9px;letter-spacing:.04em}
+ .mobileOverview{font-size:11px;line-height:1.7;letter-spacing:0;font-weight:500;margin-block:12px 8px;min-height:34px}
+ .mobileExpandBtn,.mobileDirectIcon{min-width:42px;min-height:42px}
+ .mobileFooter .mobileContact{font-size:14px;min-height:48px}
+}
+@media(max-width:380px){.mobileHeading h2{font-size:25px}.mobileLabel,.mobileLink{font-size:16px}.mobileLink{min-height:60px}.mobileLabel small{font-size:10px}}

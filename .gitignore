@@ -94,3 +94,6 @@ docs/adsense/backups/
 /output/quickworld-live.html
 /output/*preview.png
 /output/push-ui-*.log
+
+# Mission 95 local verification artifacts
+/output/mission95-*

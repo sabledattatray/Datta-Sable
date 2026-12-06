@@ -8,44 +8,12 @@ import Footer from '@/components/Footer';
 import BusinessVisibility from '@/components/BusinessVisibility';
 import Crosshair from '@/components/Crosshair';
 import { servicesData, ServiceItem } from '@/data/servicesData';
-import {
-  BarChart3,
-  BrainCircuit,
-  Workflow,
-  Globe,
-  Sparkles,
-  Palette,
-  PenTool,
-  Check,
-  ArrowRight,
-  ArrowUpRight,
-  ShieldCheck,
-  Clock3,
-  ChevronDown,
-  Lock,
-  Zap,
-  CheckCircle2,
-  FileSpreadsheet,
-  Database,
-  Search,
-  MessageSquare
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock3, ChevronDown, Lock, MessageSquare } from 'lucide-react';
 import styles from './ServicesContent.module.css';
 import cardStyles from './BlogList.module.css';
 
 // Map icon string or category to Lucide component
-const serviceIcons: Record<string, React.ReactNode> = {
-  dashboards: <BarChart3 size={24} />,
-  consulting: <BrainCircuit size={24} />,
-  'fabric-architecture': <Database size={24} />,
-  automation: <Workflow size={24} />,
-  'database-optimization': <Zap size={24} />,
-  'web-solutions': <Globe size={24} />,
-  'seo-optimization': <Sparkles size={24} />,
-  'technical-seo-audit': <Search size={24} />,
-  'web-design': <Palette size={24} />,
-  'graphic-design': <PenTool size={24} />,
-};
+
 
 // Category mapping for interactive filtering
 const serviceCategories: Record<string, string> = {

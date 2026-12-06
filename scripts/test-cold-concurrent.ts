@@ -27,7 +27,7 @@ async function testConcurrentLoad() {
           status: res.status,
           durationMs: Date.now() - start,
         }))
-        .catch(err => ({
+        .catch(() => ({
           url,
           status: 500,
           durationMs: Date.now() - start,

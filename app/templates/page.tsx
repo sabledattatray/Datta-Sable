@@ -3,7 +3,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
-import { Download, FileText, Layout, Database, Zap, Search, Filter, ArrowRight } from 'lucide-react';
+import { Download, Database, Zap, Search, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { TEMPLATES as interactiveTemplates } from '@/data/templates';

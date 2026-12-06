@@ -131,7 +131,7 @@ function convertStyleObject(jsx: string): string {
         return `${key}: ${val};`;
       }).filter(Boolean).join(' ');
       return `style="${declarations}"`;
-    } catch (e) {
+    } catch {
       return '';
     }
   });

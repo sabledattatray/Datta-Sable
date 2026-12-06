@@ -27,6 +27,7 @@ jobs:
       NEXTAUTH_SECRET: isolated-ci-build-secret-not-for-production
       NEXTAUTH_URL: http://127.0.0.1:3000
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      PHASE2_STAGING_CONFIRM: isolated-synthetic-only
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -40,11 +41,13 @@ jobs:
       - run: pnpm exec prisma generate
       # This database is created for this job and never uses production credentials.
       - run: pnpm exec prisma db push --skip-generate
+      - run: node scripts/seed-isolated-staging.cjs
       - run: pnpm run typecheck
       - run: pnpm run lint
       - run: pnpm test
       - run: pnpm run audit:editorial
       - run: pnpm run build
+      - run: node scripts/package-standalone.mjs
       - name: Install isolated browser quality tools
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-quality" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1 @axe-core/playwright@4.14.1
@@ -55,13 +58,25 @@ jobs:
           AXE_MODULE: ${{ runner.temp }}/browser-quality/node_modules/@axe-core/playwright
           QUALITY_PERFORMANCE_BUDGETS: 'true'
         run: |
-          pnpm start --hostname 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
+          HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js > "$RUNNER_TEMP/site.log" 2>&1 &
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:3000/api/health; then break; fi
             sleep 2
           done
           pnpm run test:browser
+          node scripts/mission95-browser.cjs
           pnpm run audit:discovery
+          node scripts/connected-staging.cjs
+      - name: Non-destructive isolated database restore exercise
+        env:
+          PGPASSWORD: local-ci-only
+        run: |
+          pg_dump --host=localhost --username=quality --dbname=quality --format=custom --no-owner --no-acl > "$RUNNER_TEMP/phase2.dump"
+          createdb --host=localhost --username=quality quality_restore
+          pg_restore --host=localhost --username=quality --dbname=quality_restore --no-owner --no-acl "$RUNNER_TEMP/phase2.dump"
+          psql --host=localhost --username=quality --dbname=quality -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/source-users.txt"
+          psql --host=localhost --username=quality --dbname=quality_restore -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/restored-users.txt"
+          cmp "$RUNNER_TEMP/source-users.txt" "$RUNNER_TEMP/restored-users.txt"
       - name: Preserve review artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,6 +84,8 @@ jobs:
           name: quality-reports
           path: |
             output/quality-browser/
+            output/mission95-browser/
             output/quality-discovery-audit.json
             output/quality-editorial/
+            output/mission95-phase2/
           retention-days: 14

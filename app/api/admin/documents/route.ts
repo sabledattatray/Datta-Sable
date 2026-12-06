@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma';
 import fs from 'fs';
 import path from 'path';
 
-async function checkAuth(_req: NextRequest): Promise<boolean> {
+async function checkAuth(): Promise<boolean> {
   const session = await getServerSession(authOptions);
   const isAdmin = (session?.user as any)?.role === 'ADMIN';
   return !!isAdmin;
@@ -14,7 +14,7 @@ async function checkAuth(_req: NextRequest): Promise<boolean> {
 
 export async function GET(req: NextRequest) {
   try {
-    if (!(await checkAuth(req))) {
+    if (!(await checkAuth())) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 

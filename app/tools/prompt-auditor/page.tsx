@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Search, ShieldCheck, Zap, AlertTriangle, ArrowRight, Terminal as TerminalIcon } from 'lucide-react';
+import { ShieldCheck, Zap, ArrowRight, Terminal as TerminalIcon } from 'lucide-react';
 
 interface AuditResult {
   score: number;

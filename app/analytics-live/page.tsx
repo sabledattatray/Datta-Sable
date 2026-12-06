@@ -1,12 +1,6 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Globe, BookOpen, Activity,
-  Zap, Shield, TrendingUp, BarChart3,
-  Terminal as TerminalIcon,
-  Server, HardDrive, Network, Users, Eye,
-  RefreshCw, Clock, AlertCircle
-} from 'lucide-react';
+import { Activity, Zap, Shield, TrendingUp, BarChart3, Terminal as TerminalIcon, Server, HardDrive, Network, Users, Eye, RefreshCw, Clock, AlertCircle } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';

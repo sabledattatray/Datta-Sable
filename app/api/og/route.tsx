@@ -47,14 +47,14 @@ export async function GET(req: NextRequest) {
           />
 
           {/* Accents */}
-          <div style={{ position: 'absolute', top: 40, left: 40, width: 2, height: 100, backgroundColor: '#c9f31d', display: 'flex' }} />
-          <div style={{ position: 'absolute', top: 40, left: 40, width: 100, height: 2, backgroundColor: '#c9f31d', display: 'flex' }} />
+          <div style={{ position: 'absolute', top: 40, left: 40, width: 2, height: 100, backgroundColor: 'var(--accent)', display: 'flex' }} />
+          <div style={{ position: 'absolute', top: 40, left: 40, width: 100, height: 2, backgroundColor: 'var(--accent)', display: 'flex' }} />
 
           <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
             <div
               style={{
                 display: 'flex',
-                backgroundColor: '#c9f31d',
+                backgroundColor: 'var(--accent)',
                 color: '#000',
                 padding: '8px 16px',
                 fontSize: '14px',
@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
               style={{
                 width: '60px',
                 height: '60px',
-                color: '#c9f31d',
+                color: 'var(--accent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -104,7 +104,7 @@ export async function GET(req: NextRequest) {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '20px' }}>
               <div style={{ display: 'flex', color: '#fff', fontSize: '24px', fontWeight: 700 }}>Datta Sable</div>
-              <div style={{ display: 'flex', color: '#c9f31d', fontSize: '16px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <div style={{ display: 'flex', color: 'var(--accent)', fontSize: '16px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 BI &amp; Data Engineering Architect
               </div>
             </div>
@@ -121,7 +121,7 @@ export async function GET(req: NextRequest) {
             }}
           >
             <div style={{ display: 'flex', color: '#fff', fontSize: '20px', fontWeight: 700, letterSpacing: '0.05em' }}>
-              DATTASABLE<span style={{ color: '#c9f31d' }}>.COM</span>
+              DATTASABLE<span style={{ color: 'var(--accent)' }}>.COM</span>
             </div>
           </div>
         </div>

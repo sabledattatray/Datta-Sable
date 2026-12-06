@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Shield, Zap, Cpu, Network, Database, Terminal } from 'lucide-react';
+import { Zap, Cpu, Network, Terminal } from 'lucide-react';
 
 import { ARCHITECTURES } from '@/data/architectures';
 import { Download, Share2, GitBranch, Code, ArrowUpRight, CheckCircle2 } from 'lucide-react';

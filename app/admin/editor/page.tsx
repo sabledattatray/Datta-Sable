@@ -61,7 +61,7 @@ function EditorContent() {
       };
       loadPost();
     }
-  }, [editId]);
+  }, [editId, updatePostMetadata]);
 
   // Auto-save indicator
   const handleEditorChange = useCallback((html: string) => {

@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const filePath = path.join(process.cwd(), 'public', 'llms-full.txt');
     const fallbackPath = path.join(process.cwd(), 'public', 'llms.txt');
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
         'Cache-Control': 'public, max-age=3600, s-maxage=86400',
       },
     });
-  } catch (err) {
+  } catch {
     return new NextResponse('# Datta Sable\n\nVisit https://dattasable.com', {
       status: 200,
       headers: {

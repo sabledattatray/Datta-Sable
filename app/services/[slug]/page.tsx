@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import ServiceGuidance from '@/components/planning/ServiceGuidance';
 import { servicesData, getServiceBySlug } from '@/data/servicesData';
-import { Check, ArrowRight, ArrowLeft, Shield, Clock, DollarSign, Sparkles, MessageSquare, ChevronRight, HelpCircle } from 'lucide-react';
+import { Check, ArrowRight, ArrowLeft, Shield, Clock, MessageSquare, ChevronRight, HelpCircle } from 'lucide-react';
 
 interface PageProps {
   params: Promise<{ slug: string }>;

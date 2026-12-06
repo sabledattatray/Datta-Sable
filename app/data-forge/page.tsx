@@ -1,22 +1,13 @@
 'use client';
 
+import { useCallback } from 'react';
 import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { useSession } from 'next-auth/react';
-import { 
-  Download, 
-  Settings, 
-  Plus, 
-  X, 
-  ChevronDown,
-  Cpu,
-  Lock,
-  Crown,
-  Shield
-} from 'lucide-react';
+import { Download, Settings, Plus, X, ChevronDown, Cpu, Lock, Crown, Shield } from 'lucide-react';
 
 // Optimized heavy component loading
 const PreviewTerminal = dynamic(() => import('@/components/data-forge/PreviewTerminal'), {
@@ -66,43 +57,7 @@ const GENERAL_FIELDS = [
 
 const DATA_COUNTS = [1000, 5000, 10000, 25000, 50000, 100000, 500000, 1000000];
 
-export default function DataForgePage() {
-  const { data: session } = useSession();
-  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0]);
-  const [dataCount, setDataCount] = useState(5000);
-  const [format, setFormat] = useState('CSV');
-  const [selectedFields, setSelectedFields] = useState([
-    { id: 'id', label: 'ID' },
-    { id: 'date', label: 'Timestamp' },
-    { id: 'amount', label: 'Amount' }
-  ]);
-
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [previewData, setPreviewData] = useState<any[]>([]);
-  const [status, setStatus] = useState('IDLE');
-
-  // Update preview
-  useEffect(() => {
-    generatePreview();
-  }, [selectedFields, selectedIndustry]);
-
-  const generatePreview = () => {
-    const preview = [];
-    for (let i = 0; i < 5; i++) {
-      preview.push(generateRow(i + 1));
-    }
-    setPreviewData(preview);
-  };
-
-  const generateRow = (index: number) => {
-    const row: any = {};
-    selectedFields.forEach(field => {
-      row[field.label] = getMockValue(field.id, index);
-    });
-    return row;
-  };
-
-  const getMockValue = (type: string, index: number) => {
+const getMockValue = (type: string, index: number) => {
     const now = new Date();
     switch (type) {
       case 'id': return `TXN_${10000 + index}`;
@@ -131,6 +86,30 @@ export default function DataForgePage() {
     }
   };
 
+export default function DataForgePage() {
+  const { data: session } = useSession();
+  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0]);
+  const [dataCount, setDataCount] = useState(5000);
+  const [format] = useState('CSV');
+  const [selectedFields, setSelectedFields] = useState([
+    { id: 'id', label: 'ID' },
+    { id: 'date', label: 'Timestamp' },
+    { id: 'amount', label: 'Amount' }
+  ]);
+
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [previewData, setPreviewData] = useState<any[]>([]);
+  const [, setStatus] = useState('IDLE');
+
+  // Update preview
+  
+
+  
+
+  
+
+  
+
   const addField = (field: any) => {
     if (selectedFields.find(f => f.id === field.id)) return;
     setSelectedFields([...selectedFields, { id: field.id, label: field.label }]);
@@ -145,6 +124,24 @@ export default function DataForgePage() {
   // --- GATING LOGIC ---
   const isLocked = dataCount > 10000 && !session;
   const isPremium = dataCount > 500000;
+
+const generateRow = useCallback((index: number) => {
+    const row: any = {};
+    selectedFields.forEach(field => {
+      row[field.label] = getMockValue(field.id, index);
+    });
+    return row;
+  }, [selectedFields]);
+const generatePreview = useCallback(() => {
+    const preview = [];
+    for (let i = 0; i < 5; i++) {
+      preview.push(generateRow(i + 1));
+    }
+    setPreviewData(preview);
+  }, [generateRow]);
+useEffect(() => {
+    generatePreview();
+  }, [generatePreview, selectedIndustry]);
 
   const handleDownload = () => {
     if (isLocked || isPremium) return;

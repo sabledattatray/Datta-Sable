@@ -1,11 +1,8 @@
 'use client';
 
+import { useCallback } from 'react';
 import React, { useState, useEffect } from 'react';
-import {
-  Sparkles, Bot, RefreshCw, Play, CheckCircle2, AlertTriangle, ShieldAlert,
-  Clock, DollarSign, Cpu, FileText, ArrowRight, ExternalLink, Sliders, Layers,
-  Terminal, Search, BookOpen, AlertCircle, Eye, Check, X, Edit3, Save, Globe, List, Code, ChevronRight
-} from 'lucide-react';
+import { Sparkles, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert, Clock, DollarSign, Cpu, FileText, ArrowRight, ExternalLink, Sliders, Layers, Terminal, Search, AlertCircle, Eye, Check, X, Edit3, Save, Globe, List } from 'lucide-react';
 import { marked } from 'marked';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 import { DEFAULT_AI_CATEGORIES } from '@/lib/ai/config';
@@ -100,7 +97,7 @@ export default function AiStudioPage() {
     }
   };
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`/api/admin/ai-studio?tab=${activeTab}`);
@@ -117,11 +114,11 @@ export default function AiStudioPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeTab]);
 
   useEffect(() => {
-    fetchData();
-  }, [activeTab]);
+    void fetchData();
+  }, [fetchData]);
 
   const handleAction = async (action: string, payload: any = {}) => {
     setActionLoading(action);
@@ -1087,7 +1084,7 @@ export default function AiStudioPage() {
                         __html: (() => {
                           try {
                             return marked.parse(editContent || '') as string;
-                          } catch (e) {
+                          } catch {
                             return editContent;
                           }
                         })(),

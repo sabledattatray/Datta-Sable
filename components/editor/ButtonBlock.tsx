@@ -1,5 +1,5 @@
 import { EditorBlock, useEditorStore } from '@/store/editorStore';
-import { Link as LinkIcon, Settings2 } from 'lucide-react';
+import { Link as LinkIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function ButtonBlock({ block, isActive }: { block: EditorBlock; isActive: boolean }) {

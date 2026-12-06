@@ -1,13 +1,11 @@
 'use client';
 
+import { useCallback, useRef } from 'react';
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Users, Briefcase, Award, CheckCircle, AlertCircle, FileSpreadsheet, 
-  Search, Eye, Edit, ChevronDown, Filter, FileText, ArrowUpRight, ShieldAlert, Sparkles, X, CheckCheck, TrendingUp
-} from 'lucide-react';
+import { Users, FileSpreadsheet, Search, Eye, FileText, ArrowUpRight, ShieldAlert, Sparkles, X, CheckCheck, TrendingUp } from 'lucide-react';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 
 interface Job {
@@ -75,7 +73,7 @@ interface Applicant {
 }
 
 export default function AdminCareersPage() {
-  const { data: session, status: sessionStatus } = useSession();
+  const { status: sessionStatus } = useSession();
   const router = useRouter();
 
   const [applicants, setApplicants] = useState<Applicant[]>([]);
@@ -92,8 +90,10 @@ export default function AdminCareersPage() {
   const [selectedApplicant, setSelectedApplicant] = useState<Applicant | null>(null);
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
+  const searchSnapshot = useRef(search);
+  useEffect(() => { searchSnapshot.current = search; }, [search]);
   // Fetch data
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       const jobsRes = await fetch('/api/jobs');
@@ -102,7 +102,7 @@ export default function AdminCareersPage() {
         setJobs(jobsData);
       }
 
-      const url = `/api/admin/careers?jobId=${filterJob}&experience=${filterExperience}&status=${filterStatus}&search=${encodeURIComponent(search)}`;
+      const url = `/api/admin/careers?jobId=${filterJob}&experience=${filterExperience}&status=${filterStatus}&search=${encodeURIComponent(searchSnapshot.current)}`;
       const appRes = await fetch(url);
       if (appRes.ok) {
         const appData = await appRes.json();
@@ -113,7 +113,7 @@ export default function AdminCareersPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filterJob, filterExperience, filterStatus]);
 
   useEffect(() => {
     if (sessionStatus === 'unauthenticated' && process.env.NODE_ENV !== 'development') {
@@ -121,7 +121,7 @@ export default function AdminCareersPage() {
       return;
     }
     fetchData();
-  }, [sessionStatus, filterJob, filterExperience, filterStatus]);
+  }, [sessionStatus, fetchData, router]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,31 +129,7 @@ export default function AdminCareersPage() {
   };
 
   // Update Applicant Status
-  const handleUpdateStatus = async (id: string, newStatus: string) => {
-    setUpdatingStatus(true);
-    try {
-      const res = await fetch('/api/admin/careers', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, status: newStatus })
-      });
-
-      if (res.ok) {
-        setApplicants(prev => prev.map(a => a.id === id ? { ...a, status: newStatus } : a));
-        if (selectedApplicant && selectedApplicant.id === id) {
-          setSelectedApplicant(prev => prev ? { ...prev, status: newStatus } : null);
-        }
-      } else {
-        const data = await res.json();
-        alert(data.message || "Failed to update status.");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Error updating status.");
-    } finally {
-      setUpdatingStatus(false);
-    }
-  };
+  
 
   // Update Applicant Recruitment Details
   const handleUpdateWorkflowField = async (id: string, fields: {

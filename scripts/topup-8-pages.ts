@@ -59,7 +59,7 @@ const TOPUPS: Record<string, string> = {
 
 async function main() {
   const pages = await prisma.page.findMany({ orderBy: { slug: 'asc' } });
-  const allKeywords = pages.map((p) => p.focusedKeyword || p.slug);
+  pages.map((p) => p.focusedKeyword || p.slug);
 
   for (const page of pages) {
     const extra = TOPUPS[page.slug];

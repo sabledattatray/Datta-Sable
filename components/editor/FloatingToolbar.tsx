@@ -1,6 +1,6 @@
 import { Editor } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
-import { Bold, Italic, Strikethrough, Code, Link as LinkIcon, Underline as UnderlineIcon, Highlighter, Palette, AlignLeft, AlignCenter, AlignRight, Superscript as SuperIcon, Subscript as SubIcon, Eraser } from 'lucide-react';
+import { Bold, Italic, Strikethrough, Code, Link as LinkIcon, Underline as UnderlineIcon, Palette, AlignLeft, AlignCenter, AlignRight, Superscript as SuperIcon, Subscript as SubIcon, Eraser } from 'lucide-react';
 import { useState } from 'react';
 
 interface FloatingToolbarProps {

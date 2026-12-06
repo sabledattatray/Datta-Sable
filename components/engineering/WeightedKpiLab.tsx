@@ -1,0 +1,12 @@
+'use client';
+import { useState } from 'react';
+import { calculateKpi, sampleKpiGroups } from '@/lib/weighted-kpi';
+
+export default function WeightedKpiLab() {
+  const initial = () => sampleKpiGroups.map(g => ({ label: g.label, completed: String(g.completed), total: String(g.total) }));
+  const [groups, setGroups] = useState(initial);
+  let result: ReturnType<typeof calculateKpi> | undefined, error = '';
+  try { result = calculateKpi(groups.map(g => ({ ...g, completed: g.completed.trim() ? Number(g.completed) : NaN, total: g.total.trim() ? Number(g.total) : NaN }))); } catch (e) { error = e instanceof Error ? e.message : 'Invalid input.'; }
+  const percent = (rate: number) => `${(rate * 100).toFixed(2)}%`;
+  return <section aria-labelledby="lab-input"><h2 id="lab-input">Try two different group sizes</h2><p>Synthetic counts only. Calculations run in your browser; this experiment does not upload your inputs.</p><div className="engineering-table"><table><caption>Sample completed and eligible counts</caption><thead><tr><th scope="col">Group</th><th scope="col">Completed</th><th scope="col">Total</th><th scope="col">Group rate</th></tr></thead><tbody>{groups.map((g, index) => <tr key={g.label}><th scope="row">{g.label}</th>{(['completed', 'total'] as const).map(field => <td key={field}><label htmlFor={`${field}-${index}`} className="sr-only">{g.label} {field}</label><input id={`${field}-${index}`} type="number" min={field === 'total' ? 1 : 0} max={field === 'completed' ? g.total : undefined} step="1" value={g[field]} aria-invalid={Boolean(error)} aria-describedby={error ? 'kpi-error' : undefined} onChange={event => { const value = event.target.value; setGroups(current => current.map((item, i) => i === index ? { ...item, [field]: value } : item)); }} /></td>)}<td>{!error ? percent(Number(g.completed) / Number(g.total)) : 'Unavailable'}</td></tr>)}</tbody></table></div><div aria-live="polite" aria-atomic="true">{error ? <p id="kpi-error">{error}</p> : result && <div className="engineering-note"><p><output>Overall completion: {percent(result.weightedRate)}</output> — {result.completed} of {result.total} eligible records.</p><p>Equal-weight mean of group rates: {percent(result.meanGroupRate)}.</p></div>}</div><button type="button" onClick={() => setGroups(initial())}>Reset sample</button><p>The overall rate weights every eligible record equally. The mean weights each team equally. Choose the metric that matches your question.</p></section>;
+}

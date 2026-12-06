@@ -2,15 +2,7 @@ import { LANDING_PAGES } from '@/data/landing-pages';
 import { TEMPLATES } from '@/data/templates';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Target, 
-  Zap, 
-  CheckCircle2,
-  Sparkles,
-  ArrowUpRight
-} from 'lucide-react';
+import { ChevronRight, Target, Zap, CheckCircle2, Sparkles, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';

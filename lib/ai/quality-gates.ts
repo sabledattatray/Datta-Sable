@@ -39,7 +39,7 @@ export function evaluateContentQuality(input: QualityEvaluationInput): QualityGa
 
   // 2. Heading Hierarchy & Structure Check
   const h2Count = (input.content.match(/^##\s+.+$/gm) || []).length;
-  const h3Count = (input.content.match(/^###\s+.+$/gm) || []).length;
+  
   const hasH1InBody = /^#\s+.+$/gm.test(input.content);
 
   let headingHierarchyValid = true;

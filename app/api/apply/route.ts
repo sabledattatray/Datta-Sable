@@ -279,7 +279,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Create database applicant record
-    const applicant = await prisma.applicant.create({
+    await prisma.applicant.create({
       data: {
         applicationId,
         jobId: validatedData.jobId,

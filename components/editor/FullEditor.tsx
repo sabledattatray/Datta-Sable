@@ -13,15 +13,7 @@ import Placeholder from '@tiptap/extension-placeholder';
 import { FontSize } from './FontSizeExtension';
 import { FontFamily } from './FontFamilyExtension';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Bold, Italic, Underline as UnderlineIcon, Strikethrough,
-  Heading1, Heading2, Heading3,
-  List, ListOrdered, Quote, Code, Code2,
-  AlignLeft, AlignCenter, AlignRight, AlignJustify,
-  Link as LinkIcon, Image as ImageIcon, Minus,
-  Undo, Redo, Type, Palette, Highlighter, Unlink,
-  FileCode, Eye,
-} from 'lucide-react';
+import { Bold, Italic, Underline as UnderlineIcon, Strikethrough, Heading1, Heading2, Heading3, List, ListOrdered, Quote, Code, Code2, AlignLeft, AlignCenter, AlignRight, AlignJustify, Link as LinkIcon, Image as ImageIcon, Minus, Undo, Redo, Type, Palette, Highlighter, Unlink, FileCode, Eye } from 'lucide-react';
 
 interface FullEditorProps {
   content: string;
@@ -144,7 +136,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
       if (!res.ok) throw new Error('Upload failed');
       const data = await res.json();
       editor.chain().focus().setImage({ src: data.url }).run();
-    } catch (err) {
+    } catch {
       alert('Image upload failed. Please try again.');
     }
   }, [editor]);

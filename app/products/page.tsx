@@ -110,6 +110,7 @@ export default async function ProductsPage() {
             </div>
           </nav>
 
+          <p style={{ marginBlock: 24 }}><Link href="/products/engineering">Explore Fabric Master, Excel Dashboard Studio and the engineering product ecosystem →</Link></p>
           {/* ----------------------------------------------------------------
               Hero Section
               ---------------------------------------------------------------- */}

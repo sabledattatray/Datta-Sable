@@ -4,11 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useTheme } from '@/components/ThemeProvider';
 import { getCompanyProfile, saveCompanyProfile } from '../org-actions';
-import { 
-  Terminal, Plus, 
-  Trash2, Key, Globe, Copy, Check, Upload, File,
-  Shield, AlertTriangle, ShieldCheck, Lock, Smartphone, CheckCircle2, QrCode, RefreshCw, Loader2, Laptop, ShieldAlert, X
-} from 'lucide-react';
+import { Terminal, Plus, Trash2, Key, Globe, Copy, Check, Upload, File, Shield, AlertTriangle, ShieldCheck, Smartphone, CheckCircle2, QrCode, Loader2, X } from 'lucide-react';
 
 export default function AdminCatchAllPage() {
   const params = useParams();
@@ -174,10 +170,7 @@ export default function AdminCatchAllPage() {
     { id: 'ip-2', cidr: '152.58.112.0/20', label: 'Datta Secure Gateway VPN', date: 'Oct 22, 2026', status: 'Active' },
   ]);
 
-  const [activeSessions, setActiveSessions] = useState([
-    { id: 'sess-1', device: 'Windows 11 Pro · Google Chrome 132', location: 'Pune, Maharashtra, India', ip: '103.21.244.18', isCurrent: true, lastActive: 'Active Now (This session)', sessionVersion: 'v3.0.2' },
-    { id: 'sess-2', device: 'macOS Sonoma · Apple Safari 18.2', location: 'Mumbai, India', ip: '49.36.12.94', isCurrent: false, lastActive: 'Yesterday at 18:20', sessionVersion: 'v3.0.2' },
-  ]);
+
 
   const recoveryCodes = [
     '98F2-3B4A', '7C11-88D2', 'E4A9-021B', '55FC-991A',
@@ -269,7 +262,7 @@ export default function AdminCatchAllPage() {
       } else {
         setMfaVerifyError(data.error || 'Invalid 6-digit code. Please verify the code in Google Authenticator.');
       }
-    } catch (err) {
+    } catch {
       setMfaVerifyError('Network error connecting to verification service. Please try again.');
     } finally {
       setIsVerifyingMfa(false);
@@ -301,11 +294,7 @@ export default function AdminCatchAllPage() {
     if (typeof window !== 'undefined') localStorage.setItem('admin_ip_whitelist', JSON.stringify(updated));
   };
 
-  const handleRevokeOtherSessions = () => {
-    setActiveSessions(activeSessions.filter(s => s.isCurrent));
-    setMfaSuccessMsg('All other admin sessions revoked. Cryptographic version incremented.');
-    setTimeout(() => setMfaSuccessMsg(null), 3500);
-  };
+  
 
   // Trigger file selection for CMS Media Library
   const handleMediaUploadClick = () => {

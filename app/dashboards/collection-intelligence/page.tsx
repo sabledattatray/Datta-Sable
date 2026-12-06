@@ -273,7 +273,7 @@ export default function CollectionIntelligencePage() {
     setIntensities(Array.from({ length: 35 }, () => Math.random()));
 
     return () => window.removeEventListener('resize', handleResize);
-  }, [resolvedTheme]);
+  }, [resolvedTheme, isDark, C.blue, C.cyan, C.green, C.orange, C.purple, C.red, C.t2, C.t3, C.yellow]);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-['Exo_2']">

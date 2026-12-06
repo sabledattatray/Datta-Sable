@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import EngineeringPage, { engineeringMetadata } from '@/components/engineering/EngineeringPage';
+import WeightedKpiLab from '@/components/engineering/WeightedKpiLab';
+export const metadata = engineeringMetadata('Weighted KPI experiment', 'Compare the ratio of totals with the mean of group percentages using synthetic counts.', '/labs/weighted-kpi');
+export default function Lab() { return <EngineeringPage eyebrow="Engineering labs" title="When averages hide the denominator." description="An interactive demonstration of two valid calculations answering different questions."><WeightedKpiLab /><section><h2>Expected behavior</h2><p>The initial inputs give an overall completion rate of 19 / 110 = 17.27%, while the equal-weight mean of 90% and 10% is 50%. Empty, fractional, negative and impossible counts produce a validation message.</p><p>This is a count-based model with positive denominators. It does not model overlapping populations, sampling uncertainty or missing observations.</p><Link href="/research/weighted-kpi-aggregation">Methodology, findings and reproduction</Link></section></EngineeringPage>; }

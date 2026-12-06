@@ -3,15 +3,7 @@ import { GLOSSARY_TERMS } from '@/data/glossary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SchemaScript from '@/components/SchemaScript';
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  BookMarked, 
-  Zap, 
-  CheckCircle2,
-  Sparkles,
-  ArrowUpRight
-} from 'lucide-react';
+import { ArrowLeft, Zap, Sparkles, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';

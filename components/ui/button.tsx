@@ -11,12 +11,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", ...props }, ref) => {
     
     const variantClasses = {
-      default: "bg-blue-600 text-white hover:bg-blue-700 shadow",
+      default: "bg-[var(--accent)] text-[var(--color-on-accent)] hover:bg-[var(--brand-hover)] shadow-sm",
       destructive: "bg-red-500 text-white hover:bg-red-600 shadow-sm",
-      outline: "border border-gray-200 bg-white hover:bg-gray-100 text-gray-900",
-      secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200",
-      ghost: "hover:bg-gray-100 text-gray-900",
-      link: "text-blue-600 underline-offset-4 hover:underline",
+      outline: "border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface2)] text-[var(--text)]",
+      secondary: "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--surface)]",
+      ghost: "hover:bg-[var(--surface2)] text-[var(--text)]",
+      link: "text-[var(--accent)] underline-offset-4 hover:underline",
     }
 
     const sizeClasses = {
@@ -29,7 +29,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-950 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] disabled:pointer-events-none disabled:opacity-50",
           variantClasses[variant],
           sizeClasses[size],
           className

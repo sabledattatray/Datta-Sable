@@ -1,3 +1,5 @@
+import { executedStudies } from '@/data/research/studies';
+import { engineeringTopics } from '@/lib/engineering-topics';
 import { servicesData } from '@/data/servicesData';
 import { flagshipProjects } from '@/app/portfolio/data';
 import { MetadataRoute } from 'next';
@@ -12,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://dattasable.com';
   // Deliberately exclude noindex utility, preview, category and custom-page routes.
-  const routes = ['', '/blog', '/blog/microsoft-fabric', '/about', '/portfolio',
+  const routes = [...executedStudies.map(s => '/research/' + s.slug),'/products/engineering',...engineeringTopics.map(t => '/knowledge/' + t.slug),'/research', '/research/weighted-kpi-aggregation', '/labs', '/labs/weighted-kpi', '/publications', '/open-source', '/trust', '/trust/security', '/trust/accessibility', '', '/blog', '/blog/microsoft-fabric', '/about', '/portfolio',
     '/certification', '/pricing', '/faq', '/glossary', '/services', '/services/consulting', '/services/dashboards',
     '/services/web-solutions', '/services/graphic-design', '/services/seo-optimization',
     '/services/automation', '/services/web-design', '/contact', '/start-here',

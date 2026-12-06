@@ -1,9 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-  Globe, Eye, MapPin
-} from 'lucide-react';
+import { Eye, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import adminStyles from '@/components/admin/AdminCommon.module.css';
 

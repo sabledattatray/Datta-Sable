@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MasterResume from '@/components/MasterResume';
-import ResumeDownloads from '@/components/ResumeDownloads';
+
 import { ArrowUpRight, ArrowRight, MapPin, Layers, Database, Workflow, BarChart3, Compass, ShieldCheck, ScanLine, BookOpen, Plus, Sparkles } from 'lucide-react';
 import styles from './AboutContent.module.css';
 

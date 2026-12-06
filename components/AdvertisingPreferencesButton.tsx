@@ -1,4 +1,5 @@
 'use client';
+import { ShieldCheck } from 'lucide-react';
 
 import { useEffect, useState } from 'react';
 
@@ -25,5 +26,5 @@ export default function AdvertisingPreferencesButton() {
   return <button type="button" onClick={() => {
     const privacy = (window as Window & { googlefc?: GooglePrivacy }).googlefc;
     privacy?.showRevocationMessage?.();
-  }} style={{ fontSize: 'var(--text-small)', color: 'var(--muted)' }}>Advertising privacy choices</button>;
+  }} style={{ fontSize: 'var(--text-small)', color: 'var(--muted)' }}><ShieldCheck size={14} strokeWidth={1.6} aria-hidden="true" /><span>Advertising privacy choices</span></button>;
 }

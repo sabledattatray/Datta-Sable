@@ -160,8 +160,8 @@ export default function Navbar() {
       <div className={styles.bar}>
         <Link href="/" className={styles.logo} aria-label="Datta Sable — Home" onClick={closeAll}><BrandLockup /></Link>
         <nav className={styles.desktopNav} aria-label="Primary navigation">{navLinks.map(link=>link.mega?<Link key={link.label} href={link.href} className={styles.navLink} aria-expanded={open===link.label} aria-controls={`navigation-panel-${link.label}`} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={event=>{cancelClose();lastTrigger.current=event.currentTarget;setOpen(link.label);}} onClick={closeAll} onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();lastTrigger.current=event.currentTarget;focusPanel(link.label);}}}>{link.label}<ChevronDown size={11}/></Link>:<LibraryEntryLink key={link.label} href={link.href} className={styles.navLink} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={()=>setOpen(null)} onClick={closeAll}>{link.label}</LibraryEntryLink>)}</nav>
-        <div className={styles.actions}>
-          <Link href="/contact" className={styles.projectCta} onClick={() => { trackBusinessEvent('project_cta_click', 'header'); closeAll(); }}>Start a Project</Link>
+        <div className={styles.actions}><Link className={styles.searchLink} href="/search" aria-label="Search the site" onClick={closeAll}>Search</Link>
+          <Link href="/contact" className={styles.projectCta} onClick={() => { trackBusinessEvent('project_cta_click', 'header'); closeAll(); }}>Discuss a Project</Link>
           <div className={styles.theme} onFocusCapture={()=>setOpen(null)}><ThemeToggle/></div>
           {session?<div className={styles.headerAccount}><HeaderAccount name={session.user?.name} isAdmin={accountRole?.toUpperCase()==='ADMIN'} onSignOut={()=>signOut()}/></div>:<Link className={styles.signIn} aria-label="Sign in" href={`/sign-in?callbackUrl=${encodeURIComponent(pathname || "/")}`} onClick={closeAll}><User size={14}/><span>Sign in</span></Link>}
           <button ref={mobileTrigger} type="button" className={styles.menuToggle} aria-label={mobileOpen?'Close navigation':'Open navigation'} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={()=>{setOpen(null);setMobileOpen(value=>!value);}}>{mobileOpen?<X size={19}/>:<Menu size={19}/>}</button>
@@ -193,7 +193,7 @@ export default function Navbar() {
               <X size={17}/>
             </button>
           </div>
-          <nav className={styles.mobileScroll} aria-label="Mobile navigation">
+          <nav className={styles.mobileScroll} aria-label="Mobile navigation"><Link className={styles.mobileOverview} href="/search" onClick={closeAll}>Search articles, products and research</Link>
             <div className={styles.mobileHeading}>
               <span>EXPLORE / DATTA SABLE</span>
               <h2 id="mobile-navigation-title">Good ideas.<br />Great possibilities<span>.</span></h2>

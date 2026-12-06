@@ -1,10 +1,11 @@
 'use client';
+import LearningPath from '@/components/engineering/LearningPath';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import RelatedContent from '@/components/RelatedContent';
-import { motion } from 'framer-motion';
-import { Database, Server, Zap, Shield, BarChart, ArrowRight, Code, Cpu } from 'lucide-react';
+
+import { Database, Zap, Shield, ArrowRight, Cpu } from 'lucide-react';
 import Link from 'next/link';
 
 export default function DataEngineeringPillar() {
@@ -110,7 +111,7 @@ export default function DataEngineeringPillar() {
 
           <RelatedContent />
         </div>
-      </main>
+      <div className="container pb-12"><LearningPath slug="data-engineering" /></div></main>
 
       <Footer />
     </div>

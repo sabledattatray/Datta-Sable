@@ -5,7 +5,7 @@ import KnowledgePractice from '@/components/KnowledgePractice';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
 import { motion } from 'framer-motion';
-import { Network, Zap, Shield, Cpu, Terminal, GitBranch, Database, Activity, Link as LinkIcon } from 'lucide-react';
+import { GitBranch, Activity, Link as LinkIcon } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TaxonomyPage() {

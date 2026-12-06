@@ -169,12 +169,13 @@ export default function CookieConsent() {
           white-space: nowrap;
         }
         .cookie-accept {
-          background: var(--btn-primary-bg, var(--accent));
-          color: var(--btn-primary-text, #ffffff);
+          background: var(--accent);
+          color: var(--color-on-accent);
           border: 1px solid transparent;
           box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 25%, transparent);
         }
         .cookie-accept:hover {
+          background: var(--brand-hover);
           opacity: 0.92;
           transform: translateY(-1px);
           box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);

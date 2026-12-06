@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback, useRef } from 'react';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Download, Edit3, ExternalLink, RefreshCw, Save, Search, ShieldCheck, Trash2, X } from 'lucide-react';
@@ -98,13 +99,16 @@ export default function AdminDevelopmentLeadsPage() {
     load();
   }
 
-  async function load() {
+  const searchSnapshot = useRef(search);
+  useEffect(() => { searchSnapshot.current = search; }, [search]);
+
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
       if (statusFilter !== 'ALL') params.set('status', statusFilter);
       if (offerFilter !== 'ALL') params.set('offer', offerFilter);
-      if (search.trim()) params.set('q', search.trim());
+      if (searchSnapshot.current.trim()) params.set('q', searchSnapshot.current.trim());
       const res = await fetch(`/api/admin/development-leads?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
@@ -115,11 +119,11 @@ export default function AdminDevelopmentLeadsPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [statusFilter, offerFilter]);
 
   useEffect(() => {
-    load();
-  }, [statusFilter, offerFilter]);
+    void load();
+  }, [load]);
 
   async function updateLead(id: string, payload: Record<string, unknown>) {
     setMsg('');

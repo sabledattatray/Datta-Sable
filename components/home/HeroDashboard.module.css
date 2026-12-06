@@ -338,3 +338,5 @@
 .primaryMetric em { font-size:10px; line-height:1.3; padding:3px 4px; }
 .metrics>div>span,.metrics small { font-size:10px; line-height:1.5; }
 @media(max-width:600px) { .metrics strong { font-size:17px; }.primaryMetric strong { font-size:20px; }.primaryMetric em { font-size:9px; } }
+
+.dataTable{padding:18px;border-top:1px solid var(--border);font-size:12px;line-height:1.8}.dataTable details{overflow-x:auto}.dataTable summary{cursor:pointer;min-height:36px}.dataTable table{width:100%;border-collapse:collapse;text-align:left;min-width:300px}.dataTable caption{text-align:left;color:var(--muted);padding-block:12px}.dataTable th,.dataTable td{padding:8px;border-bottom:1px solid var(--border)}.dataTable>button{margin-top:12px;padding:8px 12px;min-height:40px;border:1px solid var(--border);border-radius:7px;color:var(--text);background:var(--surface)}

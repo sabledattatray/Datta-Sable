@@ -4,38 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
-import {
-  Download,
-  Filter,
-  Search,
-  CheckCircle2,
-  TrendingUp,
-  Award,
-  Users,
-  Calendar,
-  Layers,
-  ArrowUpDown,
-  RotateCcw,
-  Sparkles,
-  FileSpreadsheet,
-  Info,
-  ChevronDown,
-  ChevronUp,
-  MapPin,
-  Clock,
-  Code2,
-  Trophy,
-  Flame,
-  Zap,
-  Activity,
-  ShieldCheck,
-  BarChart3,
-  PieChart,
-  X,
-  Target,
-  ArrowUpRight,
-  UserCheck,
-} from 'lucide-react';
+import { Download, Filter, Search, Calendar, ArrowUpDown, RotateCcw, FileSpreadsheet, ChevronDown, Trophy, Activity, ShieldCheck, BarChart3, X } from 'lucide-react';
 
 
 // Deterministic Indian number formatters to eliminate SSR / Client hydration mismatch
@@ -501,7 +470,7 @@ export default function RiderOpsDashboardPage() {
   const kpis = useMemo(() => {
     let totalNet = 0;
     let totalTrips = 0;
-    let totalGross = 0;
+    
     let totalBonus = 0;
     let totalDaysPres = 0;
     let totalDaysLog = 0;
@@ -509,17 +478,13 @@ export default function RiderOpsDashboardPage() {
     filteredRiders.forEach(r => {
       if (selectedWeek === 'All') {
         totalNet += r.netPayout;
-        totalTrips += r.trips;
-        totalGross += r.grossEarnings;
-        totalBonus += r.bonusAmount;
+        totalTrips += r.trips;        totalBonus += r.bonusAmount;
         totalDaysPres += r.attendanceDays;
         totalDaysLog += r.totalDays;
       } else {
         const wData = r.weekData[selectedWeek];
         if (wData) {
-          totalTrips += wData.trips;
-          totalGross += wData.earnings;
-          totalNet += wData.earnings; // week level approximation
+          totalTrips += wData.trips;          totalNet += wData.earnings; // week level approximation
           totalDaysPres += wData.presentDays;
           totalDaysLog += 6;
         }

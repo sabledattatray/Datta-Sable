@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { timingSafeEqual } from 'node:crypto';
-import { processDueSchedules, approveAndPublishDraft } from '@/lib/ai/publishing';
-import { prisma } from '@/lib/prisma';
-import { AI_SETTING_KEYS } from '@/lib/ai/config';
-import { logAiAudit } from '@/lib/ai/audit';
+import { processDueSchedules } from '@/lib/ai/publishing';
+
+
+
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;

@@ -1,19 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  Zap, 
-  Trash2, 
-  Copy, 
-  Check, 
-  ArrowLeft,
-  Cpu,
-  Scissors,
-  Minimize2,
-  Sparkles
-} from 'lucide-react';
+import { Zap, Trash2, Copy, Check, ArrowLeft, Cpu, Scissors, Minimize2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useSurgicalPersistence } from '@/lib/hooks/useSurgicalPersistence';
 import OperatorPanel from '@/components/tools/OperatorPanel';

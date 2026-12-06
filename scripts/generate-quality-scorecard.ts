@@ -1,5 +1,5 @@
 import fs from 'fs';
-import path from 'path';
+
 import * as cheerio from 'cheerio';
 import { getPublishedBlogPosts } from '../lib/blog-posts';
 

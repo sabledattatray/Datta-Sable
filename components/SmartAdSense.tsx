@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Script from 'next/script';
+
 
 export default function SmartAdSense({ client }: { client: string }) {
   const [shouldLoad, setShouldLoad] = useState(false);

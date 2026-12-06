@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useEditorStore, BlockType, EditorBlock } from '@/store/editorStore';
+import { useEditorStore, EditorBlock } from '@/store/editorStore';
 import { GripVertical, Plus, Copy, Trash2 } from 'lucide-react';
 import TipTapBlock from './TipTapBlock';
 import ImageBlock from './ImageBlock';

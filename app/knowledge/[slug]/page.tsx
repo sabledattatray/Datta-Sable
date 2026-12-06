@@ -3,16 +3,7 @@ import { KNOWLEDGE_ARTICLES } from '@/data/knowledge';
 import { TEMPLATES } from '@/data/templates';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  BookOpen, 
-  Zap, 
-  Target,
-  ArrowUpRight,
-  Clock,
-  Sparkles
-} from 'lucide-react';
+import { ArrowLeft, ChevronRight, Zap, Target, ArrowUpRight, Clock, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';

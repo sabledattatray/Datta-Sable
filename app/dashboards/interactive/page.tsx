@@ -3,21 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useTheme } from '@/components/ThemeProvider';
-import { 
-  TrendingUp, 
-  Users, 
-  DollarSign, 
-  ShoppingCart, 
-  Search, 
-  RefreshCw, 
-  Activity,
-  ArrowUpRight,
-  ArrowDownRight,
-  Globe,
-  Zap,
-  Terminal as TerminalIcon,
-  Filter
-} from 'lucide-react';
+import { TrendingUp, Users, DollarSign, ShoppingCart, Search, RefreshCw, Activity, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 

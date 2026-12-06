@@ -3,7 +3,7 @@ import { marked } from 'marked';
 import { prisma } from '../prisma';
 import { ensureAiStudioSchema } from './schema';
 import { logAiAudit } from './audit';
-import { AI_SETTING_KEYS, OPERATING_MODES } from './config';
+import { AI_SETTING_KEYS } from './config';
 import { submitUrlToGoogleIndexing, submitSitemapToGoogleSearchConsole } from './google-indexing';
 
 export function injectInternalLinks(
@@ -323,11 +323,8 @@ export async function processDueSchedules(): Promise<{ publishedCount: number; e
     return { publishedCount: 0, errors: ['Emergency pause active. Skipping publishing queue.'] };
   }
 
-  // 2. Check active system operating mode (Requirement 8: Keep Mode C disabled by default)
-  const modeSetting = await prisma.systemSetting.findUnique({
-    where: { key: AI_SETTING_KEYS.MODE },
-  });
-  const currentSystemMode = modeSetting?.value || OPERATING_MODES.ASSISTED;
+  // Autonomous publishing is checked per scheduled item below.
+  
 
   // 3. Stale PROCESSING lock recovery: recover items stuck in PROCESSING > 10 minutes
   const now = new Date();
