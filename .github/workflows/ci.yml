@@ -1,7 +1,7 @@
 name: Quality gates
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, codex/mission95-phase2]
   pull_request:
     branches: [main]
 permissions:

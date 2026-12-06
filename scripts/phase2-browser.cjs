@@ -34,7 +34,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
               if (route === '/research' && width === 375) {
                 await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
                 const navigation = page.getByRole('navigation', { name: 'Mobile navigation', exact: true });
-                await navigation.getByRole('link', { name: 'Research', exact: true }).waitFor();
+                await navigation.locator('a[href="/research"]').waitFor();
                 await page.screenshot({ path: `${directory}/${name}-mobile-menu-${theme}.png` });
                 await page.keyboard.press('Escape');
                 if (await navigation.isVisible()) throw Error('Escape did not close navigation');

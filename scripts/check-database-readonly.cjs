@@ -3,7 +3,7 @@ const { PrismaClient } = require('@prisma/client');
 const fs = require('node:fs');
 const prisma = new PrismaClient({ log: [] });
 (async () => {
-  const result = { checkedAt: new Date().toISOString(), provider: 'PostgreSQL', configured: Boolean(process.env.DATABASE_URL), scope: 'Read-only connection and migration metadata; no application records or secret values exported' };
+  const result = { checkedAt: new Date().toISOString(), provider: 'PostgreSQL', configured: Boolean(process.env.DATABASE_URL), scope: 'Read-only connection and migration metadata; optional published article export; no drafts, customer records or secret values exported' };
   try {
     const metadata = await prisma.$transaction(async tx => {
       await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY');

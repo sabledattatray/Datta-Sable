@@ -13,7 +13,7 @@ const routes = ['/', '/research', '/blog/microsoft-fabric-real-time-intelligence
 const results = [];
 for (let run = 1; run <= 3; run++) {
   for (const route of routes) {
-    const chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'], logLevel: 'silent' });
+    const chrome = await launch({ chromePath: process.env.LIGHTHOUSE_CHROME_PATH || chromium.executablePath(), chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'], logLevel: 'silent' });
     try {
       const result = await lighthouse(origin + route, { port: chrome.port, output: ['json', 'html'], logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'], formFactor: 'mobile', screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 1, disabled: false }, throttlingMethod: 'simulate' });
       const slug = (route === '/' ? 'home' : route.split('?')[0].replaceAll('/', '-')) + '-' + run;

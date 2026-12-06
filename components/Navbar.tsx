@@ -158,7 +158,7 @@ export default function Navbar() {
     <div ref={announcementRef} className={styles.announcementSlot}><TopAnnouncementBar /></div>
     <header data-site-header ref={root} className={`${styles.header} ${scrolled?styles.scrolled:''} ${open?styles.expanded:''}`} onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={event=>{if(!mobileOpen&&!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(null);}}>
       <div className={styles.bar}>
-        <Link href="/" className={styles.logo} aria-label="Datta Sable — Home" onClick={closeAll}><BrandLockup /></Link>
+        <Link href="/" className={styles.logo} aria-label="Datta Sable DATA / DESIGN / ENGINEERING — Home" onClick={closeAll}><BrandLockup /></Link>
         <nav className={styles.desktopNav} aria-label="Primary navigation">{navLinks.map(link=>link.mega?<Link key={link.label} href={link.href} className={styles.navLink} aria-expanded={open===link.label} aria-controls={`navigation-panel-${link.label}`} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={event=>{cancelClose();lastTrigger.current=event.currentTarget;setOpen(link.label);}} onClick={closeAll} onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();lastTrigger.current=event.currentTarget;focusPanel(link.label);}}}>{link.label}<ChevronDown size={11}/></Link>:<LibraryEntryLink key={link.label} href={link.href} className={styles.navLink} data-current={pathname === link.href || pathname.startsWith(link.href + '/')} aria-current={pathname===link.href?'page':undefined} onMouseEnter={()=>setOpen(null)} onClick={closeAll}>{link.label}</LibraryEntryLink>)}</nav>
         <div className={styles.actions}><Link className={styles.searchLink} href="/search" aria-label="Search the site" onClick={closeAll}>Search</Link>
           <Link href="/contact" className={styles.projectCta} onClick={() => { trackBusinessEvent('project_cta_click', 'header'); closeAll(); }}>Discuss a Project</Link>
@@ -186,7 +186,7 @@ export default function Navbar() {
         <div className={styles.mobileBackdrop} onClick={closeAll} aria-hidden="true" />
         <div id="mobile-navigation" className={styles.mobilePanel} role="dialog" aria-modal="true" aria-labelledby="mobile-navigation-title">
           <div className={styles.mobileIntro}>
-            <Link href="/" className={styles.mobileLogo} onClick={closeAll} aria-label="Datta Sable — Home">
+            <Link href="/" className={styles.mobileLogo} onClick={closeAll} aria-label="Datta Sable DATA / DESIGN / ENGINEERING — Home">
               <BrandLockup />
             </Link>
             <button ref={closeMobile} type="button" className={styles.closeMobile} aria-label="Close navigation panel" onClick={closeAll}>
