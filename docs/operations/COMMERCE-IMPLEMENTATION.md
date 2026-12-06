@@ -36,9 +36,9 @@ The public catalog and product detail URLs both returned HTTP 200 with the produ
 | Existing integrations extended | `components/LoginModal.tsx` (optional return URL), `lib/email-delivery.ts` (separate transactional sender/idempotency namespace), `app/admin/AdminDashboardWrapper.tsx` (sales navigation), `middleware.ts` (scoped checkout CSP) |
 | Dependencies/scheduler | `package.json`, `package-lock.json` (official Razorpay SDK), `vercel.json` (daily recovery only) |
 | Tests | `tests/commerce.test.mjs` |
-| Setup and operation | `docs/COMMERCE-SETUP.md` |
+| Setup and operation | `docs/operations/COMMERCE-SETUP.md` |
 
-The original `docs/PRD-RAZORPAY-PAYMENTS.md` remains unchanged. The previous blog work was separately pushed to `main` as `8f1e497`; commerce changes remain local and are not deployed.
+The original `docs/requirements/PRD-RAZORPAY-PAYMENTS.md` remains unchanged. The previous blog work was separately pushed to `main` as `8f1e497`; commerce changes remain local and are not deployed.
 
 ## Verification
 

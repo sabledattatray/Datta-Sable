@@ -1,6 +1,0 @@
-cd "D:\Datta Sable\dattasable"
-
-git status
-git add .
-git commit -m "Update content"
-git push origin main

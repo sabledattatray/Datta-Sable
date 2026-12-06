@@ -9,7 +9,7 @@ Changes are in the local checkout. They must be deployed before Google sees them
 - Initial HTML status, title, canonical, robots metadata, approximate main-content words, headings, and repeated paragraphs. Forms, scripts, navigation, footers, and sidebars were excluded from text extraction where identifiable.
 - Shared CSS cascade, workspace wrappers, knowledge-page actions, article correction pipeline, sitemap inclusion, and the existing article-only advertising gate.
 
-The machine inventories are [live responses](audits/public-content-2026-10-21.json), [source entries](audits/source-content-2026-10-21.json), and [local verification](audits/local-readiness-2026-10-21.json). The live inventory describes production **before** this deployment. It is not a claim that every interactive control or every external-content originality question has been verified.
+The machine inventories are [live responses](../../audits/public-content-2026-10-21.json), [source entries](../../audits/source-content-2026-10-21.json), and [local verification](../../audits/local-readiness-2026-10-21.json). The live inventory describes production **before** this deployment. It is not a claim that every interactive control or every external-content originality question has been verified.
 
 ## Findings and disposition
 

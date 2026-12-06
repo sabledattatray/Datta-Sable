@@ -160,7 +160,10 @@ prisma/        Database schema and migration history
 public/        Public assets, fonts, brand exports, and icons
 scripts/       Builds, security checks, packaging, and verification tooling
 tests/         Automated regression suites
-docs/          Requirements, audits, evidence, and operational guidance
+store/         Shared client-side state
+resume-system/ Resume generation, validation, and publication tooling
+vendor/        Pinned third-party distribution archives
+docs/          Indexed requirements, audits, operations, and historical reports
 ```
 
 ## Security and content boundaries
@@ -172,6 +175,12 @@ docs/          Requirements, audits, evidence, and operational guidance
 - Research fixtures are synthetic and make narrow, reproducible claims. Historical screenshots and externally published product claims are identified in the evidence records.
 
 Do not post credentials, private downloads, customer records, or exploit details in public issues. Contact [info@dattasable.com](mailto:info@dattasable.com) privately for sensitive reports.
+
+## Repository organization
+
+Start with the [documentation index](docs/README.md) and [repository conventions](docs/development/REPOSITORY-STRUCTURE.md). Operational guides live in `docs/operations/`, admin guides in `docs/admin/`, additional briefs in `docs/requirements/`, and historical reports in `docs/archive/`. Profile source documents live in `docs/profile/`; reusable LinkedIn artwork lives in `docs/assets/linkedin/`.
+
+Generated builds, package caches, temporary previews, logs, and verification output stay local and are ignored by Git. Application routes and framework configuration remain in their established locations. See the [script catalog](scripts/README.md) before running operational commands.
 
 ## Project documentation
 

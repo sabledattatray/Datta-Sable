@@ -97,3 +97,10 @@ docs/adsense/backups/
 
 # Mission 95 local verification artifacts
 /output/mission95-*
+
+# Machine-local caches, scratch files, logs, and generated verification artifacts
+/.pnpm-store/
+/tmp/
+/output/
+/debug.log
+/tmp_resume_page-*.png

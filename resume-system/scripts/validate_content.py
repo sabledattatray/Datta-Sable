@@ -12,7 +12,7 @@ assert candidate['email'] == 'resume@dattasable.com'
 assert candidate['education']['year'] == 2005
 assert [j['employer'] for j in jobs] == ['DBS Mintek Pvt. Ltd.', 'SASCO', 'Kissht Finance Ltd.', 'HDFC Bank Ltd.']
 assert all(j['start'] and j['end'] and j['end'] != 'Present' for j in jobs)
-for relative in ['components/AboutContent.tsx', 'Datta_Sable_Resume.md', 'PROFILE_README.md', 'scripts/sync-static-pages-to-db.ts']:
+for relative in ['components/AboutContent.tsx', 'docs/profile/Datta_Sable_Resume.md', 'docs/profile/PROFILE_README.md', 'scripts/sync-static-pages-to-db.ts']:
     text = (ROOT.parent / relative).read_text(encoding='utf-8')
     for unsupported in ['2025 — Present', '2025 – Present', '2025—PRES', 'CURRENT CHAPTER', 'CASCO', 'reducing manual effort by 40%', '100% audit compliance', 'sabledattatray@gmail.com']:
         assert unsupported not in text, f'{relative}: outdated claim {unsupported}'

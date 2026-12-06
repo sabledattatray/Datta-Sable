@@ -132,7 +132,7 @@ test('broken article aliases and nonexistent calculator references receive accur
 test('reviewed replacements cover every generic-body article and have distinct topic-specific paragraphs', () => {
  const revisions = revisionData.editorialRevisions;
  assert.equal(revisions.length, 37); assert.equal(new Set(revisions.map(x => x.slug)).size, 37);
- const inventory = fs.readFileSync('docs/adsense-content-review-2026-10-20.md', 'utf8');
+ const inventory = fs.readFileSync('docs/archive/2026/adsense-content-review-2026-10-20.md', 'utf8');
  const generic = inventory.split('\n').filter(x => x.includes(' | 15 | ')).map(x => x.match(/https:\/\/dattasable.com\/blog\/([^)]*)/)[1]);
  assert.equal(generic.length, 23);
  for (const slug of generic) assert.ok(revisions.some(x => x.slug === slug), slug);

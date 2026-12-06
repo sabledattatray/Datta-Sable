@@ -4,7 +4,7 @@ Current resume-related working changes are listed below. Existing earlier ebook 
 
 - `.gitignore` — updated
 - `.vercelignore` — updated
-- `Datta_Sable_Resume.md` — updated
+- `docs/profile/Datta_Sable_Resume.md` — updated
 - `app/api/admin/documents/route.ts` — updated
 - `app/portfolio/PortfolioClientPage.tsx` — updated
 - `components/AboutContent.tsx` — updated
