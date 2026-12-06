@@ -96,6 +96,17 @@ function isExternalUrl(url: string): boolean {
   return url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:');
 }
 
+function getDestinationLabel(url: string): string {
+  if (url.toLowerCase().endsWith('.pdf')) return 'PDF document';
+  if (url.startsWith('mailto:')) return 'Direct email';
+  if (url.startsWith('/')) return 'dattasable.com';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Resource';
+  }
+}
+
 function getPrimaryActionLabel(item: LinkHubItemData): string {
   const url = item.url.toLowerCase();
   if (url.endsWith('.pdf')) return 'Download PDF';
@@ -145,7 +156,7 @@ export default function LinkCard({
     <article className={`${styles.linkCard} ${featured ? styles.linkCardFeatured : ''}`}>
       <div>
         {featured && item.thumbnail && (
-          <div className={styles.cardThumb} style={{ marginBottom: 12 }}>
+          <div className={styles.cardThumb}>
             <img src={item.thumbnail} alt={`${item.title} preview`} loading="lazy" />
           </div>
         )}
@@ -186,6 +197,7 @@ export default function LinkCard({
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         )}
+        {!item.secondaryUrl && <span className={styles.cardDestination}>{getDestinationLabel(item.url)}</span>}
         {external ? (
           <a
             href={item.url}

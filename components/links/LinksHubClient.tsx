@@ -14,10 +14,19 @@ import {
   Share2,
 } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
+import BrandLockup from '@/components/BrandLockup';
 import type { LinkHubCategoryData, LinkHubItemData, LinkHubProfileData } from '@/lib/link-hub/defaults';
 import LinkCard from './LinkCard';
 import ShareModal from './ShareModal';
 import styles from '@/app/links/LinksHub.module.css';
+
+const categoryLabels: Record<string, string> = {
+  professional: 'Professional',
+  'open-source-projects': 'Projects',
+  'knowledge-publications': 'Knowledge',
+  'community-social': 'Community',
+  'contact-collaboration': 'Contact',
+};
 
 function sendLinkHubEvent(
   eventType: string,
@@ -82,27 +91,12 @@ export default function LinksHubClient({
     <div className={styles.pageShell} data-link-hub="true">
       <header className={styles.header} data-site-header>
         <div className={styles.headerInner}>
-          <Link href="/" className={styles.brandLink} aria-label="Datta Sable Home">
-            <svg
-              className={styles.brandMark}
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect width="36" height="36" rx="8" fill="currentColor" fillOpacity="0.08" />
-              <path
-                d="M9 10H18C22.4183 10 26 13.5817 26 18C26 22.4183 22.4183 26 18 26H9V10Z"
-                stroke="var(--accent)"
-                strokeWidth="2.4"
-              />
-              <path d="M13 21L17 17L20 19.5L24 14" stroke="var(--text)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>Datta Sable</span>
+          <Link href="/" className={styles.brandLink}>
+            <BrandLockup />
           </Link>
 
           <div className={styles.headerActions}>
-            <Link href="/" className={styles.siteBackLink} aria-label="Back to main website">
+            <Link href="/" className={styles.siteBackLink} aria-label="Main Site — back to homepage">
               <ArrowLeft size={15} aria-hidden="true" />
               <span>Main Site</span>
             </Link>
@@ -120,10 +114,11 @@ export default function LinksHubClient({
         </div>
       </header>
 
-      <main className={styles.mainContainer} id="main-content" tabIndex={-1} data-site-content-start>
+      <div className={styles.mainContainer} id="links-directory" tabIndex={-1} data-site-content-start>
         <div className={styles.hubGrid}>
           {/* Left Sticky Profile Column */}
           <aside className={styles.profileColumn} aria-label="Professional profile">
+            <div className={styles.profileEyebrow}><span aria-hidden="true" /> INDEPENDENT / CONNECTED</div>
             <div className={styles.profileHeader}>
               <div className={styles.avatarWrap}>
                 <img
@@ -153,7 +148,7 @@ export default function LinksHubClient({
             <div className={styles.metaList}>
               <div className={styles.metaItem}>
                 <MapPin size={15} aria-hidden="true" />
-                <span>{profile.location} · 10+ years experience</span>
+                <span>{profile.location}</span>
               </div>
               <div className={styles.metaItem}>
                 <Briefcase size={15} aria-hidden="true" />
@@ -161,7 +156,7 @@ export default function LinksHubClient({
               </div>
             </div>
 
-            <nav className={styles.socialRow} aria-label="Verified social profiles">
+            <nav className={styles.socialRow} aria-label="Social profiles">
               <a
                 href="https://www.linkedin.com/in/dattasable/"
                 target="_blank"
@@ -238,6 +233,11 @@ export default function LinksHubClient({
 
           {/* Right Link Directory Column */}
           <div className={styles.linksColumn}>
+            <div className={styles.directoryIntro}>
+              <p className={styles.eyebrow}>THE LINK COLLECTION</p>
+              <h2>Good work. Useful ideas.<br /><span>All connected.</span></h2>
+              <p>Explore my projects, find a useful resource, or start a conversation.</p>
+            </div>
             <div className={styles.filterBar} role="group" aria-label="Filter links by category">
               <button
                 type="button"
@@ -255,13 +255,14 @@ export default function LinksHubClient({
                   key={cat.id}
                   type="button"
                   aria-pressed={selectedCategory === cat.slug}
+                  aria-label={cat.name}
                   onClick={() => {
                     setSelectedCategory(cat.slug);
                     sendLinkHubEvent('CATEGORY_FILTER', null, cat.slug);
                   }}
                   className={`${styles.filterBtn} ${selectedCategory === cat.slug ? styles.filterBtnActive : ''}`}
                 >
-                  {cat.name}
+                  {categoryLabels[cat.slug] || cat.name}
                 </button>
               ))}
             </div>
@@ -288,7 +289,7 @@ export default function LinksHubClient({
               </section>
             )}
 
-            {visibleCategories.map((cat) => (
+            {visibleCategories.map((cat, index) => (
               <section
                 key={cat.id}
                 className={styles.categorySection}
@@ -296,10 +297,12 @@ export default function LinksHubClient({
               >
                 <div className={styles.categoryHeader}>
                   <h2 id={`cat-heading-${cat.slug}`} className={styles.categoryTitle}>
+                    <span className={styles.categoryIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     {cat.name}
                   </h2>
-                  <span className={styles.categoryCount}>{cat.items.length} links</span>
+                  <span className={styles.categoryCount}>{cat.items.length} {cat.items.length === 1 ? 'link' : 'links'}</span>
                 </div>
+                {cat.description && <p className={styles.categoryDescription}>{cat.description}</p>}
                 <div className={styles.cardGrid}>
                   {cat.items.map((item) => (
                     <LinkCard
@@ -314,7 +317,7 @@ export default function LinksHubClient({
             ))}
           </div>
         </div>
-      </main>
+      </div>
 
       <footer className={styles.footer}>
         <span>
