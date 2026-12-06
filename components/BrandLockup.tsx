@@ -11,7 +11,9 @@ export default function BrandLockup({ variant = 'header' }: { variant?: 'header'
       <LogoIcon className={styles.mark} inkColor="var(--brand-ink)" color="var(--brand-accent)" />
       <span className={styles.text}>
         <span className={styles.name}>
-          Datta Sable<span className={styles.dot} aria-hidden="true" />
+          <strong className={styles.firstName}>Datta</strong>{' '}
+          <span className={styles.lastName}>Sable</span>
+          <span className={styles.dot} aria-hidden="true" />
         </span>
         <span className={styles.tagline}>DATA / DESIGN / ENGINEERING</span>
       </span>

@@ -22,16 +22,23 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .name {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 19px;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: 20px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--brand-ink);
   white-space: nowrap;
+}
+
+.firstName {
+  font-weight: 700;
+}
+
+.lastName {
+  font-weight: 400;
 }
 
 .dot {
@@ -44,47 +51,46 @@
 }
 
 .tagline {
-  font-family: var(--font-syne), 'Syne', sans-serif;
   font-weight: 600;
   font-size: 7.5px;
   line-height: 1.25;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--brand-caption);
   white-space: nowrap;
   margin-top: 2px;
 }
 
 .footer .mark { width: 38px; height: 38px; }
-.footer .name { font-size: 21px; }
+.footer .name { font-size: 22px; }
 .footer .tagline { font-size: 8px; }
 
 .menu .mark { width: 34px; height: 34px; }
-.menu .name { font-size: 19px; }
+.menu .name { font-size: 20px; }
 
 @media (min-width: 1100px) and (max-width: 1250px) {
   .header { gap: 8px; }
   .header .mark { width: 31px; height: 31px; }
-  .header .name { font-size: 17px; }
+  .header .name { font-size: 18px; }
   .header .tagline { font-size: 7px; }
 }
 
 @media (max-width: 1099px) {
   .header { gap: 8px; }
   .header .mark { width: 31px; height: 31px; }
-  .header .name { font-size: 17px; }
+  .header .name { font-size: 18px; }
   .header .tagline { font-size: 7px; }
 }
 
 @media (max-width: 600px) {
   .header { gap: 7px; }
   .header .mark { width: 28px; height: 28px; }
-  .header .name { font-size: 16px; }
+  .header .name { font-size: 17px; }
   .header .tagline { font-size: 6.5px; }
 }
 
 @media (max-width: 400px) {
   .header .mark { width: 26px; height: 26px; }
-  .header .name { font-size: 15px; }
+  .header .name { font-size: 16px; }
   .header .tagline { display: none; }
 }
 
