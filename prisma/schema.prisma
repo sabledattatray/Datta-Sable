@@ -980,3 +980,75 @@ model DevelopmentPayment {
   @@index([leadId, paymentStatus])
 }
 
+// ==========================================
+// LINK HUB PLATFORM (dattasable.com/links)
+// ==========================================
+
+model LinkHubProfile {
+  id             String   @id @default("default")
+  displayName    String   @default("Datta Sable")
+  headline       String   @default("Independent BI & Automation Consultant | Microsoft Fabric Community Blog Author")
+  biography      String   @db.Text
+  profileImage   String   @default("/images/author.webp")
+  location       String   @default("Mumbai, Maharashtra, India")
+  expertise      String   @default("Power BI · Microsoft Fabric · SQL · Python · Excel · Data Engineering · Application Development")
+  tagline        String   @default("Data | Designing | Engineering")
+  availability   String?
+  seoTitle       String   @default("Datta Sable | Professional Links, Projects & Community")
+  seoDescription String   @db.Text
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+}
+
+model LinkHubCategory {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String?       @db.Text
+  sortOrder   Int           @default(0)
+  isVisible   Boolean       @default(true)
+  items       LinkHubItem[]
+  createdAt   DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@index([sortOrder, isVisible])
+}
+
+model LinkHubItem {
+  id             String          @id @default(cuid())
+  categoryId     String
+  category       LinkHubCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title          String
+  description    String          @db.Text
+  url            String
+  secondaryUrl   String?
+  secondaryLabel String?
+  icon           String          @default("globe")
+  thumbnail      String?
+  sortOrder      Int             @default(0)
+  isFeatured     Boolean         @default(false)
+  isPublished    Boolean         @default(true)
+  publishAt      DateTime?       @db.Timestamptz(6)
+  expiresAt      DateTime?       @db.Timestamptz(6)
+  healthStatus   String          @default("VERIFIED") // VERIFIED | REDIRECTED | UNREACHABLE | MANUAL_CHECK | DRAFT | DISABLED
+  lastCheckedAt  DateTime?       @db.Timestamptz(6)
+  events         LinkHubEvent[]
+  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@index([categoryId, sortOrder])
+  @@index([isPublished, isFeatured])
+}
+
+model LinkHubEvent {
+  id             String       @id @default(cuid())
+  itemId         String?
+  item           LinkHubItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  eventType      String       // PAGE_VIEW | LINK_CLICK | CATEGORY_FILTER | FEATURED_CLICK | RESUME_DOWNLOAD | QR_VIEW | QR_DOWNLOAD | VCARD_DOWNLOAD | PROFILE_SHARE
+  categorySlug   String?
+  referrerOrigin String?
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+
+  @@index([eventType, createdAt])
+  @@index([itemId, createdAt])
+}
+

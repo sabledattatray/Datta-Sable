@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/dashboards', '/dashboards/world-business', '/dashboards/aura-capital-sales',
     '/dashboards/rider-ops', '/privacy', '/terms', '/disclaimer', '/cookies',
     '/editorial-policy', '/refund-policy', '/delivery-policy', '/knowledge', '/products',
-    '/tools/open-mis', '/tools/bi-roi-calculator', '/tools/mermaid-forge'];
+    '/tools/open-mis', '/tools/bi-roi-calculator', '/tools/mermaid-forge', '/links'];
   const [posts, products] = await Promise.all([
     getPublishedBlogPosts(),
     import('@/lib/prisma').then(m => m.prisma.commerceProduct.findMany({

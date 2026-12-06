@@ -7,6 +7,7 @@ export const adminNavigation = [
     { label: 'Content studio', icon: FileText, children: [
       { label: 'AI Content Studio', href: '/admin/ai-studio' },
       { label: 'Blog articles', href: '/admin/blog' }, { label: 'Website pages', href: '/admin/pages' },
+      { label: 'Link Hub', href: '/admin/links' },
       { label: 'Media library', href: '/admin/cms/media' },
     ] },
     { label: 'Portfolio & services', icon: Briefcase, children: [

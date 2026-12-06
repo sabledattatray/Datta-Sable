@@ -1,0 +1,170 @@
+'use client';
+
+import Link from 'next/link';
+import {
+  ArrowUpRight,
+  Award,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Compass,
+  Cpu,
+  FileText,
+  FlaskConical,
+  Globe,
+  Layers,
+  Mail,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Table2,
+  Users,
+  Zap,
+} from 'lucide-react';
+import type { LinkHubItemData } from '@/lib/link-hub/defaults';
+import styles from '@/app/links/LinksHub.module.css';
+
+function renderIcon(iconName: string) {
+  const props = { size: 18, strokeWidth: 1.9, 'aria-hidden': true as const };
+  switch (iconName) {
+    case 'cpu':
+      return <Cpu {...props} />;
+    case 'sparkles':
+      return <Sparkles {...props} />;
+    case 'briefcase':
+      return <Briefcase {...props} />;
+    case 'layers':
+      return <Layers {...props} />;
+    case 'file-text':
+      return <FileText {...props} />;
+    case 'shield-check':
+      return <ShieldCheck {...props} />;
+    case 'table':
+      return <Table2 {...props} />;
+    case 'zap':
+      return <Zap {...props} />;
+    case 'users':
+      return <Users {...props} />;
+    case 'bar-chart':
+      return <BarChart3 {...props} />;
+    case 'book-open':
+      return <BookOpen {...props} />;
+    case 'flask':
+      return <FlaskConical {...props} />;
+    case 'award':
+      return <Award {...props} />;
+    case 'compass':
+      return <Compass {...props} />;
+    case 'linkedin':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.97V9.2h2.96v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96v-4.64c0-1.1-.02-2.52-1.54-2.52-1.55 0-1.79 1.2-1.79 2.44v4.72H9.5V9.2h2.84v1.3h.04c.4-.76 1.37-1.55 2.81-1.55 3 0 3.56 1.98 3.56 4.55v5.25Z" />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" />
+        </svg>
+      );
+    case 'message-square':
+      return <MessageSquare {...props} />;
+    case 'send':
+      return <Send {...props} />;
+    case 'mail':
+      return <Mail {...props} />;
+    default:
+      return <Globe {...props} />;
+  }
+}
+
+function isExternalUrl(url: string): boolean {
+  return url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:');
+}
+
+export default function LinkCard({
+  item,
+  categorySlug,
+  featured = false,
+  onTrack,
+}: {
+  item: LinkHubItemData;
+  categorySlug: string;
+  featured?: boolean;
+  onTrack: (eventType: 'LINK_CLICK' | 'FEATURED_CLICK' | 'RESUME_DOWNLOAD', itemId: string, categorySlug: string) => void;
+}) {
+  const external = isExternalUrl(item.url);
+  const isResume = item.url.toLowerCase().endsWith('.pdf');
+
+  const handlePrimaryClick = () => {
+    const type = isResume ? 'RESUME_DOWNLOAD' : featured ? 'FEATURED_CLICK' : 'LINK_CLICK';
+    onTrack(type, item.id, categorySlug);
+  };
+
+  return (
+    <article className={`${styles.linkCard} ${featured ? styles.linkCardFeatured : ''}`}>
+      <div>
+        {featured && item.thumbnail && (
+          <div className={styles.cardThumb} style={{ marginBottom: 12 }}>
+            <img src={item.thumbnail} alt={`${item.title} preview`} loading="lazy" />
+          </div>
+        )}
+        <div className={styles.cardTop}>
+          <div className={styles.iconBox}>{renderIcon(item.icon)}</div>
+          <div className={styles.cardBody}>
+            {external ? (
+              <a
+                href={item.url}
+                target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+                rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                onClick={handlePrimaryClick}
+                className={styles.cardTitleLink}
+              >
+                <span>{item.title}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            ) : (
+              <Link href={item.url} onClick={handlePrimaryClick} className={styles.cardTitleLink}>
+                <span>{item.title}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+            <p className={styles.cardDesc}>{item.description}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.cardFooter}>
+        {item.secondaryUrl && (
+          <a
+            href={item.secondaryUrl}
+            target={isExternalUrl(item.secondaryUrl) ? '_blank' : undefined}
+            rel={isExternalUrl(item.secondaryUrl) ? 'noopener noreferrer' : undefined}
+            className={styles.secondaryLink}
+          >
+            <span>{item.secondaryLabel || 'Repository'}</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        )}
+        {external ? (
+          <a
+            href={item.url}
+            target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+            rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            onClick={handlePrimaryClick}
+            className={styles.primaryCta}
+          >
+            <span>Open</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        ) : (
+          <Link href={item.url} onClick={handlePrimaryClick} className={styles.primaryCta}>
+            <span>Visit</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
