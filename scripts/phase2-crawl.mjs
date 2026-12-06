@@ -1,5 +1,14 @@
 import fs from 'node:fs/promises';
 import { load } from 'cheerio';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let renderedBrowser;
+async function renderedHeadings(route) {
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  renderedBrowser ||= chromium.launch({ headless: true });
+  const browser = await renderedBrowser, page = await browser.newPage();
+  try { await page.goto(origin + route, { waitUntil: 'networkidle' }); return await page.locator('h1').allTextContents(); } finally { await page.close(); }
+}
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3014';
 const build = process.env.NEXT_BUILD_DIR || '.next-phase2-final';
 const output = 'output/mission95-phase2';
@@ -34,7 +43,10 @@ async function check(route) {
   $('a[href]').each((_, node) => { try { const url = new URL($(node).attr('href'), publicOrigin + target.pathname); if (url.origin === publicOrigin) linked.add(url.pathname); } catch { /* Reported separately by the link audit. */ } });
   const robots = [$('meta[name="robots"]').attr('content'), response.headers.get('x-robots-tag')].filter(Boolean).join('; ');
   const canonical = $('link[rel="canonical"]').attr('href') || '';
-  const title = $('title').text(), description = $('meta[name="description"]').attr('content') || '', h1 = $('h1').map((_, n) => $(n).text()).get();
+  const title = $('title').text(), description = $('meta[name="description"]').attr('content') || '';
+  let h1 = $('h1').map((_, n) => $(n).text()).get();
+  const rawH1Count = h1.length;
+  if (h1.length > 1) h1 = await renderedHeadings(route); // Resolve streamed Suspense fallbacks in the actual browser DOM.
   const indexable = response.status === 200 && !/noindex/i.test(robots) && !chain.length;
   const inSitemap = sitemapUrls.some(u => new URL(u).pathname === route.split('?')[0]);
   const issues = [...schemaErrors];
@@ -44,10 +56,11 @@ async function check(route) {
   if (inSitemap && canonical && new URL(canonical).pathname !== target.pathname) issues.push('Sitemap/canonical mismatch');
   if (/^\/(admin|account|checkout|sign-in|sign-up)(\/|$)/.test(route) && indexable) issues.push('Private workflow indexability review');
   if (indexable && /not found|page unavailable/i.test(h1.join(' '))) issues.push('Possible soft 404');
-  return { route, status: response.status, finalPath: target.pathname, chain, indexable, inSitemap, canonical, robots, title, description, h1, language: $('html').attr('lang'), hreflang: $('link[hreflang]').map((_, n) => ({ lang: $(n).attr('hreflang'), href: $(n).attr('href') })).get(), schemas, issues };
+  return { route, status: response.status, finalPath: target.pathname, chain, indexable, inSitemap, canonical, robots, title, description, h1, rawH1Count, language: $('html').attr('lang'), hreflang: $('link[hreflang]').map((_, n) => ({ lang: $(n).attr('hreflang'), href: $(n).attr('href') })).get(), schemas, issues };
 }
 async function worker() { while (cursor < paths.length) { const route = paths[cursor++]; try { rows.push(await check(route)); } catch (error) { rows.push({ route, issues: [error.message] }); } } }
 await Promise.all([worker(), worker(), worker()]);
+if (renderedBrowser) await (await renderedBrowser).close();
 for (const row of rows) row.linkedFromCrawledPage = linked.has(row.route);
 const result = { checkedAt: new Date().toISOString(), origin, build, sitemapStatus: sitemapResponse.status, sitemapCount: sitemapUrls.length, sitemapDuplicates: sitemapUrls.length - new Set(sitemapUrls).size, sourcePatterns, rows: rows.sort((a, b) => a.route.localeCompare(b.route)), issues: rows.filter(r => r.issues.length) };
 await fs.writeFile(output + '/indexability.json', JSON.stringify(result, null, 2));

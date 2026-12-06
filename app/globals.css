@@ -255,7 +255,7 @@ input:-webkit-autofill:active {
   --surface2: #f4f4f5;
   --cta-bg: #f4f4f5;
   --border: #d1d5db;
-  --color-brand-accent: #087f78;
+  --color-brand-accent: #076d67;
   --color-brand-hover: #076d67;
   --color-on-accent: #ffffff;
   --accent: var(--color-brand-accent);
@@ -1582,3 +1582,7 @@ body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden
 
 /* Remove decorative body frames; interactive focus indicators remain intact. */
 .boxed-wrapper>.crosshair{display:none}
+
+/* Readable text colors for the synthetic sales dashboard in both themes. */
+[data-sales-dashboard]{--sales-cyan:#00d4ff;--sales-green:#00ff88;--sales-purple:#b58aff;--sales-yellow:#ffd700;--sales-orange:#ff9268;--sales-red:#ff7b98}
+.light [data-sales-dashboard]{--sales-cyan:#076d82;--sales-green:#087443;--sales-purple:#7441bd;--sales-yellow:#806000;--sales-orange:#a83f17;--sales-red:#bc2347}

@@ -47,7 +47,8 @@ jobs:
       - run: pnpm test
       - run: pnpm run audit:editorial
       - run: pnpm run build
-      - run: node scripts/package-standalone.mjs
+      - id: standalone
+        run: node scripts/package-standalone.mjs
       - name: Install isolated browser quality tools
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-quality" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1 @axe-core/playwright@4.14.1
@@ -66,8 +67,13 @@ jobs:
           pnpm run test:browser
           node scripts/mission95-browser.cjs
           pnpm run audit:discovery
-          node scripts/connected-staging.cjs
+      - name: Connected isolated HTTP and database checks
+        if: ${{ !cancelled() && steps.standalone.conclusion == 'success' }}
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-quality/node_modules/playwright
+        run: node scripts/connected-staging.cjs
       - name: Non-destructive isolated database restore exercise
+        if: ${{ !cancelled() && steps.standalone.conclusion == 'success' }}
         env:
           PGPASSWORD: local-ci-only
         run: |
@@ -77,6 +83,19 @@ jobs:
           psql --host=localhost --username=quality --dbname=quality -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/source-users.txt"
           psql --host=localhost --username=quality --dbname=quality_restore -At -c 'SELECT COUNT(*) FROM "User"' > "$RUNNER_TEMP/restored-users.txt"
           cmp "$RUNNER_TEMP/source-users.txt" "$RUNNER_TEMP/restored-users.txt"
+      - name: Publish bounded verification failure annotations
+        if: failure()
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          for (const file of ['output/quality-browser/report.json', 'output/mission95-browser/report.json', 'output/mission95-phase2/connected-staging.json']) {
+            if (!fs.existsSync(file)) continue;
+            const r = JSON.parse(fs.readFileSync(file));
+            const rows = r.results || r.report || r.evidence || [];
+            const failing = rows.filter(x => x.errors?.length || x.violations?.length || x.status && x.status !== 200 || x.layout && (x.layout.h1 !== 1 || x.layout.width > x.width + 1) || x.workflow === 'Failure');
+            for (const row of failing.slice(0, 8)) console.log('::error title=Verification detail::' + JSON.stringify(row).slice(0, 2500).replaceAll('%','%25').replaceAll('\n','%0A').replaceAll('\r','%0D'));
+          }
+          NODE
       - name: Preserve review artifacts
         if: always()
         uses: actions/upload-artifact@v4

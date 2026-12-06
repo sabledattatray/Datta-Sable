@@ -10,7 +10,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
   try {
     for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       let browser;
-      try { browser = await engine.launch({ headless: true }); } catch (error) { unavailable.push({ browser: name, error: error.message }); continue; }
+      try { browser = await engine.launch({ headless: true, ...(name === 'firefox' ? { firefoxUserPrefs: { 'browser.installerprefs.firstRun': false } } : {}) }); } catch (error) { unavailable.push({ browser: name, error: error.message }); continue; }
       try {
         const widths = name === 'chromium' ? [320, 375, 390, 768, 1024, 1440, 1920] : [375, 1440];
         for (const width of widths) for (const theme of ['light', 'dark']) {
@@ -22,7 +22,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
             const errors = []; const listener = error => errors.push(error.message);
             page.on('pageerror', listener);
             try {
-              const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded', timeout: 90000 });
+              const response = await page.goto(origin + route, { waitUntil: 'networkidle', timeout: 90000 });
               await page.locator('[data-site-header]').waitFor();
               await page.evaluate(() => document.fonts.ready);
               await page.waitForTimeout(180);
@@ -34,7 +34,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
               if (route === '/research' && width === 375) {
                 await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
                 const navigation = page.getByRole('navigation', { name: 'Mobile navigation', exact: true });
-                await navigation.locator('a[href="/research"]').waitFor();
+                await navigation.locator('a[href="/research"]:not([aria-hidden="true"])').waitFor();
                 await page.screenshot({ path: `${directory}/${name}-mobile-menu-${theme}.png` });
                 await page.keyboard.press('Escape');
                 if (await navigation.isVisible()) throw Error('Escape did not close navigation');
@@ -45,6 +45,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
                 await page.getByRole('button', { name: 'Load interactive analytics' }).click();
                 const dashboard = page.locator('[data-tone]');
                 await dashboard.getByText('$460,000', { exact: true }).waitFor();
+                await dashboard.locator('details > summary').filter({ hasText: 'Explore & personalize' }).click();
                 await dashboard.getByText('View the displayed sample data').click();
                 await dashboard.getByRole('button', { name: 'Pipeline', exact: true }).click();
                 const counts = await dashboard.locator('tbody tr td:first-of-type').allTextContents();
@@ -55,6 +56,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
               }
             } catch (error) { results.push({ browser: name, route, width, theme, failure: error.message }); }
             page.off('pageerror', listener);
+            fs.writeFileSync(directory + '/progress.json', JSON.stringify({ results, interactions, unavailable }, null, 2));
           }
           await context.close();
         }

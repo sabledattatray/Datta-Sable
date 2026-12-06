@@ -306,7 +306,7 @@ export default function GlobalSalesIntelligencePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-['Exo_2']">
+    <div data-sales-dashboard className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-['Exo_2']">
       <Navbar />
       
       <div className="boxed-wrapper !max-w-[1440px] !mt-24 !mx-auto !min-h-screen border-none shadow-none bg-transparent">
@@ -316,14 +316,14 @@ export default function GlobalSalesIntelligencePage() {
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-br from-[#9b59ff] to-[#00d4ff] rounded-xl flex items-center justify-center text-2xl shadow-[0_0_30px_rgba(155,89,255,0.4)]">🌍</div>
               <div>
-                <div className="font-['Rajdhani'] text-3xl font-bold tracking-[2px] text-[var(--text)] uppercase">GLOBAL<span className="text-[#00d4ff]">SALES</span></div>
-                <div className="text-[length:var(--text-small)] text-[var(--muted)] tracking-[2px] -mt-1 uppercase font-medium">Real-time Revenue Intelligence Engine</div>
+                <h1 className="font-['Rajdhani'] text-3xl font-bold tracking-[2px] text-[var(--text)] uppercase">GLOBAL<span className="text-[var(--sales-cyan)]">SALES</span></h1>
+                <div className="text-[length:var(--text-small)] text-[var(--muted)] tracking-[2px] -mt-1 uppercase font-medium">Synthetic demonstration · Not live business data</div>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <div className="hidden md:flex flex-col items-end mr-4">
                 <div className="text-[length:var(--text-small)] text-[var(--muted)] uppercase tracking-widest">Global Status</div>
-                <div className="text-[#00ff88] text-xs font-bold font-['Rajdhani']">OPERATIONAL_OPTIMAL</div>
+                <div className="text-[var(--sales-green)] text-xs font-bold font-['Rajdhani']">SYNTHETIC_DEMO</div>
               </div>
               <div className="flex gap-2 bg-[var(--surface2)] border border-[var(--border)] rounded-xl p-1.5 shadow-inner">
                 {['D','W','M','Q','Y'].map(t => (
@@ -352,10 +352,10 @@ export default function GlobalSalesIntelligencePage() {
                 <div className="absolute top-0 left-0 w-full h-[3px] opacity-80" style={{ background: k.color }}></div>
                 <div className="relative z-10">
                   <div className="text-[length:var(--text-small)] uppercase tracking-[2px] text-[var(--muted)] mb-3 font-bold opacity-70 group-hover:opacity-100 transition-opacity">{k.label}</div>
-                  <div className="font-['Rajdhani'] text-3xl font-bold tracking-[1px]" style={{ color: k.color }}>{k.val}<span className="text-sm ml-1 opacity-70">{k.unit}</span></div>
+                  <div className="font-['Rajdhani'] text-3xl font-bold tracking-[1px]" style={{ color: ({ '#00d4ff': 'var(--sales-cyan)', '#00ff88': 'var(--sales-green)', '#9b59ff': 'var(--sales-purple)', '#ffd700': 'var(--sales-yellow)', '#ff6b35': 'var(--sales-orange)' } as Record<string,string>)[k.color] || 'var(--text)' }}>{k.val}<span className="text-sm ml-1 opacity-70">{k.unit}</span></div>
                 </div>
                 <div className="flex items-center gap-2 text-[length:var(--text-small)] relative z-10">
-                  <span className={`font-bold ${k.delta.startsWith('+') ? 'text-[#00ff88]' : 'text-[#ff3366]'}`}>
+                  <span className={`font-bold ${k.delta.startsWith('+') ? 'text-[var(--sales-green)]' : 'text-[var(--sales-red)]'}`}>
                     {k.delta.startsWith('+') ? '▲' : '▼'} {k.delta}
                   </span>
                   <span className="text-[var(--muted)] font-medium">vs period</span>
@@ -370,7 +370,7 @@ export default function GlobalSalesIntelligencePage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 relative overflow-hidden shadow-sm">
               <div className="flex items-center justify-between mb-6">
-                <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase"><span className="text-[#00d4ff] mr-2">◈</span>Global Connectivity Mesh</div>
+                <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase"><span className="text-[var(--sales-cyan)] mr-2">◈</span>Global Connectivity Mesh</div>
                 <div className="flex items-center gap-4 text-[length:var(--text-small)] text-[var(--muted)] uppercase">
                   <div className="flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-[#00d4ff]"></div> Active Nodes</div>
                   <div className="flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></div> Optimal</div>
@@ -379,13 +379,13 @@ export default function GlobalSalesIntelligencePage() {
               <canvas ref={mapCanvasRef} className="w-full h-[280px] cursor-crosshair"></canvas>
               <div className="absolute bottom-6 right-6 p-4 bg-[var(--surface2)]/80 backdrop-blur-md border border-[var(--border)] rounded-xl shadow-lg">
                 <div className="text-[length:var(--text-small)] text-[var(--muted)] uppercase tracking-widest mb-1">Peak Region</div>
-                <div className="text-[#00d4ff] font-['Rajdhani'] font-bold text-lg">EMEA_CENTRAL</div>
+                <div className="text-[var(--sales-cyan)] font-['Rajdhani'] font-bold text-lg">EMEA_CENTRAL</div>
                 <div className="text-[length:var(--text-small)] text-[var(--muted)] mt-1">Efficiency: 98.4%</div>
               </div>
             </div>
 
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 flex flex-col items-center shadow-sm">
-              <div className="w-full font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-8"><span className="text-[#00d4ff] mr-2">◈</span>Market Distribution</div>
+              <div className="w-full font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-8"><span className="text-[var(--sales-cyan)] mr-2">◈</span>Market Distribution</div>
               <canvas ref={regionCanvasRef} className="w-[180px] h-[180px]"></canvas>
               <div className="w-full mt-8 space-y-3">
                 {[
@@ -408,18 +408,18 @@ export default function GlobalSalesIntelligencePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
-              <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-6"><span className="text-[#00d4ff] mr-2">◈</span>Revenue Forecast</div>
+              <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-6"><span className="text-[var(--sales-cyan)] mr-2">◈</span>Revenue Forecast</div>
               <canvas ref={revenueCanvasRef} className="w-full h-[200px]"></canvas>
             </div>
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
-              <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-6"><span className="text-[#00d4ff] mr-2">◈</span>Sales Conversion</div>
+              <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase mb-6"><span className="text-[var(--sales-cyan)] mr-2">◈</span>Sales Conversion</div>
               <canvas ref={conversionCanvasRef} className="w-full h-[180px]"></canvas>
               <div className="mt-4 text-[length:var(--text-small)] text-[var(--muted)] text-center leading-relaxed">Funnel analysis based on last 30 days of global lead ingestion.</div>
             </div>
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
               <div className="flex items-center justify-between mb-6">
-                <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase"><span className="text-[#00d4ff] mr-2">◈</span>Top Categories</div>
-                <div className="text-[length:var(--text-small)] text-[#00d4ff] font-bold">LIVE</div>
+                <div className="font-['Rajdhani'] text-sm font-bold tracking-widest uppercase"><span className="text-[var(--sales-cyan)] mr-2">◈</span>Top Categories</div>
+                <div className="text-[length:var(--text-small)] text-[var(--sales-cyan)] font-bold">LIVE</div>
               </div>
               <div className="space-y-5">
                 {[
