@@ -1,11 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateSecret, generateURI, verifySync } from 'otplib';
 import QRCode from 'qrcode';
+import { z } from 'zod';
+import { customer, sameOrigin } from '@/lib/commerce/access';
+import { CommerceError } from '@/lib/commerce/shared';
+import { rateLimit } from '@/lib/security';
+import { logger } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
 
+const privateHeaders = {
+  'Cache-Control': 'private, no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+};
+
+const MfaVerifySchema = z.object({
+  token: z.string().min(1).max(32),
+  secret: z.string().min(16).max(256),
+});
+
 export async function GET(req: NextRequest) {
   try {
+    const actor = await customer(true);
+    if (!rateLimit(`mfa:get:${actor.id}`, 30)) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429, headers: privateHeaders });
+    }
+
     const { searchParams } = new URL(req.url);
     const existingSecret = searchParams.get('secret');
     
@@ -38,27 +58,36 @@ export async function GET(req: NextRequest) {
       qrCode,
       issuer,
       label,
-    });
-  } catch (err: any) {
-    console.error('Error generating MFA QR:', err);
-    return NextResponse.json({ error: 'Failed to generate MFA setup' }, { status: 500 });
+    }, { headers: privateHeaders });
+  } catch (err: unknown) {
+    if (err instanceof CommerceError) {
+      return NextResponse.json({ error: err.message }, { status: err.status, headers: privateHeaders });
+    }
+    logger.error('admin.mfa.qr_failed', { err });
+    return NextResponse.json({ error: 'Failed to generate MFA setup' }, { status: 500, headers: privateHeaders });
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { token, secret } = body;
-
-    if (!token || !secret) {
-      return NextResponse.json({ valid: false, error: 'Token and secret are required' }, { status: 400 });
+    const actor = await customer(true);
+    sameOrigin(req);
+    if (!rateLimit(`mfa:post:${actor.id}`, 10)) {
+      return NextResponse.json({ valid: false, error: 'Too many verification attempts. Please wait.' }, { status: 429, headers: privateHeaders });
     }
+
+    const rawBody = await req.json();
+    const parsed = MfaVerifySchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ valid: false, error: 'Token and secret are required' }, { status: 400, headers: privateHeaders });
+    }
+    const { token, secret } = parsed.data;
 
     const cleanToken = String(token).replace(/\D/g, '').trim();
     const cleanSecret = String(secret).replace(/\s/g, '').toUpperCase().trim();
 
     if (cleanToken.length !== 6) {
-      return NextResponse.json({ valid: false, error: 'Please enter a 6-digit code' }, { status: 400 });
+      return NextResponse.json({ valid: false, error: 'Please enter a 6-digit code' }, { status: 400, headers: privateHeaders });
     }
 
     const nowSec = Math.floor(Date.now() / 1000);
@@ -71,7 +100,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (result && result.valid) {
-      return NextResponse.json({ valid: true, message: 'Code verified successfully' });
+      return NextResponse.json({ valid: true, message: 'Code verified successfully' }, { headers: privateHeaders });
     }
 
     return NextResponse.json(
@@ -79,10 +108,13 @@ export async function POST(req: NextRequest) {
         valid: false,
         error: 'Invalid 6-digit code. Please verify the code on your Google Authenticator app and ensure your phone time is accurate.',
       },
-      { status: 400 }
+      { status: 400, headers: privateHeaders }
     );
-  } catch (err: any) {
-    console.error('Error verifying MFA token:', err);
-    return NextResponse.json({ valid: false, error: 'Verification failed' }, { status: 500 });
+  } catch (err: unknown) {
+    if (err instanceof CommerceError) {
+      return NextResponse.json({ valid: false, error: err.message }, { status: err.status, headers: privateHeaders });
+    }
+    logger.error('admin.mfa.verify_failed', { err });
+    return NextResponse.json({ valid: false, error: 'Verification failed' }, { status: 500, headers: privateHeaders });
   }
 }

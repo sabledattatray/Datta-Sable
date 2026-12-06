@@ -1,6 +1,7 @@
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as cheerio from 'cheerio';
@@ -277,7 +278,8 @@ export async function GET() {
         category: node.category
       }))
     });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  } catch (error) {
+    logger.error('admin.topic_authority.failed', { error });
+    return NextResponse.json({ success: false, error: 'Failed to analyze topic authority' }, { status: 500 });
   }
 }

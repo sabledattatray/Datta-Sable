@@ -64,6 +64,8 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Project {
@@ -316,6 +318,10 @@ model MentorshipRequest {
   projects          SubmittedProject[]
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
+
+  @@index([cohortId])
+  @@index([trackId])
+  @@index([status])
 }
 
 model MentorshipFeedback {
@@ -324,6 +330,8 @@ model MentorshipFeedback {
   content      String            @db.Text
   createdAt    DateTime          @default(now())
   mentorship   MentorshipRequest @relation(fields: [mentorshipId], references: [id], onDelete: Cascade)
+
+  @@index([mentorshipId])
 }
 
 model MentorshipProgress {
@@ -334,6 +342,8 @@ model MentorshipProgress {
   completed    Boolean           @default(false)
   completedAt  DateTime?
   mentorship   MentorshipRequest @relation(fields: [mentorshipId], references: [id], onDelete: Cascade)
+
+  @@index([mentorshipId])
 }
 
 model SubmittedProject {
@@ -351,6 +361,8 @@ model SubmittedProject {
   technologies String            // Comma-separated tech list
   createdAt    DateTime          @default(now())
   mentorship   MentorshipRequest @relation(fields: [mentorshipId], references: [id], onDelete: Cascade)
+
+  @@index([mentorshipId])
 }
 
 model MentorshipResource {
@@ -532,6 +544,8 @@ model CommerceRefund {
   actorId     String?
   createdAt   DateTime        @default(now()) @db.Timestamptz(6)
   updatedAt   DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@index([paymentId])
 }
 
 model CommerceWebhook {
@@ -686,6 +700,9 @@ model CommerceDownload {
   resource   CommerceResource @relation(fields: [resourceId], references: [id], onDelete: Restrict)
   userId     String
   createdAt  DateTime         @default(now()) @db.Timestamptz(6)
+
+  @@index([resourceId])
+  @@index([userId])
 }
 
 model CommerceLimit {

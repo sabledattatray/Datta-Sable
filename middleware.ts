@@ -21,17 +21,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(markdownUrl);
   }
 
-  // Safely generate a base64-encoded nonce without using Node.js Buffer (which causes ReferenceErrors in the Edge Runtime)
-  const uuid = typeof globalThis.crypto !== 'undefined' && typeof globalThis.crypto.randomUUID === 'function'
-    ? globalThis.crypto.randomUUID()
-    : Array.from({ length: 4 }, () => Math.random().toString(36).substring(2, 10)).join('-');
+  // Forward pathname for server layouts; static/ISR caching + AdSense/GTM rely on inline scripts without per-request dynamic nonces.
+
+
+
   
-  const nonce = typeof btoa !== 'undefined'
-    ? btoa(uuid)
-    : Buffer.from(uuid).toString('base64');
+
+
+
   
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-nonce', nonce);
+
   requestHeaders.set('x-pathname', path);
 
   // Razorpay permissions are confined to checkout-capable pages.

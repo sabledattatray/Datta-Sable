@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 /**
  * WhatsApp Notification Service for Collections Recruitment Portal
  * Simulates and logs WhatsApp triggers, providing a hook for Twilio or Meta API integration.
@@ -50,7 +52,7 @@ _Please do not reply to this automated message._`;
 
     return { 
       success: true, 
-      messageId: `wa_sim_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` 
+      messageId: `wa_sim_${Date.now()}_${randomUUID().slice(0, 8)}` 
     };
   } catch (error) {
     console.error("Failed to send WhatsApp notification:", error);

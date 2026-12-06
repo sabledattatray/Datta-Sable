@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+
+const UpdateMessageSchema = z.object({
+  status: z.enum(['READ', 'UNREAD', 'ARCHIVED']),
+});
 
 export async function PUT(
   req: NextRequest,
@@ -10,16 +15,16 @@ export async function PUT(
   try {
     const params = await props.params;
     const session = await getServerSession(authOptions);
-    if (!session || (session.user as any)?.role !== 'ADMIN') {
+    if (!session || (session.user as { role?: string })?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { status } = body; // status: "READ" | "UNREAD" | "ARCHIVED"
-
-    if (!status) {
-      return NextResponse.json({ error: 'Status is required' }, { status: 400 });
+    const rawBody = await req.json();
+    const parsed = UpdateMessageSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Valid status (READ, UNREAD, ARCHIVED) is required' }, { status: 400 });
     }
+    const { status } = parsed.data;
 
     const message = await prisma.contactMessage.findUnique({
       where: { id: params.id }

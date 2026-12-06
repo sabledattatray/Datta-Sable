@@ -68,19 +68,26 @@ export async function POST(req: NextRequest) {
     if (file) {
       const validated = await validateUpload(file, 'resume');
       const filename = `resume-${randomUUID()}.${validated.extension}`;
-      if (process.env.VERCEL === '1' && !process.env.BLOB_READ_WRITE_TOKEN) return NextResponse.json({error:'Resume storage is temporarily unavailable.'},{status:503});
+      const privateToken = process.env.COMMERCE_BLOB_READ_WRITE_TOKEN;
+      if (process.env.VERCEL === '1' && !privateToken) {
+        return NextResponse.json({ error: 'Resume storage is temporarily unavailable.' }, { status: 503 });
+      }
 
-      if (process.env.BLOB_READ_WRITE_TOKEN) {
-        const blob = await put(filename, file, { access: 'public' });
-        resumeUrl = blob.url;
+      if (privateToken) {
+        const blob = await put(`mentorship-resumes/${filename}`, file, {
+          access: 'private',
+          token: privateToken,
+          addRandomSuffix: false,
+        });
+        resumeUrl = `blob:${blob.pathname}`;
       } else {
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'resumes');
+        const uploadDir = path.join(process.cwd(), 'storage', 'mentorship-resumes');
         await mkdir(uploadDir, { recursive: true });
         const filePath = path.join(uploadDir, filename);
         await writeFile(filePath, buffer);
-        resumeUrl = `/uploads/resumes/${filename}`;
+        resumeUrl = `mentorship-resumes/${filename}`;
       }
     }
 
@@ -114,16 +121,14 @@ export async function POST(req: NextRequest) {
       'Technical Mock Interview'
     ];
 
-    for (let i = 0; i < modules.length; i++) {
-      await prisma.mentorshipProgress.create({
-        data: {
-          mentorshipId: request.id,
-          week: i + 1,
-          moduleName: modules[i],
-          completed: false
-        }
-      });
-    }
+    await prisma.mentorshipProgress.createMany({
+      data: modules.map((moduleName, i) => ({
+        mentorshipId: request.id,
+        week: i + 1,
+        moduleName,
+        completed: false,
+      })),
+    });
 
     return NextResponse.json({
       message: 'Application submitted successfully!',

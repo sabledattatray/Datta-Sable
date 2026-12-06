@@ -492,7 +492,7 @@ export default function AdminMentorship() {
                 </a>
                 {selectedRequest.resumeUrl && (
                   <a
-                    href={selectedRequest.resumeUrl}
+                    href={`/api/admin/mentorship/resume?id=${encodeURIComponent(selectedRequest.id)}`}
                     download
                     className={adminStyles.secondary}
                     style={{ minHeight: 30, padding: '4px 10px', fontSize: 'var(--text-small)' }}

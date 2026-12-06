@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { z } from 'zod';
+import { randomBytes, randomInt } from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import { rateLimit, logAudit } from '@/lib/security';
@@ -190,7 +191,7 @@ export async function POST(req: NextRequest) {
     const isCollectionsRole = job.department === 'Collections' || job.title.toLowerCase().includes('collection');
 
     // Secure Document Save: Store files inside root project folder 'storage/'
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    const uniqueSuffix = `${Date.now()}-${randomInt(100_000_000, 999_999_999)}`;
 
     const sanitizeFileName = (fileName: string, fallback: string): string => {
       const baseName = path.basename(fileName).replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -254,7 +255,7 @@ export async function POST(req: NextRequest) {
     // Generate Application ID: DS-YYYY-XXXX format (dynamic year, collision-safe)
     const currentYear = new Date().getFullYear();
     const applicantCount = await prisma.applicant.count();
-    const randomHex = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const randomHex = randomBytes(2).toString('hex').toUpperCase();
     const applicationId = `DS-${currentYear}-${String(applicantCount + 1).padStart(4, '0')}-${randomHex}`;
 
 

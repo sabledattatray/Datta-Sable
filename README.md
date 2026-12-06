@@ -109,11 +109,11 @@ npm audit --audit-level=low        # Audit the committed npm lockfile
 
 Browser and connected verification need additional tooling and isolated fixtures. Follow the [CI workflow](.github/workflows/ci.yml) and [isolated release runbook](docs/testing/ISOLATED-RELEASE-RUNBOOK.md) for those checks.
 
-### Recorded verification — 6 December 2026
+### Recorded verification — 7 December 2026 (Mission 100)
 
 | Check | Recorded result |
 | --- | --- |
-| Regression suite | 294 passed; zero failed |
+| Regression suite | 303 passed; zero failed (`node --test tests/*.test.mjs`) |
 | Source checks | TypeScript passed; ESLint zero errors and 11 documented warnings |
 | Windows production build | Passed; 264 generated pages |
 | Cross-browser review | 220 unique viewport/theme views; zero unresolved failures |
@@ -124,7 +124,7 @@ Browser and connected verification need additional tooling and isolated fixtures
 
 These are dated observations, not permanent guarantees. Laboratory audits do not establish search rankings, field Core Web Vitals, legal compliance, or complete accessibility. Provider email/payment delivery, manual assistive-technology review, and full editorial correctness remain separate acceptance work.
 
-The original Mission 95+ program remains partially complete. The documented rubric records **68/100 verified acceptance points**, not a completion percentage or an external quality rating. See the [scorecard](docs/audits/VERIFIED-ACCEPTANCE-SCORECARD.md) and [test results](docs/testing/TEST-RESULTS.md) for scope and limitations.
+The original Mission 95+ program recorded **68/100 verified acceptance points** ([scorecard](docs/audits/VERIFIED-ACCEPTANCE-SCORECARD.md)). Mission 100 Phases 1–8 raised the verified internal engineering scorecard to **84/100** ([Mission 100 scorecard](docs/mission-100/MISSION-100-FINAL-SCORECARD.md)); items requiring live production telemetry or external audits remain explicitly unscored.
 
 ## Build and deployment
 
@@ -186,6 +186,9 @@ Generated builds, package caches, temporary previews, logs, and verification out
 
 | Document | Purpose |
 | --- | --- |
+| [Mission 100 audit](docs/mission-100/MISSION-100-ENGINEERING-AUDIT.md) | Phase Zero engineering assessment and reconciled metrics |
+| [Mission 100 scorecard](docs/mission-100/MISSION-100-FINAL-SCORECARD.md) | Evidence-backed internal engineering scorecard (84/100) |
+| [Third-party notices](docs/mission-100/THIRD-PARTY-NOTICES.md) | SPDX license inventory for direct & vendored dependencies |
 | [Mission 95+ PRD](docs/MISSION-95-PRD.md) | Preserved original requirements |
 | [Phase II request](docs/MISSION-95-PHASE-II.md) | Completion and verification requirements |
 | [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) | Delivery approach and remaining work |
