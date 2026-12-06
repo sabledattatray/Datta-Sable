@@ -113,8 +113,10 @@ Browser and connected verification need additional tooling and isolated fixtures
 
 | Check | Recorded result |
 | --- | --- |
-| Regression suite | 303 passed; zero failed (`node --test tests/*.test.mjs`) |
-| Source checks | TypeScript passed; ESLint zero errors and 11 documented warnings |
+| Regression suite | 303 passed; zero failed (`node --test tests/*.test.mjs`, 41 files / 306 declarations) |
+| Source & schema checks | TypeScript passed (`tsc --noEmit`); ESLint zero errors and 11 warnings; `prisma validate` & `prisma migrate status` passed (61 models, 38 indexes) |
+| Repository & release baseline (`c20e5e2`) | 1,673 tracked files; 64 API routes; 161 app pages (36 admin); Hostinger build `01a24cc7` live (`https://dattasable.com/`) |
+| Open CI browser gate (`47690169648`) | Linux CI unit tests passed (303/303), but `quality-browser.cjs` flagged 18 views across `/project-planner` and `/services/*` for remediation |
 | Windows production build | Passed; 264 generated pages |
 | Cross-browser review | 220 unique viewport/theme views; zero unresolved failures |
 | Isolated Linux CI | Build, standalone packaging, connected workflows, and database restore passed |
