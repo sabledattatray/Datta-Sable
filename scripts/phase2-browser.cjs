@@ -15,7 +15,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
       try {
         const widths = name === 'chromium' ? [320, 375, 390, 768, 1024, 1440, 1920] : [375, 1440];
         for (const width of widths) for (const theme of ['light', 'dark']) {
-          const context = await browser.newContext({ viewport: { width, height: 960 }, reducedMotion: 'reduce' });
+          const context = await browser.newContext({ viewport: { width, height: 960 }, reducedMotion: 'reduce', ignoreHTTPSErrors: new URL(origin).protocol === 'https:' && ['127.0.0.1', 'localhost'].includes(new URL(origin).hostname) });
           await context.addInitScript(theme => { localStorage.setItem('theme', theme); localStorage.setItem('analytics-consent-v2', 'declined'); }, theme);
           const page = await context.newPage();
           page.setDefaultTimeout(30000);
