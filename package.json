@@ -91,7 +91,7 @@
     "@electric-sql/pglite": "^0.5.10",
     "@eslint/eslintrc": "^3.2.0",
     "@next/env": "15.5.29",
-    "@next/eslint-plugin-next": "15.5.29",
+    "@next/eslint-plugin-next": "16.5.0",
     "@tailwindcss/postcss": "^4",
     "@types/bcrypt": "^5.0.2",
     "@types/node": "^20",
