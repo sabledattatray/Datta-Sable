@@ -181,7 +181,7 @@ export default function CertificationPage() {
     <div style={{ background: "var(--bg)", color: "var(--text)" }} className="min-h-screen flex flex-col">
       <Navbar />
 
-      <div className="boxed-wrapper" style={{ position: "relative", marginBottom: "40px" }}>
+      <main className="boxed-wrapper" style={{ position: "relative", marginBottom: "40px" }}>
         <Crosshair position="tl" />
 
         <section className={styles.section} aria-labelledby="certifications-title">
@@ -317,11 +317,152 @@ export default function CertificationPage() {
             </Link>
           </div>
 
+          {/* Practitioner Readiness Guide: DP-600, DP-700, PL-300 & Real Skill Verification */}
+          <article
+            aria-labelledby="exam-readiness-heading"
+            style={{
+              marginTop: "4rem",
+              paddingTop: "3rem",
+              borderTop: "1px solid var(--border)",
+              display: "grid",
+              gap: "2.25rem",
+              color: "var(--muted)",
+              lineHeight: 1.75,
+              fontSize: "0.97rem",
+            }}
+          >
+            <header>
+              <span className={styles.eyebrow}>
+                <Award size={14} /> PRACTITIONER CERTIFICATION READINESS
+              </span>
+              <h2
+                id="exam-readiness-heading"
+                style={{
+                  fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
+                  fontWeight: 700,
+                  color: "var(--text)",
+                  marginTop: "0.75rem",
+                  marginBottom: "0.75rem",
+                  lineHeight: 1.2,
+                }}
+              >
+                Real Skill Verification vs. Memorization: Practical Readiness for PL-300, DP-600, and DP-700
+              </h2>
+              <p style={{ maxWidth: "78ch" }}>
+                Industry credentials prove a baseline only when they reflect hands-on architectural judgment. Whether you are evaluating a consultant&apos;s verified records above or preparing for Microsoft&apos;s data and analytics exams (<strong>PL-300</strong>, <strong>DP-600</strong>, and <strong>DP-700</strong>), the gap between passing a multiple-choice test and operating a production Lakehouse or Power BI tenant comes down to understanding failure modes, data grain, and execution engines.
+              </p>
+            </header>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                1. Why Memorization Fails in Production Data Engineering
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                Question-dump memorization trains pattern matching on isolated UI labels—which button opens a menu, or which keyword appears in a textbook definition. In real enterprise environments, those surface details change every quarter, while the underlying engineering constraints remain invariant. A candidate who memorized &ldquo;use Direct Lake for speed&rdquo; without understanding Delta Parquet file compaction, V-Order trade-offs, or DirectQuery fallback triggers will build a semantic model that stalls under concurrent executive traffic.
+              </p>
+              <p>
+                True skill verification tests three things that rote study cannot fake: (1) <strong>diagnostic reasoning</strong>—reading a DAX query plan, SQL execution plan, or Spark stage DAG to isolate where time and memory are actually spent; (2) <strong>grain discipline</strong>—preventing many-to-many inflation and unweighted ratio averaging; and (3) <strong>operational governance</strong>—designing Row-Level Security (RLS), CI/CD deployment pipelines, and incremental refresh boundaries that survive schema drift.
+              </p>
+            </section>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                2. PL-300 (Power BI Data Analyst): Semantic Modeling Over Visual Polish
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                PL-300 readiness is frequently underestimated by analysts who spend 80% of their time formatting charts and 20% on the semantic model. In practice, nearly every hard PL-300 scenario—and nearly every production Power BI incident—originates in Power Query folding, star-schema modeling, or DAX evaluation context.
+              </p>
+              <ul style={{ paddingLeft: "1.25rem", display: "grid", gap: "0.55rem" }}>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Power Query &amp; Query Folding:</strong> Know which M transformations break folding (such as adding an index column before filtering, or merging across heterogeneous sources without privacy-level alignment) and verify native SQL generation using &ldquo;View Native Query&rdquo;. Review our <Link href="/knowledge/power-query" style={{ color: "var(--accent)" }}>Power Query engineering guide</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Star Schema &amp; Filter Propagation:</strong> Default to single-direction one-to-many relationships from conformed dimensions to fact tables. Avoid bi-directional cross-filtering as a quick fix for slicer syncing; use explicit <code>CROSSFILTER</code> inside measures or bridge tables only when the grain requires it. Explore <Link href="/knowledge/power-bi" style={{ color: "var(--accent)" }}>Power BI architecture standards</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>DAX Context Transition &amp; Weighted KPIs:</strong> Understand row context vs. filter context, why <code>CALCULATE</code> triggers context transition, and why averaging pre-computed percentages across branches produces Simpson&apos;s paradox errors. Test this directly in our <Link href="/labs/weighted-kpi" style={{ color: "var(--accent)" }}>Weighted KPI Lab</Link> and <Link href="/knowledge/dax" style={{ color: "var(--accent)" }}>DAX reference track</Link>.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                3. DP-600 (Fabric Analytics Engineer): Bridging Lakehouse Storage and BI Delivery
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                DP-600 sits at the intersection of data engineering and enterprise semantic modeling inside Microsoft Fabric. Practical readiness requires fluency across both OneLake storage layouts and VertiPaq consumption patterns:
+              </p>
+              <ul style={{ paddingLeft: "1.25rem", display: "grid", gap: "0.55rem" }}>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Medallion Architecture Boundaries:</strong> Separate Bronze (append-only raw ingestion), Silver (deduplicated, typed, conformed Delta tables), and Gold (business-ready star schemas). Never let executive Power BI reports query raw Bronze files directly. See <Link href="/knowledge/microsoft-fabric" style={{ color: "var(--accent)" }}>Microsoft Fabric knowledge base</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Lakehouse SQL Analytics Endpoint vs. Warehouse:</strong> Understand that a Lakehouse SQL Analytics Endpoint is read-only for T-SQL DML—transformations happen via Spark notebooks or Dataflows Gen2—whereas a Fabric Data Warehouse supports full T-SQL <code>INSERT</code>, <code>UPDATE</code>, <code>MERGE</code>, and multi-table transactions. Compare engines in <Link href="/knowledge/comparisons" style={{ color: "var(--accent)" }}>architecture comparisons</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Direct Lake Framing &amp; Capacity Guardrails:</strong> Know when Direct Lake loads Delta column segments directly into memory, what causes fallback to DirectQuery (such as SQL views or certain RLS/OLS configurations), and how to monitor Fabric Capacity Units (CUs) before throttling disrupts interactive users.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                4. DP-700 (Fabric Data Engineer): Pipelines, Streaming, and Operational Resilience
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                While DP-600 emphasizes analytics engineering and semantic delivery, DP-700 goes deeper into ingestion orchestration, Spark optimization, Real-Time Intelligence (Eventstreams and KQL databases), and workspace lifecycle security. Candidates preparing for DP-700 should practice:
+              </p>
+              <ul style={{ paddingLeft: "1.25rem", display: "grid", gap: "0.55rem" }}>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Ingestion Pattern Selection:</strong> Choose Copy Activity in Data Pipelines for high-throughput binary/tabular movement, Dataflows Gen2 for low-code Power Query transformations, Spark Structured Streaming for continuous micro-batches, and Eventstreams/Eventhouse (KQL) for sub-second telemetry. Read <Link href="/knowledge/data-engineering" style={{ color: "var(--accent)" }}>data engineering patterns</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Delta Lake Compaction &amp; Partitioning:</strong> Avoid over-partitioning small tables (which creates thousands of tiny Parquet files); apply Z-Order or V-Order optimization and scheduled <code>VACUUM</code> jobs aligned with time-travel retention policies.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Security, Shortcuts &amp; CI/CD:</strong> Configure OneLake shortcuts across domains without duplicating storage, enforce workspace roles versus item-level permissions, and automate Git-backed deployment pipelines across Dev, Test, and Prod. For structured exam preparation, explore our independent <Link href="/products/dp-700-study-package" style={{ color: "var(--accent)" }}>DP-700 Study Package</Link>.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                5. How to Build a Verifiable Proof-of-Skill Portfolio
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                Certifications open the initial screening door, but hiring managers and enterprise clients verify competence through inspectable artifacts. Build three concrete proof points alongside your study: (1) a documented star-schema PBIX or TMDL repository with clean <Link href="/knowledge/dax" style={{ color: "var(--accent)" }}>DAX</Link> and <Link href="/knowledge/sql" style={{ color: "var(--accent)" }}>SQL</Link> scripts; (2) an automated data-quality check pipeline (<Link href="/knowledge/data-quality" style={{ color: "var(--accent)" }}>data quality standards</Link>) that catches null keys and schema drift before dashboards refresh; and (3) a clear architecture diagram created with <Link href="/tools/mermaid-forge" style={{ color: "var(--accent)" }}>Mermaid Forge</Link> explaining trade-offs and limitations.
+              </p>
+              <p>
+                Need structured feedback on your semantic model, SQL portfolio, or DP-600/DP-700 readiness? Review our <Link href="/knowledge/standards" style={{ color: "var(--accent)" }}>engineering standards</Link>, inspect live deliverables in the <Link href="/portfolio" style={{ color: "var(--accent)" }}>project portfolio</Link>, or book a <Link href="/mentorship" style={{ color: "var(--accent)" }}>1:1 technical mentorship session</Link>.
+              </p>
+            </section>
+
+            <section>
+              <h3 style={{ color: "var(--text)", fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.65rem" }}>
+                6. Practical Study Cadence &amp; Pre-Exam Verification Checklist
+              </h3>
+              <p style={{ marginBottom: "0.75rem" }}>
+                Most candidates lose points on PL-300, DP-600, and DP-700 not because they lack syntax memory, but because scenario questions test architectural trade-offs under constraints—such as choosing between Import, DirectQuery, and Direct Lake, or deciding whether a transformation belongs in <Link href="/knowledge/power-query" style={{ color: "var(--accent)" }}>Power Query</Link>, <Link href="/knowledge/sql" style={{ color: "var(--accent)" }}>SQL</Link>, or PySpark. Structure your final two weeks of preparation around hands-on verification rather than passive video consumption:
+              </p>
+              <ul style={{ paddingLeft: "1.25rem", display: "grid", gap: "0.55rem" }}>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Reproduce One End-to-End Pipeline:</strong> Load a multi-table dataset, enforce <Link href="/knowledge/data-quality" style={{ color: "var(--accent)" }}>data quality checks</Link>, build a conformed star schema, and verify row counts and weighted KPIs in our <Link href="/labs/weighted-kpi" style={{ color: "var(--accent)" }}>Weighted KPI Lab</Link>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Audit Security &amp; Governance Boundaries:</strong> Test dynamic Row-Level Security (<code>USERPRINCIPALNAME()</code>) using &ldquo;View as&rdquo; roles, and confirm you understand workspace roles (Admin, Member, Contributor, Viewer) versus item-level permissions.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--text)" }}>Cross-Check Core Terminology:</strong> Use the <Link href="/glossary" style={{ color: "var(--accent)" }}>technical glossary</Link> and <Link href="/knowledge" style={{ color: "var(--accent)" }}>Knowledge Hub</Link> to confirm you can explain every exam concept in plain engineering terms before sitting the test.
+                </li>
+              </ul>
+            </section>
+          </article>
+
         </div>
       </section>
 
       <Crosshair position="br" />
-    </div>
+    </main>
 
     {/* Interactive Protected Fullscreen PDF Viewer Modal (NO DOWNLOAD) */}
       {activePdfModal && (

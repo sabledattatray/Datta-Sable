@@ -235,7 +235,91 @@ export default function MermaidForge() {
           <div style={{ marginBottom: '3rem', borderLeft: '3px solid var(--border)', paddingLeft: '1.5rem' }}>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Architectural Diagram Best Practices and Layouts</h3>
             <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8 }} className="font-sans">
-              To maintain readability in complex diagrams, follow logical layout heuristics. Use top-down flows (`flowchart TD`) for linear processes, and left-to-right (`flowchart LR`) for sequential service integrations. Group related services using subgraphs. Avoid crossing lines by keeping nodes modular, and keep text labels inside nodes short and descriptive. Quote any labels containing special characters to prevent rendering syntax errors.
+              To maintain readability in complex diagrams, follow logical layout heuristics. Use top-down flows (<code>flowchart TD</code>) for linear processes, and left-to-right (<code>flowchart LR</code>) for sequential service integrations. Group related services using subgraphs. Avoid crossing lines by keeping nodes modular, and keep text labels inside nodes short and descriptive. Quote any labels containing special characters to prevent rendering syntax errors.
+            </p>
+          </div>
+
+          <div style={{ marginBottom: '3rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Worked Architecture Scenarios You Can Paste Into the Editor</h3>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8, marginBottom: '1.25rem' }} className="font-sans">
+              Practitioners rarely start from a blank canvas. Below are three production-oriented patterns—for data engineering, BI security, and automated workflow recovery—that demonstrate how to structure subgraphs, directional edges, and failure paths cleanly.
+            </p>
+
+            <div style={{ display: 'grid', gap: '1.25rem', marginBottom: '2rem' }}>
+              <div style={{ padding: '1.5rem', background: 'var(--surface2)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                <h4 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.5rem' }}>
+                  Scenario 1: Microsoft Fabric Medallion Lakehouse Lineage (flowchart LR)
+                </h4>
+                <p style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  When documenting an enterprise Lakehouse, separate raw landing zones from conformed Silver Delta tables and Gold star schemas. Using <code>subgraph</code> blocks clarifies where schema enforcement and V-Order compaction occur, and helps reviewers spot whether Power BI Direct Lake is reading from Gold rather than accidentally hitting Bronze. Pair this pattern with our <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)' }}>Microsoft Fabric architecture track</Link>.
+                </p>
+                <pre style={{ padding: '0.85rem 1rem', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '6px', overflowX: 'auto', fontSize: '0.82rem', color: 'var(--text)' }}>
+{`flowchart LR
+  SRC["ERP & APIs"] --> BRZ["Bronze: Raw Delta"]
+  BRZ -->|"PySpark Dedupe + Schema Gate"| SLV["Silver: Conformed Entities"]
+  SLV -->|"Star Schema + V-Order"| GLD["Gold: Fact & Dim Tables"]
+  GLD -->|"Direct Lake Framing"| PBI["Power BI Semantic Model"]`}
+                </pre>
+              </div>
+
+              <div style={{ padding: '1.5rem', background: 'var(--surface2)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                <h4 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.5rem' }}>
+                  Scenario 2: Request-Time Auth &amp; Row-Level Security Sequence (sequenceDiagram)
+                </h4>
+                <p style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  Flowcharts obscure temporal order. Whenever an architecture depends on token exchange, cache lookup, or RLS predicate evaluation, switch to a <code>sequenceDiagram</code> so security reviewers can audit every trust boundary and fallback path. See <Link href="/trust/security" style={{ color: 'var(--accent)' }}>security practices</Link> and <Link href="/knowledge/rfc/002-execution-chains" style={{ color: 'var(--accent)' }}>execution chain RFCs</Link> for related boundary patterns.
+                </p>
+                <pre style={{ padding: '0.85rem 1rem', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '6px', overflowX: 'auto', fontSize: '0.82rem', color: 'var(--text)' }}>
+{`sequenceDiagram
+  participant U as Analyst
+  participant P as Semantic Model
+  participant D as Warehouse RLS
+  U->>P: Query KPI (Bearer Token)
+  P->>D: Evaluate USERPRINCIPALNAME()
+  D-->>P: Filtered Region Rows
+  P-->>U: Rendered Visual Aggregate`}
+                </pre>
+              </div>
+
+              <div style={{ padding: '1.5rem', background: 'var(--surface2)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                <h4 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.5rem' }}>
+                  Scenario 3: Idempotent ETL Retry &amp; Quarantine State Machine (stateDiagram-v2)
+                </h4>
+                <p style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  Automated MIS and <Link href="/knowledge/automation" style={{ color: 'var(--accent)' }}>n8n / Python pipelines</Link> need explicit failure states so partial CSVs never overwrite yesterday&apos;s clean Gold tables. Modeling states explicitly forces teams to define quarantine alerts before deployment.
+                </p>
+                <pre style={{ padding: '0.85rem 1rem', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '6px', overflowX: 'auto', fontSize: '0.82rem', color: 'var(--text)' }}>
+{`stateDiagram-v2
+  [*] --> Ingested
+  Ingested --> Validated: Schema & Null Check Pass
+  Ingested --> Quarantined: Schema Drift Detected
+  Validated --> Published: Atomic Table Swap
+  Quarantined --> [*]`}
+                </pre>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginBottom: '3rem', borderLeft: '3px solid var(--accent)', paddingLeft: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Local-First Privacy, Strict Security Mode, and Ecosystem Links</h3>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8, marginBottom: '0.75rem' }} className="font-sans">
+              Mermaid Forge compiles your diagram syntax entirely inside your browser using <code>securityLevel: &apos;strict&apos;</code> and <code>htmlLabels: false</code>, preventing arbitrary HTML or script injection inside SVG node labels. Your diagram text is persisted locally in your browser via <code>useSurgicalPersistence</code> rather than transmitted to a third-party diagramming SaaS.
+            </p>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8 }} className="font-sans">
+              Combine Mermaid Forge with our broader engineering toolkit: profile sensitive spreadsheets locally in <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link>, model automation payback in the <Link href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)' }}>BI ROI Calculator</Link>, inspect dated product evidence in the <Link href="/products/engineering" style={{ color: 'var(--accent)' }}>engineering ecosystem</Link>, or review our <Link href="/knowledge/architecture" style={{ color: 'var(--accent)' }}>architecture guides</Link>, <Link href="/knowledge/standards" style={{ color: 'var(--accent)' }}>engineering standards</Link>, and <Link href="/portfolio" style={{ color: 'var(--accent)' }}>project portfolio</Link>.
+            </p>
+          </div>
+
+          <div style={{ marginBottom: '3rem', borderLeft: '3px solid var(--border)', paddingLeft: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>Reviewing Diagrams in Pull Requests &amp; Avoiding Rendering Pitfalls</h3>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8, marginBottom: '0.75rem' }} className="font-sans">
+              When teams embed Mermaid blocks inside repository READMEs, RFCs, or architecture decision records, subtle syntax differences across renderers can break previews. Always quote node labels that contain parentheses, colons, slashes, or brackets—writing <code>A[&quot;Ingest (CSV/JSON)&quot;]</code> instead of unquoted brackets—so GitHub, Notion, and Mermaid v10 parse the label identically.
+            </p>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8, marginBottom: '0.75rem' }} className="font-sans">
+              Keep each diagram focused on a single architectural question. If a flowchart exceeds 18–20 nodes, split it into an overview diagram showing system boundaries and separate detail diagrams for ingestion, transformation, and serving. This keeps diffs readable during code review and prevents horizontal scrollbars in documentation portals.
+            </p>
+            <p style={{ fontSize: '0.98rem', color: 'var(--muted)', lineHeight: 1.8 }} className="font-sans">
+              For data platform teams, pairing a <Link href="/knowledge/sql" style={{ color: 'var(--accent)' }}>SQL lineage diagram</Link> or <Link href="/knowledge/power-bi" style={{ color: 'var(--accent)' }}>Power BI star schema</Link> with a <Link href="/knowledge/data-quality" style={{ color: 'var(--accent)' }}>quarantine state machine</Link> makes onboarding significantly faster. New engineers can trace where raw extracts land, where validation gates run, and which downstream tables feed executive KPIs without hunting through dozens of notebooks. Need a scoped architecture review? Start in the <Link href="/project-planner" style={{ color: 'var(--accent)' }}>Project Planner</Link>.
             </p>
           </div>
 

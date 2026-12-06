@@ -17,7 +17,7 @@ function SocialIcon({ network }: { network: 'github' | 'linkedin' }) {
 
 const emptyForm = { name: '', email: '', subject: '', message: '', business: '', phone: '', website: '', budget: '', timeline: '', contactMethod: '', honeypot: '' };
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ children }: { children?: React.ReactNode }) {
   const { data: session, status: sessionStatus } = useSession();
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -102,7 +102,7 @@ export default function ContactPageClient() {
 
   return <div className={styles.page} data-typography-reference>
     <Navbar />
-    <div className={styles.main}>
+    <main className={styles.main}>
       <header className={styles.hero}>
         <div><div className={styles.eyebrow}><span /> LET’S CONNECT</div><h1>Good work starts with<br /><span>a conversation.</span></h1><p>A professional website, a custom application, a connected data platform or a report that runs itself. Tell me what your business needs.</p><a href="#contact-form" className={styles.heroLink}>Start a conversation <ArrowDownRight size={17} /></a></div>
         <div className={styles.availability}><div className={styles.availabilityTop}><span className={styles.statusDot} /> OPEN TO CONVERSATIONS</div><h2>Your next idea.<br />A practical way forward.</h2><p>Web applications, business intelligence, data engineering and automation built around your goals.</p><div className={styles.availabilityFooter}><Clock3 size={14} /><span>Typically replies within 24 hours</span></div></div>
@@ -140,8 +140,8 @@ export default function ContactPageClient() {
           </>}
         </section>
       </div>
-      <section className={styles.nextSteps} aria-label="What happens next"><div><div className={styles.sectionLabel}>A SIMPLE WAY FORWARD</div><h2>From first hello<br />to a clear next step.</h2></div><div><span>01</span><h3>Share your idea</h3><p>A short brief, a challenge, or a question. Start wherever you are.</p></div><div><span>02</span><h3>Let’s find the fit</h3><p>We’ll talk through your goals, what’s involved, and how I can help.</p></div><div><span>03</span><h3>Make a plan</h3><p>A practical scope and a clear way forward, before any work begins.</p></div></section>
-    </div>
+      <section className={styles.nextSteps} aria-label="What happens next"><div><div className={styles.sectionLabel}>A SIMPLE WAY FORWARD</div><h2>From first hello<br />to a clear next step.</h2></div><div><span>01</span><h3>Share your idea</h3><p>A short brief, a challenge, or a question. Start wherever you are.</p></div><div><span>02</span><h3>Let’s find the fit</h3><p>We’ll talk through your goals, what’s involved, and how I can help.</p></div><div><span>03</span><h3>Make a plan</h3><p>A practical scope and a clear way forward, before any work begins.</p></div></section>{children}
+    </main>
     <Footer />
   </div>;
 }

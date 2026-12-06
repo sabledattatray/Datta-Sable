@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -999,6 +1000,73 @@ export default function OpenMisToolPage() {
               })}
             </div>
 
+          </div>
+        </section>
+
+        {/* ── 6B. WORKED FORMULAS, SCENARIOS & INTERNAL ECOSYSTEM LINKS ── */}
+        <section className="section" style={{ padding: 'clamp(4rem, 7vw, 5.5rem) 0', borderBottom: '1px solid var(--border)' }}>
+          <div className="container" style={{ maxWidth: '900px' }}>
+            <div className="mb-8">
+              <div className="label-tech mb-2">MATHEMATICS_AND_GOVERNANCE // WORKED_SCENARIOS</div>
+              <h2 style={{ fontFamily: 'var(--font-syne)', fontSize: 'clamp(1.75rem, 4vw, 32px)', fontWeight: 600, marginBottom: '0.75rem' }}>
+                Deterministic Formulas, Worked Scenarios &amp; <span className="hero-title">Engineering Boundaries</span>
+              </h2>
+              <p style={{ color: 'var(--muted)', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                OpenMIS replaces opaque black-box &ldquo;AI insights&rdquo; with auditable spreadsheet math. Below are the exact statistical formulas and worked scenarios used during client-side profiling, along with guidance on when to graduate from local browser analysis to a warehouse semantic model.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gap: '1.75rem', color: 'var(--muted)', lineHeight: 1.75, fontSize: '0.95rem' }}>
+              <div style={{ padding: '1.5rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                <h3 style={{ color: 'var(--text)', fontSize: '1.12rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+                  1. Worked Scenario: IQR Outlier Detection on Logistics &amp; Collections Payouts
+                </h3>
+                <p style={{ marginBottom: '0.65rem' }}>
+                  Suppose a regional fleet payout sheet contains 4,140 rider settlements where 95% of daily payouts sit between ₹850 and ₹1,450, with First Quartile <code>Q1 = ₹920</code> and Third Quartile <code>Q3 = ₹1,280</code>. OpenMIS computes the Interquartile Range and Tukey fences locally:
+                </p>
+                <ul style={{ paddingLeft: '1.25rem', display: 'grid', gap: '0.35rem', marginBottom: '0.65rem' }}>
+                  <li><code>IQR = Q3 − Q1 = 1,280 − 920 = ₹360</code></li>
+                  <li><code>Lower Fence = Q1 − 1.5 × IQR = 920 − 540 = ₹380</code></li>
+                  <li><code>Upper Fence = Q3 + 1.5 × IQR = 1,280 + 540 = ₹1,820</code></li>
+                </ul>
+                <p>
+                  Any settlement row above ₹1,820 (such as a duplicate bonus entry of ₹14,200) or below ₹380 is flagged in the anomaly summary before executive averages are reported. Review our <Link href="/knowledge/data-quality" style={{ color: 'var(--accent)' }}>data quality standards</Link> for how to handle quarantined outliers downstream.
+                </p>
+              </div>
+
+              <div style={{ padding: '1.5rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                <h3 style={{ color: 'var(--text)', fontSize: '1.12rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+                  2. Worked Scenario: Avoiding Ratio-Averaging Errors on Branch KPIs
+                </h3>
+                <p style={{ marginBottom: '0.65rem' }}>
+                  When profiling multi-hub MIS sheets, never average pre-calculated percentages across hubs of unequal volume. If Hub A achieves 96% SLA on 1,000 deliveries (960 on-time) and Hub B achieves 60% SLA on 100 deliveries (60 on-time), an unweighted <code>AVERAGE(96%, 60%)</code> yields <strong>78.0%</strong>—an error of nearly 15 percentage points against the true weighted rate of <code>(960 + 60) / (1,000 + 100) = 92.7%</code>. Explore interactive demonstrations in our <Link href="/labs/weighted-kpi" style={{ color: 'var(--accent)' }}>Weighted KPI Lab</Link> and <Link href="/research/weighted-kpi-aggregation" style={{ color: 'var(--accent)' }}>weighted KPI aggregation research</Link>.
+                </p>
+              </div>
+
+              <div style={{ padding: '1.5rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                <h3 style={{ color: 'var(--text)', fontSize: '1.12rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+                  3. When to Keep Workflows in OpenMIS vs. Migrating to Power BI or Fabric
+                </h3>
+                <p style={{ marginBottom: '0.65rem' }}>
+                  Use OpenMIS when you need zero-upload inspection of confidential workbooks, fast ad-hoc CSV/XLSX profiling, or air-gapped verification in under two minutes. Graduate to a scheduled <Link href="/knowledge/power-bi" style={{ color: 'var(--accent)' }}>Power BI</Link> or <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)' }}>Microsoft Fabric</Link> semantic model when you require multi-source joins, automated daily refreshes, Row-Level Security (RLS), or governed executive distribution.
+                </p>
+                <p>
+                  Inspect the full <Link href="/portfolio/excel-dashboard-generator" style={{ color: 'var(--accent)' }}>Excel Dashboard Generator case study</Link>, verify dated observations in the <Link href="/products/engineering" style={{ color: 'var(--accent)' }}>engineering product ecosystem</Link>, estimate automation payback with the <Link href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)' }}>BI ROI Calculator</Link>, diagram your pipeline in <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</Link>, or review our <Link href="/knowledge/excel" style={{ color: 'var(--accent)' }}>Excel engineering guides</Link> and <Link href="/trust/security" style={{ color: 'var(--accent)' }}>security practices</Link>.
+                </p>
+              </div>
+
+              <div style={{ padding: '1.5rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                <h3 style={{ color: 'var(--text)', fontSize: '1.12rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+                  4. Formula Injection Defense (DDE Sanitization) &amp; Local Memory Bounds
+                </h3>
+                <p style={{ marginBottom: '0.65rem' }}>
+                  Exporting untrusted user-entered text into CSV files introduces a classic spreadsheet hazard: cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> can be interpreted as executable formulas when opened in desktop Excel. OpenMIS sanitizes exported CSV cells by neutralizing leading formula triggers so downstream finance and operations reviewers can open exported summaries safely without triggering macro or DDE warnings.
+                </p>
+                <p>
+                  Because all parsing runs inside a browser Web Worker, practical capacity is bounded by your device&apos;s available RAM—typically comfortable up to 100,000–250,000 rows depending on column width. When profiling larger multi-million-row extracts, inspect full-population rules in our <Link href="/research/exact-versus-sampled-profiling" style={{ color: 'var(--accent)' }}>exact versus sampled profiling study</Link> or transition transformations into <Link href="/knowledge/power-query" style={{ color: 'var(--accent)' }}>Power Query</Link> and <Link href="/knowledge/sql" style={{ color: 'var(--accent)' }}>SQL</Link> warehouse pipelines.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowUpRight, CalendarDays, Database, Eye, Globe, Lock, Mail, Megaphone, Share2, ShieldCheck, Sliders } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const h3Style = { fontSize: '17px', fontWeight: 600, marginTop: '20px', marginBottom: '8px', color: 'var(--text)' } as const;
+
 const standards = [
   {
     id: 'introduction-scope',
@@ -29,6 +32,8 @@ const standards = [
       <>
         <p>Welcome to <strong>dattasable.com</strong> (&quot;the Website&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), operated independently by <strong>Datta Sable</strong>, Principal Business Intelligence &amp; Data Engineering Consultant based in Mumbai, Maharashtra, India.</p>
         <p>We respect your privacy and are committed to protecting your personal data. This privacy policy informs you how we handle, process, and safeguard your personal information when you visit this website, interact with demonstration dashboards, purchase digital templates, or commission engineering services, regardless of where you access this site from.</p>
+        <h3 style={h3Style}>Scope boundaries &amp; external subdomains</h3>
+        <p>This policy governs <strong>dattasable.com</strong>—including our <Link href="/knowledge/microsoft-fabric">knowledge library</Link>, <Link href="/research">research publications</Link>, <Link href="/labs/weighted-kpi">interactive labs</Link>, <Link href="/ebooks">digital products</Link>, and <Link href="/contact">contact workflows</Link>. Companion platforms such as <code>fabric.dattasable.com</code> and <code>excel.dattasable.com</code> operate under their own application boundaries; review their respective notices before uploading business files.</p>
       </>
     ),
   },
@@ -41,12 +46,14 @@ const standards = [
       <>
         <p>We collect and process only the minimal data strictly required to deliver our services, divided into the following categories:</p>
         <ul>
-          <li><strong>Identity Data:</strong> Includes your first name, last name, and profile username (collected when signing in via Google One-Tap or NextAuth).</li>
-          <li><strong>Contact Data:</strong> Includes your email address and telephone numbers provided via the contact form or checkout portal.</li>
+          <li><strong>Identity Data:</strong> Includes your first name, last name, and profile username (collected when signing in via Google One-Tap or NextAuth on <Link href="/sign-in">sign-in</Link>).</li>
+          <li><strong>Contact Data:</strong> Includes your email address and telephone numbers provided via <Link href="/contact">the contact form</Link>, <Link href="/project-planner">project planner</Link>, or checkout portal.</li>
           <li><strong>Financial &amp; Transaction Data:</strong> Digital purchases use the configured Razorpay checkout. This application stores order details, provider transaction identifiers and delivery entitlements. Enter payment credentials only in the provider checkout; do not include card numbers or banking credentials in public forms.</li>
           <li><strong>Technical Data:</strong> Includes your internet protocol (IP) address, browser type and version, time zone setting, operating system, and hardware identifiers.</li>
-          <li><strong>Usage Data:</strong> Aggregated information regarding pages viewed, session durations, technical articles read, and interactive dashboard filters exercised.</li>
+          <li><strong>Usage Data:</strong> Aggregated information regarding pages viewed, session durations, technical articles read, and interactive dashboard filters exercised (only when optional analytics consent is granted).</li>
         </ul>
+        <h3 style={h3Style}>Local-first labs collect zero personal inputs</h3>
+        <p>Interactive demonstrations such as the <Link href="/labs/weighted-kpi">Weighted KPI Aggregation Lab</Link> and <Link href="/portfolio">portfolio showcases</Link> execute calculations inside your browser using synthetic fixtures. Adjusting sliders or filters in those tools does not transmit personal or business data to our backend servers.</p>
       </>
     ),
   },
@@ -57,13 +64,15 @@ const standards = [
     icon: Share2,
     content: (
       <>
-        <p>We only use your personal data when lawful grounds exist under data protection statutes (including GDPR, Indian IT Act, and CCPA):</p>
+        <p>We only use your personal data when lawful grounds exist under data protection statutes (including GDPR, Indian IT Act / DPDP principles, and CCPA):</p>
         <ul>
-          <li><strong>Digital Fulfillment:</strong> To authenticate your account session, process orders, and provide download access to purchased templates in your library.</li>
-          <li><strong>Client Inquiries:</strong> To respond to enterprise inquiries, consulting proposals, and technical support requests submitted through our contact forms.</li>
+          <li><strong>Digital Fulfillment:</strong> To authenticate your account session, process orders, and provide download access to purchased templates in <Link href="/account">your account library</Link> per our <Link href="/delivery-policy">Delivery Policy</Link>.</li>
+          <li><strong>Client Inquiries:</strong> To respond to enterprise inquiries, consulting proposals, and technical support requests submitted through our contact forms or <Link href="/services">services</Link> pages.</li>
           <li><strong>Performance Optimization:</strong> To diagnose latency issues, audit server logs, and monitor web vitals across global visitor locations.</li>
-          <li><strong>Legal &amp; Regulatory Compliance:</strong> To maintain verifiable accounting records, dispute logs, and tax compliance documentation.</li>
+          <li><strong>Legal &amp; Regulatory Compliance:</strong> To maintain verifiable accounting records, dispute logs, and tax compliance documentation (such as GST invoicing where applicable).</li>
         </ul>
+        <h3 style={h3Style}>Third-party infrastructure processors</h3>
+        <p>To operate reliably, limited data passes through trusted infrastructure providers solely for the purposes above: Vercel (application hosting and edge delivery), PostgreSQL/Prisma database hosting (account and entitlement records), Razorpay (PCI-DSS payment processing), and Google (OAuth authentication, and—only with consent—Google Analytics 4 and Google AdSense).</p>
       </>
     ),
   },
@@ -85,7 +94,7 @@ const standards = [
           <li>Opt out of third-party interest-based advertising via <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> or <a href="https://youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">Your Online Choices (EU)</a>.</li>
           <li>Review Google&apos;s data practices at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Policies</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
         </ul>
-        <p>Browsing this website does not automatically grant consent for advertising or analytics. You can adjust your consent choices at any time using the <em>Advertising Preferences</em> or <em>Cookie Preferences</em> buttons in the site footer.</p>
+        <p>Browsing this website does not automatically grant consent for advertising or analytics. You can adjust your consent choices at any time using the <em>Advertising Preferences</em> or <em>Cookie Preferences</em> buttons in the site footer, or inspect our full <Link href="/cookies">Cookie Policy</Link>.</p>
       </>
     ),
   },
@@ -105,6 +114,8 @@ const standards = [
           <li><strong>Right to Data Portability:</strong> Receive your personal data in a structured, machine-readable format (.json or .csv).</li>
           <li><strong>Right to Withdraw Consent:</strong> Revoke previously granted consent for analytics or marketing at any time without negative consequence.</li>
         </ul>
+        <h3 style={h3Style}>How we verify &amp; fulfill data requests</h3>
+        <p>When you email <a href="mailto:info@dattasable.com">info@dattasable.com</a> to exercise any GDPR or UK data right, we verify ownership of the email address on file before exporting or deleting records so that an unauthorized third party cannot trigger account erasure on your behalf.</p>
       </>
     ),
   },
@@ -118,9 +129,12 @@ const standards = [
         <p>For residents of California, the California Consumer Privacy Act provides specific rights regarding personal information:</p>
         <ul>
           <li><strong>Right to Know &amp; Access:</strong> You may request disclosure of the specific pieces of personal information collected about you over the preceding 12 months.</li>
+          <li><strong>Right to Delete &amp; Correct:</strong> You may request deletion or correction of personal information we maintain about you, subject to statutory exceptions such as completing active transactions or complying with tax law.</li>
           <li><strong>No Sale of Personal Data:</strong> <strong>We do not sell, rent, or monetize your personal data to data brokers or third parties for monetary consideration.</strong></li>
           <li><strong>Non-Discrimination:</strong> We will never discriminate against you, deny access, or charge differential pricing because you exercised any of your CCPA privacy rights.</li>
         </ul>
+        <h3 style={h3Style}>Global Privacy Control (GPC)</h3>
+        <p>Where technologically supported in your browser, we respect Global Privacy Control signals alongside our on-site <Link href="/cookies">cookie and advertising preference controls</Link>.</p>
       </>
     ),
   },
@@ -132,7 +146,11 @@ const standards = [
     content: (
       <>
         <p>All data transmitted between your browser and <strong>dattasable.com</strong> is strictly encrypted in transit using Transport Layer Security (TLS 1.3) with modern cryptographic cipher suites. Our database infrastructure enforces encrypted storage, strict access control lists, and automated vulnerability scanning.</p>
-        <p>The application does not currently apply one automated deletion schedule to every data category. The operator reviews retention and deletion requests, and some transaction records may require continued retention for accounting or legal purposes. Contact info@dattasable.com to discuss a specific record or request.</p>
+        <p>The application does not currently apply one automated deletion schedule to every data category. The operator reviews retention and deletion requests, and some transaction records may require continued retention for accounting or legal purposes. Contact <a href="mailto:info@dattasable.com">info@dattasable.com</a> to discuss a specific record or request.</p>
+        <h3 style={h3Style}>Related governance &amp; security disclosures</h3>
+        <p>For responsible vulnerability reporting and application security boundaries, visit <Link href="/trust/security">Security Reporting</Link>. You can also review our <Link href="/trust">Trust Center</Link>, <Link href="/trust/accessibility">Accessibility Statement</Link>, <Link href="/editorial-policy">Editorial Policy</Link>, <Link href="/delivery-policy">Digital Product Delivery Policy</Link>, <Link href="/refund-policy">Refund Policy</Link>, and <Link href="/terms">Terms of Service</Link>.</p>
+        <h3 style={h3Style}>Contacting the Data Privacy Desk</h3>
+        <p>All privacy inquiries, GDPR/CCPA access or erasure requests, and consent questions can be sent directly to <a href="mailto:info@dattasable.com">info@dattasable.com</a> or submitted through <Link href="/contact">the contact page</Link>. Please include the email address associated with your account or order so we can verify ownership and respond promptly.</p>
       </>
     ),
   },
@@ -142,7 +160,7 @@ export default function PrivacyPage() {
   return (
     <div className={styles.page}>
       <Navbar />
-      <div className={styles.container}>
+      <main className={styles.container}>
         <header className={styles.hero}>
           <div className={styles.eyebrow}>
             <ShieldCheck size={15} aria-hidden="true" /> Data protection &amp; transparency
@@ -225,7 +243,7 @@ export default function PrivacyPage() {
             </section>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

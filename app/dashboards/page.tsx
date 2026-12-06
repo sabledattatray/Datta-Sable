@@ -45,7 +45,7 @@ export default function DashboardsPage() {
       <Navbar />
       <div className={`boxed-wrapper ${gallery.boxedWrapper}`} style={{ position: 'relative', marginBottom: '40px', overflow: 'visible' }}>
         <Crosshair position="tl" />
-        <div className={styles.main}>
+        <main className={styles.main}>
     <section className={`${styles.hero} ${gallery.hero}`} aria-labelledby="dashboard-title">
       <div className={gallery.heroTopBanner}>
         <div className={gallery.heroCopyBlock}>
@@ -92,8 +92,99 @@ export default function DashboardsPage() {
         </div>
       </div>
     </section>
-    <section className={styles.section}><div className={styles.cta}><div><span className={styles.kicker}><i /> FOR YOUR NEXT BUSINESS QUESTION</span><h2>Imagine this, built around your team.</h2><p>Let’s discuss your reporting workflow, the decisions it needs to support, and a thoughtful way forward.</p></div><div className={styles.actions}><WorkLink primary href="/portfolio#contact-section">Discuss a dashboard</WorkLink><WorkLink href="/portfolio">View my portfolio</WorkLink></div></div></section>
+    <section className={styles.section} aria-labelledby="dashboard-architecture-guide">
+      <SectionHeading number="02" eyebrow="SEMANTIC MODEL & KPI ARCHITECTURE" title="How these dashboards reconcile from grain to visual.">
+        <p>Every interactive cockpit and downloadable Excel workbook follows strict dimensional modeling rules so executive ratios remain accurate across slicers.</p>
+      </SectionHeading>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ marginBottom: '2.5rem' }}>
+        <article style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)' }}>
+          <div className="mono text-xs mb-2" style={{ color: 'var(--accent)' }}>01 // SEMANTIC GRAIN &amp; STAR SCHEMA</div>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.65rem' }}>Separating Transaction Fact Grain from Dimension Attributes</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.75 }}>
+            Whether implemented in Power BI VertiPaq, DuckDB columnar tables, or multi-sheet Excel workbooks, each model anchors on an explicit transaction-line fact table (order ID, invoice line, or rider shift). Dimension tables—Calendar, Geography, Product SKU, and Customer Account—join via single-direction one-to-many keys so regional or channel slicers never cause many-to-many fan-out or double-counted revenue.
+          </p>
+        </article>
+
+        <article style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)' }}>
+          <div className="mono text-xs mb-2" style={{ color: 'var(--accent)' }}>02 // WEIGHTED KPI DEFINITIONS</div>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.65rem' }}>Ratio-of-Sums Evaluation Instead of Unweighted Averages</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.75 }}>
+            Executive metrics such as Gross Margin %, Quota Attainment %, Average Order Value (AOV), and Payment Success Rate are never pre-averaged across rows. Instead, every KPI evaluates <code>SUM(Numerator) / SUM(Denominator)</code> at the active filter context (using <code>DIVIDE()</code> in DAX, <code>SUMIFS()</code> pairs in Excel, or <code>NULLIF()</code> guards in SQL). This guarantees high-volume enterprise deals carry their true mathematical weight.
+          </p>
+        </article>
+
+        <article style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)' }}>
+          <div className="mono text-xs mb-2" style={{ color: 'var(--accent)' }}>03 // DAX, SQL &amp; EXCEL FORMULA DESIGN</div>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.65rem' }}>Zero-Macro OpenXML &amp; SARGable Analytical Queries</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.75 }}>
+            Downloadable Excel models rely purely on native <code>SUMIFS</code>, <code>XLOOKUP</code>, <code>SUMPRODUCT</code>, and pivot caches—eliminating VBA macro security blocks while preserving instant slicer recalculation. Multi-million-row web cockpits such as{' '}
+            <Link href="/dashboards/world-business" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>World Business Intelligence</Link>{' '}
+            use DuckDB columnar pre-aggregation and indexed SQL predicates to sustain sub-100ms cross-filtering.
+          </p>
+        </article>
+
+        <article style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)' }}>
+          <div className="mono text-xs mb-2" style={{ color: 'var(--accent)' }}>04 // RECONCILIATION &amp; PROVENANCE</div>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.65rem' }}>Audited Sample Ledgers &amp; Transparent Scope</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.75 }}>
+            Every workbook and interactive demo separates demonstration data from external community references. Built-in models include full sample transaction ledgers so reviewers can audit how summary KPIs tie back row-for-row to underlying records, verify fiscal calendar boundaries, and inspect edge-case handling.
+          </p>
+        </article>
+      </div>
+
+      <div style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)' }}>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '1rem' }}>Core KPI Specification Reference</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4" style={{ fontSize: '0.88rem', lineHeight: 1.65, color: 'var(--muted)' }}>
+          <div>
+            <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.25rem' }}>Blended Gross Margin %</strong>
+            <code>(SUM(Revenue) - SUM(COGS)) / SUM(Revenue)</code>. Evaluated at transaction-line grain after discount netting to prevent unweighted SKU distortion.
+          </div>
+          <div>
+            <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.25rem' }}>Quota Attainment &amp; Variance</strong>
+            <code>Actual_Revenue / Territory_Quota</code> paired with dollar variance <code>Actual - Quota</code> at Managing Director and fiscal quarter grain.
+          </div>
+          <div>
+            <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.25rem' }}>Net Rider Payout &amp; Utilization</strong>
+            <code>Gross_Trip_Pay + Bonus_Pay - Deductions</code> reconciled against 30-day shift attendance punch-cards in{' '}
+            <Link href="/dashboards/rider-ops" style={{ color: 'var(--accent)' }}>Rider Ops MIS</Link>.
+          </div>
         </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border)' }}>
+          <Link href="/knowledge/dax" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>DAX Reference →</Link>
+          <Link href="/knowledge/excel" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>Excel MIS Patterns →</Link>
+          <Link href="/knowledge/sql" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>SQL Aggregation Guide →</Link>
+          <Link href="/research/weighted-kpi-aggregation" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>Weighted KPI Research →</Link>
+          <Link href="/labs/weighted-kpi" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>Interactive KPI Lab →</Link>
+          <Link href="/services/dashboards" className="btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.82rem', textDecoration: 'none' }}>Custom Dashboard Service →</Link>
+        </div>
+      </div>
+
+      <div style={{ padding: '1.75rem', background: 'var(--surface)', border: '1px solid var(--border)', marginTop: '1.5rem' }}>
+        <div className="mono text-xs mb-2" style={{ color: 'var(--accent)' }}>05 // PORTFOLIO WORKBOOKS VS. EXECUTIVE OPERATING COCKPITS</div>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '1rem' }}>Choosing Between Demonstration Models and Production Decision Systems</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ fontSize: '0.9rem', lineHeight: 1.7, color: 'var(--muted)' }}>
+          <div>
+            <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.35rem' }}>Portfolio &amp; Reference Dashboards (This Gallery)</strong>
+            <p>
+              Built for architectural inspection and peer review, portfolio dashboards expose their full semantic grain, synthetic sample ledgers, and zero-macro formulas so engineers and hiring leads can audit how ratios are computed. External community references are explicitly labeled and credited to their original creators in line with our{' '}
+              <Link href="/trust" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>Trust &amp; Verification Standards</Link>.
+            </p>
+          </div>
+          <div>
+            <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.35rem' }}>Executive Operating Dashboards (Client Production)</strong>
+            <p>
+              Production cockpits delivered through our{' '}
+              <Link href="/services/dashboards" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>Custom Dashboard Services</Link>{' '}
+              prioritize exception-first triage, strict Row-Level Security (RLS), automated warehouse freshness checks, and sub-second drill-through from boardroom KPIs to ERP invoice lines—documented end-to-end in our{' '}
+              <Link href="/portfolio" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>engineering case studies</Link>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className={styles.section}><div className={styles.cta}><div><span className={styles.kicker}><i /> FOR YOUR NEXT BUSINESS QUESTION</span><h2>Imagine this, built around your team.</h2><p>Let’s discuss your reporting workflow, the decisions it needs to support, and a thoughtful way forward.</p></div><div className={styles.actions}><WorkLink primary href="/portfolio#contact-section">Discuss a dashboard</WorkLink><WorkLink href="/portfolio">View my portfolio</WorkLink></div></div></section>
+        </main>
         <Crosshair position="br" />
       </div>
       <Footer />

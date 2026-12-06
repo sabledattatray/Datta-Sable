@@ -35,7 +35,7 @@ const portraits = [
   { file: 'datta-workspace-portrait', title: 'Make room for the craft.', label: 'EXPLORATION', alt: 'Datta Sable seated with a laptop and dashboard visuals', story: 'This is the side of the work I enjoy sharing: exploring an idea, testing an approach, and making the reasoning easier to follow. Writing guides is one way to turn that process into something useful to someone else.', note: 'Learn it. Try it. Share the reasoning.' },
   { file: 'datta-outdoor-portrait', title: 'Keep the wider view.', label: 'BALANCE', alt: 'Datta Sable standing on an outdoor balcony', story: 'Beyond the tools and technical details, I come back to a simple aim: make the work more useful for people. A wider perspective helps keep the system connected to the problem it was meant to solve.', note: 'The work matters because people use it.' },
 ];
-export default function AboutContent() {
+export default function AboutContent({ children }: { children?: React.ReactNode }) {
   return <div className={styles.page}>
     <Navbar />
     <main className={`boxed-wrapper ${styles.main}`}>
@@ -79,6 +79,7 @@ export default function AboutContent() {
       <section id="always-learning" className={styles.section} aria-labelledby="learning-title"><div className="container"><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>04 / ALWAYS A STUDENT</span><h2 className={styles.heading} id="learning-title">Curiosity doesn’t<br/><span>have a finish line.</span></h2></div><p>A selection of completed learning.<br/>Open a certificate to see the original document.</p></div><div className={styles.certificateGrid}>{certificates.map(({title,issuer,file},i)=><a href={`/certs/${encodeURIComponent(file)}`} target="_blank" rel="noopener noreferrer" className={styles.certificate} key={file}><div className={styles.certificateMark}><BookOpen size={19} strokeWidth={1.5}/><span>0{i+1}</span></div><div><span className={styles.issuer}>{issuer}</span><h3>{title}</h3><span className={styles.certificateAction}>View certificate <ArrowUpRight size={12}/></span></div><div className={styles.perforation}/></a>)}</div>
       <div className={styles.learningNote}><BookOpen size={20}/><p>Learning is more useful when it travels.<br/><span>I share technical guides, implementation ideas, and the questions worth exploring.</span></p><Link href="/blog">Read the field notes <ArrowUpRight size={15}/></Link></div></div></section>
 
+      {children}
       <section className={styles.closingSection} aria-labelledby="about-contact-title"><div className="container"><div className={styles.closing}><div className={styles.closingGraphic} aria-hidden="true"><div/><div/><span><ArrowUpRight size={48} strokeWidth={1}/></span></div><div className={styles.closingCopy}><span className={styles.eyebrow}>THE NEXT CHAPTER COULD BE YOURS</span><h2 id="about-contact-title">Good work starts<br/>with a <span>good conversation.</span></h2><p>Have a reporting challenge, an idea to explore, or a system that could work better? Let’s start there.</p><Link href="/contact" className={styles.primary}>Tell me what you’re building <ArrowUpRight size={17}/></Link></div></div><p className={styles.identityNote}>Datta Sable is an independent professional practice. This website is not affiliated with the “Datta Able” admin dashboard template.</p></div></section>
     </main>
     <Footer />

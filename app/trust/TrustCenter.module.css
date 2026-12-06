@@ -2,11 +2,11 @@
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding: calc(var(--site-frame-top, 118px) + 24px) clamp(20px, 4vw, 60px) 84px;
+  padding: clamp(28px, 3vw, 48px) clamp(20px, 4vw, 60px) 84px;
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
 }
 

@@ -44,7 +44,7 @@ export default function GlossaryIndex() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Navbar />
       
-      <div className="boxed-wrapper pt-32 pb-24">
+      <main className="boxed-wrapper pt-32 pb-24">
         <Crosshair position="tl" />
         
         <div className="container">
@@ -152,19 +152,78 @@ export default function GlossaryIndex() {
                 JSON-LD, topical authority), and <strong>BI &amp; Lakehouse Analytics</strong> (OneLake, Direct Lake, DAX
                 filter context).
               </p>
-              <p className="text-sm text-[var(--muted)] leading-relaxed">
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-6">
                 Pair these definitions with our hands-on{' '}
                 <Link href="/knowledge/standards" className="text-[var(--accent)] underline">Engineering Standards</Link>,{' '}
                 <Link href="/templates" className="text-[var(--accent)] underline">Production Templates</Link>, and{' '}
                 <Link href="/blog" className="text-[var(--accent)] underline">Technical Blog</Link> to apply each concept
                 directly in your own codebase.
               </p>
+
+              <div className="space-y-6 pt-6 border-t border-[var(--border)]">
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-[var(--text)]">
+                    1. Prompt Hardening vs. Deterministic Execution Chains
+                  </h3>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
+                    In production AI and automation engineering, teams frequently conflate <strong>prompt engineering</strong> with <strong>system reliability</strong>. Prompt hardening (<Link href="/knowledge/rfc/001-prompt-hardening" className="text-[var(--accent)] underline">RFC-001</Link>) constrains how an operator&apos;s natural-language request is framed, typed, and guarded against injection or instruction drift. An execution chain (<Link href="/knowledge/rfc/002-execution-chains" className="text-[var(--accent)] underline">RFC-002</Link>), by contrast, is the deterministic DAG (Directed Acyclic Graph) that validates outputs against strict JSON schemas, enforces idempotent retries, and routes failures to quarantine before any downstream database or dashboard is updated.
+                  </p>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    Likewise, operator intent mapping (<Link href="/knowledge/rfc/003-intent-mapping" className="text-[var(--accent)] underline">RFC-003</Link>) bridges user phrasing to explicit, auditable tool invocations—ensuring probabilistic language models never execute unvalidated SQL or financial mutations without a deterministic gate.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-[var(--text)]">
+                    2. Microsoft Fabric &amp; Semantic Layer Disambiguation
+                  </h3>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
+                    Analytics terminology is equally prone to costly confusion. A <strong>Lakehouse</strong> in <Link href="/knowledge/microsoft-fabric" className="text-[var(--accent)] underline">Microsoft Fabric</Link> stores Delta Parquet tables in OneLake for Spark and read-only T-SQL analytics endpoints, whereas a <strong>Fabric Data Warehouse</strong> provides full multi-table ACID T-SQL transactions. Confusing the two leads teams to attempt <code>UPDATE</code> or <code>MERGE</code> statements against a read-only SQL analytics endpoint.
+                  </p>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    Similarly, <strong>Direct Lake</strong> is not &ldquo;live DirectQuery&rdquo;—it loads Parquet column segments directly into VertiPaq memory on demand, but silently falls back to DirectQuery if unsupported SQL views or certain Row-Level Security (RLS) patterns are present. Inside <Link href="/knowledge/dax" className="text-[var(--accent)] underline">DAX</Link>, distinguishing <strong>row context</strong> (iterating row-by-row inside calculated columns or <code>SUMX</code>) from <strong>filter context</strong> (set by slicers, visuals, and <code>CALCULATE</code>) is essential to prevent context-transition bugs. Review <Link href="/knowledge/comparisons" className="text-[var(--accent)] underline">architecture comparisons</Link> for concrete trade-offs.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-[var(--text)]">
+                    3. Data Quality, Weighted KPIs, and Export Security Terms
+                  </h3>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
+                    Three operational concepts appear across every enterprise MIS engagement: (1) <strong>Idempotency</strong>—guaranteeing that re-running a failed daily ETL job produces the exact same Gold table state without duplicate rows; (2) <strong>Weighted Ratio Aggregation</strong>—computing rates as <code>SUM(numerator) / SUM(denominator)</code> rather than averaging pre-computed branch percentages, which we demonstrate interactively in the <Link href="/labs/weighted-kpi" className="text-[var(--accent)] underline">Weighted KPI Lab</Link> and <Link href="/research/weighted-kpi-aggregation" className="text-[var(--accent)] underline">aggregation research</Link>; and (3) <strong>DDE / Formula Sanitization</strong>—neutralizing leading <code>=</code>, <code>+</code>, <code>-</code>, and <code>@</code> characters in exported CSVs so Excel cannot execute injected commands, implemented locally in <Link href="/tools/open-mis" className="text-[var(--accent)] underline">Nexdial OpenMIS</Link>.
+                  </p>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-6">
+                    When documenting these boundaries for engineering reviews, pair clear glossary definitions with version-controlled diagrams in <Link href="/tools/mermaid-forge" className="text-[var(--accent)] underline">Mermaid Forge</Link>, and inspect how these standards are applied in live systems across our <Link href="/portfolio" className="text-[var(--accent)] underline">portfolio</Link>, <Link href="/services" className="text-[var(--accent)] underline">consulting services</Link>, and <Link href="/trust/security" className="text-[var(--accent)] underline">security center</Link>.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-[var(--text)]">
+                    4. Using This Lexicon in Architecture Reviews &amp; Team Onboarding
+                  </h3>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    Ambiguous vocabulary is one of the cheapest bugs to fix and one of the most expensive to ignore. During sprint planning or vendor evaluations, require teams to cite exact system-boundary terms: specify whether a dataset is Import, DirectQuery, or Direct Lake; whether an automation job is idempotent or append-only; and whether a KPI is additive, semi-additive, or a weighted ratio. Cross-reference these terms with our <Link href="/knowledge" className="text-[var(--accent)] underline">Knowledge Hub</Link>, <Link href="/certification" className="text-[var(--accent)] underline">certification readiness guide</Link>, <Link href="/products" className="text-[var(--accent)] underline">digital blueprints</Link>, and <Link href="/contact" className="text-[var(--accent)] underline">consulting intake</Link> whenever scoping new data initiatives.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-[var(--text)]">
+                    5. Cross-Referencing Definitions With Live Labs &amp; Empirical Research
+                  </h3>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
+                    A dictionary entry only becomes operationally useful when you can see the underlying failure mode in action. Whenever you encounter terms like <strong>join fan-out</strong>, <strong>full-population profiling</strong>, or <strong>query folding</strong> in a design review, pair the glossary definition with our reproducible research notes. For example, our <Link href="/research/sql-join-aggregation" className="text-[var(--accent)] underline">SQL join aggregation study</Link> demonstrates how an unguarded 1-to-many join silently doubles header revenue, while the <Link href="/research/exact-versus-sampled-profiling" className="text-[var(--accent)] underline">exact versus sampled profiling note</Link> shows why inspecting only the first 100 rows misses rare schema drift.
+                  </p>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    For hands-on practice, test your understanding across our <Link href="/knowledge/excel" className="text-[var(--accent)] underline">Excel</Link>, <Link href="/knowledge/power-query" className="text-[var(--accent)] underline">Power Query</Link>, <Link href="/knowledge/sql" className="text-[var(--accent)] underline">SQL</Link>, and <Link href="/knowledge/power-bi" className="text-[var(--accent)] underline">Power BI</Link> topic tracks, or estimate the operational impact of eliminating manual spreadsheet definitions using the <Link href="/tools/bi-roi-calculator" className="text-[var(--accent)] underline">BI ROI Calculator</Link>. Establishing shared definitions across finance, operations, and engineering prevents metric drift before code is written and gives analysts a concrete checklist for reviewing pull requests, DAX measures, and executive MIS packs.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
         
         <Crosshair position="br" />
-      </div>
+      </main>
       
       <Footer />
     </div>

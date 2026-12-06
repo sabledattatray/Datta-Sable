@@ -49,7 +49,30 @@ export default function KnowledgeHub() {
               <div className="card p-6 space-y-4"><h3 className="text-xl font-bold">You need to explain what your team built</h3><p>Turn a technical change into a useful account of the problem, decision, tradeoff, and evidence. Use the publication checklist to avoid unsupported results and confidential details.</p><Link className="underline" href="/knowledge/technical-storytelling-for-founders">Draft an evidence-based engineering post</Link></div>
             </div>
           </section>
-          <section aria-labelledby="topic-hubs" className="space-y-6"><h2 id="topic-hubs" className="text-2xl font-bold">Data engineering learning paths</h2><p>Start with prerequisites and a small verifiable exercise, then explore published guides.</p><ul className="grid md:grid-cols-3 gap-4">{engineeringTopics.map(topic => <li key={topic.slug}><Link className="underline" href={'/knowledge/' + topic.slug}>{topic.name}</Link></li>)}<li><Link className="underline" href="/knowledge/data-engineering">Data engineering reference</Link></li></ul></section><section aria-labelledby="guides" className="space-y-6">
+          <section aria-labelledby="topic-hubs" className="space-y-6"><h2 id="topic-hubs" className="text-2xl font-bold">Data engineering learning paths</h2><p>Start with prerequisites and a small verifiable exercise, then explore published guides.</p><ul className="grid md:grid-cols-3 gap-4">{engineeringTopics.map(topic => <li key={topic.slug}><Link className="underline" href={'/knowledge/' + topic.slug}>{topic.name}</Link></li>)}<li><Link className="underline" href="/knowledge/data-engineering">Data engineering reference</Link></li></ul></section>
+          <section aria-labelledby="sequencing" className="space-y-5 leading-relaxed">
+            <h2 id="sequencing" className="text-2xl font-bold">How to sequence topics from foundations to Fabric &amp; automation</h2>
+            <p>Teams often jump straight into orchestration tools or lakehouse notebooks before stabilizing their core data modeling habits. A cleaner sequence starts at the spreadsheet and query boundary, where most reporting defects originate, and moves up the stack only after grain, keys, and metric definitions are locked.</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="card p-6 space-y-3">
+                <h3 className="text-lg font-bold">Stage 1: Grain, Excel &amp; SQL Foundations</h3>
+                <p className="text-[var(--muted)]">Begin with <Link className="underline" href="/knowledge/excel">Excel engineering</Link> and <Link className="underline" href="/knowledge/sql">SQL</Link> to master primary keys, join cardinality, and deterministic lookups. Pair this with the <Link className="underline" href="/research/sql-join-aggregation">SQL join aggregation study</Link> so you can spot 1-to-many fan-outs before they inflate revenue or headcount totals.</p>
+              </div>
+              <div className="card p-6 space-y-3">
+                <h3 className="text-lg font-bold">Stage 2: Power Query &amp; Data Quality Gates</h3>
+                <p className="text-[var(--muted)]">Move to <Link className="underline" href="/knowledge/power-query">Power Query</Link> and <Link className="underline" href="/knowledge/data-quality">data quality</Link> to enforce schema contracts, preserve query folding, and route malformed rows to quarantine tables rather than letting silent type-coercion errors reach executive views.</p>
+              </div>
+              <div className="card p-6 space-y-3">
+                <h3 className="text-lg font-bold">Stage 3: Semantic Modeling in Power BI &amp; DAX</h3>
+                <p className="text-[var(--muted)]">With clean conformed tables in place, study <Link className="underline" href="/knowledge/power-bi">Power BI</Link> star schemas and filter context. Verify every rate and margin calculation in the <Link className="underline" href="/labs/weighted-kpi">Weighted KPI Lab</Link> to ensure ratios aggregate from raw numerators and denominators.</p>
+              </div>
+              <div className="card p-6 space-y-3">
+                <h3 className="text-lg font-bold">Stage 4: Microsoft Fabric, Python &amp; Automation</h3>
+                <p className="text-[var(--muted)]">Finally, scale recurring workloads into <Link className="underline" href="/knowledge/microsoft-fabric">Microsoft Fabric</Link> medallion lakehouses, <Link className="underline" href="/knowledge/python">Python</Link> validation scripts, and <Link className="underline" href="/knowledge/automation">n8n / scheduled automation</Link> with idempotent retries and clear alerting.</p>
+              </div>
+            </div>
+          </section>
+          <section aria-labelledby="guides" className="space-y-6">
             <h2 id="guides" className="text-2xl font-bold">Worked guides</h2>
             <div className="grid md:grid-cols-2 gap-6">{KNOWLEDGE_ARTICLES.map(article => <div key={article.id} className="card p-6 space-y-4"><span className="label-tech">{article.category}</span><h3 className="text-xl font-bold"><Link href={`/knowledge/${article.slug}`} className="underline">{article.title}</Link></h3><p className="leading-relaxed text-[var(--muted)]">{article.description}</p><span className="text-sm">{article.readingTime} read</span></div>)}</div>
           </section>
@@ -63,7 +86,7 @@ export default function KnowledgeHub() {
             <h2 id="references" className="text-2xl font-bold">Short internal references</h2>
             <p>These compact notes describe terminology and design conventions used on this site. They are working references, not independent industry standards, benchmark reports, or complete implementation tutorials. Read them alongside the worked examples above.</p>
             <ul className="grid md:grid-cols-2 gap-3 list-disc pl-6">{references.map(([title, href]) => <li key={href}><Link className="underline" href={href}>{title}</Link></li>)}</ul>
-            <p>Look up unfamiliar terms in the <Link className="underline" href="/glossary">glossary</Link>. See the <Link className="underline" href="/editorial-policy">editorial policy</Link> for how this site treats examples, evidence, and corrections.</p>
+            <p>Look up unfamiliar terms in the <Link className="underline" href="/glossary">glossary</Link>. See the <Link className="underline" href="/editorial-policy">editorial policy</Link> for how this site treats examples, evidence, and corrections. Combining structured conceptual reading with small reproducible datasets ensures your team can verify metric definitions, troubleshoot refresh bottlenecks, and maintain consistent documentation across spreadsheets, warehouses, and executive BI models.</p>
           </section>
         </div>
         <BrowseCategories />

@@ -252,6 +252,231 @@ export default function TrustCenterPage() {
               </ul>
             </article>
           </section>
+
+          <section className={styles.section} aria-labelledby="architecture-boundaries-heading">
+            <div className={styles.sectionHead}>
+              <h2 id="architecture-boundaries-heading">How Platform Surfaces Handle Data in Practice</h2>
+              <p>
+                A practical breakdown of what runs locally in your browser, what touches server storage, and how consulting
+                engagements remain strictly isolated from public web traffic.
+              </p>
+            </div>
+            <div className={styles.splitGrid}>
+              <article className={styles.infoPanel}>
+                <h3>Local-First Interactive Labs &amp; Research Fixtures</h3>
+                <p>
+                  Interactive demonstrations on this site—such as the{' '}
+                  <Link className={styles.inlineLink} href="/labs/weighted-kpi">Weighted KPI Aggregation Lab</Link> and the
+                  supporting methodology in{' '}
+                  <Link className={styles.inlineLink} href="/research/weighted-kpi-aggregation">
+                    Weighted KPI Aggregation Research
+                  </Link>
+                  —execute their arithmetic directly inside your browser&apos;s JavaScript runtime. When you adjust weights,
+                  slice periods, or toggle aggregation modes, no payload is dispatched to a backend database.
+                </p>
+                <p>
+                  All sample revenue figures, regional hierarchies, and operational counts shown in{' '}
+                  <Link className={styles.inlineLink} href="/portfolio">portfolio showcases</Link> are synthetic fixtures.
+                  They exist to demonstrate DAX modeling, semantic-layer design, and visual hierarchy without ever exposing
+                  client production telemetry.
+                </p>
+              </article>
+
+              <article className={styles.infoPanel}>
+                <h3>Explicit Submissions, Accounts &amp; Digital Fulfillment</h3>
+                <p>
+                  Server-side persistence is limited to workflows where you explicitly initiate an action: submitting a
+                  scope brief through <Link className={styles.inlineLink} href="/project-planner">the project planner</Link>{' '}
+                  or <Link className={styles.inlineLink} href="/contact">contact form</Link>, signing in via NextAuth to
+                  access <Link className={styles.inlineLink} href="/account">your account library</Link>, or purchasing
+                  templates and guides via <Link className={styles.inlineLink} href="/ebooks">digital products</Link>.
+                </p>
+                <p>
+                  Payment credentials are never collected or stored on application servers; checkout sessions route directly
+                  through Razorpay&apos;s PCI-DSS compliant checkout, and this site retains only order references, entitlement
+                  flags, and delivery timestamps as documented in the{' '}
+                  <Link className={styles.inlineLink} href="/privacy">Privacy Policy</Link> and{' '}
+                  <Link className={styles.inlineLink} href="/delivery-policy">Delivery Policy</Link>.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="engineering-hygiene-heading">
+            <div className={styles.sectionHead}>
+              <h2 id="engineering-hygiene-heading">Operational Hygiene, Consent &amp; Editorial Rigor</h2>
+              <p>
+                Governance across code dependencies, optional advertising/analytics consent, and technical publishing.
+              </p>
+            </div>
+            <div className={styles.splitGrid}>
+              <article className={styles.infoPanel}>
+                <h3>Consent-First Analytics &amp; AdSense Separation</h3>
+                <p>
+                  Optional telemetry (Google Analytics 4 with Consent Mode v2) remains disabled by default until you make an
+                  affirmative choice. Where Google AdSense is active, advertising cookies and vendor permissions are governed
+                  independently through Google&apos;s certified Consent Management Platform (CMP) and our{' '}
+                  <Link className={styles.inlineLink} href="/cookies">Cookie Policy</Link>.
+                </p>
+                <p>
+                  Crucially, commercial placements or advertising never dictate technical recommendations. Whether an article
+                  covers <Link className={styles.inlineLink} href="/knowledge/microsoft-fabric">Microsoft Fabric</Link>,{' '}
+                  <Link className={styles.inlineLink} href="/knowledge/power-bi">Power BI</Link>, or{' '}
+                  <Link className={styles.inlineLink} href="/knowledge/sql">SQL optimization</Link>, trade-offs and vendor
+                  limitations are evaluated under our{' '}
+                  <Link className={styles.inlineLink} href="/editorial-policy">Editorial Policy</Link>.
+                </p>
+              </article>
+
+              <article className={styles.infoPanel}>
+                <h3>Build Verification, Supply Chain &amp; Accessibility</h3>
+                <p>
+                  Production deployments run TypeScript type-checking, lockfile dependency floor verification, and automated
+                  Playwright/axe-core checks across Light and Dark themes. While automated checks catch structural regressions
+                  before release, they are paired with manual keyboard walkthroughs and honest limitation disclosures in our{' '}
+                  <Link className={styles.inlineLink} href="/trust/accessibility">Accessibility Statement</Link>.
+                </p>
+                <p>
+                  Client consulting engagements—whether{' '}
+                  <Link className={styles.inlineLink} href="/services">BI architecture</Link> or{' '}
+                  <Link className={styles.inlineLink} href="/knowledge/data-engineering">data engineering pipelines</Link>—are
+                  governed by dedicated Statements of Work (SOW), mutual NDAs, and the client&apos;s own Microsoft Entra ID,
+                  Fabric, or cloud tenant controls rather than public website infrastructure.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="verification-examples-heading">
+            <div className={styles.sectionHead}>
+              <h2 id="verification-examples-heading">Practical Verification Examples &amp; Boundary Checks</h2>
+              <p>
+                Concrete examples of how governance rules translate into day-to-day engineering and reader experience.
+              </p>
+            </div>
+            <div className={styles.splitGrid}>
+              <article className={styles.infoPanel}>
+                <h3>How Synthetic Fixtures Stay Separated From Client Data</h3>
+                <p>
+                  When a technical guide in <Link className={styles.inlineLink} href="/knowledge/dax">the DAX hub</Link>{' '}
+                  or <Link className={styles.inlineLink} href="/knowledge/power-bi">Power BI library</Link> illustrates
+                  year-over-year margin variance or branch-level KPI weighting, the underlying model uses fabricated
+                  region codes, randomized order volumes, and deterministic seed tables. No customer names, tax IDs,
+                  or production warehouse schemas are ever copied into public tutorials or{' '}
+                  <Link className={styles.inlineLink} href="/templates">downloadable templates</Link>.
+                </p>
+                <p>
+                  Similarly, if you evaluate the{' '}
+                  <Link className={styles.inlineLink} href="/labs/weighted-kpi">Weighted KPI Aggregation Lab</Link>,
+                  every calculation—from weighted harmonic ratios to category rollups—runs strictly in browser memory.
+                  You can inspect network requests in browser DevTools to confirm that changing inputs triggers zero
+                  API calls.
+                </p>
+              </article>
+
+              <article className={styles.infoPanel}>
+                <h3>How Digital Purchases &amp; Consulting Inquiries Are Isolated</h3>
+                <p>
+                  Commercial purchases on <Link className={styles.inlineLink} href="/ebooks">digital products</Link>{' '}
+                  route card, UPI, and net-banking details exclusively through Razorpay&apos;s hosted checkout. Application
+                  servers receive only order confirmation signatures, product IDs, and the buyer email needed to unlock{' '}
+                  <Link className={styles.inlineLink} href="/account">account downloads</Link>.
+                </p>
+                <p>
+                  When prospective clients submit project context via{' '}
+                  <Link className={styles.inlineLink} href="/contact">the contact page</Link> or{' '}
+                  <Link className={styles.inlineLink} href="/project-planner">project planner</Link>, submissions are
+                  used strictly for scoping and direct follow-up—never sold to lead aggregators or injected into public
+                  benchmarks. For full details, inspect our{' '}
+                  <Link className={styles.inlineLink} href="/faq">FAQ</Link> and{' '}
+                  <Link className={styles.inlineLink} href="/privacy">Privacy Policy</Link>.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="procurement-checklist-heading">
+            <div className={styles.sectionHead}>
+              <h2 id="procurement-checklist-heading">Procurement &amp; Technical Due-Diligence Summary</h2>
+              <p>
+                Quick answers for enterprise engineering leads, compliance reviewers, and template buyers evaluating this platform.
+              </p>
+            </div>
+            <div className={styles.splitGrid}>
+              <article className={styles.infoPanel}>
+                <h3>What Is Audited vs. Self-Attested</h3>
+                <p>
+                  Every production build runs automated TypeScript type-checking, dependency floor checks, and Playwright
+                  accessibility assertions. Those automated checks verify build health and structural semantics, not legal
+                  or regulatory certification. When an organization requires formal vendor security questionnaires or
+                  signed mutual NDAs for <Link className={styles.inlineLink} href="/services">consulting engagements</Link>,
+                  those documents are executed directly per Statement of Work.
+                </p>
+              </article>
+              <article className={styles.infoPanel}>
+                <h3>How to Request Updates or Corrections</h3>
+                <p>
+                  If you spot an inaccurate technical statement, broken example, or outdated policy reference anywhere
+                  across <Link className={styles.inlineLink} href="/knowledge/microsoft-fabric">Microsoft Fabric</Link>,{' '}
+                  <Link className={styles.inlineLink} href="/knowledge/power-bi">Power BI</Link>, or{' '}
+                  <Link className={styles.inlineLink} href="/research">research notes</Link>, email{' '}
+                  <a className={styles.inlineLink} href="mailto:info@dattasable.com">info@dattasable.com</a> with the
+                  exact URL and passage so it can be verified and corrected promptly.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="trust-navigation-heading">
+            <div className={styles.sectionHead}>
+              <h2 id="trust-navigation-heading">Commercial Terms &amp; Related Governance Documents</h2>
+              <p>
+                Full legal, commercial, and technical reference pages for buyers, enterprise procurement teams, and readers.
+              </p>
+            </div>
+            <div className={styles.splitGrid}>
+              <article className={styles.infoPanel}>
+                <h3>Commercial &amp; Fulfillment Policies</h3>
+                <ul>
+                  <li>
+                    <Link className={styles.inlineLink} href="/terms">Terms of Service</Link> — Digital template licensing,
+                    prohibited redistribution, SOW ownership rules, and Mumbai, India governing jurisdiction.
+                  </li>
+                  <li>
+                    <Link className={styles.inlineLink} href="/delivery-policy">Digital Product Delivery Policy</Link> —
+                    Instant electronic fulfillment, file formats (<code>.pbix</code>, <code>.xlsx</code>, <code>.sql</code>,{' '}
+                    <code>.ipynb</code>), and zero-shipping global availability.
+                  </li>
+                  <li>
+                    <Link className={styles.inlineLink} href="/refund-policy">Refund &amp; Cancellation Policy</Link> —
+                    7-day defect/duplicate review window, consulting milestone rules, and 5–7 business day gateway refunds.
+                  </li>
+                </ul>
+              </article>
+
+              <article className={styles.infoPanel}>
+                <h3>Technical Standards &amp; Open Practices</h3>
+                <ul>
+                  <li>
+                    <Link className={styles.inlineLink} href="/knowledge/standards">Engineering Standards Library</Link> —
+                    Reference guides on naming conventions, semantic model governance, and schema contracts.
+                  </li>
+                  <li>
+                    <Link className={styles.inlineLink} href="/knowledge/data-quality">Data Quality &amp; Testing</Link> —
+                    Practical validation patterns for lakehouse pipelines and executive reporting.
+                  </li>
+                  <li>
+                    <Link className={styles.inlineLink} href="/open-source">Open Source &amp; Utilities</Link> — Publicly
+                    inspectable tooling and reproducible engineering artifacts.
+                  </li>
+                  <li>
+                    <Link className={styles.inlineLink} href="/disclaimer">Legal Disclaimer</Link> — Non-affiliation notice
+                    (independent from CodedThemes / AppSeed &quot;Datta Able&quot;) and sandbox testing requirements.
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
         </div>
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Crosshair from '@/components/Crosshair';
@@ -1659,6 +1660,119 @@ export default function RiderOpsDashboardPage() {
             </div>
           </div>
         )}
+
+        {/* Semantic Model Grain, KPI Definitions & Excel/SQL/DAX Architecture */}
+        <section className="mx-4 sm:mx-8 my-10 p-6 sm:p-8 bg-white border border-slate-200 rounded-xl shadow-sm space-y-6">
+          <div className="border-b border-slate-200 pb-4">
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#107C41] mb-1">
+              SEMANTIC MODEL GRAIN &amp; PAYOUT RECONCILIATION ARCHITECTURE
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              KPI Definitions, Fact-Table Grain &amp; Excel / DAX / SQL Design Notes
+            </h2>
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed max-w-4xl">
+              Fleet payroll and hyperlocal delivery MIS models break down when shift-level attendance, trip-level earnings, and weekly bonus thresholds are mixed inside a single flat table. This workbook and interactive cockpit separate payout grain from operational dimensions so every rupee reconciles cleanly.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                1. Fact Table Grain &amp; Attendance Separation
+              </h3>
+              <p>
+                The underlying model operates at two explicit grains: <strong>rider-day shift grain</strong> (<code>rider_id × calendar_date</code>) for attendance punch-cards and 11-order bonus eligibility, and <strong>rider-week summary grain</strong> for weekly trip velocity and disbursement reconciliation.
+              </p>
+              <p>
+                Joining rider master attributes (zone hub, vehicle tier, base rate) from a conformed <code>dim_rider</code> table prevents rate-card changes from duplicating historical shift rows.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                2. Canonical KPI &amp; Payout Formulas
+              </h3>
+              <ul className="space-y-1.5 text-xs font-mono text-slate-800">
+                <li>
+                  <strong>Gross Trip Pay:</strong> <code>SUMPRODUCT(Trips_Range, Zone_Rate_Range)</code>
+                </li>
+                <li>
+                  <strong>Productivity Bonus:</strong> <code>COUNTIFS(Daily_Trips, &quot;&gt;=11&quot;) * 250</code> (₹250 per qualifying bonus shift)
+                </li>
+                <li>
+                  <strong>Net Disbursed Payout:</strong> <code>Gross_Trip_Pay + Bonus_Amount - Penalty_Deductions</code>
+                </li>
+                <li>
+                  <strong>Fleet Attendance Rate:</strong> <code>SUM(Present_Days) / SUM(Scheduled_Shift_Days)</code> (weighted across active fleet)
+                </li>
+                <li>
+                  <strong>Average Trips per Active Shift:</strong> <code>SUM(Total_Trips) / NULLIF(SUM(Present_Days), 0)</code>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                3. Excel Formula &amp; Power BI DAX Parity
+              </h3>
+              <p>
+                In the Excel MIS workbook, dynamic zone and week filters use zero-macro <code>SUMIFS</code> and <code>INDEX/MATCH</code> lookups rather than volatile <code>OFFSET</code> or <code>INDIRECT</code> ranges—keeping recalculation instant even when scaled to 50,000+ daily rider logs.
+              </p>
+              <p>
+                In the companion Power BI model, bonus-shift qualification is authored as a pre-computed flag in Power Query (<code>if [daily_trips] &gt;= 11 then 1 else 0</code>) so DAX measures simply aggregate <code>SUM(fact_shifts[is_bonus_shift]) * 250</code> without expensive row-by-row <code>SUMX</code> iterators.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                4. SQL Audit &amp; Reconciliation Controls
+              </h3>
+              <p>
+                Before payroll disbursement, a SQL reconciliation view compares <code>SUM(net_payout)</code> against bank-transfer batch totals and flags any rider where <code>bonus_days &gt; attendance_days</code> or <code>deductions &gt; gross_earnings</code>. All dataset figures shown in this interactive demonstration are synthetic Mumbai fleet records designed to illustrate MIS audit workflows.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                5. Shift Telemetry SLA &amp; Attendance Qualification
+              </h3>
+              <p>
+                Marking a rider present on the 30-day attendance matrix requires more than a single app login. Production shift telemetry enforces minimum active-online hours within the assigned Mumbai hub geofence (Bandra West, Andheri East, Powai Tech-Hub, or South Mumbai) and verifies that GPS ping gaps do not exceed SLA thresholds during peak meal or grocery windows. Separating raw app-ping logs from qualified shift-days in{' '}
+                <Link href="/knowledge/data-quality" className="text-[#107C41] underline font-medium">staging quality gates</Link>{' '}
+                ensures guaranteed-minimum pay only accrues on compliant shifts.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                6. Incentive Payout Audit &amp; Dispute Prevention
+              </h3>
+              <p>
+                Weekly incentive cycles are the highest-friction touchpoint in last-mile fleet operations. Before releasing payouts, the audit layer cross-checks 11-trip daily bonus streaks against cancelled or self-assigned test orders, caps anomalous distance-to-trip ratios, and requires structured reason codes for every manual penalty deduction. Hub managers and finance leads can inspect any rider&apos;s weekly breakdown in one click, cutting post-payroll dispute tickets and preserving{' '}
+                <Link href="/labs/weighted-kpi" className="text-[#107C41] underline font-medium">weighted KPI accuracy</Link>{' '}
+                across zones.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-2.5">
+            <Link href="/dashboards" className="px-3.5 py-2 rounded border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors">
+              ← All Dashboards
+            </Link>
+            <Link href="/knowledge/excel" className="px-3.5 py-2 rounded border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors">
+              Excel &amp; MIS Reference →
+            </Link>
+            <Link href="/knowledge/dax" className="px-3.5 py-2 rounded border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors">
+              DAX Measure Patterns →
+            </Link>
+            <Link href="/research/weighted-kpi-aggregation" className="px-3.5 py-2 rounded border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors">
+              Weighted KPI Research →
+            </Link>
+            <Link href="/services/dashboards" className="px-3.5 py-2 rounded border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors">
+              Custom MIS &amp; BI Services →
+            </Link>
+          </div>
+        </section>
 
         <Crosshair position="br" />
       </main>

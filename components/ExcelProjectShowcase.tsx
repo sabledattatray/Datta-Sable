@@ -21,9 +21,10 @@ import { ExcelProject } from '@/data/excelProjects';
 
 interface ExcelProjectShowcaseProps {
   project: ExcelProject;
+  children?: React.ReactNode;
 }
 
-export default function ExcelProjectShowcase({ project }: ExcelProjectShowcaseProps) {
+export default function ExcelProjectShowcase({ project, children }: ExcelProjectShowcaseProps) {
   const [activeTabId, setActiveTabId] = useState<string>('exec-full');
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
 
@@ -477,6 +478,7 @@ export default function ExcelProjectShowcase({ project }: ExcelProjectShowcasePr
             </div>
           </div>
         )}
+        {children}
       </main>
 
       <Footer />

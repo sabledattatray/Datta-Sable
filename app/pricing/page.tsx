@@ -348,6 +348,110 @@ export default function PricingPage() {
             ))}
           </div>
         </div>
+
+        {/* Practitioner Buying & Scope Guide */}
+        <section
+          aria-labelledby="pricing-scope-guide"
+          style={{
+            marginTop: '4.5rem',
+            paddingTop: '3rem',
+            borderTop: '1px solid var(--border)',
+            display: 'grid',
+            gap: '2.25rem',
+            color: 'var(--muted)',
+            lineHeight: 1.75,
+            fontSize: '0.96rem',
+          }}
+        >
+          <header>
+            <h2 id="pricing-scope-guide" style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.6rem' }}>
+              How to Choose the Right Engagement Tier
+            </h2>
+            <p style={{ maxWidth: '78ch' }}>
+              Pricing is structured around clear engineering outcomes rather than vague hourly buckets. Use the breakdown below to decide whether self-paced documentation, a focused 60-minute review, a fixed-scope diagnostic audit, or a milestone-based build fits your current bottleneck.
+            </p>
+          </header>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              1. Self-Paced eBooks vs. 1:1 Technical Mentorship
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              If your immediate need is mastering repeatable <Link href="/knowledge/dax" style={{ color: 'var(--accent)' }}>DAX calculation groups</Link>, star-schema modeling, or time-intelligence patterns on your own schedule, start with the <Link href="/ebooks" style={{ color: 'var(--accent)' }}>digital eBook library</Link> (₹499 one-time) or free <Link href="/knowledge" style={{ color: 'var(--accent)' }}>knowledge base guides</Link>. You keep full PDF and code samples locally with zero recurring fees.
+            </p>
+            <p>
+              Choose <Link href="/mentorship" style={{ color: 'var(--accent)' }}>1:1 Technical Mentorship</Link> (₹1,499 / 60 minutes) when you have a specific, live roadblock—such as debugging a slow <code>CALCULATE</code> measure, reviewing a portfolio project before a BI interview, or mapping your <Link href="/certification" style={{ color: 'var(--accent)' }}>PL-300, DP-600, or DP-700</Link> preparation plan against real engineering tasks.
+            </p>
+          </div>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              2. Inside the 3-Day Power BI &amp; Fabric Architecture Audit (₹14,999)
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              Enterprise teams often jump straight to buying higher Power BI Premium or Fabric capacity SKUs when a semantic model slows down—even though 80% of latency and memory bloat stems from avoidable modeling mistakes. Over three business days, the fixed-scope audit performs four concrete diagnostics:
+            </p>
+            <ul style={{ paddingLeft: '1.25rem', display: 'grid', gap: '0.5rem' }}>
+              <li>
+                <strong style={{ color: 'var(--text)' }}>VertiPaq Footprint &amp; Cardinality Profiling:</strong> Identifies high-cardinality text columns, unsplit datetime stamps, and auto-date/time tables inflating RAM usage.
+              </li>
+              <li>
+                <strong style={{ color: 'var(--text)' }}>DAX Formula Engine vs. Storage Engine Analysis:</strong> Isolates callback-heavy iterators (<code>SUMX</code>/<code>FILTER</code> over large fact tables) and recommends <Link href="/knowledge/power-bi" style={{ color: 'var(--accent)' }}>star-schema</Link> or calculation-group refactors.
+              </li>
+              <li>
+                <strong style={{ color: 'var(--text)' }}>Direct Lake &amp; Query Folding Verification:</strong> Checks whether <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)' }}>Microsoft Fabric Direct Lake</Link> models are silently falling back to DirectQuery, and verifies where Power Query M steps break native SQL folding.
+              </li>
+              <li>
+                <strong style={{ color: 'var(--text)' }}>RLS &amp; Governance Validation:</strong> Audits Row-Level Security filters, workspace role separation, and <Link href="/labs/weighted-kpi" style={{ color: 'var(--accent)' }}>weighted KPI aggregation</Link> accuracy so executive totals match source ledgers.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              3. Custom Enterprise BI &amp; Automation Milestones (₹49,999+)
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              Full-cycle consulting is scoped per milestone—never open-ended time-and-materials without deliverables. A typical Phase 1 milestone covers Bronze/Silver/Gold Medallion ingestion, automated schema validation (<Link href="/knowledge/data-quality" style={{ color: 'var(--accent)' }}>data quality standards</Link>), a governed semantic model, and a core executive dashboard.
+            </p>
+            <p>
+              Before commissioning custom engineering, model your manual reporting hours and payback window transparently in our <Link href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)' }}>BI ROI Calculator</Link>, or assemble a structured scope in the <Link href="/project-planner" style={{ color: 'var(--accent)' }}>Project Planner</Link>. Inspect completed systems in the <Link href="/portfolio" style={{ color: 'var(--accent)' }}>project portfolio</Link> and review <Link href="/services" style={{ color: 'var(--accent)' }}>service deliverables</Link>.
+            </p>
+          </div>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              4. Commercial Exclusions, Licensing, and Security Boundaries
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              Published rates cover engineering, architecture, and documentation deliverables. Third-party cloud infrastructure and software licenses—such as Microsoft Fabric Capacity Units (F-SKUs), Power BI Pro/PPU user seats, database hosting, or external SaaS APIs—are billed directly to your organization&apos;s own cloud tenant so you retain 100% ownership and administrative control. All consulting work is governed by mutual NDA, least-privilege access, and our <Link href="/trust/security" style={{ color: 'var(--accent)' }}>security standards</Link>, <Link href="/refund-policy" style={{ color: 'var(--accent)' }}>refund policy</Link>, and <Link href="/terms" style={{ color: 'var(--accent)' }}>terms of service</Link>. Ready to scope your project? <Link href="/contact" style={{ color: 'var(--accent)' }}>Start a conversation</Link>.
+            </p>
+          </div>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              5. Pre-Engagement Checklist: Getting Maximum Value From Day One
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              Regardless of which tier you select, teams get substantially faster results when they prepare three lightweight artifacts before the kickoff call: (1) a list of the three to five executive KPIs that currently trigger reconciliation debates; (2) an export or schema diagram of the upstream tables (built easily with <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</Link>); and (3) anonymized sample rows profiled locally with <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link>.
+            </p>
+            <p>
+              If you are still comparing options, explore our problem-oriented <Link href="/solutions" style={{ color: 'var(--accent)' }}>business solutions</Link>, review <Link href="/knowledge/standards" style={{ color: 'var(--accent)' }}>engineering standards</Link> and <Link href="/knowledge/comparisons" style={{ color: 'var(--accent)' }}>architecture comparisons</Link>, or inspect our <Link href="/research/weighted-kpi-aggregation" style={{ color: 'var(--accent)' }}>weighted KPI research</Link> to see how analytical rigor is applied in practice.
+            </p>
+          </div>
+
+          <div>
+            <h3 style={{ color: 'var(--text)', fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+              6. Evaluating Audit Value Against Capacity Upgrades &amp; Manual Rework
+            </h3>
+            <p style={{ marginBottom: '0.75rem' }}>
+              A common trigger for an architecture audit is a warning from finance or IT that Power BI Pro refreshes are timing out or Microsoft Fabric Capacity Units (CUs) are spiking during morning executive check-ins. Upgrading from an F2/F4 capacity to a higher SKU often costs significantly more per year than a one-time ₹14,999 semantic model refactor. Removing unnecessary high-cardinality columns, fixing broken <Link href="/knowledge/power-query" style={{ color: 'var(--accent)' }}>Power Query</Link> folding, and replacing row-by-row DAX iterators with star-schema aggregations routinely cuts memory pressure and refresh duration without touching hardware tiers.
+            </p>
+            <p>
+              Similarly, if your team is debating whether to automate a recurring Excel MIS pack, start by checking whether a lightweight local tool like <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link> or a <Link href="/knowledge/sql" style={{ color: 'var(--accent)' }}>SQL</Link> view refactor resolves the pain before committing to a full milestone build. Transparent pricing means matching the smallest effective intervention to the actual engineering bottleneck. Every engagement concludes with clean source handoff, documented runbooks, and explicit verification assertions so your internal team can operate independently without ongoing vendor lock-in.
+            </p>
+          </div>
+        </section>
       </main>
 
       <Footer />
