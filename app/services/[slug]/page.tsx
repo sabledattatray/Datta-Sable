@@ -380,10 +380,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     background: 'var(--surface)',
                   }}
                 >
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 600, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 600, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <HelpCircle size={18} style={{ color: service.color, flexShrink: 0 }} />
                     {faq.q}
-                  </h4>
+                  </h3>
                   <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.7, paddingLeft: '1.75rem' }}>
                     {faq.a}
                   </p>
