@@ -87,7 +87,7 @@ jobs:
             if (!fs.existsSync(file)) continue;
             const r = JSON.parse(fs.readFileSync(file));
             const rows = r.results || r.report || r.evidence || [];
-            const failing = rows.filter(x => x.errors?.length || x.violations?.length || x.status && x.status !== 200 || x.layout && (x.layout.h1 !== 1 || x.layout.width > x.width + 1) || x.workflow === 'Failure');
+            const failing = rows.filter(x => x.errors?.length || x.violations?.length || x.status && x.status !== 200 || x.layout && (x.layout.h1 !== 1 || x.layout.width > x.width + 1) || x.performance?.cls > 0.1 || x.workflow === 'Failure');
             for (const row of failing.slice(0, 8)) console.log('::error title=Verification detail::' + JSON.stringify(row).slice(0, 2500).replaceAll('%','%25').replaceAll('\n','%0A').replaceAll('\r','%0D'));
           }
           NODE

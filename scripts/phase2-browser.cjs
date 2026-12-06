@@ -2,13 +2,14 @@ const fs = require('node:fs');
 const { chromium, firefox, webkit } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const Axe = require(process.env.AXE_MODULE || '@axe-core/playwright').default;
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3014';
-const directory = 'output/mission95-phase2/browser';
+const directory = process.env.QUALITY_REPORT_DIR || 'output/mission95-phase2/browser';
+const selectedBrowsers = (process.env.QUALITY_BROWSERS || 'chromium,firefox,webkit').split(',');
 const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/sql', '/products/engineering', '/contact', '/search?q=sql', '/blog/microsoft-fabric-real-time-intelligence-guide', '/services/dashboards', '/dashboards/global-sales-intelligence'];
 (async () => {
   fs.mkdirSync(directory, { recursive: true });
   const results = [], interactions = [], unavailable = [];
   try {
-    for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+    for (const [name, engine] of Object.entries({ chromium, firefox, webkit }).filter(([name]) => selectedBrowsers.includes(name))) {
       let browser;
       try { browser = await engine.launch({ headless: true, ...(name === 'firefox' ? { firefoxUserPrefs: { 'browser.installerprefs.firstRun': false } } : {}) }); } catch (error) { unavailable.push({ browser: name, error: error.message }); continue; }
       try {
@@ -60,7 +61,7 @@ const routes = ['/', '/research', '/research/sql-join-aggregation', '/knowledge/
           }
           await context.close();
         }
-      } finally { await browser.close(); }
+      } catch (error) { unavailable.push({ browser: name, error: error.message }); } finally { await browser.close(); }
     }
   } finally {
     const failures = results.filter(r => r.failure || r.status !== 200 || r.layout?.width > r.width + 1 || r.layout?.h1 !== 1 || r.errors?.length || r.violations?.length);
