@@ -79,7 +79,7 @@ export default function LinksHubClient({
       : nonFeaturedCategories.filter((c) => c.slug === selectedCategory);
 
   return (
-    <div className={styles.pageShell}>
+    <div className={styles.pageShell} data-link-hub="true">
       <header className={styles.header} data-site-header>
         <div className={styles.headerInner}>
           <Link href="/" className={styles.brandLink} aria-label="Datta Sable Home">

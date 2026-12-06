@@ -75,6 +75,12 @@ function renderIcon(iconName: string) {
           <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
         </svg>
       );
+    case 'x':
+      return (
+        <svg width={17} height={17} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      );
     case 'message-square':
       return <MessageSquare {...props} />;
     case 'send':
@@ -90,6 +96,31 @@ function isExternalUrl(url: string): boolean {
   return url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:');
 }
 
+function getPrimaryActionLabel(item: LinkHubItemData): string {
+  const url = item.url.toLowerCase();
+  if (url.endsWith('.pdf')) return 'Download PDF';
+  if (url.startsWith('mailto:')) return 'Send Email';
+  if (url === '/contact') return 'Start Inquiry';
+  if (url === '/services') return 'View Services';
+  if (url === '/portfolio' || url.includes('dattasable.com/portfolio')) return 'View Portfolio';
+  if (url === '/blog') return 'Read Articles';
+  if (url === '/research') return 'View Research';
+  if (url === '/knowledge') return 'Browse Paths';
+  if (url.includes('fabric.dattasable.com')) return 'Launch Workbench';
+  if (url.includes('dataverity.dattasable.com')) return 'Explore Platform';
+  if (url.includes('community.fabric.microsoft.com/blog')) return 'Read Article';
+  if (url.includes('community.fabric.microsoft.com/users')) return 'View Profile';
+  if (url.includes('github.com')) return 'View GitHub';
+  if (url.includes('linkedin.com')) return 'View LinkedIn';
+  if (url.includes('dev.to')) return 'Read on DEV';
+  if (url.includes('medium.com')) return 'Read on Medium';
+  if (url.includes('reddit.com')) return 'View Reddit';
+  if (url.includes('youtube.com')) return 'Watch on YouTube';
+  if (url.includes('x.com')) return 'Follow on X';
+  if (url.includes('dattasable.com')) return 'Visit Website';
+  return 'Explore';
+}
+
 export default function LinkCard({
   item,
   categorySlug,
@@ -103,6 +134,7 @@ export default function LinkCard({
 }) {
   const external = isExternalUrl(item.url);
   const isResume = item.url.toLowerCase().endsWith('.pdf');
+  const actionLabel = getPrimaryActionLabel(item);
 
   const handlePrimaryClick = () => {
     const type = isResume ? 'RESUME_DOWNLOAD' : featured ? 'FEATURED_CLICK' : 'LINK_CLICK';
@@ -162,12 +194,12 @@ export default function LinkCard({
             onClick={handlePrimaryClick}
             className={styles.primaryCta}
           >
-            <span>Open</span>
+            <span>{actionLabel}</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         ) : (
           <Link href={item.url} onClick={handlePrimaryClick} className={styles.primaryCta}>
-            <span>Visit</span>
+            <span>{actionLabel}</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         )}
