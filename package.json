@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node lib/resumes/sync-worker.mjs && node scripts/ensure-prisma-client.cjs && next dev",
-    "build": "node lib/resumes/sync-worker.mjs && node scripts/ensure-prisma-client.cjs && next build && node lib/resumes/audit-build.mjs",
+    "build": "node scripts/check-dependency-floors.cjs && node lib/resumes/sync-worker.mjs && node scripts/ensure-prisma-client.cjs && next build && node lib/resumes/audit-build.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test:campaigns": "node --test tests/campaigns.test.mjs",
