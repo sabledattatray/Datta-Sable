@@ -8,7 +8,7 @@ import {
   parseStoredTypography, parseTypography, TYPOGRAPHY_DRAFT_KEY, TYPOGRAPHY_PUBLISHED_KEY,
   type TypographyElement, type TypographyRule, type TypographySettings,
 } from '@/lib/site-typography';
-import { segoeTypography, type TypographyTemplateId } from '@/lib/site-typography-templates';
+import { brandTypography, type TypographyTemplateId } from '@/lib/site-typography-templates';
 import { applyWebsiteTypographyTemplate, saveWebsiteTypography } from './actions';
 import styles from './TypographyEditor.module.css';
 
@@ -109,7 +109,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
           localStorage.setItem(TYPOGRAPHY_DRAFT_KEY, JSON.stringify(result.settings));
           localStorage.setItem(TYPOGRAPHY_PUBLISHED_KEY, JSON.stringify(result.settings));
         } catch { /* Publication is already saved in the database. */ }
-        setMessage({ text: template === 'segoe' ? 'Segoe UI · Microsoft Style is now published. Your Default Font Template is safely saved; restore it any time with one click.' : 'Default Font Template restored and published. Your website is back to its saved default typography.' });
+        setMessage({ text: template === 'brand' ? 'Kanit + Syne typography is now published. Your Default Font Template is safely saved; restore it any time with one click.' : 'Default Font Template restored and published. Your website is back to its saved default typography.' });
       }
     } catch {
       setMessage({ error: true, text: 'Could not reach the server. No template was confirmed as published. Please try again.' });
@@ -169,10 +169,10 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
               <p>Your saved font settings, kept as a permanent restore point. Switching templates never replaces this default.</p>
               <div className={styles.templateActions}><button type="button" onClick={() => applyTemplate('default')}><RotateCcw size={15} /> Restore default fonts</button><button type="button" onClick={() => previewTemplate(defaultTemplate)}>Preview default</button></div>
             </article>
-            <article className={`${styles.templateCard} ${styles.segoeCard}`}>
-              <div className={styles.templateTitle}><h3>Segoe UI · Microsoft Style</h3>{JSON.stringify(saved) === JSON.stringify(segoeTypography()) && <span className={styles.activeTemplate}>Active</span>}</div>
-              <p>Segoe UI headings and text, readable 18px / 17px paragraphs, coordinated theme colors, and JetBrains Mono for code. All recommended sizes, weights, and spacing included.</p>
-              <div className={styles.templateActions}><button type="button" className={styles.primary} onClick={() => applyTemplate('segoe')}><Type size={15} /> Apply Segoe UI</button><button type="button" onClick={() => previewTemplate(segoeTypography())}>Preview Segoe UI</button></div>
+            <article className={`${styles.templateCard} ${styles.brandCard}`}>
+              <div className={styles.templateTitle}><h3>Kanit + Syne · Brand Style</h3>{JSON.stringify(saved) === JSON.stringify(brandTypography()) && <span className={styles.activeTemplate}>Active</span>}</div>
+              <p>Kanit for body text and Syne for headings, with balanced reading sizes, coordinated theme colors, and weights that suit both typefaces.</p>
+              <div className={styles.templateActions}><button type="button" className={styles.primary} onClick={() => applyTemplate('brand')}><Type size={15} /> Apply brand fonts</button><button type="button" onClick={() => previewTemplate(brandTypography())}>Preview brand fonts</button></div>
             </article>
           </div>
         </section>
@@ -203,7 +203,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
               {numericField('letterSpacing', 'Letter spacing (em)', -0.1, 0.3, 0.005, 'Site default · e.g. 0.01')}
             </div>
             {!valid && <p role="alert" className={styles.validation}>Check your values: sizes 10–120px (mobile 10–80px), line height 1–2.5, spacing −0.1–0.3em, and colors like #FFFFFF.</p>}
-            <p className={styles.help}>Web fonts are self-hosted and load only when selected. Segoe UI uses your device’s installed font, with system fallbacks. Typography affects the public website; admin controls, cookie consent, and advertising settings stay separate.</p>
+            <p className={styles.help}>Kanit and Syne are the available site fonts. A generic sans-serif fallback keeps text readable while web fonts load. Typography affects the public website; admin controls, cookie consent, and advertising settings stay separate.</p>
           </section>
 
           <section className={`${styles.panel} ${styles.previewPanel}`} aria-label="Live typography preview">
@@ -224,7 +224,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
                 <div className={styles.sampleDivider} />
                 <h4 style={{ fontSize: 22, fontWeight: 600 }}>H4 · The details matter</h4><h5 style={{ fontSize: 18, fontWeight: 600 }}>H5 · Designed for reading</h5><h6 style={{ fontSize: 16, fontWeight: 600 }}>H6 · One step further</h6>
                 <small style={{ fontSize: 'var(--text-small)' }}>A small caption · Updated weekly · 8 minute read</small>
-                <pre><code style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 'var(--text-small)' }}>SELECT insight FROM ideas;</code></pre>
+                <pre><code style={{ fontFamily: 'monospace', fontSize: 'var(--text-small)' }}>SELECT insight FROM ideas;</code></pre>
                 <button type="button" style={{ background: previewTheme === 'dark' ? 'var(--accent)' : 'var(--accent)', color: previewTheme === 'dark' ? '#000' : '#fff', fontSize: 14, fontWeight: 600, border: 0, padding: '12px 20px', borderRadius: 10 }}>Start learning ↗</button>
               </div>
             </div>
