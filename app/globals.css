@@ -372,7 +372,6 @@ body {
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
   overflow-x: clip; /* Modern way to prevent horizontal scroll */
-  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
