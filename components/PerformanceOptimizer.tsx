@@ -2,6 +2,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import AnalyticsTracker from './AnalyticsTracker';
 import GoogleAnalytics from './GoogleAnalytics';
+import SmartAdSense from './SmartAdSense';
 import WebVitals from './WebVitals';
 import { CONSENT_EVENT, hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { usePathname } from 'next/navigation';
@@ -22,5 +23,6 @@ export default function PerformanceOptimizer({ googleAnalyticsId, nonce }: Perfo
     <WebVitals />
     <Suspense fallback={null}><AnalyticsTracker /></Suspense>
     {googleAnalyticsId ? <GoogleAnalytics id={googleAnalyticsId} nonce={nonce} /> : null}
+    <SmartAdSense client="ca-pub-4242010382827250" />
   </>;
 }

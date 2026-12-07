@@ -3,13 +3,14 @@ import { Database, Code2, Workflow } from 'lucide-react';
 import type { ConsultingProfile } from '@/lib/consulting-profile';
 import BusinessLink from './BusinessLink';
 import HeroInteractiveDashboard from './HeroInteractiveDashboard';
+import Typography from '@/components/ui/Typography';
 
 import styles from './Hero.module.css';
 
 export default function Hero({ profile }: { profile: ConsultingProfile }) {
   return <section className={styles.hero} aria-labelledby="home-hero-title"><div className={styles.layout}>
     <div className={styles.copy}>
-      <div className={styles.eyebrow}>INDEPENDENT BI, DATA ENGINEERING & AUTOMATION CONSULTANT</div>
+      <Typography variant="Eyebrow" as="div" className={styles.eyebrow}>INDEPENDENT BI, DATA ENGINEERING & AUTOMATION CONSULTANT</Typography>
       <h1 id="home-hero-title">{['Technology that moves your business forward.', 'Web applications. Clearer business data.', 'Engineering Data. Building Intelligence.'].includes(profile.heading) ? <>Engineering Data.<br /><em>Building Intelligence.</em></> : profile.heading}</h1>
       <p className={styles.introduction}>{profile.introduction}</p>
       <div className={styles.actions}>

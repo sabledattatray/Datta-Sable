@@ -5,7 +5,7 @@
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(2, 6, 23, 0.06);
-  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-family: var(--font-body, sans-serif);
   color: var(--text);
 }
 
@@ -36,6 +36,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: var(--font-display, sans-serif);
   font-size: 12px;
   font-weight: 600;
   color: var(--text);
@@ -291,8 +292,9 @@
 }
 
 .kpiValue {
+  font-family: var(--font-display, sans-serif);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -337,6 +339,7 @@
 }
 
 .cardTitle {
+  font-family: var(--font-display, sans-serif);
   font-size: 12px;
   font-weight: 600;
   color: var(--text);
@@ -614,8 +617,8 @@
 }
 
 .statusPillOk {
-  background: color-mix(in srgb, #059669 14%, transparent);
-  color: #047857;
+  background: color-mix(in srgb, #059669 12%, transparent);
+  color: #065f46;
 }
 
 :global(html.dark) .statusPillOk {
@@ -623,8 +626,8 @@
 }
 
 .statusPillWarn {
-  background: color-mix(in srgb, #d97706 16%, transparent);
-  color: #b45309;
+  background: color-mix(in srgb, #d97706 14%, transparent);
+  color: #92400e;
 }
 
 :global(html.dark) .statusPillWarn {
