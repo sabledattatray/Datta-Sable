@@ -2,71 +2,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
-  font-family: 'Syne';
-  src: url('/fonts/syne-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Syne';
-  src: url('/fonts/syne-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Syne';
-  src: url('/fonts/syne-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Syne';
-  src: url('/fonts/syne-latin-800-normal.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-300-normal.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
@@ -165,10 +100,10 @@
   --line-body: 1.8;
   --line-label: 1.5;
   --label-opacity: 1;
-  --font-display: var(--font-syne), sans-serif;
-  --font-body: var(--font-kanit), sans-serif;
-  --font-sans: var(--font-kanit), sans-serif;
-  --font-inter: var(--font-kanit), sans-serif;
+  --font-display: var(--font-syne), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  --font-body: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
+  --font-sans: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
+  --font-inter: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Display & Heading Scale */
@@ -471,11 +406,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--text-eyebrow);
-  font-weight: 500;
-  line-height: 1.40;
-  letter-spacing: var(--tracking-label);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -1681,7 +1616,7 @@ body:has(.admin-layout-root) {
 
 /* Shared public UI primitives. Components opt in; these do not override dashboards. */
 :root{--ui-radius:12px;--ui-radius-small:8px;--ui-control-height:44px;--ui-focus:2px solid var(--accent);--ui-section-space:clamp(40px,6vw,72px);--ui-reading-size:16px}
-.site-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--ui-control-height);padding:12px 20px;border:1px solid var(--accent);border-radius:var(--ui-radius-small);background:var(--accent);color:var(--btn-primary-text);font:600 14px/1.5 var(--font-inter),sans-serif;text-decoration:none;cursor:pointer}
+.site-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--ui-control-height);padding:12px 20px;border:1px solid var(--accent);border-radius:var(--ui-radius-small);background:var(--accent);color:var(--btn-primary-text);font:500 14px/1.5 var(--font-body);text-decoration:none;cursor:pointer}
 .site-action-secondary{background:var(--surface);border-color:var(--border);color:var(--text)}
 .site-action:focus-visible{outline:var(--ui-focus);outline-offset:4px}
 .site-recovery{max-width:720px;margin:12vh auto;padding:32px 24px;color:var(--text)}.site-recovery>span{color:var(--accent);font-size:12px;letter-spacing:.1em}.site-recovery h1{font-size:clamp(30px,5vw,48px);line-height:1.2}.site-recovery p{font-size:16px;line-height:1.8;color:var(--muted)}.site-recovery>div{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.site-recovery>a{color:var(--accent);text-underline-offset:4px}.site-recovery small{display:block;margin-top:20px;color:var(--muted)}
@@ -1692,7 +1627,7 @@ body:has(.admin-layout-root) {
 /* Keep floating shortcuts clear while consent is being decided. */
 body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden;pointer-events:none}
 /* A visible keyboard bypass, independent of public typography customization. */
-.site-skip-link { position:fixed; top:12px; left:16px; z-index:30000; transform:translateY(-200%); padding:12px 18px; background:#172b3a; color:#fff; border:2px solid #fff; border-radius:6px; font:600 15px/1.4 'Inter',Arial,sans-serif; text-decoration:none; box-shadow:0 3px 12px #0003; }
+.site-skip-link { position:fixed; top:12px; left:16px; z-index:30000; transform:translateY(-200%); padding:12px 18px; background:#172b3a; color:#fff; border:2px solid #fff; border-radius:6px; font:600 15px/1.4 var(--font-body); text-decoration:none; box-shadow:0 3px 12px #0003; }
 .site-skip-link:focus { transform:translateY(0); outline:3px solid #9dd6c0; outline-offset:2px; }
 .site-content-start { display:block; height:0; scroll-margin-top:calc(var(--site-header-bottom,90px) + 16px); }
 .site-content-start:focus { outline:none; }

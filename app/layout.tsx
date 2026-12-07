@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { Syne, Kanit } from 'next/font/google';
 import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
@@ -125,11 +124,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Third-Party Integrations preconnect and dns-prefetch */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        {/* Google AdSense Site Verification & Ad Engine */}
-        <Script strategy="lazyOnload"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4242010382827250"
-          crossOrigin="anonymous"
-        />
       </head>
       <body suppressHydrationWarning style={{ background: 'var(--bg)' }}>
         <SkipToContent />

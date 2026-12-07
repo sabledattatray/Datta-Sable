@@ -1,23 +1,31 @@
-# Typography Performance & Lighthouse Report (Mission 95 v2.0.0)
+# Typography Performance & Production Hosting Report (Mission 95 v2.0.0)
 
 **Branch:** `feat/mission-95-syne-kanit-typography`  
-**Build Under Test:** `.next-m95-final` (`NEXT_BUILD_OUTPUT=server`, `next start -p 3005`, `282/282` static pages, `105 kB` First Load JS)  
-**Methodology:** Standalone Lighthouse CLI (`3` consecutive runs per route, median reported) against production Next.js server (`http://127.0.0.1:3005`).
+**Build Under Test:** `.next-m95-opt` (`NEXT_BUILD_OUTPUT=server`, `next start -p 3005`, `282/282` static pages, `105 kB` First Load JS)
 
-## 1. Self-Hosted Font Network Audit
-- **Total Unique Font Requests (`output/mission95-verify/prod-matrix.json`):** `14` self-hosted `.woff2` files, all returning HTTP `200` (`Syne`, `Kanit`, `JetBrains Mono`, plus existing `Inter` WOFF2 chunks).
-- **External Google Fonts Runtime Requests:** `0` (`next/font/google` self-hosts all font files at build time).
+## 1. Self-Hosted Font Network Audit (`output/mission95-final/browser-verify.json`)
+- **Homepage (`/`):** `6` WOFF2 files (`Syne` variable `34.56 KB` + `5` `Kanit` weights `~10.5 KB` each = `~86.9 KB`).
+- **Article (`/blog/dp-600-study-guide-2026`):** `7` WOFF2 files (`Syne` + `Kanit` + `JetBrains Mono` `400` `21.17 KB` & `600` `21.86 KB`).
+- **Dashboard (`/dashboards/interactive`):** `5` WOFF2 files (`Syne` + `Kanit`).
+- **Inter & Duplicate Syne Requests:** **`0`** (eliminated from `app/globals.css`).
+- **External Google Fonts Runtime Requests:** **`0`**.
 
-## 2. Production Lighthouse 3× Median Scores (6 Routes)
+## 2. Final Laboratory Lighthouse 3× Medians (Standalone CLI, 6 Routes)
+> **Note:** Laboratory Lighthouse TBT and LCP are synthetic mobile-emulated measurements and must not be equated with field CrUX INP/CWV telemetry.
+
 | Route | Perf | A11y | BP | SEO | FCP (ms) | LCP (ms) | CLS | TBT (ms) | SI (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | `92` | `93` | `77` | `100` | `1659` | `1659` | `0.0549` | `286` | `1925` |
-| `/blog` | `83` | `93` | `77` | `100` | `1695` | `1845` | `0.0549` | `555` | `2284` |
-| `/blog/dp-600-study-guide-2026` | `91` | `95` | `77` | `100` | `1308` | `2040` | `0.0549` | `186` | `3746` |
-| `/services` | `87` | `95` | `77` | `100` | `1509` | `1509` | `0.1552` | `185` | `2143` |
-| `/portfolio` | `75` | `97` | `77` | `100` | `1661` | `4586` | `0.0549` | `334` | `2018` |
-| `/dashboards/interactive` | `74` | `91` | `77` | `66` | `1209` | `3991` | `0.0714` | `464` | `3395` |
+| `/` | `95` | `99` | `100` | `100` | `1684` | `1684` | `0.0549` | `195` | `1820` |
+| `/blog` | `96` | `100` | `100` | `100` | `1661` | `1811` | `0.0549` | `181` | `1752` |
+| `/blog/dp-600-study-guide-2026` | `86` | `98` | `100` | `100` | `1307` | `3530` | `0.0549` | `218` | `3409` |
+| `/services` | `93` | `99` | `100` | `100` | `1360` | `1360` | `0.1552` | `106` | `1946` |
+| `/portfolio` | `78` | `100` | `100` | `100` | `1660` | `4307` | `0.0549` | `288` | `1678` |
+| `/dashboards/interactive` | `77` | `98` | `100` | `66`* | `1208` | `3983` | `0.0549` | `397` | `2656` |
 
-## 3. Observations & Typography-Specific Notes
-- **Typography CLS:** `0.0549` on `/`, `/blog`, `/blog/dp-600-study-guide-2026`, and `/portfolio` (`<= 0.10` Good threshold). `/services` recorded `0.1552` CLS (above `0.10`, driven by page layout elements rather than font swap).
-- **LCP & Best Practices:** `/portfolio` (`4586 ms` LCP) and `/dashboards/interactive` (`3991 ms` LCP, `66` SEO) reflect pre-existing media/chart hydration and metadata characteristics on those routes rather than font loading.
+*\*`/dashboards/interactive` intentionally sets `robots: { index: false, follow: true }` in `app/dashboards/interactive/layout.tsx`.*
+
+## 3. Production Hosting & Deployment Verification (Repository Evidence)
+- **Primary Hosting Provider:** **Hostinger Node.js** (`.hostinger/site.json`: `domain: "dattasable.com"`, `username: "u589680923"`, `type: "nodejs"`).
+- **Vercel Disabled:** `vercel.json` explicitly sets `"git": { "deploymentEnabled": false }`.
+- **Next.js Output Mode (`next.config.ts`):** `standalone` for Linux deployment/CI (`server` mode only when `NEXT_BUILD_OUTPUT=server` for local Windows testing); `compress: true`, `poweredByHeader: false`, `images.formats: ['image/avif', 'image/webp']`.
+- **CI/CD (`.github/workflows/ci.yml`):** Automated Postgres-backed `typecheck`, `lint`, `test`, `audit:editorial`, `build`, `package-standalone.mjs`, Playwright + Axe browser suite, and connected staging checks.

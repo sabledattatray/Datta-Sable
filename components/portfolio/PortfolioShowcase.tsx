@@ -37,7 +37,7 @@ export function FlagshipCard({ project, lead = false }: { project: ProjectData; 
   const destination = project.live || project.github;
   return <article className={`${styles.card} ${lead ? styles.leadCard : ''}`} data-flagship={detail.slug}>
     <Link href={`/portfolio/${detail.slug}`} className={styles.mediaLink} aria-label={`View case study: ${project.title}`}>
-      <WorkImage src={project.image} alt={visual.alt} sizes={lead ? '(max-width: 850px) 100vw, 60vw' : '(max-width: 700px) 100vw, 45vw'} />
+      <WorkImage src={project.image} alt={visual.alt} priority={lead} sizes={lead ? '(max-width: 850px) 100vw, 60vw' : '(max-width: 700px) 100vw, 45vw'} />
       <span className={styles.mediaLabel}>{visual.classification}</span><span className={styles.mediaArrow}><ArrowUpRight size={18} /></span>
     </Link>
     <div className={styles.cardCopy}><div className={styles.cardTop}><span>{String(detail.order).padStart(2, '0')} / {project.category}</span><small>{project.statusBadge}</small></div><h3>{project.title}</h3><p>{project.desc}</p>

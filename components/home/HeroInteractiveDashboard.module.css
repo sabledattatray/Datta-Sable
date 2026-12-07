@@ -617,8 +617,8 @@
 }
 
 .statusPillOk {
-  background: color-mix(in srgb, #059669 14%, transparent);
-  color: #047857;
+  background: color-mix(in srgb, #059669 12%, transparent);
+  color: #065f46;
 }
 
 :global(html.dark) .statusPillOk {
@@ -626,8 +626,8 @@
 }
 
 .statusPillWarn {
-  background: color-mix(in srgb, #d97706 16%, transparent);
-  color: #b45309;
+  background: color-mix(in srgb, #d97706 14%, transparent);
+  color: #92400e;
 }
 
 :global(html.dark) .statusPillWarn {

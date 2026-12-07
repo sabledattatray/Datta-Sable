@@ -114,7 +114,7 @@ export default function Testimonials() {
             fontSize: '1rem',
             maxWidth: '580px',
             lineHeight: 1.7,
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: 'var(--font-body)',
           }}>
             Honest reviews from founders, directors, and growth leads who hired me to build
             their web apps, dashboards, automations, and marketing systems.

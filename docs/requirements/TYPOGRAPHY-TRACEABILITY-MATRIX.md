@@ -1,12 +1,14 @@
 # Typography Traceability Matrix (Mission 95 v2.0.0)
 
-| ID | Requirement | Location | Verification Method | Status |
+| ID | Requirement | Location | Verification Method | Classification |
 |---|---|---|---|---|
-| TYP-01 | Self-hosted `Syne` (`weight: variable`) + `Kanit` (`300–700`) via `next/font/google` | `app/layout.tsx` | `tsc`, `next build`, `14` `.woff2` HTTP `200` requests, Playwright `document.fonts` | Verified Complete |
-| TYP-02 | Centralized fluid typography, leading, tracking & measure tokens (`80px` Hero clamp) | `app/globals.css` | Playwright `getComputedStyle` across `12` viewports (`320px–2560px`) | Verified Complete |
-| TYP-03 | Global compact UI `body` (`Kanit` `15–16px`), `h1..h6` (`Syne`), `.blog-content` (`18px`, `75ch`, `1.75`) | `app/globals.css` | Playwright on `27` routes + visual inspection | Verified Complete |
-| TYP-04 | Reusable semantic `<Typography />` primitives (`19` variants; `Eyebrow` active in `Hero.tsx`) | `components/ui/Typography.tsx`, `components/home/Hero.tsx` | `tsc --noEmit`, `eslint .`, JSX usage audit | Verified Complete |
-| TYP-05 | Reference inner-iframe inspection (`numerique.vamtam.com`) & Hero `80px` visual selection | `docs/audits/TYPOGRAPHY-REFERENCE-AUDIT.md` | Playwright inner-frame inspection + `74.88/80/84/88px` comparison | Verified Complete |
-| TYP-06 | Responsive zero-overflow across all `12` PRD viewports (`320px–2560px`) & `27` routes | Global + CSS Modules | Playwright `scrollWidth <= innerWidth` (`0px` overflow on all checks) | Verified Complete |
-| TYP-07 | WCAG 1.4.12 text-spacing stress test (`0px` overflow) + Lighthouse 3× medians | `output/mission95-verify/` | Playwright text-spacing + production Lighthouse 3× median (`6` routes) | Verified (Manual SR/zoom pending) |
-| TYP-08 | Multilingual non-Latin fallbacks & dark-mode parity | `Kanit` + system fallbacks; `DARK_THEME_ENABLED = false` | Theme locked to light by owner (`ThemeProvider.tsx`) | Deferred by Owner Decision |
+| TYP-01 | Self-hosted `Syne` + `Kanit` (`0` external requests, `Inter` removed) | `app/layout.tsx`, `app/globals.css` | Playwright network audit (`5–7` `.woff2` files, `0` `Inter`) | Verified Complete |
+| TYP-02 | Desktop Hero `80px`, `Syne 600` Nav (Option B), `Syne 600` `13px` Eyebrow, `Kanit 400` Footer | `globals.css`, `Navbar.module.css`, `Hero.module.css`, `Footer.module.css` | Screenshot comparisons + `getComputedStyle` | Verified Complete |
+| TYP-03 | Compact UI `15–16px` (`Kanit`) vs `.blog-content` `18px` (`75ch`, `1.75`) | `app/globals.css` | `216` viewport-template checks | Verified Complete |
+| TYP-04 | `Typography.tsx` architecture (`Eyebrow` active in `Hero.tsx`; CSS-token modules documented) | `components/ui/Typography.tsx`, `components/home/Hero.tsx` | JSX usage audit + `tsc --noEmit` | Verified Complete |
+| TYP-05 | `216` responsive checks (`12` widths × `18` templates) & `244`-route smoke check | Global + route templates | Playwright `vpFailures: []` (`0px` overflow) | Verified Complete |
+| TYP-06 | Best Practices `100` & A11y `98–100` via consent-gated AdSense + targeted A11y fixes | `PerformanceOptimizer.tsx`, `TopAnnouncementBar.module.css`, `ServicesContent.tsx`, `interactive/page.tsx`, `blog/page.tsx` | 3× median Lighthouse across `6` routes | Verified Complete |
+| TYP-07 | Multilingual Devanagari fallback (`Noto Sans Devanagari`, `Nirmala UI`) | `app/globals.css`, `/blog/mastering-marathi-typing-windows` | Computed CSS + screenshot `multilingual-marathi-1440.png` | Verified Complete |
+| TYP-08 | Manual NVDA/VoiceOver & 200%/400% zoom pass; remaining Axe items (`/`, `/dashboards/interactive`, `/contact`) | `docs/audits/TYPOGRAPHY-ACCESSIBILITY-REPORT.md` | Axe sweep + owner checklist | Partially Verified |
+| TYP-09 | Dark-mode typography parity | `components/ThemeProvider.tsx` (`DARK_THEME_ENABLED = false`) | Owner theme lock | Deferred by Owner Decision |
+| TYP-10 | `/careers` retired route (`404`) | `app/careers/page.tsx` (`notFound()`) | Source inspection + smoke test | Not Applicable |
