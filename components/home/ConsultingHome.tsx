@@ -1,5 +1,4 @@
 import EngineeringProducts from './EngineeringProducts';
-import DeferredAnalytics from './DeferredAnalytics';
 import CommunityContributions from '@/components/CommunityContributions';
 import HomeGraphic from './HomeGraphic';
 import Link from 'next/link';
@@ -75,8 +74,6 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
       </article>)}</div>
       <div className={styles.relatedWork}><span>Also explore: portfolio demonstrations using synthetic data.</span>{featuredProjects.slice(0, 2).map(project => <Link href={project.liveUrl} key={project.id}>{project.title}</Link>)}</div>
     </section>
-
-<section className={styles.section} aria-label="Interactive analytics demonstration"><SectionHeading label="LAB / ANALYTICS" title="Explore a synthetic reporting model." /><DeferredAnalytics /></section>
 
 <section className={styles.section} aria-label="Technology ecosystem">
       <div className={styles.stackHeading}>
