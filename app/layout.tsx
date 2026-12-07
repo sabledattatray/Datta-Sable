@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { Syne, Kanit } from 'next/font/google';
 import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
@@ -18,6 +19,20 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
 };
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+  weight: 'variable',
+});
+
+const kanit = Kanit({
+  subsets: ['latin'],
+  variable: '--font-kanit',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700'],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dattasable.com'),
@@ -75,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const typography = await getPublicTypography();
 
   return (
-    <html lang="en" suppressHydrationWarning className="light">
+    <html lang="en" suppressHydrationWarning className={`light ${syne.variable} ${kanit.variable}`}>
       <head>
         <meta name="color-scheme" content="light" />
         <meta name="google-adsense-account" content="ca-pub-4242010382827250" />
@@ -83,9 +98,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
         <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full LLM Context" />
         <link rel="describedby" href="/llms.txt" title="LLM Site Overview" />
-        {/* Preload the default site's above-the-fold fonts. Other fonts load when used. */}
-        <link rel="preload" href="/fonts/syne-latin-600-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
         <script
           id="json-ld"
