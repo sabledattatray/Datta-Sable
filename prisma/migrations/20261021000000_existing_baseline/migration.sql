@@ -49,7 +49,7 @@ CREATE TABLE "Project" (
     "description" TEXT NOT NULL,
     "impact" TEXT,
     "tools" TEXT[],
-    "color" TEXT DEFAULT '#c9f31d',
+    "color" TEXT DEFAULT '#1591EA',
     "imageUrl" TEXT,
     "client" TEXT,
     "problem" TEXT,

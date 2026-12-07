@@ -95,7 +95,7 @@ export default function SystemDemoPage() {
                   {/* Mock Visual Progress */}
                   <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {[Server, Database, Layers, Play].map((Icon, i) => (
-                      <div key={i} className={`p-6 border border-[#1a1a1a] flex flex-col items-center justify-center gap-4 transition-colors ${activeStep === i ? 'bg-[rgba(201,243,29,0.05)] border-[rgba(201,243,29,0.2)]' : ''}`}>
+                      <div key={i} className={`p-6 border border-[#1a1a1a] flex flex-col items-center justify-center gap-4 transition-colors ${activeStep === i ? 'bg-[rgba(21,145,234,0.05)] border-[rgba(21,145,234,0.2)]' : ''}`}>
                         <Icon size={24} className={activeStep === i ? 'text-[var(--accent)]' : 'opacity-20'} />
                         <div className="h-[2px] w-full bg-[#111]">
                           {activeStep === i && <motion.div initial={{ width: 0 }} animate={{ width: '100%' }} className="h-full bg-[var(--accent)]" />}

@@ -58,7 +58,7 @@ export default function OGPreviewPage() {
           width: '180px', 
           height: '180px', 
           borderRadius: '50%', 
-          border: '2px solid var(--accent, #C9F31D)',
+          border: '2px solid var(--accent, #1591EA)',
           padding: '8px',
           marginBottom: '30px',
           position: 'relative'
@@ -83,7 +83,7 @@ export default function OGPreviewPage() {
             bottom: '-10px', 
             right: '-10px', 
             background: '#060606', 
-            border: '1px solid #C9F31D',
+            border: '1px solid #1591EA',
             padding: '4px 12px',
             fontSize: 'var(--text-small)',
             fontWeight: 700,
@@ -178,13 +178,13 @@ export default function OGPreviewPage() {
           gap: '10px',
           opacity: 0.5
         }}>
-          <Globe size={14} color="#C9F31D" />
+          <Globe size={14} color="#1591EA" />
           <div style={{ fontSize: 'var(--text-small)', fontWeight: 700, letterSpacing: '0.2em' }}>DATTASABLE.COM</div>
         </div>
       </div>
 
       {/* Decorative Accents */}
-      <div style={{ position: 'absolute', top: 0, right: 0, width: '100px', height: '100px', borderTop: '1px solid #C9F31D', borderRight: '1px solid #C9F31D', opacity: 0.1 }} />
+      <div style={{ position: 'absolute', top: 0, right: 0, width: '100px', height: '100px', borderTop: '1px solid #1591EA', borderRight: '1px solid #1591EA', opacity: 0.1 }} />
       <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100px', height: '100px', borderBottom: '1px solid #00C9F2', borderLeft: '1px solid #00C9F2', opacity: 0.1 }} />
     </div>
   );

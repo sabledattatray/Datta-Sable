@@ -398,11 +398,11 @@
 .filterBtnActive {
   background: var(--text);
   border-color: var(--text);
-  color: var(--bg);
+  color: #ffffff;
 }
 
 .filterBtnActive:hover {
-  color: var(--bg);
+  color: #ffffff;
 }
 
 .categorySection {

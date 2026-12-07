@@ -31,7 +31,7 @@
   .signIn,.headerAccount{display:none}
   .theme{width:44px;height:44px;border:0;border-radius:12px}
   .theme>button{width:44px!important;height:44px!important;border-radius:12px;color:var(--muted)}
-  .menuToggle{display:flex;width:auto;min-width:86px;min-height:44px;height:44px;padding:0 12px;gap:10px;border-radius:12px;background:var(--text);color:var(--bg);border:1px solid var(--text);font-size:14px;font-weight:600;line-height:1}
+  .menuToggle{display:flex;width:auto;min-width:86px;min-height:44px;height:44px;padding:0 12px;gap:10px;border-radius:12px;background:var(--text);color:#ffffff;border:1px solid var(--text);font-size:14px;font-weight:600;line-height:1}
   .menuToggle svg{width:18px;height:18px}
   .mobileBackdrop{background:#02061780;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .mobilePanel{inset:10px 10px 10px auto;width:min(440px,calc(100vw - 20px));height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:0 24px 100px #02061740;animation:directorySlide .25s cubic-bezier(.2,.8,.2,1);isolation:isolate}

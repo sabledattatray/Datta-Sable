@@ -75,7 +75,7 @@ model Project {
   description String   @db.Text
   impact      String?
   tools       String[] // Array of tools used
-  color       String?  @default("#c9f31d")
+  color       String?  @default("#1591EA")
   imageUrl    String?
   client      String?
   problem     String?  @db.Text

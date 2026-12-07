@@ -67,7 +67,7 @@ body {
 .cover-badge {
   background: rgba(201, 243, 29, 0.15);
   border: 1px solid rgba(201, 243, 29, 0.4);
-  color: #c9f31d;
+  color: #1591EA;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -108,7 +108,7 @@ body {
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 .cover-title span {
-  background: linear-gradient(135deg, #c9f31d 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #1591EA 0%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -134,7 +134,7 @@ body {
 .cover-highlight-num {
   font-size: 20px;
   font-weight: 800;
-  color: #c9f31d;
+  color: #1591EA;
   margin-bottom: 4px;
 }
 .cover-highlight-text {
@@ -189,7 +189,7 @@ body {
   letter-spacing: 0.08em;
 }
 .page-header .accent {
-  color: #c9f31d;
+  color: #1591EA;
   font-weight: 700;
 }
 .page-footer {
@@ -202,7 +202,7 @@ body {
   color: #64748b;
 }
 .page-footer .page-num {
-  color: #c9f31d;
+  color: #1591EA;
   font-weight: 700;
   font-size: 10.5px;
 }
@@ -280,7 +280,7 @@ li strong {
 }
 .callout-tip {
   background: rgba(201, 243, 29, 0.08);
-  border-left: 3px solid #c9f31d;
+  border-left: 3px solid #1591EA;
   color: #e2e8f0;
 }
 .callout-warn {
@@ -296,7 +296,7 @@ li strong {
   margin-bottom: 3px;
   display: block;
 }
-.callout-tip .callout-title { color: #c9f31d; }
+.callout-tip .callout-title { color: #1591EA; }
 .callout-warn .callout-title { color: #f59e0b; }
 .callout-summary .callout-title { color: #38bdf8; }
 
@@ -340,7 +340,7 @@ li strong {
   word-break: break-word;
 }
 .code-keyword { color: #38bdf8; font-weight: 600; }
-.code-func { color: #c9f31d; }
+.code-func { color: #1591EA; }
 .code-str { color: #34d399; }
 .code-comment { color: #64748b; font-style: italic; }
 
@@ -358,7 +358,7 @@ li strong {
 }
 .grid-card h3 {
   font-size: 11.5px;
-  color: #c9f31d;
+  color: #1591EA;
   margin-bottom: 4px;
   font-weight: 600;
 }
@@ -415,7 +415,7 @@ li strong {
 .checkbox-box {
   width: 13px;
   height: 13px;
-  border: 1.5px solid #c9f31d;
+  border: 1.5px solid #1591EA;
   border-radius: 3px;
   margin-top: 1px;
   flex-shrink: 0;
@@ -426,7 +426,7 @@ li strong {
 .checkbox-inner {
   width: 7px;
   height: 7px;
-  background: #c9f31d;
+  background: #1591EA;
   border-radius: 1px;
 }
 """

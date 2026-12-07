@@ -22,8 +22,8 @@ const DATA: any = {
       revChg: [+18.4, 'up'], custChg: [+9.2, 'up'], dealChg: [+4.7, 'up'], winChg: [+1.1, 'up'],
       monthly: [520, 580, 610, 680, 720, 750, 680, 770, 800, 860, 900, 960],
       target: [550, 600, 640, 700, 730, 760, 710, 780, 820, 870, 910, 950],
-      channels: [{ n: 'Direct', v: 45, m: '$3.78M', c: '#c9f31d' }, { n: 'Partner', v: 30, m: '$2.52M', c: '#00d4ff' }, { n: 'Online', v: 25, m: '$2.10M', c: '#8b5cf6' }],
-      regions: [{ n: 'North AM', v: 88, m: '$3.7M', c: '#c9f31d' }, { n: 'Europe', v: 64, m: '$2.1M', c: '#00d4ff' }, { n: 'APAC', v: 48, m: '$1.5M', c: '#8b5cf6' }, { n: 'LATAM', v: 20, m: '$0.6M', c: '#ef4444' }],
+      channels: [{ n: 'Direct', v: 45, m: '$3.78M', c: '#1591EA' }, { n: 'Partner', v: 30, m: '$2.52M', c: '#00d4ff' }, { n: 'Online', v: 25, m: '$2.10M', c: '#8b5cf6' }],
+      regions: [{ n: 'North AM', v: 88, m: '$3.7M', c: '#1591EA' }, { n: 'Europe', v: 64, m: '$2.1M', c: '#00d4ff' }, { n: 'APAC', v: 48, m: '$1.5M', c: '#8b5cf6' }, { n: 'LATAM', v: 20, m: '$0.6M', c: '#ef4444' }],
       products: [{ n: 'Enterprise Suite', v: '$2.1M', chg: '+24%', up: true }, { n: 'Pro Platform', v: '$1.8M', chg: '+11%', up: true }, { n: 'Analytics Add-on', v: '$1.4M', chg: '+8%', up: true }, { n: 'Starter Pack', v: '$0.9M', chg: '-3%', up: false }],
       funnel: [{ n: 'Leads', v: 12400, pct: 100 }, { n: 'Qualified', v: 6820, pct: 55 }, { n: 'Proposals', v: 3100, pct: 25 }, { n: 'Closed Won', v: 1284, pct: 10.4 }]
     },
@@ -32,8 +32,8 @@ const DATA: any = {
       revChg: [+22, 'up'], custChg: [+14, 'up'], dealChg: [+5, 'up'], winChg: [+1.5, 'up'],
       monthly: [235, 261, 275, 306, 324, 338, 306, 347, 360, 387, 405, 432],
       target: [248, 270, 288, 315, 329, 342, 320, 351, 369, 392, 410, 428],
-      channels: [{ n: 'Direct', v: 100, m: '$3.78M', c: '#c9f31d' }],
-      regions: [{ n: 'North AM', v: 90, m: '$1.7M', c: '#c9f31d' }, { n: 'Europe', v: 70, m: '$1.0M', c: '#00d4ff' }],
+      channels: [{ n: 'Direct', v: 100, m: '$3.78M', c: '#1591EA' }],
+      regions: [{ n: 'North AM', v: 90, m: '$1.7M', c: '#1591EA' }, { n: 'Europe', v: 70, m: '$1.0M', c: '#00d4ff' }],
       products: [{ n: 'Enterprise Suite', v: '$1.2M', chg: '+28%', up: true }, { n: 'Pro Platform', v: '$1.0M', chg: '+15%', up: true }],
       funnel: [{ n: 'Leads', v: 5580, pct: 100 }, { n: 'Qualified', v: 3348, pct: 60 }, { n: 'Closed Won', v: 578, pct: 10.4 }]
     }
@@ -44,8 +44,8 @@ const DATA: any = {
       revChg: [+11.2, 'up'], custChg: [+6.0, 'up'], dealChg: [+2.1, 'up'], winChg: [+0.4, 'up'],
       monthly: [440, 490, 515, 575, 610, 635, 575, 655, 680, 730, 760, 815],
       target: [460, 510, 540, 595, 625, 645, 595, 665, 695, 745, 775, 820],
-      channels: [{ n: 'Direct', v: 42, m: '$2.98M', c: '#c9f31d' }, { n: 'Partner', v: 31, m: '$2.20M', c: '#00d4ff' }, { n: 'Online', v: 27, m: '$1.92M', c: '#8b5cf6' }],
-      regions: [{ n: 'North AM', v: 85, m: '$3.1M', c: '#c9f31d' }, { n: 'Europe', v: 60, m: '$1.8M', c: '#00d4ff' }],
+      channels: [{ n: 'Direct', v: 42, m: '$2.98M', c: '#1591EA' }, { n: 'Partner', v: 31, m: '$2.20M', c: '#00d4ff' }, { n: 'Online', v: 27, m: '$1.92M', c: '#8b5cf6' }],
+      regions: [{ n: 'North AM', v: 85, m: '$3.1M', c: '#1591EA' }, { n: 'Europe', v: 60, m: '$1.8M', c: '#00d4ff' }],
       products: [{ n: 'Enterprise Suite', v: '$1.7M', chg: '+15%', up: true }, { n: 'Pro Platform', v: '$1.6M', chg: '+8%', up: true }],
       funnel: [{ n: 'Leads', v: 11800, pct: 100 }, { n: 'Closed Won', v: 1098, pct: 9.3 }]
     }
@@ -115,7 +115,7 @@ export default function RevenueIntelligence() {
         name: 'Revenue',
         type: 'bar',
         data: data.monthly,
-        itemStyle: { color: '#c9f31d', borderRadius: [2, 2, 0, 0] },
+        itemStyle: { color: '#1591EA', borderRadius: [2, 2, 0, 0] },
         barWidth: '40%'
       },
       {
@@ -178,7 +178,7 @@ export default function RevenueIntelligence() {
               <button 
                 key={y} 
                 onClick={() => setYear(y)}
-                className={`px-4 py-1.5 text-[length:var(--text-small)] mono transition-all border ${year === y ? 'bg-[var(--accent)] text-black border-[var(--accent)] font-bold shadow-[0_0_10px_rgba(201,243,29,0.2)]' : 'bg-black text-[var(--muted)] border-[var(--border)] hover:border-[var(--accent)]/50 hover:text-white'}`}
+                className={`px-4 py-1.5 text-[length:var(--text-small)] mono transition-all border ${year === y ? 'bg-[var(--accent)] text-black border-[var(--accent)] font-bold shadow-[0_0_10px_rgba(21,145,234,0.2)]' : 'bg-black text-[var(--muted)] border-[var(--border)] hover:border-[var(--accent)]/50 hover:text-white'}`}
               >
                 {y}
               </button>
@@ -203,7 +203,7 @@ export default function RevenueIntelligence() {
         <div className="p-6 space-y-6">
           {/* KPI Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard label="Total Revenue" value={data.rev} chg={data.revChg} icon={DollarSign} color="#c9f31d" />
+            <StatCard label="Total Revenue" value={data.rev} chg={data.revChg} icon={DollarSign} color="#1591EA" />
             <StatCard label="New Customers" value={data.cust} chg={data.custChg} icon={Users} color="#00d4ff" />
             <StatCard label="Avg Deal Size" value={data.deal} chg={data.dealChg} icon={Zap} color="#8b5cf6" />
             <StatCard label="Win Rate" value={data.win} chg={data.winChg} icon={Target} color="#f59e0b" />

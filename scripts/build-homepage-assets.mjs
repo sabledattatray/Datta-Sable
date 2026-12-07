@@ -17,7 +17,7 @@ const frame = (label, background = '#eaf0f5') => svg(`
   <text x="590" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#65778a">${label.toLowerCase()}</text>`);
 
 function darkArtwork(buffer) {
-  const colors = { '#eaf0f5':'#14171b', '#edf2f7':'#14171b', '#cbd5df':'#30363e', '#c6d2df':'#30363e', '#43576c':'#a1aab6', '#52677a':'#a1aab6', '#d5dfe8':'#090b0e', '#fff':'#20252c', '#bbc9d6':'#3a434e', '#9bafc0':'#737f8c', '#65778a':'#a1aab6', '#172b40':'#f4f4f5', '#0059b3':'#c9f31d', '#7892ac':'#707e8e', '#b9c9d8':'#3a434e', '#f7f9fc':'#1b2026', '#d9e9f8':'#354208' };
+  const colors = { '#eaf0f5':'#14171b', '#edf2f7':'#14171b', '#cbd5df':'#30363e', '#c6d2df':'#30363e', '#43576c':'#a1aab6', '#52677a':'#a1aab6', '#d5dfe8':'#090b0e', '#fff':'#20252c', '#bbc9d6':'#3a434e', '#9bafc0':'#737f8c', '#65778a':'#a1aab6', '#172b40':'#f4f4f5', '#0059b3':'#1591EA', '#7892ac':'#707e8e', '#b9c9d8':'#3a434e', '#f7f9fc':'#1b2026', '#d9e9f8':'#354208' };
   let source=buffer.toString().replace(/#[a-fA-F0-9]{3,6}/g, color=>colors[color] || color);
   // Dark ink on the lime validation node.
   source=source.replace('stroke="#20252c" stroke-width="3"','stroke="#14171b" stroke-width="3"').replace('font-weight="600" fill="#20252c">Validate','font-weight="600" fill="#14171b">Validate');

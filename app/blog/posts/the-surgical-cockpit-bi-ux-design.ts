@@ -101,7 +101,7 @@ interface TelemetryCardProps {
 }
 
 const STATUS_TOKEN: Record&lt;Severity, { border: string; badge: string }&gt; = {
-  nominal: { border: '#26262b', badge: '#c9f31d' },
+  nominal: { border: '#26262b', badge: '#1591EA' },
   warning: { border: '#854d0e', badge: '#facc15' },
   critical: { border: '#991b1b', badge: '#f87171' }
 };

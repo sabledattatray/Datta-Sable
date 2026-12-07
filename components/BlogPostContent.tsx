@@ -332,7 +332,6 @@ export default function BlogPostContent({
             style={{ width: '100%', height: 'auto', display: 'block' }}
             sizes="(max-width: 1099px) 100vw, 954px"
           />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.3))', pointerEvents: 'none' }} />
         </div>
 
         <div className="flex items-center gap-3" style={{ borderBottom: '1px solid var(--border)', marginBottom: 32, paddingBottom: 24 }}>

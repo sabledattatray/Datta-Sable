@@ -11,7 +11,7 @@ const testimonials = [
     role: "VP of Product",
     company: "APEXPAY SOLUTIONS",
     icon: Globe,
-    color: "#c9f31d",
+    color: "#1591EA",
     tag: "Next.js · SEO",
     rating: 5,
   },

@@ -21,7 +21,7 @@ def create_rider_ops_template(output_path):
     navy_card = "1C2541"
     navy_accent = "3A506B"
     cyan_accent = "00F0FF"
-    lime_accent = "C9F31D"
+    lime_accent = "1591EA"
     white = "FFFFFF"
     gray_light = "F4F6F8"
     gray_border = "D0D7DE"

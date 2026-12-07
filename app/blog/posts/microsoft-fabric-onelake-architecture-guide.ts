@@ -941,8 +941,8 @@ export const microsoftFabricOneLakeArchitectureGuidePost = {
   <h4 style="font-family: Syne, sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text); font-weight: 700;">Microsoft Fabric Curriculum progression</h4>
   <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.5;">Continue your progression through the structured topical learning path:</p>
   <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <a href="/blog/microsoft-fabric-medallion-architecture-guide" style="background: var(--accent); color: #000; padding: 0.55rem 1.25rem; font-weight: 700; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px;">Next: Medallion Architecture &rarr;</a>
-      <a href="/blog/power-bi-direct-lake-performance-tuning-fabric" style="background: var(--accent); color: #000; padding: 0.55rem 1.25rem; font-weight: 700; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px;">Next: Direct Lake Mode &rarr;</a>
+      <a href="/blog/microsoft-fabric-medallion-architecture-guide" style="background: var(--accent); color: #ffffff; padding: 0.55rem 1.25rem; font-weight: 700; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px;">Next: Medallion Architecture &rarr;</a>
+      <a href="/blog/power-bi-direct-lake-performance-tuning-fabric" style="background: var(--accent); color: #ffffff; padding: 0.55rem 1.25rem; font-weight: 700; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px;">Next: Direct Lake Mode &rarr;</a>
   </div>
 </div>
 <!-- PROGRESSION_END -->
@@ -959,7 +959,7 @@ export const microsoftFabricOneLakeArchitectureGuidePost = {
   <h4 style="font-family: Syne, sans-serif; font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text);">Want to become a Microsoft Fabric Architect?</h4>
   <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Start here to scale your data engineering career with our certification resources and mentorship paths.</p>
   <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-    <a href="/blog/microsoft-fabric-architecture-explained-2026" style="background: var(--accent); color: #000; padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Start Here</a>
+    <a href="/blog/microsoft-fabric-architecture-explained-2026" style="background: var(--accent); color: #ffffff; padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Start Here</a>
     <a href="/mentorship" style="border: 1px solid var(--accent); color: var(--text); padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Mentorship</a>
     <a href="/blog/microsoft-fabric-certification-roadmap-2026" style="border: 1px solid var(--border); color: var(--muted); padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Certification Roadmap</a>
   </div>

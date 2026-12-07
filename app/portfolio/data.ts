@@ -180,7 +180,7 @@ export const featuredProjects: FeaturedProject[] = [
     statusLabel: 'Live Interactive Solution',
     provenanceLabel: 'Synthetic Multi-Regional CRM Dataset (1,850 Opportunities)',
     image: '/images/dashboards/sales_pipeline_preview.webp',
-    color: '#c9f31d',
+    color: '#1591EA',
     tools: ['Power BI', 'DAX Time Intelligence', 'SQL Server', 'Power Query'],
     businessQuestion:
       'Where are high-value enterprise deals stalling in the sales funnel, and what is the realistic, risk-adjusted revenue forecast for the next 90 days across sales territories?',

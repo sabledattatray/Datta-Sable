@@ -676,7 +676,7 @@ D -->|Direct Lake Connection| E[Power BI Reporting Layer]
     Analytics Engineer, Data Engineer, BI Developer, or SQL AI Developer? <br />
     Leave a comment below or connect with me on LinkedIn to discuss your Microsoft Fabric career roadmap.
   </p>
-  <a href="/blog" style="display: inline-block; background: var(--accent); color: #000; padding: 1rem 2rem; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; text-decoration: none; border-radius: 4px;">
+  <a href="/blog" style="display: inline-block; background: var(--accent); color: #ffffff; padding: 1rem 2rem; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; text-decoration: none; border-radius: 4px;">
     Explore More Data Strategy Guides
   </a>
 </div>
@@ -1121,7 +1121,7 @@ D -->|Direct Lake Connection| E[Power BI Reporting Layer]
       <div style="background: var(--surface2); padding: 1.5rem; border: 1px solid var(--border); border-radius: 4px; margin: 2rem 0; text-align: center;">
         <h4 style="margin-bottom: 0.5rem; color: var(--text);">Official Campaign Registration & Form Link:</h4>
         <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--muted);">Ensure you are signed in to the Fabric Community before opening the form.</p>
-        <a href="https://community.fabric.microsoft.com/t5/custom/page/page-id/campaign_form?campaignID=Y2FtcGFpZ24tMTc4MTEwNTMxMDAxMQ==" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: var(--accent); color: #000; padding: 0.8rem 1.8rem; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; text-decoration: none; border-radius: 0;">
+        <a href="https://community.fabric.microsoft.com/t5/custom/page/page-id/campaign_form?campaignID=Y2FtcGFpZ24tMTc4MTEwNTMxMDAxMQ==" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: var(--accent); color: #ffffff; padding: 0.8rem 1.8rem; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; text-decoration: none; border-radius: 0;">
           Access Free Voucher Request Form
         </a>
       </div>
@@ -1547,8 +1547,8 @@ graph TD
             Email --> Agent
             Agent --> Final[User Output: Flight Booked & Email Sent]
             
-            style Agent fill:#c9f31d,stroke:#000000,color:#000000
-            style Final fill:#111111,stroke:#c9f31d,stroke-width:2px,color:#ffffff
+            style Agent fill:#1591EA,stroke:#000000,color:#ffffff000
+            style Final fill:#111111,stroke:#1591EA,stroke-width:2px,color:#ffffff
         </pre>
       </div>
 
@@ -1912,7 +1912,7 @@ export default async function EdgeCatalog() {
       <div style="margin: 3rem 0; padding: 2rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--accent); text-align: center;">
         <h3 style="margin-top: 0;">Verified Transparency</h3>
         <p>I believe in absolute transparency when it comes to performance engineering. You can download the full, unedited GTmetrix audit report for this platform below.</p>
-        <a href="/GTmetrix-report-dattasable.com-20260506T083218-U79ZcZDG.pdf" target="_blank" style="display: inline-block; background: var(--accent); color: var(--bg); padding: 1rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; margin-top: 1rem; transition: transform 0.2s ease;">
+        <a href="/GTmetrix-report-dattasable.com-20260506T083218-U79ZcZDG.pdf" target="_blank" style="display: inline-block; background: var(--accent); color: #ffffff; padding: 1rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; margin-top: 1rem; transition: transform 0.2s ease;">
           DOWNLOAD FULL AUDIT REPORT (PDF)
         </a>
       </div>
@@ -4688,7 +4688,7 @@ spark.sql("VACUUM gold_sales_reporting RETAIN 168 HOURS")</code></pre>
 <p>By shifting your data modeling and transformation pipeline upstream into Spark and keeping your semantic models clean, you can fully exploit the raw speed of Direct Lake. Combine Delta compaction, V-Order sorting, and efficient column selection to build enterprise-scale dashboards that load in milliseconds at zero extra capacity cost.</p>`,
     readTime: 12,
     date: "June 25, 2026",
-    color: "#c9f31d",
+    color: "#1591EA",
     icon: "Database",
     image: "/images/blog/advanced-power-bi-direct-lake-performance-tuning.webp",
     tags: ["Microsoft Fabric","Power BI","Direct Lake","Performance","Data Architecture"]

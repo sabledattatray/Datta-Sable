@@ -5,7 +5,7 @@
 .pageWrapper {
   width: 100%;
   min-height: 100vh;
-  background-color: var(--bg);
+  background-color: #ffffff;
   color: var(--text);
   padding-bottom: 90px;
 }

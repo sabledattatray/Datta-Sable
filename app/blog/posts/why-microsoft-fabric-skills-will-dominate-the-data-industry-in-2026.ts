@@ -283,7 +283,7 @@ graph TD
     style B fill:#161b22,stroke:#30363d,stroke-width:1px,color:#fff
     style C fill:#161b22,stroke:#30363d,stroke-width:1px,color:#fff
     style D fill:#21262d,stroke:#30363d,stroke-width:1px,color:#fff
-    style E fill:#00e5ff,stroke:#00e5ff,stroke-width:2px,color:#000
+    style E fill:#00e5ff,stroke:#00e5ff,stroke-width:2px,color:#ffffff
     style F fill:#21262d,stroke:#30363d,stroke-width:1px,color:#fff
 
     A[Source Systems: SQL Server, APIs, IoT] -->|Data Factory Pipelines / Dataflows Gen2| B[Bronze Lakehouse: Raw files & semi-structured JSON]
@@ -371,7 +371,7 @@ graph TD
   <h4 style="font-family: Syne, sans-serif; font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text);">Want to become a Microsoft Fabric Architect?</h4>
   <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Start here to scale your data engineering career with our certification resources and mentorship paths.</p>
   <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-    <a href="/blog/microsoft-fabric-architecture-explained-2026" style="background: var(--accent); color: #000; padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Start Here</a>
+    <a href="/blog/microsoft-fabric-architecture-explained-2026" style="background: var(--accent); color: #ffffff; padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Start Here</a>
     <a href="/mentorship" style="border: 1px solid var(--accent); color: var(--text); padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Mentorship</a>
     <a href="/blog/microsoft-fabric-certification-roadmap-2026" style="border: 1px solid var(--border); color: var(--muted); padding: 0.6rem 1.5rem; font-weight: 700; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Certification Roadmap</a>
   </div>

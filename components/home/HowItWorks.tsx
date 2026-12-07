@@ -50,7 +50,7 @@ export default function HowItWorks() {
                 className="flex flex-col items-center text-center"
               >
                 <div 
-                  className="w-[90px] h-[90px] rounded-full flex items-center justify-center mb-8 bg-[var(--surface)] border border-[var(--border)] shadow-[0_0_30px_rgba(201,243,29,0.05)]"
+                  className="w-[90px] h-[90px] rounded-full flex items-center justify-center mb-8 bg-[var(--surface)] border border-[var(--border)] shadow-[0_0_30px_rgba(21,145,234,0.05)]"
                   style={{ color: step.color }}
                 >
                   {step.icon}

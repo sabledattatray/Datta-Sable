@@ -119,7 +119,7 @@ export const dashboardUxPrinciplesPost = {
   --border: #222222;
   --text: #f3f4f6;
   --muted: #9ca3af;
-  --accent: #c9f31d;
+  --accent: #1591EA;
   --red: #ef4444;
 }</code></pre>
  

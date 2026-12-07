@@ -122,7 +122,7 @@ export default function InteractiveDashboard() {
       smooth: true,
       data: liveData,
       symbol: 'none',
-      lineStyle: { width: 3, color: '#c9f31d' },
+      lineStyle: { width: 3, color: '#1591EA' },
       areaStyle: {
         color: {
           type: 'linear',
@@ -149,7 +149,7 @@ export default function InteractiveDashboard() {
       label: { show: false },
       emphasis: { label: { show: true, fontSize: '14', fontWeight: 'bold', color: '#fff' } },
       data: [
-        { value: 1048, name: 'North America', itemStyle: { color: '#c9f31d' } },
+        { value: 1048, name: 'North America', itemStyle: { color: '#1591EA' } },
         { value: 735, name: 'Europe', itemStyle: { color: '#00d4ff' } },
         { value: 580, name: 'Asia', itemStyle: { color: '#8b5cf6' } },
         { value: 484, name: 'Others', itemStyle: { color: '#333' } }
@@ -186,7 +186,7 @@ export default function InteractiveDashboard() {
         <div className="border-b border-[var(--border)] bg-[var(--surface2)]/30 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="relative">
-              <div className="w-12 h-12 rounded bg-[var(--accent)] flex items-center justify-center text-white shadow-[0_0_20px_rgba(30,58,138,0.25)]">
+              <div className="w-12 h-12 rounded bg-[var(--accent)] flex items-center justify-center text-white shadow-[0_0_20px_rgba(21,145,234,0.25)]">
                 <Activity size={24} />
               </div>
               <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-black border border-[var(--border)] rounded-full flex items-center justify-center">

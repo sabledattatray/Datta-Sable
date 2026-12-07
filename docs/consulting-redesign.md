@@ -149,7 +149,7 @@ No redesign changes were committed, staged or pushed. Remote `main` received onl
 
 Added deterministic WebP compositions from existing portfolio screenshots, an original vector reporting diagram rasterized with Sharp, and an optimized crop of the existing author portrait. No new generated photographs or fabricated application screens were introduced. Asset dimensions and byte sizes are recorded in `public/images/home/manifest.json`; regenerate with `node scripts/build-homepage-assets.mjs`.
 
-The homepage now includes project previews near the hero, three illustrated service columns with expandable capabilities, less prominent case-study detail, restrained engagement layouts, and a project-brief panel beside the FAQ. The panel provides useful preparation prompts and a tracked contact link. Light theme retains #0059B3; dark theme retains #C9F31D.
+The homepage now includes project previews near the hero, three illustrated service columns with expandable capabilities, less prominent case-study detail, restrained engagement layouts, and a project-brief panel beside the FAQ. The panel provides useful preparation prompts and a tracked contact link. Light theme retains #0059B3; dark theme retains #1591EA.
 
 TypeScript and scoped ESLint checks passed. Desktop light/dark and 390px mobile imagery were visually reviewed; no broken images or horizontal overflow were found in the mobile DOM check.
 

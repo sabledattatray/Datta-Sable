@@ -294,8 +294,8 @@ graph TD
         F --> G[Enterprise Dashboards & Copilot]
     end
     
-    style B fill:transparent,stroke:#c9f31d,stroke-width:2px,color:#ffffff
-    style F fill:transparent,stroke:#c9f31d,stroke-width:2px,color:#ffffff
+    style B fill:transparent,stroke:#1591EA,stroke-width:2px,color:#ffffff
+    style F fill:transparent,stroke:#1591EA,stroke-width:2px,color:#ffffff
     style C fill:transparent,stroke:#475569,stroke-width:1px,color:#ffffff
     style E fill:transparent,stroke:#475569,stroke-width:1px,color:#ffffff
 </code></pre>
