@@ -370,9 +370,9 @@ export default function HeroInteractiveDashboard() {
           <div className={styles.card}>
             <div className={styles.cardHeader}>
               <div>
-                <h3 className={styles.cardTitle}>
+                <h2 className={styles.cardTitle}>
                   {page === 'margin' ? 'Monthly Margin % vs Target' : page === 'delivery' ? 'Monthly SLA Compliance' : 'Monthly Revenue vs Target'}
-                </h3>
+                </h2>
                 <span className={styles.cardSub}>
                   {activeBar.month}:{' '}
                   {page === 'margin'
@@ -474,7 +474,7 @@ export default function HeroInteractiveDashboard() {
           {/* Right Donut Visual */}
           <div className={styles.card}>
             <div className={styles.cardHeader}>
-              <h3 className={styles.cardTitle}>Service Line Mix</h3>
+              <h2 className={styles.cardTitle}>Service Line Mix</h2>
               <span className={styles.cardSub}>{streamMeta ? streamMeta.short : 'Click to filter'}</span>
             </div>
 
