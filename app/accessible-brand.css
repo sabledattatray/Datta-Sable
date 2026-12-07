@@ -69,3 +69,23 @@
   font-size: 1rem !important;
   line-height: 1.65 !important;
 }
+
+
+/* Close contrast gaps found by the full route and viewport audit. */
+.light [aria-controls="navigation-panel-Services"] {
+  color: #0866A8 !important;
+}
+
+#main-content [class*="process"] small,
+#main-content a[href$="#selected-work"] small,
+#main-content a[href$="#project-library"] small,
+#main-content a[href$="#working-together"] small,
+#main-content a[href$="#contact-section"] small {
+  color: #0866A8 !important;
+}
+
+#main-content [class*="heroCopy"] p a {
+  color: #0866A8 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.16em;
+}
