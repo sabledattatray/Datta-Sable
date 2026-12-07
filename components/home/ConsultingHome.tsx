@@ -3,7 +3,7 @@ import CommunityContributions from '@/components/CommunityContributions';
 import HomeGraphic from './HomeGraphic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ShieldCheck, LockKeyhole, ClipboardCheck, Code2, Database, Globe2, Workflow, BarChart3, ArrowRight, ArrowUpRight, BookOpen, Truck, Landmark, Rocket, UsersRound, Store, Handshake } from 'lucide-react';
+import { Check, ShieldCheck, LockKeyhole, ClipboardCheck, Code2, Globe2, BarChart3, ArrowRight, ArrowUpRight, BookOpen, Truck, Landmark, Rocket, UsersRound, Store, Handshake } from 'lucide-react';
 import { flagshipProjects, featuredProjects } from '@/app/portfolio/data';
 import { businessSolutions, clientFaqs, consultingServices, engagements } from '@/lib/consulting-content';
 import type { PublicBlogPost } from '@/lib/blog-posts';
@@ -73,29 +73,6 @@ export default function ConsultingHome({ posts, articleCount, categoryCount, cam
         <div className={styles.projectBody}><span className={styles.eyebrow}>{project.category}</span><h3>{project.title.split(' — ')[0]}</h3><p>{project.desc}</p>{index === 0 && <details className={styles.projectProblem}><summary>Behind the build</summary><strong>The challenge</strong><p>{project.problem}</p><strong>The approach</strong><p>{project.solution}</p></details>}<small>{project.tools.slice(0, 4).join(' · ')}</small><div className={styles.projectLinks}>{project.live && <BusinessLink href={project.live} target="_blank" rel="noopener noreferrer" event="portfolio_project_view" location="home_work" category={project.category}>Explore project</BusinessLink>}<Link href={`/portfolio/${project.flagship?.slug}`}>Read case study</Link></div><span className={styles.projectStatus}>{project.statusBadge}</span></div>
       </article>)}</div>
       <div className={styles.relatedWork}><span>Also explore: portfolio demonstrations using synthetic data.</span>{featuredProjects.slice(0, 2).map(project => <Link href={project.liveUrl} key={project.id}>{project.title}</Link>)}</div>
-    </section>
-
-<section className={styles.section} aria-label="Technology ecosystem">
-      <div className={styles.stackHeading}>
-        <span className={styles.eyebrow}>THE ENGINEERING TOOLKIT</span>
-        <h2>Practical tools. Purposeful choices.</h2>
-      </div>
-      <div className={styles.stackGrid}>{[
-        { icon: Code2, tag: '01 / INTERFACE', title: 'Frontend', subtitle: 'Fast, accessible product UIs', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-        { icon: Database, tag: '02 / CORE', title: 'Backend & data', subtitle: 'Reliable schemas & pipelines', items: ['Node.js', 'PostgreSQL', 'SQL Server', 'Python'] },
-        { icon: BarChart3, tag: '03 / INTELLIGENCE', title: 'Analytics', subtitle: 'Executive BI & semantic models', items: ['Power BI', 'Microsoft Fabric', 'Excel', 'Power Query'] },
-        { icon: Workflow, tag: '04 / OPS', title: 'Automation', subtitle: 'Connected workflows & AI', items: ['n8n', 'APIs', 'Python', 'AI integrations'] },
-      ].map(({ icon: Icon, tag, title, subtitle, items }) => (
-        <article key={title} className={styles.stackCard}>
-          <div className={styles.stackCardTop}>
-            <span className={styles.stackIcon} aria-hidden="true"><Icon size={18} strokeWidth={1.6} /></span>
-            <span className={styles.stackTag}>{tag}</span>
-          </div>
-          <h3>{title}</h3>
-          <p className={styles.stackSubtitle}>{subtitle}</p>
-          <ul className={styles.stackPills}>{items.map(item => <li key={item}>{item}</li>)}</ul>
-        </article>
-      ))}</div>
     </section>
 
 <CommunityContributions compact />
