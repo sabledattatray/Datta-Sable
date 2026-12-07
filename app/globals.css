@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 13015)
+Total output lines: 1648
+
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -372,6 +375,7 @@ body {
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
   overflow-x: clip; /* Modern way to prevent horizontal scroll */
+  font-synthesis: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -859,187 +863,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 1px;
-  height: 24px;
-  background: #ffffff;
-}
-
-.crosshair-h {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 24px;
-  height: 1px;
-  background: #ffffff;
-}
-
-.crosshair-dot {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 20px var(--accent);
-}
-
-/* ── DASHBOARD OPTIMIZATION ── */
-.dashboard-container {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin: 2.5rem 0;
-}
-
-.dashboard-container::before {
-  content: "INITIALIZING_ENGINE...";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  color: var(--muted);
-  letter-spacing: 0.2em;
-  opacity: 0.5;
-  animation: pulse 2s infinite ease-in-out;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.7; }
-}
-
-.dashboard-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  background: transparent;
-}
-
-.dashboard-fallback {
-  margin-top: 1rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  letter-spacing: 0.1em;
-}
-
-.dashboard-fallback a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
-  transition: opacity 0.2s;
-}
-
-.dashboard-fallback a:hover {
-  opacity: 0.7;
-}
-
-@media (max-width: 768px) {
-  .dashboard-container {
-    aspect-ratio: 1/1.2; /* Better for mobile viewing */
-    margin: 1.5rem 0;
-  }
-}
-
-/* Grid helper */
-.grid-auto-fill-300 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-
-.grid-auto-fill-340 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.hero-title, .hero-title-inline {
-  font-family: var(--font-syne);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  color: var(--text);
-  background: var(--hero-title-bg);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: var(--hero-title-color);
-  display: inline-block;
-}
-
-.hero-title-inline {
-  display: inline; /* Changed to inline to prevent forced line breaks within sentences */
-}
-
-.hero-grid-inline {
-  background-image: 
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  will-change: transform;
-}
-
-.hero-visual-container {
-  opacity: var(--hero-mobile-opacity, 0.35);
-}
-
-@media (min-width: 1024px) {
-  .hero-visual-container {
-    opacity: 0.35;
-  }
-}
-
-.hero-gradient-overlay {
-  background: linear-gradient(45deg, var(--hero-gradient-color) 0%, var(--hero-gradient-color) var(--hero-gradient-solid), transparent var(--hero-gradient-end));
-}
-
-.hero-mobile-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 50%, var(--bg) 100%);
-  z-index: 2;
-}
-
-@media (max-width: 640px) {
-  .grid-auto-fill-300, .grid-auto-fill-340 {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-}
-
-/* ── Premium Floating Navbar ── */
-.navbar-scrolled {
-  background: var(--navbar-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 0 0 1px rgba(var(--accent-rgb),0.04),
-    0 4px 24px -4px rgba(0, 0, 0, 0.5),
-    0 24px 48px -12px rgba(0, 0, 0, 0.4);
-}
-
-.light .navbar-scrolled {
-  box-shadow:
-    0 4px 24px -4px rgba(0, 0, 0, 0.08),
-    0 2px 8px -2px rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-/* Premium Glossy Header Utility */
-
-.glossy-header::before {
-  content: '';
+  transform: translate(…1015 tokens truncated…ntent: '';
   position: absolute;
   top: 0;
   left: 0;
