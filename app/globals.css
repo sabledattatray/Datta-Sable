@@ -100,10 +100,10 @@
   --line-body: 1.8;
   --line-label: 1.5;
   --label-opacity: 1;
-  --font-display: var(--font-syne), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
-  --font-body: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
-  --font-sans: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
-  --font-inter: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-kanit), sans-serif;
+  --font-sans: var(--font-kanit), sans-serif;
+  --font-inter: var(--font-kanit), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Display & Heading Scale */
@@ -1046,7 +1046,7 @@ body:has(.admin-layout-root) {
 }
 
 .blog-content pre code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-size: var(--text-small);
   line-height: 1.6;
   color: var(--accent) !important;
@@ -1060,7 +1060,7 @@ body:has(.admin-layout-root) {
 }
 
 .blog-content code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: var(--text-small);
   color: var(--accent);
   background: var(--surface2);
