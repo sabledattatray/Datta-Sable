@@ -6,7 +6,7 @@ import { prisma } from '@/lib/prisma';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { logAudit } from '@/lib/security';
 import { defaultTypography, parseStoredTypography, parseTypography, TYPOGRAPHY_KEY, TYPOGRAPHY_TAG } from '@/lib/site-typography';
-import { segoeTypography, TYPOGRAPHY_DEFAULT_KEY } from '@/lib/site-typography-templates';
+import { brandTypography, TYPOGRAPHY_DEFAULT_KEY } from '@/lib/site-typography-templates';
 
 function validRevision(revision: unknown): revision is string | null {
   return revision === null || (typeof revision === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(revision) && Number.isFinite(Date.parse(revision)));
@@ -49,7 +49,7 @@ export async function saveWebsiteTypography(input: unknown, revision: string | n
 export async function applyWebsiteTypographyTemplate(template: unknown, revision: string | null) {
   const session = await getServerSession(authOptions);
   if ((session?.user as { role?: string } | undefined)?.role !== 'ADMIN') return { error: 'Administrator access required.' };
-  if (template !== 'default' && template !== 'segoe') return { error: 'Choose a supported font template.' };
+  if (template !== 'default' && template !== 'brand') return { error: 'Choose a supported font template.' };
   if (!validRevision(revision)) return { error: 'Invalid settings revision. Reload this page and try again.' };
   let published;
   try {
@@ -59,7 +59,7 @@ export async function applyWebsiteTypographyTemplate(template: unknown, revision
       const previousDefault = await tx.systemSetting.findUnique({ where: { key: TYPOGRAPHY_DEFAULT_KEY } });
       const defaultSettings = previousDefault ? parseStoredTypography(previousDefault.value) : parseStoredTypography(current?.value) ?? defaultTypography();
       if (!defaultSettings) throw new Error('TYPOGRAPHY_INVALID_DEFAULT');
-      const settings = template === 'segoe' ? segoeTypography() : defaultSettings;
+      const settings = template === 'brand' ? brandTypography() : defaultSettings;
       const value = JSON.stringify(settings);
       let updatedAt: Date;
       if (current) {
@@ -83,6 +83,6 @@ export async function applyWebsiteTypographyTemplate(template: unknown, revision
   }
   revalidateTag(TYPOGRAPHY_TAG);
   revalidatePath('/', 'layout');
-  await logAudit({ userId: (session?.user as { id?: string })?.id, action: 'APPLY_TYPOGRAPHY_TEMPLATE', status: 'SUCCESS', details: `Applied ${template === 'segoe' ? 'Segoe UI · Microsoft Style' : 'Default Font Template'}.` });
+  await logAudit({ userId: (session?.user as { id?: string })?.id, action: 'APPLY_TYPOGRAPHY_TEMPLATE', status: 'SUCCESS', details: `Applied ${template === 'brand' ? 'Kanit + Syne brand typography' : 'Default Font Template'}.` });
   return { success: true, ...published };
 }
