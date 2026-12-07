@@ -30,7 +30,7 @@ const kanit = Kanit({
   subsets: ['latin'],
   variable: '--font-kanit',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
 });
 
 export const metadata: Metadata = {
@@ -147,3 +147,4 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     </html>
   );
 }
+
