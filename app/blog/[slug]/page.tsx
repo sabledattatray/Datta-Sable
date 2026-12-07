@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Only append suffix if the combined result will be ≤ 60 chars.
   const finalTitle = baseTitle.length > 46 ? baseTitle : `${baseTitle} | Datta Sable`;
   let seoDesc = (typeof seoMeta.metaDescription === 'string' && seoMeta.metaDescription.trim()) || post.excerpt || '';
-  if (seoDesc.length < 120) {
+  if (!(typeof seoMeta.metaDescription === 'string' && seoMeta.metaDescription.trim()) && seoDesc.length < 120) {
     seoDesc = `${seoDesc} Read the full technical breakdown, system architecture benchmarks, and implementation strategies.`.slice(0, 155);
   }
 

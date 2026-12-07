@@ -31,7 +31,7 @@ export default function AdminBlog() {
   const [formData, setFormData] = useState({
     title: '', slug: '', category: 'Tech Trends', status: 'Draft',
     excerpt: '', content: '', image: '', date: '',
-    readTime: 5, focusedKeyword: '',
+    readTime: 5, focusedKeyword: '', seoTitle: '', metaDescription: '',
   });
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
@@ -589,9 +589,7 @@ export default function AdminBlog() {
         date: formData.date,
         published: editingPost ? editingPost.published : false, // defaults to draft
         readTime: Number(formData.readTime) || 1,
-        blocks: {
-          focusedKeyword: formData.focusedKeyword || '',
-        },
+        blocks: { ...(typeof editingPost?.blocks === 'object' && editingPost.blocks ? editingPost.blocks : {}), ...(typeof editingPost?.blocks === 'string' ? (() => { try { return JSON.parse(editingPost.blocks); } catch { return {}; } })() : {}), focusedKeyword: formData.focusedKeyword || '', seoTitle: formData.seoTitle || '', metaDescription: formData.metaDescription || '' },
       };
 
       const res = await fetch(url, {
@@ -827,7 +825,8 @@ export default function AdminBlog() {
     setSlugError('');
     if (post) {
       setIsSlugManual(true);
-      const keyword = getKeyword(post);
+      const postBlocks = typeof post.blocks === 'string' ? (() => { try { return JSON.parse(post.blocks); } catch { return {}; } })() : post.blocks || {};
+      const keyword = postBlocks.focusedKeyword || getKeyword(post);
       const calculated = calculateReadTime(post.content || '');
       const isManual = post.readTime && post.readTime !== calculated;
       setIsReadTimeManual(!!isManual);
@@ -843,6 +842,8 @@ export default function AdminBlog() {
         date: post.date,
         readTime: post.readTime || 5,
         focusedKeyword: keyword,
+        seoTitle: postBlocks.seoTitle || '',
+        metaDescription: postBlocks.metaDescription || '',
       };
       setFormData(initEdit);
       setOriginalData(initEdit);
@@ -856,6 +857,7 @@ export default function AdminBlog() {
         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
         readTime: 1,
         focusedKeyword: '',
+        seoTitle: '', metaDescription: '',
       };
       setFormData(initNew);
       setOriginalData(initNew);
@@ -880,9 +882,7 @@ export default function AdminBlog() {
         date: formData.date,
         published: statusToSave === 'Published',
         readTime: Number(formData.readTime) || 5,
-        blocks: {
-          focusedKeyword: formData.focusedKeyword || '',
-        },
+        blocks: { ...(typeof editingPost?.blocks === 'object' && editingPost.blocks ? editingPost.blocks : {}), ...(typeof editingPost?.blocks === 'string' ? (() => { try { return JSON.parse(editingPost.blocks); } catch { return {}; } })() : {}), focusedKeyword: formData.focusedKeyword || '', seoTitle: formData.seoTitle || '', metaDescription: formData.metaDescription || '' },
       };
 
       const res = await fetch(url, {
@@ -2548,9 +2548,9 @@ export default function AdminBlog() {
 
                       {/* Mock Card */}
                       {(() => {
-                        const displayTitle = formData.title || 'Untitled Story';
+                        const displayTitle = formData.seoTitle || formData.title || 'Untitled Story';
                         const displaySlug = formData.slug || 'untitled-story';
-                        const displayExcerpt = formData.excerpt || 'Please write a meta description (excerpt) for this article to display here in Google search results.';
+                        const displayExcerpt = formData.metaDescription || formData.excerpt || 'Add a concise meta description for this article.';
                         const isMobile = snippetDevice === 'mobile';
 
                         return (
@@ -2630,23 +2630,14 @@ export default function AdminBlog() {
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                             <label style={{ fontSize: 'var(--text-small)', color: css.muted, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>SEO Title</label>
-                            <span style={{ fontSize: 'var(--text-small)', fontWeight: 700, color: getLengthColor(formData.title.length, 40, 70) }}>
-                              {formData.title.length} / 70
+                            <span style={{ fontSize: 'var(--text-small)', fontWeight: 700, color: getLengthColor(formData.seoTitle.length, 40, 60) }}>
+                              {formData.seoTitle.length} / 60
                             </span>
                           </div>
                           <input
                             type="text"
-                            value={formData.title}
-                            onChange={e => {
-                              const newTitle = e.target.value;
-                              setFormData(f => {
-                                const updated = { ...f, title: newTitle };
-                                if (!isSlugManual) {
-                                  updated.slug = generateSlug(newTitle);
-                                }
-                                return updated;
-                              });
-                            }}
+                            value={formData.seoTitle}
+                            onChange={e => setFormData(f => ({ ...f, seoTitle: e.target.value }))}
                             style={{
                               width: '100%', background: css.inputBg, border: `1px solid ${css.border}`, color: css.text,
                               padding: '8px 10px', borderRadius: 8, outline: 'none', fontSize: 'var(--text-small)', fontWeight: 600,
@@ -2680,13 +2671,13 @@ export default function AdminBlog() {
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                             <label style={{ fontSize: 'var(--text-small)', color: css.muted, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Meta Description</label>
-                            <span style={{ fontSize: 'var(--text-small)', fontWeight: 700, color: getLengthColor(formData.excerpt.length, 120, 160) }}>
-                              {formData.excerpt.length} / 160
+                            <span style={{ fontSize: 'var(--text-small)', fontWeight: 700, color: getLengthColor(formData.metaDescription.length, 120, 160) }}>
+                              {formData.metaDescription.length} / 160
                             </span>
                           </div>
                           <textarea
-                            value={formData.excerpt}
-                            onChange={e => setFormData(f => ({ ...f, excerpt: e.target.value }))}
+                            value={formData.metaDescription}
+                            onChange={e => setFormData(f => ({ ...f, metaDescription: e.target.value }))}
                             rows={3}
                             style={{
                               width: '100%', background: css.inputBg, border: `1px solid ${css.border}`, color: css.text,

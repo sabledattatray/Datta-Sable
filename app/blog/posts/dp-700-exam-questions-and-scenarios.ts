@@ -1,20 +1,26 @@
 export const dp700ExamQuestionsAndScenariosPost = {
   id: "dp-700-exam-questions-and-scenarios",
   slug: "dp-700-exam-questions-and-scenarios",
-  title: "DP-700 Exam Questions & Real-World Scenarios (2027): Complete Pass Guide for Fabric Data Engineers",
+  title: "DP-700 Exam Questions: 15 Microsoft Fabric Scenarios",
   category: "Data Engineering",
-  excerpt: "Master DP-700 with 15 original Microsoft Fabric Data Engineer exam scenarios, ingestion/Spark/KQL decision matrices, CI/CD & OneLake security traps, and production pass strategies.",
+  excerpt: "Prepare for Microsoft’s DP-700 exam with 15 original Fabric scenarios covering data ingestion, PySpark, KQL, security, CI/CD, monitoring, and optimization.",
   date: "December 8, 2026",
   icon: "⚡",
-  image: "/images/blog/dp-600-vs-dp-700-vs-dp-800-comparative-guide.webp",
+  image: "/images/blog/dp-700-microsoft-fabric-exam-guide.webp",
   tags: ["DP-700", "Microsoft Fabric", "Data Engineering", "Exam Questions", "OneLake", "Spark", "KQL", "Eventhouse", "CI/CD"],
+  blocks: {
+    focusedKeyword: "DP-700 exam questions",
+    secondaryKeywords: ["DP-700 practice scenarios", "Microsoft Fabric Data Engineer exam", "DP-700 study guide"],
+    seoTitle: "DP-700 Exam Questions: 15 Fabric Scenarios | Datta Sable",
+    metaDescription: "Practice 15 original DP-700 scenarios for Microsoft Fabric, with explained answers on ingestion, PySpark, KQL, security, CI/CD, monitoring, and optimization.",
+  },
   readTime: 18,
   content: `<!-- BREADCRUMB_START -->
 <div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <a href="/blog/microsoft-fabric" style="color: var(--accent); text-decoration: none; font-weight: 600;">Microsoft Fabric Hub</a> &gt; 
-  <span style="color: var(--text);">DP-700 Exam Questions &amp; Real-World Scenarios (2027)</span>
+  <span style="color: var(--text);">DP-700 Exam Questions: 15 Microsoft Fabric Scenarios</span>
 </div>
 <!-- BREADCRUMB_END -->
 
