@@ -146,7 +146,7 @@ export default function DashboardsPage() {
           <div>
             <strong style={{ color: 'var(--text)', display: 'block', marginBottom: '0.25rem' }}>Net Rider Payout &amp; Utilization</strong>
             <code>Gross_Trip_Pay + Bonus_Pay - Deductions</code> reconciled against 30-day shift attendance punch-cards in{' '}
-            <Link href="/dashboards/rider-ops" style={{ color: 'var(--accent)' }}>Rider Ops MIS</Link>.
+            <Link href="/dashboards/rider-ops" className={gallery.inlineLink}>Rider Ops MIS</Link>.
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border)' }}>
