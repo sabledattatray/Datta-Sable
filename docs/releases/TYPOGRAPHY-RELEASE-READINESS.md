@@ -1,25 +1,21 @@
-# Typography Release Readiness (Mission 95 v2.0.0)
+# Typography Release Readiness & Closure (Mission 95 v2.0.0)
 
-- **Branch:** `feat/mission-95-syne-kanit-typography` (unmerged; NOT pushed or deployed)
-- **Production Build:** `.next-m95-release` (`NEXT_BUILD_OUTPUT=server`, `282/282` static pages, `105 kB` First Load JS, Resume packaging guard `passed: true`)
-- **Automated Regression & Security Checks (Post-Final-Edit):**
-  - `pnpm exec tsc --noEmit`: `Exit 0`
-  - `pnpm exec eslint .`: `Exit 0` (`0` errors, `11` pre-existing warnings)
-  - `pnpm test`: `308/308` passing (`0` failed, `0` skipped)
-  - `pnpm audit --audit-level=low`: `Exit 0` (`No known vulnerabilities found`)
-- **Axe WCAG 2.2 AA (`6` Active Routes):** `0` violations on `/`, `/services`, `/portfolio`, `/blog`, `/contact`; `4` `color-contrast` nodes on `/dashboards/interactive` (`noindex` playground).
-- **Production Lighthouse 3× Medians (`6` Routes):**
-  - **Best Practices:** **`100`** across all `6` routes (up from `77` on `main`)
-  - **Accessibility:** **`98–100`** across all `6` routes (up from `91–97` on `main`)
-  - **SEO:** **`100`** on all `5` indexable routes (`66` on `/dashboards/interactive` due to intentional `noindex, follow`)
-  - **Performance:** `/` `95`, `/blog` `96`, `/services` `93` (`CLS 0.1552`), `/blog/dp-600-study-guide-2026` `86`, `/portfolio` `77` (`LCP 4315ms`), `/dashboards/interactive` `77`
-- **Evidence-Based Quality Score:** **`95 / 100`**
-  - Typography consistency & polish: `15/15`
-  - Visual hierarchy & editorial appearance: `30/30`
-  - Long-form readability & Devanagari rendering: `14/15` (`-1` single-locale UI)
-  - Responsive typography (`216/216` checks `0px` overflow): `15/15`
-  - Accessibility (`0` Axe on `5/6` active routes, `98–100` LH; `-2` pending manual NVDA/VoiceOver + `4` dashboard badge contrast nodes): `8/10`
-  - Performance & Best Practices (`BP 100`, `/` `95`, `/blog` `96`; `-2` `/portfolio` LCP `4315ms` & `/services` CLS `0.1552`): `8/10`
-  - Maintainability (`Syne` + `Kanit` tokens, `Inter` eliminated): `5/5`
-- **Release Gate Recommendation:** **Ready for Owner Acceptance — Hold Merge/Deploy Pending Explicit Owner Approval**
-- **Rollback Plan:** `main` (`621a67b`) is untouched; full production rollback requires `git revert` plus rebuilding and redeploying to Hostinger Node.js.
+- **Status:** **RELEASED TO PRODUCTION** (`https://dattasable.com/`)
+- **Merged Feature Branch:** `feat/mission-95-syne-kanit-typography` (`7cf7d4d`, `bb06125`, `8b58cce`, `067ec78`) → `main` (`8be71f7`, followed by `75a835f` BrandLockup `700` weight match and `4cdbec7` header bottom border & top announcement bar removal)
+- **Hostinger Production Deployment:**
+  - **Build UUID:** `01a24ff8-16ca-7159-9ed9-836b6c4fc921` (`state: completed`, `3m 46s`)
+  - **Timestamp:** `2026-12-07T10:10:25Z`
+  - **Previous Production Rollback Reference:** Hostinger build `01a24f57-0176-73c3-be8c-76c726c1f8b4` / Git commit `621a67b`
+- **Live Production Smoke & Verification (`https://dattasable.com/`):**
+  - `13/13` active routes HTTP `200`, `0px` horizontal overflow (`1440px`, `768px`, `390px`), `0` JS `pageerror`s.
+  - `Syne` (`80px` H1), `Kanit` (`15.12px` UI body), `BrandLockup` (`Datta` `700`, `Sable` `700`), `JetBrains Mono` on technical articles, `0` `Inter` requests, `0` external Google Fonts runtime requests.
+  - AdSense & consent verified in both states (`noConsent`: `0` third-party requests; `withConsent`: `1` `adsbygoogle.js` instance + `gtag/js`).
+  - `/careers` & `/hiring` confirmed `404` (intentionally retired); `/dashboards/interactive` confirmed `noindex, follow`.
+- **Live Production Lighthouse (`https://dattasable.com/`):**
+  - `/`: `Perf 97`, `A11y 99`, `BP 100`, `SEO 100`, `LCP 1534 ms`, `CLS 0`, `TBT 190 ms`
+  - `/services`: `Perf 98`, `A11y 99`, `BP 100`, `SEO 100`, `LCP 1376 ms`, `CLS 0`, `TBT 139 ms`
+  - `/portfolio`: `Perf 93`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 1512 ms`, `CLS 0`, `TBT 315 ms`
+  - `/blog`: `Perf 92`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 1762 ms`, `CLS 0`, `TBT 324 ms`
+  - `/dashboards/interactive`: `Perf 82`, `A11y 98`, `BP 100`, `SEO 66` (`noindex`), `LCP 2944 ms`, `CLS 0`, `TBT 489 ms`
+- **Evidence-Based Internal Quality Score:** **`95 / 100`** (internal assessment; not an independent WCAG certification).
+- **Rollback Procedure:** `git revert` on `main` to `621a67b` followed by Hostinger Node.js rebuild and redeployment.
