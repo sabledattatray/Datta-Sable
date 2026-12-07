@@ -2,7 +2,7 @@ import HomeGraphic from './HomeGraphic';
 import { Database, Code2, Workflow } from 'lucide-react';
 import type { ConsultingProfile } from '@/lib/consulting-profile';
 import BusinessLink from './BusinessLink';
-import HeroArtwork from './HeroArtwork';
+import HeroInteractiveDashboard from './HeroInteractiveDashboard';
 
 import styles from './Hero.module.css';
 
@@ -20,6 +20,6 @@ export default function Hero({ profile }: { profile: ConsultingProfile }) {
       <p className={styles.trust}>10+ years in BI, MIS & analytics · Based in India · Working globally</p>
 
     </div>
-    <div className={styles.visual}><HeroArtwork /></div>
+    <div className={styles.visual}><HeroInteractiveDashboard /></div>
   </div><div className={styles.proofRow}><div className={styles.proofIntro}><span className={styles.proofEyebrow}>EXPLORE THE WORK</span><h2>Working products. Evidence you can explore.</h2><div className={styles.expertise}><span><Code2 size={15} /> Web applications</span><span><Database size={15} /> Business intelligence</span><span><Workflow size={15} /> Automation</span></div></div><div className={styles.workTeasers}>{[{ image: 'fabric-workbench', title: 'Fabric Master', href: '/portfolio/fabric-master', label: 'Learning platform' }, { image: 'web-applications', title: 'QuickWorld', href: '/portfolio/quick-world-logistics', label: 'Client project · Ongoing' }].map(item => <BusinessLink key={item.title} href={item.href} event="portfolio_project_view" location="home_hero"><HomeGraphic src={`/images/home/${item.image}-640.webp`} alt="" width={640} height={405} sizes="(max-width: 900px) 40vw, 22vw" /><span><strong>{item.title}<span aria-hidden="true">↗</span></strong><small>{item.label}</small></span></BusinessLink>)}</div></div></section>;
 }

@@ -19,7 +19,7 @@
 .visualCaption br{display:none}
 .visualCaption span{margin-left:8px;font-size:13px}
 @media(max-width:1100px){.layout{gap:28px}.copy{padding-top:0}.introduction{font-size:16px}}
-@media(max-width:900px){.layout{gap:32px}.hero{padding-top:32px}.copy{max-width:700px}.visual{max-width:690px}.workTeasers{gap:20px}.introduction{font-size:18px}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:32px}.hero{padding-top:32px}.copy{max-width:700px}.visual{max-width:690px}.workTeasers{gap:20px}.introduction{font-size:18px}}
 @media(max-width:480px){.hero{padding-top:24px}.introduction{font-size:17px}.visualCaption br{display:block}.visualCaption span{margin-left:0}.workTeasers{gap:12px}}
 
 /* A shared proof row balances expertise and selected projects below the hero. */
