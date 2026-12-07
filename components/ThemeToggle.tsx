@@ -1,6 +1,6 @@
 'use client';
 
-import { useTheme } from './ThemeProvider';
+import { DARK_THEME_ENABLED, useTheme } from './ThemeProvider';
 import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -11,6 +11,7 @@ export default function ThemeToggle() {
 
   useEffect(() => setMounted(true), []);
 
+  if (!DARK_THEME_ENABLED) return null;
   if (!mounted) return <div className="w-9 h-9" />;
 
   const isDark = theme === 'dark';

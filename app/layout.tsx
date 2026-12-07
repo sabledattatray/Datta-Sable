@@ -77,7 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" suppressHydrationWarning className="light">
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="light" />
         <meta name="google-adsense-account" content="ca-pub-4242010382827250" />
         {/* Machine-readable AI / LLM Context Discovery */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
@@ -103,15 +103,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ${googleConsentBootstrap}
               (function() {
                 try {
-                  var theme = localStorage.getItem('theme');
-                  if (!theme) theme = 'light';
-                  if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.classList.remove('light');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.classList.add('light');
-                  }
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
                 } catch (e) {}
               })();
             `,

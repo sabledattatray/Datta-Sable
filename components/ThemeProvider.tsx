@@ -3,10 +3,12 @@
 import * as React from 'react';
 import { readLocalStorage, writeLocalStorage } from '@/lib/browser-storage';
 
+export const DARK_THEME_ENABLED = false;
+
 type Theme = 'dark' | 'light';
 interface ThemeContextType { theme: Theme; setTheme: (theme: Theme) => void; }
 const ThemeContext = React.createContext<ThemeContextType | undefined>(undefined);
-const validTheme = (value: unknown): Theme => value === 'dark' ? 'dark' : 'light';
+const validTheme = (value: unknown): Theme => DARK_THEME_ENABLED && value === 'dark' ? 'dark' : 'light';
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('light', theme === 'light');
   document.documentElement.classList.toggle('dark', theme === 'dark');
