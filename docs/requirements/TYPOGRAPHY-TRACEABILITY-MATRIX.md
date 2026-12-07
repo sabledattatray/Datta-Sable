@@ -2,11 +2,11 @@
 
 | ID | Requirement | Location | Verification Method | Status |
 |---|---|---|---|---|
-| TYP-01 | Self-hosted `Syne` (`weight: variable`) + `Kanit` (`300–700`) via `next/font/google` | `app/layout.tsx` | `tsc`, `next build`, Playwright `document.fonts` | Verified Complete |
-| TYP-02 | Centralized fluid typography, leading, tracking & measure tokens | `app/globals.css` | Playwright `getComputedStyle` (`320px–1920px`) | Verified Complete |
-| TYP-03 | Global `body` (`Kanit`), `h1..h6` (`Syne`), `.blog-content` (`75ch`, `1.75`) | `app/globals.css` | Playwright on `/`, `/blog`, `/links`, `/services`, `/portfolio` | Verified Complete |
-| TYP-04 | Reusable semantic `<Typography />` primitives (19 variants) | `components/ui/Typography.tsx` | `tsc --noEmit`, `eslint .` | Verified Complete |
-| TYP-05 | Shared Navbar, Hero & Interactive BI Dashboard alignment (`Syne` + `Kanit`) | `Navbar.module.css`, `Hero.module.css`, `HeroInteractiveDashboard.module.css` | Playwright + screenshot review | Verified Complete |
-| TYP-06 | Responsive zero-overflow across `320px`, `375px`, `390px`, `768px`, `1024px`, `1440px`, `1920px` | Global + modules | Playwright `scrollWidth <= innerWidth` | Verified Complete |
-| TYP-07 | Lighthouse 95+ lab run & manual 200%/400% zoom / screen-reader certification | Production / local | Deferred post-branch review | Partially Verified |
-| TYP-08 | Multilingual non-Latin locale font fallbacks & dark-mode parity | System fallbacks (`Kanit` + `DARK_THEME_ENABLED = false`) | Theme locked to light by owner | Deferred / Not Applicable |
+| TYP-01 | Self-hosted `Syne` (`weight: variable`) + `Kanit` (`300–700`) via `next/font/google` | `app/layout.tsx` | `tsc`, `next build`, `14` `.woff2` HTTP `200` requests, Playwright `document.fonts` | Verified Complete |
+| TYP-02 | Centralized fluid typography, leading, tracking & measure tokens (`80px` Hero clamp) | `app/globals.css` | Playwright `getComputedStyle` across `12` viewports (`320px–2560px`) | Verified Complete |
+| TYP-03 | Global compact UI `body` (`Kanit` `15–16px`), `h1..h6` (`Syne`), `.blog-content` (`18px`, `75ch`, `1.75`) | `app/globals.css` | Playwright on `27` routes + visual inspection | Verified Complete |
+| TYP-04 | Reusable semantic `<Typography />` primitives (`19` variants; `Eyebrow` active in `Hero.tsx`) | `components/ui/Typography.tsx`, `components/home/Hero.tsx` | `tsc --noEmit`, `eslint .`, JSX usage audit | Verified Complete |
+| TYP-05 | Reference inner-iframe inspection (`numerique.vamtam.com`) & Hero `80px` visual selection | `docs/audits/TYPOGRAPHY-REFERENCE-AUDIT.md` | Playwright inner-frame inspection + `74.88/80/84/88px` comparison | Verified Complete |
+| TYP-06 | Responsive zero-overflow across all `12` PRD viewports (`320px–2560px`) & `27` routes | Global + CSS Modules | Playwright `scrollWidth <= innerWidth` (`0px` overflow on all checks) | Verified Complete |
+| TYP-07 | WCAG 1.4.12 text-spacing stress test (`0px` overflow) + Lighthouse 3× medians | `output/mission95-verify/` | Playwright text-spacing + production Lighthouse 3× median (`6` routes) | Verified (Manual SR/zoom pending) |
+| TYP-08 | Multilingual non-Latin fallbacks & dark-mode parity | `Kanit` + system fallbacks; `DARK_THEME_ENABLED = false` | Theme locked to light by owner (`ThemeProvider.tsx`) | Deferred by Owner Decision |

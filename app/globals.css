@@ -433,7 +433,7 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: var(--text-body-md);
+  font-size: clamp(0.9375rem, 1.05vw, 1rem);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
   overflow-x: clip; /* Modern way to prevent horizontal scroll */
@@ -1671,7 +1671,7 @@ body:has(.admin-layout-root) {
 .consulting-skip-link{position:fixed;top:-100px;left:20px;z-index:12000;background:var(--brand-lime);color:var(--brand-ink);padding:12px 20px;border-radius:8px;font-size:16px}
 .consulting-skip-link:focus{top:12px}
 /* This homepage owns its display scale; publication/admin typography stays intact. */
-#main-content [data-consulting-home] #home-hero-title{font-size:clamp(42px,5.2vw,84px)!important;font-family:var(--font-display)!important;font-weight:600!important;line-height:1.05!important;letter-spacing:-.035em}
+#main-content [data-consulting-home] #home-hero-title{font-size:clamp(42px,5.56vw,80px)!important;font-family:var(--font-display)!important;font-weight:600!important;line-height:1.05!important;letter-spacing:-.035em}
 #consulting-content{scroll-margin-top:145px}
 @media(max-width:480px){#main-content [data-consulting-home] #home-hero-title{font-size:40px!important}}
 @media(max-width:360px){#main-content [data-consulting-home] #home-hero-title{font-size:36px!important}}
