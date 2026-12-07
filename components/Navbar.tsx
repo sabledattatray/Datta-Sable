@@ -11,7 +11,6 @@ import BrandLockup from './BrandLockup';
 import MegaMenuArt from './MegaMenuArt';
 import ThemeToggle from './ThemeToggle';
 import HeaderAccount from './HeaderAccount';
-import TopAnnouncementBar from './TopAnnouncementBar';
 import { navLinks as baseNavLinks, megaMenuData } from './navigationData';
 import styles from './Navbar.module.css';
 import { trackBusinessEvent } from '@/lib/conversion-events';
@@ -53,7 +52,6 @@ export default function Navbar() {
   const [mobileSection,setMobileSection] = useState<string|null>(null);
   const [scrolled,setScrolled] = useState(false);
   const root = useRef<HTMLElement>(null);
-  const announcementRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const closeMobile = useRef<HTMLButtonElement>(null);
@@ -69,23 +67,17 @@ export default function Navbar() {
     const header = root.current;
     if (!header) return;
     const measure = () => {
-      const announcementHeight = announcementRef.current?.offsetHeight ?? 0;
-      const announcementOffset = Math.max(0, announcementHeight ? announcementHeight + 8 - window.scrollY : 0);
-      header.style.setProperty('--announcement-offset', `${announcementOffset}px`);
-      const navigationHeight = header.offsetHeight - announcementOffset;
-      document.documentElement.style.setProperty('--site-frame-top', `${navigationHeight + (announcementHeight ? announcementHeight + 8 : 0) + 14}px`);
+      header.style.setProperty('--announcement-offset', '0px');
+      document.documentElement.style.setProperty('--site-frame-top', `${header.offsetHeight + 14}px`);
       document.documentElement.style.setProperty('--site-header-bottom', `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(header);
-    if (announcementRef.current) observer.observe(announcementRef.current);
     measure();
-    window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', measure);
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', measure);
       document.documentElement.style.removeProperty('--site-header-bottom');
       document.documentElement.style.removeProperty('--site-frame-top');
     };
@@ -155,7 +147,6 @@ export default function Navbar() {
   const accountRole=(session?.user as {role?:string}|undefined)?.role;
 
   return <>
-    <div ref={announcementRef} className={styles.announcementSlot}><TopAnnouncementBar /></div>
     <header data-site-header ref={root} className={`${styles.header} ${scrolled?styles.scrolled:''} ${open?styles.expanded:''}`} onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={event=>{if(!mobileOpen&&!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(null);}}>
       <div className={styles.bar}>
         <Link href="/" className={styles.logo} title="Datta Sable — Home" onClick={closeAll}><BrandLockup /></Link>
