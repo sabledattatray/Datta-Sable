@@ -475,7 +475,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
               border: 'none',
               outline: 'none',
               color: isDark ? '#38bdf8' : '#0f172a',
-              fontFamily: "monospace",
+              fontFamily: 'monospace',
               fontSize: 14,
               lineHeight: 1.6,
               resize: 'vertical',
