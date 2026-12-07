@@ -827,3 +827,4 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
     </div>
   );
 }
+
