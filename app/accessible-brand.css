@@ -36,10 +36,36 @@
   border-color: var(--color-brand-action) !important;
 }
 
+/* Keep small accent labels legible on the light cards used across blog and
+   portfolio pages, including when the surrounding site is in dark mode. */
+#main-content :is(
+  #featured-label > span,
+  [class*="category"],
+  [class*="cardTop"] > span,
+  [class*="caseStatus"],
+  [class*="truncate"],
+  [class*="tag"],
+  [class*="cardMeta"] > span:first-child,
+  [class*="architecture"] small,
+  header > span,
+  figcaption strong
+) {
+  color: #0866A8 !important;
+}
+
+.light [class*="Navbar_projectCta"] {
+  color: #0866A8 !important;
+}
+
+/* Article code panels remain light in both site themes, so their text also
+   uses the readable blue shade rather than the decorative accent blue. */
+#main-content .blog-content :is(code, pre [class*="language-"]) {
+  color: #0866A8 !important;
+}
+
 /* TOC links follow the 16px reading size so the desktop navigation is easy to scan. */
 #main-content .blog-toc li,
 #main-content .blog-toc li a {
   font-size: 1rem !important;
   line-height: 1.65 !important;
 }
-
