@@ -3,6 +3,7 @@ import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
 import "./globals.css";
+import "./accessible-brand.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import type { Viewport } from 'next';
 import { Providers } from "@/components/Providers";
