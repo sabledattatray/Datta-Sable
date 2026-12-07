@@ -16,6 +16,10 @@
   color: var(--color-brand-readable) !important;
 }
 
+.light #main-content :is([class*="engagementScope"] > span, [class*="letterTop"] > span, [class*="nextSteps"] > div > span, [class*="container"] > div > span, li > span) {
+  color: var(--color-brand-readable) !important;
+}
+
 .light #main-content :is([class*="primary"], [class*="Primary"], [class*="btn-primary"], [class*="Btn-primary"], [class*="launchBtn"], [class*="pageTabActive"], [class*="site-action"]) {
   color: #fff !important;
   background-color: var(--color-brand-action) !important;
@@ -26,7 +30,7 @@
   color: inherit !important;
 }
 
-.light #main-content [class*="Planning_actions"] > a[href$="project-planner"] {
+.light #main-content :is(button[type="submit"], [class*="submitButton"], [class*="Planning_actions"] > a[href*="project-planner"]) {
   color: #fff !important;
   background-color: var(--color-brand-action) !important;
   border-color: var(--color-brand-action) !important;
