@@ -145,21 +145,6 @@
 @media(max-width:560px){.evidenceCard{padding:24px}.evidenceLinks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.evidenceCard,.evidenceCta svg,.evidenceLinks a,.evidenceLinks a svg{transition:none}.evidenceCard:hover{transform:none}}
 
-/* Polished 4-column Engineering Toolkit cards with technology pills. */
-.stackGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.stackCard{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 2.5%,var(--surface)),var(--surface) 60%);transition:border-color .2s,transform .2s}
-.stackCard:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--border));transform:translateY(-2px)}
-.stackCardTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
-.stackIcon{display:grid;place-items:center;width:40px;height:40px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--border));border-radius:11px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--accent);flex-shrink:0}
-.stackTag{font-family:var(--font-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.11em;color:var(--muted)}
-.stackCard h3{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.025em;margin:0 0 6px;color:var(--text)}
-.stackSubtitle{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 20px}
-.stackPills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:16px 0 0;margin:auto 0 0;border-top:1px solid var(--border)}
-.stackPills li{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-size:12px;font-weight:500;line-height:1.4}
-@media(max-width:1100px){.stackGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.stackGrid{grid-template-columns:1fr;gap:14px}}
-@media(prefers-reduced-motion:reduce){.stackCard{transition:none}.stackCard:hover{transform:none}}
-
 /* Polished 2-column action bar below Business Solutions. */
 .visibilityBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .visibilityAction{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
