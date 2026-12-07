@@ -32,10 +32,18 @@ function FooterLink({ label, href }: { label: string; href: string }) {
 const policies = [['Trust center','/trust'],['Security','/trust/security'],['Accessibility','/trust/accessibility'],['Privacy','/privacy'],['Terms','/terms'],['Refund policy','/refund-policy'],['Delivery policy','/delivery-policy'],['Editorial policy','/editorial-policy'],['Disclaimer','/disclaimer'],['Cookies','/cookies']];
 export default function Footer() {
   return <footer className={styles.footer}>
-    <div className={styles.main}><div className={styles.brand}><Link href="/" title="Datta Sable — Home"><BrandLockup variant="footer" /></Link><p>Independent technology consulting, web applications, business intelligence and automation.</p><span>Mumbai, India · Working globally</span><a href="mailto:info@dattasable.com" className={styles.brandEmail}><Mail size={15} strokeWidth={1.6} aria-hidden="true" /><span>info@dattasable.com</span></a></div>
-      {groups.map(group => <nav key={group.title} aria-label={`${group.title} footer links`}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><FooterLink label={label} href={href} /></li>)}</ul></nav>)}
+    <div className={styles.inner}>
+      <div className={styles.main}>
+        <div className={styles.brand}>
+          <Link href="/" title="Datta Sable — Home"><BrandLockup variant="footer" /></Link>
+          <p>Independent technology consulting, web applications, business intelligence and automation.</p>
+          <span className={styles.locationPill}><span className={styles.locationDot} aria-hidden="true" />Mumbai, India · Working globally</span>
+          <a href="mailto:info@dattasable.com" className={styles.brandEmail}><Mail size={15} strokeWidth={1.75} aria-hidden="true" /><span>info@dattasable.com</span></a>
+        </div>
+        {groups.map(group => <nav key={group.title} data-group={group.title} aria-label={`${group.title} footer links`}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><FooterLink label={label} href={href} /></li>)}</ul></nav>)}
+      </div>
+      <p className={styles.notice}>Independent technology practice. Not affiliated with the CodedThemes/AppSeed “Datta Able” admin dashboard template.</p>
+      <div className={styles.bottom}><p>© {new Date().getFullYear()} Datta Sable. All rights reserved.</p><nav aria-label="Legal and privacy">{policies.map(([label, href]) => <FooterLink key={label} label={label} href={href} />)}<CookiePreferencesButton /><AdvertisingPreferencesButton /></nav></div>
     </div>
-    <p className={styles.notice}>Independent technology practice. Not affiliated with the CodedThemes/AppSeed “Datta Able” admin dashboard template.</p>
-    <div className={styles.bottom}><p>© {new Date().getFullYear()} Datta Sable. All rights reserved.</p><nav aria-label="Legal and privacy">{policies.map(([label, href]) => <FooterLink key={label} label={label} href={href} />)}<CookiePreferencesButton /><AdvertisingPreferencesButton /></nav></div>
   </footer>;
 }
