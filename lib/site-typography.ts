@@ -4,19 +4,8 @@ export const TYPOGRAPHY_DRAFT_KEY = 'website-typography-draft-v1';
 export const TYPOGRAPHY_PUBLISHED_KEY = 'website-typography-published-v1';
 
 export const FONT_FAMILIES = [
-  { name: 'Inter', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700] },
   { name: 'Syne', fallback: 'sans-serif', weights: [400, 600, 700, 800] },
-  { name: 'JetBrains Mono', fallback: 'monospace', weights: [400, 600] },
-  { name: 'Roboto', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Open Sans', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Montserrat', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Nunito', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Lora', fallback: 'serif', weights: [400, 500, 600, 700] },
-  { name: 'Playfair Display', fallback: 'serif', weights: [400, 500, 600, 700, 800] },
-  { name: 'Raleway', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Poppins', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Kanit', fallback: 'sans-serif', weights: [300, 400, 500, 600, 700, 800] },
-  { name: 'Segoe UI', fallback: 'system-ui,sans-serif', weights: [300, 400, 600, 700] },
+  { name: 'Kanit', fallback: 'sans-serif', weights: [300, 400, 500, 600] },
 ] as const;
 
 export const ELEMENT_IDS = ['body', 'paragraph', 'link', 'button', 'small', 'code', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
@@ -72,7 +61,20 @@ export function parseTypography(value: unknown): TypographySettings | null {
 
 export function parseStoredTypography(value: string | null | undefined): TypographySettings | null {
   if (!value || value.length > 16000) return null;
-  try { return parseTypography(JSON.parse(value)); } catch { return null; }
+  try {
+    const stored: unknown = JSON.parse(value);
+    if (!stored || typeof stored !== 'object' || !('elements' in stored) || !stored.elements || typeof stored.elements !== 'object') return null;
+    const legacy = stored as { elements: Record<string, unknown> };
+    const headings = new Set<TypographyElement>(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+    for (const id of ELEMENT_IDS) {
+      const rule = legacy.elements[id];
+      if (!rule || typeof rule !== 'object' || !('fontFamily' in rule) || typeof rule.fontFamily !== 'string') continue;
+      if (rule.fontFamily && !FONT_FAMILIES.some(font => font.name === rule.fontFamily)) {
+        (rule as { fontFamily: string }).fontFamily = headings.has(id) ? 'Syne' : 'Kanit';
+      }
+    }
+    return parseTypography(stored);
+  } catch { return null; }
 }
 
 const TAGS: Record<TypographyElement, string[]> = {
@@ -83,7 +85,7 @@ const TAGS: Record<TypographyElement, string[]> = {
 
 export function typographyFontCss(settings: TypographySettings): string {
   const names = new Set(Object.values(settings.elements).map(rule => rule.fontFamily));
-  return FONT_FAMILIES.filter(font => names.has(font.name) && !['Inter', 'Syne', 'JetBrains Mono', 'Segoe UI'].includes(font.name)).map(font => {
+  return FONT_FAMILIES.filter(font => names.has(font.name) && !['Syne', 'Kanit'].includes(font.name)).map(font => {
     const slug = font.name.toLowerCase().replaceAll(' ', '-');
     return `@font-face{font-family:'${font.name}';font-style:normal;font-weight:${font.weights[0]} ${font.weights[font.weights.length - 1]};font-display:swap;src:url('/fonts/typography/${slug}-latin-variable.woff2') format('woff2');}`;
   }).join('\n');
@@ -136,3 +138,4 @@ export function buildTypographyCss(input: TypographySettings, scope = '#main-con
   }
   return rules.length ? `${typographyFontCss(settings)}\n${rules.join('\n')}` : '';
 }
+

@@ -1,97 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ==========================================================================
-   Segoe UI Numeric Font Faces (Digits 0-9 exclusively mapped to Segoe UI)
-   ========================================================================== */
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Light'), local('Segoe UI');
-  font-weight: 300;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI'), local('SegoeUI');
-  font-weight: 400;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Semibold'), local('Segoe UI');
-  font-weight: 500;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Semibold'), local('Segoe UI');
-  font-weight: 600;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Bold'), local('Segoe UI');
-  font-weight: 700;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Black'), local('Segoe UI Bold'), local('Segoe UI');
-  font-weight: 800;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Black'), local('Segoe UI Bold'), local('Segoe UI');
-  font-weight: 900;
-  font-style: normal;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Italic'), local('Segoe UI');
-  font-weight: 400;
-  font-style: italic;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'SegoeUINum';
-  src: local('Segoe UI Bold Italic'), local('Segoe UI');
-  font-weight: 700;
-  font-style: italic;
-  unicode-range: U+0030-0039;
-  font-display: swap;
-}
-
 :root {
   /* Shared readable scale. Keep display headings on their existing scale. */
   --text-body: 0.8125rem;
@@ -100,10 +9,10 @@
   --line-body: 1.8;
   --line-label: 1.5;
   --label-opacity: 1;
-  --font-display: var(--font-syne), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
-  --font-body: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
-  --font-sans: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
-  --font-inter: var(--font-kanit), 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-kanit), sans-serif;
+  --font-sans: var(--font-kanit), sans-serif;
+  --font-inter: var(--font-kanit), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Display & Heading Scale */
@@ -372,7 +281,7 @@ body {
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
   overflow-x: clip; /* Modern way to prevent horizontal scroll */
-  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -1226,7 +1135,7 @@ body:has(.admin-layout-root) {
 }
 
 .blog-content pre code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-size: var(--text-small);
   line-height: 1.6;
   color: var(--accent) !important;
@@ -1240,7 +1149,7 @@ body:has(.admin-layout-root) {
 }
 
 .blog-content code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: var(--text-small);
   color: var(--accent);
   background: var(--surface2);
@@ -1561,14 +1470,14 @@ body:has(.admin-layout-root) {
 /* Portfolio-derived type roles. The reference page and brand/navigation retain
    their deliberately authored small variants; colors and font families are untouched. */
 :root {
- --type-display:clamp(31px,3.6vw,49px);
- --type-section:27px;
- --type-card:16px;
- --type-body:13px;
- --type-support:11px;
- --type-label:10px;
+ --type-display:clamp(34px,3.8vw,52px);
+ --type-section:28px;
+ --type-card:17px;
+ --type-body:15px;
+ --type-support:13px;
+ --type-label:11px;
  --weight-heading:600;
- --weight-section:500;
+ --weight-section:600;
  --weight-body:400;
 }
 #main-content:has([data-site-header]) h1:not(:where([data-site-header] *,footer *,[data-typography-reference] *,[contenteditable="true"] *,[data-typography="dashboard"] *,[role="dialog"] *)){font-size:var(--type-display)!important;font-weight:var(--weight-heading)!important;line-height:1.14!important;letter-spacing:-.045em}
@@ -1587,7 +1496,7 @@ body:has(.admin-layout-root) {
 #main-content:has([data-site-header]) textarea:not(:where([data-site-header] *,footer *,[data-typography-reference] *,[contenteditable="true"] *,[data-typography="dashboard"] *,[role="dialog"] *)){font-size:var(--type-support)!important;font-weight:400!important;line-height:1.6!important}
 #main-content:has([data-site-header]) :is([class*="card"],[class*="Card"]) p:not(:where([data-site-header] *,footer *,[data-typography-reference] *,[contenteditable="true"] *,[data-typography="dashboard"] *,[role="dialog"] *)){font-size:var(--type-support)!important;line-height:1.8!important}
 #main-content:has([data-site-header]) :is([class*="eyebrow"],[class*="Eyebrow"],[class*="kicker"],.label-tech):not(:where([data-site-header] *,footer *,[data-typography-reference] *,[contenteditable="true"] *,[data-typography="dashboard"] *,[role="dialog"] *)){font-size:var(--type-label)!important;font-weight:500!important;line-height:1.6!important}
-@media(max-width:750px) { :root { --type-section:24px; --type-card:14px; --type-body:12px; --type-label:9px; } }
+@media(max-width:750px) { :root { --type-display:clamp(30px,8vw,38px); --type-section:24px; --type-card:16px; --type-body:14px; --type-support:12px; --type-label:10px; } }
 /* This beats published body-size overrides so phone inputs never trigger zoom. */
 @media(max-width:767px) {
  #main-content :is(input,textarea,select):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) { font-size:16px!important; min-height:44px; }
@@ -1645,3 +1554,4 @@ body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden
 /* Readable text colors for the synthetic sales dashboard in both themes. */
 [data-sales-dashboard]{--sales-cyan:#00d4ff;--sales-green:#00ff88;--sales-purple:#b58aff;--sales-yellow:#ffd700;--sales-orange:#ff9268;--sales-red:#ff7b98}
 .light [data-sales-dashboard]{--sales-cyan:#076d82;--sales-green:#087443;--sales-purple:#7441bd;--sales-yellow:#806000;--sales-orange:#a83f17;--sales-red:#bc2347}
+

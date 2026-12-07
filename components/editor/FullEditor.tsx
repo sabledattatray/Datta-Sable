@@ -273,25 +273,8 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           className="toolbar-select"
         >
           <option value="default" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000' }}>Font Style</option>
-          <optgroup label="Preloaded Fonts" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#6366f1' : '#4f46e5', fontWeight: 'bold' }}>
-            <option value="Inter" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Inter' }}>Default (Inter)</option>
-            <option value="Syne" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Syne' }}>Creative (Syne)</option>
-            <option value="JetBrains Mono" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'JetBrains Mono' }}>Developer (JetBrains Mono)</option>
-          </optgroup>
-          <optgroup label="Instant System Sans-Serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#6366f1' : '#4f46e5', fontWeight: 'bold' }}>
-            <option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'system-ui' }}>System UI (OS Native)</option>
-            <option value="'Helvetica Neue', Helvetica, Arial, sans-serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Helvetica' }}>Helvetica / Arial (Classic)</option>
-            <option value="'Trebuchet MS', 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', sans-serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Trebuchet MS' }}>Trebuchet MS (Geometric)</option>
-          </optgroup>
-          <optgroup label="Instant System Serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#6366f1' : '#4f46e5', fontWeight: 'bold' }}>
-            <option value="Georgia, Cambria, 'Times New Roman', Times, serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Georgia' }}>Georgia (Editorial Serif)</option>
-            <option value="'Apple Garamond', Baskerville, 'Times New Roman', Garamond, serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Garamond' }}>Garamond / Baskerville (Elegant)</option>
-            <option value="'Courier New', Courier, monospace" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Courier New' }}>Courier New (Typewriter)</option>
-          </optgroup>
-          <optgroup label="Instant System Display" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#6366f1' : '#4f46e5', fontWeight: 'bold' }}>
-            <option value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Impact' }}>Impact (Bold Heading)</option>
-            <option value="'Comic Sans MS', 'Comic Sans', cursive" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Comic Sans MS' }}>Comic Sans (Casual/Dyslexia Friendly)</option>
-          </optgroup>
+          <option value="Kanit" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Kanit, sans-serif' }}>Kanit</option>
+          <option value="Syne" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Syne, sans-serif' }}>Syne</option>
         </select>
 
         {/* Font Size */}
@@ -492,7 +475,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
               border: 'none',
               outline: 'none',
               color: isDark ? '#38bdf8' : '#0f172a',
-              fontFamily: "'JetBrains Mono', 'Fira Code', Consolas, monospace",
+              fontFamily: 'monospace',
               fontSize: 14,
               lineHeight: 1.6,
               resize: 'vertical',
@@ -764,7 +747,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           border-radius: 8px;
           padding: 1em;
           overflow-x: auto;
-          font-family: 'JetBrains Mono', 'Fira Code', monospace;
+          font-family: monospace;
           font-size: 0.9em;
           margin: 1em 0;
         }
@@ -774,7 +757,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           padding: 2px 6px;
           border-radius: 4px;
           font-size: 0.9em;
-          font-family: 'JetBrains Mono', 'Fira Code', monospace;
+          font-family: monospace;
         }
         .full-editor-content .tiptap pre code {
           background: none;
@@ -844,3 +827,4 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
     </div>
   );
 }
+

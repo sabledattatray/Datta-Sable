@@ -1,0 +1,45 @@
+/* Keep the bright brand blue for decoration. Use an AA-safe shade for text
+   and solid actions on light surfaces. */
+.light {
+  --color-brand-readable: #0866A8;
+  --color-brand-action: #0866A8;
+  --color-brand-hover: #075E9B;
+  --brand-hover: #075E9B;
+  --accent-ink: #0866A8;
+}
+
+.light #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
+  color: var(--color-brand-readable) !important;
+}
+
+.light #main-content :is([class*="eyebrow"], [class*="Eyebrow"], [class*="kicker"], [class*="Kicker"], [class*="mono"], .mono, [class*="badge"], [class*="Badge"], [class*="productToolsLabel"], [class*="label"], [class*="Label"], dd, .flow span) {
+  color: var(--color-brand-readable) !important;
+}
+
+.light #main-content :is([class*="engagementScope"] > span, [class*="letterTop"] > span, [class*="nextSteps"] > div > span, [class*="container"] > div > span, li > span) {
+  color: var(--color-brand-readable) !important;
+}
+
+.light #main-content :is([class*="primary"], [class*="Primary"], [class*="btn-primary"], [class*="Btn-primary"], [class*="launchBtn"], [class*="pageTabActive"], [class*="site-action"]) {
+  color: #fff !important;
+  background-color: var(--color-brand-action) !important;
+  border-color: var(--color-brand-action) !important;
+}
+
+.light #main-content :is([class*="primary"], [class*="Primary"], [class*="btn-primary"], [class*="Btn-primary"], [class*="launchBtn"], [class*="pageTabActive"], [class*="site-action"]) :is(span, strong) {
+  color: inherit !important;
+}
+
+.light #main-content :is(button[type="submit"], [class*="submitButton"], [class*="Planning_actions"] > a[href*="project-planner"]) {
+  color: #fff !important;
+  background-color: var(--color-brand-action) !important;
+  border-color: var(--color-brand-action) !important;
+}
+
+/* TOC links follow the 16px reading size so the desktop navigation is easy to scan. */
+#main-content .blog-toc li,
+#main-content .blog-toc li a {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+

@@ -75,24 +75,21 @@ test('malformed settings, CSS injection, unsupported weights and out-of-range va
   assert.equal(typography.parseStoredTypography('x'.repeat(16001)), null);
 });
 
-test('every advertised font is bundled, licensed, and loads only when selected', () => {
-  assert.equal(typography.FONT_FAMILIES.length, 13);
+test('the two brand fonts use sans-serif fallback and do not load external font assets', () => {
+  assert.deepEqual(Array.from(typography.FONT_FAMILIES, font => [font.name, font.fallback]), [['Syne', 'sans-serif'], ['Kanit', 'sans-serif']]);
   const settings = typography.defaultTypography();
   assert.equal(typography.typographyFontCss(settings), '');
-  for (const font of typography.FONT_FAMILIES.slice(3).filter(font => font.name !== 'Segoe UI')) {
-    const slug = font.name.toLowerCase().replaceAll(' ', '-');
-    const root = path.join('public/fonts/typography', slug);
-    assert.equal(fs.readFileSync(`${root}-latin-variable.woff2`).subarray(0, 4).toString(), 'wOF2');
-    assert.match(fs.readFileSync(`${root}-OFL.txt`, 'utf8'), /SIL OPEN FONT LICENSE/);
-  }
-  settings.elements.h1.fontFamily = 'Roboto'; settings.elements.h2.fontFamily = 'Roboto';
+  settings.elements.h1.fontFamily = 'Syne'; settings.elements.h2.fontFamily = 'Syne';
+  settings.elements.body.fontFamily = 'Kanit';
   const css = typography.buildTypographyCss(settings);
-  assert.equal((css.match(/@font-face/g) || []).length, 1);
-  assert.match(css, /\/fonts\/typography\/roboto-latin-variable\.woff2/);
-  assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic|montserrat/);
-  const system = typography.defaultTypography(); system.elements.h1.fontFamily = 'Segoe UI';
-  assert.match(typography.buildTypographyCss(system), /font-family:'Segoe UI',system-ui,sans-serif!important/);
-  assert.doesNotMatch(typography.buildTypographyCss(system), /@font-face|\/fonts\//);
+  assert.equal((css.match(/@font-face/g) || []).length, 0);
+  assert.match(css, /font-family:'Syne',sans-serif!important/);
+  assert.match(css, /font-family:'Kanit',sans-serif!important/);
+  assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic|\/fonts\/typography/);
+  const legacy = typography.defaultTypography(); legacy.elements.h1.fontFamily = 'Segoe UI'; legacy.elements.body.fontFamily = 'Inter';
+  const migrated = typography.parseStoredTypography(JSON.stringify(legacy));
+  assert.equal(migrated.elements.h1.fontFamily, 'Syne');
+  assert.equal(migrated.elements.body.fontFamily, 'Kanit');
 });
 
 function actionEnvironment({ role = 'ADMIN', fail = false, row = null } = {}) {
@@ -131,8 +128,8 @@ test('anonymous and non-admin users cannot publish typography', async () => {
   }
 });
 
-test('Segoe UI template matches all recommended typography values without replacing links or button colors', () => {
-  const settings = templates.segoeTypography();
+test('Kanit and Syne brand template matches recommended typography without replacing links or button colors', () => {
+  const settings = templates.brandTypography();
   assert.ok(typography.parseTypography(settings));
   for (const [id, desktop, mobile, weight, height, spacing] of [
     ['body', 18, 17, 400, 1.75, 0], ['paragraph', 18, 17, 400, 1.75, 0],
@@ -142,19 +139,20 @@ test('Segoe UI template matches all recommended typography values without replac
     ['button', 14, 14, 600, 1.4, 0], ['small', 14, 14, 400, 1.6, 0],
   ]) {
     const rule = settings.elements[id];
-    assert.equal(rule.fontFamily, 'Segoe UI');
     assert.deepEqual([rule.fontSize, rule.mobileFontSize, rule.fontWeight, rule.lineHeight, rule.letterSpacing], [desktop, mobile, weight, height, spacing]);
   }
+  for (const id of ['body', 'paragraph', 'link', 'button', 'small', 'code']) assert.equal(settings.elements[id].fontFamily, 'Kanit');
+  for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) assert.equal(settings.elements[id].fontFamily, 'Syne');
   for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
     assert.equal(settings.elements[id].darkColor, '#FAFAFA'); assert.equal(settings.elements[id].lightColor, '#18181B');
   }
   assert.equal(settings.elements.paragraph.darkColor, '#D4D4D8'); assert.equal(settings.elements.paragraph.lightColor, '#27272A');
   assert.equal(settings.elements.small.darkColor, '#B3BDCC'); assert.equal(settings.elements.small.lightColor, '#475569');
   for (const id of ['button', 'link', 'code']) { assert.equal(settings.elements[id].lightColor, ''); assert.equal(settings.elements[id].darkColor, ''); }
-  assert.equal(settings.elements.code.fontFamily, 'JetBrains Mono');
+  assert.equal(settings.elements.code.fontFamily, 'Kanit');
   assert.equal(settings.elements.link.fontSize, null); assert.equal(settings.elements.link.fontWeight, null);
   settings.elements.h1.fontSize = 100;
-  assert.equal(templates.segoeTypography().elements.h1.fontSize, 48, 'each template application returns fresh settings');
+  assert.equal(templates.brandTypography().elements.h1.fontSize, 48, 'each template application returns fresh settings');
 });
 
 function templateEnvironment({ role = 'ADMIN', current = null, baseline = null, failBackup = false } = {}) {
@@ -194,16 +192,16 @@ function templateEnvironment({ role = 'ADMIN', current = null, baseline = null, 
 }
 
 test('one-click templates preserve the original custom default permanently and restore it exactly', async () => {
-  const original = typography.defaultTypography(); original.elements.h1.fontFamily = 'Inter'; original.elements.h1.fontSize = 52;
+  const original = typography.defaultTypography(); original.elements.h1.fontFamily = 'Syne'; original.elements.h1.fontSize = 52;
   const current = { key: typography.TYPOGRAPHY_KEY, value: JSON.stringify(original), updatedAt: new Date('2026-10-20T15:00:00.000Z') };
   const e = templateEnvironment({ current });
-  const first = await e.apply('segoe', current.updatedAt.toISOString());
+  const first = await e.apply('brand', current.updatedAt.toISOString());
   assert.equal(first.success, true);
   assert.equal(e.record(templates.TYPOGRAPHY_DEFAULT_KEY).value, JSON.stringify(original));
-  assert.equal(JSON.parse(e.record(typography.TYPOGRAPHY_KEY).value).elements.h1.fontFamily, 'Segoe UI');
+  assert.equal(JSON.parse(e.record(typography.TYPOGRAPHY_KEY).value).elements.h1.fontFamily, 'Syne');
   const restored = await e.apply('default', first.revision);
   assert.equal(restored.success, true); assert.equal(e.record(typography.TYPOGRAPHY_KEY).value, JSON.stringify(original));
-  const next = await e.apply('segoe', restored.revision);
+  const next = await e.apply('brand', restored.revision);
   assert.equal(next.success, true); assert.equal(e.record(templates.TYPOGRAPHY_DEFAULT_KEY).value, JSON.stringify(original));
   assert.equal((await e.apply('default', next.revision)).success, true);
   assert.equal(e.record(typography.TYPOGRAPHY_KEY).value, JSON.stringify(original));
@@ -211,7 +209,7 @@ test('one-click templates preserve the original custom default permanently and r
 
 test('template switching works on an untouched site and snapshots its unmodified original design', async () => {
   const e = templateEnvironment();
-  const first = await e.apply('segoe', null);
+  const first = await e.apply('brand', null);
   assert.equal(first.success, true);
   assert.equal(typography.buildTypographyCss(JSON.parse(e.record(templates.TYPOGRAPHY_DEFAULT_KEY).value)), '');
   assert.equal((await e.apply('default', first.revision)).success, true);
@@ -220,11 +218,11 @@ test('template switching works on an untouched site and snapshots its unmodified
 
 test('template publication requires admin access, valid template and current revision', async () => {
   for (const role of [null, 'USER']) {
-    const e = templateEnvironment({ role }); assert.match((await e.apply('segoe', null)).error, /Administrator/); assert.equal(e.transactions(), 0);
+    const e = templateEnvironment({ role }); assert.match((await e.apply('brand', null)).error, /Administrator/); assert.equal(e.transactions(), 0);
   }
   const e = templateEnvironment();
-  assert.ok((await e.apply('unknown', null)).error); assert.ok((await e.apply('segoe', 'bad')).error); assert.equal(e.transactions(), 0);
-  const first = await e.apply('segoe', null);
+  assert.ok((await e.apply('unknown', null)).error); assert.ok((await e.apply('brand', 'bad')).error); assert.equal(e.transactions(), 0);
+  const first = await e.apply('brand', null);
   const value = e.record(typography.TYPOGRAPHY_KEY).value;
   assert.ok((await e.apply('default', null)).error);
   assert.equal(e.record(typography.TYPOGRAPHY_KEY).value, value);
@@ -235,7 +233,7 @@ test('a failed default backup rolls back publication so the original fonts remai
   const original = typography.defaultTypography(); original.elements.h2.fontFamily = 'Syne';
   const current = { key: typography.TYPOGRAPHY_KEY, value: JSON.stringify(original), updatedAt: new Date('2026-10-20T15:00:00.000Z') };
   const e = templateEnvironment({ current, failBackup: true });
-  const result = await e.apply('segoe', current.updatedAt.toISOString());
+  const result = await e.apply('brand', current.updatedAt.toISOString());
   assert.ok(result.error); assert.equal(e.record(typography.TYPOGRAPHY_KEY).value, current.value);
   assert.equal(e.record(templates.TYPOGRAPHY_DEFAULT_KEY), undefined); assert.equal(e.invalidated.length, 0);
 });
@@ -245,11 +243,11 @@ test('publish validates input, saves to the shared database, invalidates site ca
   const invalid = typography.defaultTypography(); invalid.elements.h1.lightColor = 'red;display:none';
   assert.ok((await e.actions.saveWebsiteTypography(invalid, null)).error); assert.equal(e.getWrites(), 0);
   assert.ok((await e.actions.saveWebsiteTypography(typography.defaultTypography(), 'not-a-date')).error);
-  const settings = typography.defaultTypography(); settings.elements.h2.fontFamily = 'Lora';
+  const settings = typography.defaultTypography(); settings.elements.h2.fontFamily = 'Syne';
   const result = await e.actions.saveWebsiteTypography(settings, null);
   assert.equal(result.success, true); assert.equal(e.getWrites(), 1);
   assert.equal(e.getRecord().key, typography.TYPOGRAPHY_KEY);
-  assert.equal(JSON.parse(e.getRecord().value).elements.h2.fontFamily, 'Lora');
+  assert.equal(JSON.parse(e.getRecord().value).elements.h2.fontFamily, 'Syne');
   assert.equal(result.revision, e.getRecord().updatedAt.toISOString());
   assert.ok(e.invalidated.includes(typography.TYPOGRAPHY_TAG));
   assert.deepEqual(Array.from(e.invalidated[1]), ['/', 'layout']);
@@ -301,3 +299,4 @@ test('public typography falls back safely when its database is unreachable', asy
   assert.deepEqual(await store.getPublicTypography(), typography.defaultTypography());
   assert.equal(attempts, 1);
 });
+

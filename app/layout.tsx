@@ -3,6 +3,7 @@ import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
 import "./globals.css";
+import "./accessible-brand.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import type { Viewport } from 'next';
 import { Providers } from "@/components/Providers";
@@ -30,7 +31,7 @@ const kanit = Kanit({
   subsets: ['latin'],
   variable: '--font-kanit',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
 });
 
 export const metadata: Metadata = {
@@ -147,3 +148,4 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     </html>
   );
 }
+
