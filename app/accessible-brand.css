@@ -45,9 +45,15 @@
   [class*="caseStatus"],
   [class*="truncate"],
   [class*="tag"],
+  [class*="cardMeta"] > span:first-child,
+  [class*="architecture"] small,
   header > span,
   figcaption strong
 ) {
+  color: #0866A8 !important;
+}
+
+.light [class*="Navbar_projectCta"] {
   color: #0866A8 !important;
 }
 
