@@ -1,11 +1,12 @@
 import { defaultTypography, type TypographyRule, type TypographySettings } from './site-typography';
 
 export const TYPOGRAPHY_DEFAULT_KEY = 'website_typography_default_v1';
-export type TypographyTemplateId = 'default' | 'segoe';
+export type TypographyTemplateId = 'default' | 'brand';
 
-export function segoeTypography(): TypographySettings {
+export function brandTypography(): TypographySettings {
   const settings = defaultTypography();
-  for (const rule of Object.values(settings.elements)) rule.fontFamily = 'Segoe UI';
+  for (const rule of Object.values(settings.elements)) rule.fontFamily = 'Kanit';
+  for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const) settings.elements[id].fontFamily = 'Syne';
   const text = { fontSize: 18, mobileFontSize: 17, fontWeight: 400, lineHeight: 1.75, letterSpacing: 0, darkColor: '#D4D4D8', lightColor: '#27272A' } as const;
   Object.assign(settings.elements.body, text);
   Object.assign(settings.elements.paragraph, text);
@@ -22,7 +23,6 @@ export function segoeTypography(): TypographySettings {
   }
   Object.assign(settings.elements.button, { fontSize: 14, mobileFontSize: 14, fontWeight: 600, lineHeight: 1.4, letterSpacing: 0 });
   Object.assign(settings.elements.small, { fontSize: 14, mobileFontSize: 14, fontWeight: 400, lineHeight: 1.6, letterSpacing: 0, darkColor: '#B3BDCC', lightColor: '#475569' });
-  settings.elements.code.fontFamily = 'JetBrains Mono';
   // Links inherit surrounding sizes/weights and keep their existing accent.
   // Buttons and code also retain their existing colors.
   return settings;
