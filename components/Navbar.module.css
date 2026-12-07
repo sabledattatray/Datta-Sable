@@ -112,7 +112,7 @@
 .projectCta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:8px;background:var(--accent);color:var(--btn-primary-text);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .projectCta:hover{background:var(--brand-hover)}.navLink{min-height:44px}.menuToggle{min-width:44px;min-height:44px}
 @media(min-width:1100px){.bar{gap:16px}.desktopNav{gap:2px}.navLink{padding-inline:12px}.signIn{width:42px;padding:10px}.signIn>span{display:none}}
-@media(max-width:600px){.projectCta{font-size:12px;padding:10px 11px}.bar{gap:8px;padding-inline:12px}.actions{gap:4px;padding-left:6px}.actions>.signIn{display:none}.theme{display:none}.mobileAccountRow{flex-wrap:wrap}.mobileAccountRow>div{margin-left:auto}}
+@media(max-width:600px){.projectCta{font-size:12.5px;padding:8px 12px 12px}.bar{gap:8px;padding-inline:12px}.actions{gap:6px;padding-left:6px}.actions>.signIn{display:none}.theme{display:none}.mobileAccountRow{flex-wrap:wrap}.mobileAccountRow>div{margin-left:auto}}
 
 /* Mobile directory: editorial hierarchy, generous targets and a compact utility bar. */
 @media(max-width:1099px){
