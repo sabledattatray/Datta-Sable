@@ -1,24 +1,25 @@
 # Typography Release Readiness (Mission 95 v2.0.0)
 
 - **Branch:** `feat/mission-95-syne-kanit-typography` (unmerged; NOT pushed or deployed)
-- **Production Build:** `.next-m95-opt` (`NEXT_BUILD_OUTPUT=server`, `282/282` static pages, `105 kB` First Load JS, Resume packaging guard `passed: true`)
+- **Production Build:** `.next-m95-release` (`NEXT_BUILD_OUTPUT=server`, `282/282` static pages, `105 kB` First Load JS, Resume packaging guard `passed: true`)
 - **Automated Regression & Security Checks (Post-Final-Edit):**
   - `pnpm exec tsc --noEmit`: `Exit 0`
   - `pnpm exec eslint .`: `Exit 0` (`0` errors, `11` pre-existing warnings)
   - `pnpm test`: `308/308` passing (`0` failed, `0` skipped)
   - `pnpm audit --audit-level=low`: `Exit 0` (`No known vulnerabilities found`)
+- **Axe WCAG 2.2 AA (`6` Active Routes):** `0` violations on `/`, `/services`, `/portfolio`, `/blog`, `/contact`; `4` `color-contrast` nodes on `/dashboards/interactive` (`noindex` playground).
 - **Production Lighthouse 3× Medians (`6` Routes):**
-  - **Best Practices:** **`100`** on all `6` routes (up from `77` on `main`)
-  - **Accessibility:** **`98–100`** on all `6` routes (up from `91–97` on `main`)
+  - **Best Practices:** **`100`** across all `6` routes (up from `77` on `main`)
+  - **Accessibility:** **`98–100`** across all `6` routes (up from `91–97` on `main`)
   - **SEO:** **`100`** on all `5` indexable routes (`66` on `/dashboards/interactive` due to intentional `noindex, follow`)
-  - **Performance:** `/` `95`, `/blog` `96`, `/services` `93` (`CLS 0.1552`), `/blog/dp-600-study-guide-2026` `86`, `/portfolio` `78`, `/dashboards/interactive` `77`
+  - **Performance:** `/` `95`, `/blog` `96`, `/services` `93` (`CLS 0.1552`), `/blog/dp-600-study-guide-2026` `86`, `/portfolio` `77` (`LCP 4315ms`), `/dashboards/interactive` `77`
 - **Evidence-Based Quality Score:** **`95 / 100`**
   - Typography consistency & polish: `15/15`
   - Visual hierarchy & editorial appearance: `30/30`
   - Long-form readability & Devanagari rendering: `14/15` (`-1` single-locale UI)
   - Responsive typography (`216/216` checks `0px` overflow): `15/15`
-  - Accessibility (`98–100` LH, `4/7` routes `0` Axe; `-2` pending manual NVDA/VoiceOver + 3 remaining Axe items): `8/10`
-  - Performance & Best Practices (`BP 100`, `/` `95`, `/blog` `96`; `-2` `/services` CLS `0.1552` & `/portfolio`/`/dashboards/interactive` hydration LCP): `8/10`
+  - Accessibility (`0` Axe on `5/6` active routes, `98–100` LH; `-2` pending manual NVDA/VoiceOver + `4` dashboard badge contrast nodes): `8/10`
+  - Performance & Best Practices (`BP 100`, `/` `95`, `/blog` `96`; `-2` `/portfolio` LCP `4315ms` & `/services` CLS `0.1552`): `8/10`
   - Maintainability (`Syne` + `Kanit` tokens, `Inter` eliminated): `5/5`
-- **Release Gate Recommendation:** **Approved for Branch Merge Review — Hold Production Push/Deploy Pending Owner Sign-Off**
-- **Rollback Plan:** `main` (`621a67b`) and commits `7cf7d4d` / `bb06125` remain intact; revert or abandon `feat/mission-95-syne-kanit-typography` if needed.
+- **Release Gate Recommendation:** **Ready for Owner Acceptance — Hold Merge/Deploy Pending Explicit Owner Approval**
+- **Rollback Plan:** `main` (`621a67b`) is untouched; full production rollback requires `git revert` plus rebuilding and redeploying to Hostinger Node.js.

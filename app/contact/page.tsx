@@ -60,7 +60,7 @@ export default function ContactPage() {
               Best for teams experiencing slow report visuals, unexplained KPI discrepancies across workspaces, or rising Fabric Capacity Unit consumption. Over three business days, we inspect VertiPaq memory footprints, query folding breaks in Power Query M, DAX storage-engine vs. formula-engine timings, and Direct Lake fallback behavior.
             </p>
             <p>
-              Deliverables include a prioritized remediation matrix and concrete model refactoring steps. Review transparent rates on the <Link href="/pricing" style={{ color: 'var(--accent)' }}>pricing page</Link> or check our <Link href="/knowledge/power-bi" style={{ color: 'var(--accent)' }}>Power BI engineering standards</Link>.
+              Deliverables include a prioritized remediation matrix and concrete model refactoring steps. Review transparent rates on the <Link href="/pricing" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>pricing page</Link> or check our <Link href="/knowledge/power-bi" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Power BI engineering standards</Link>.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default function ContactPage() {
               Designed for organizations consolidating fragmented ERPs, logistics feeds, and spreadsheets into a single governed source of truth. We architect Bronze, Silver, and Gold Medallion layers using Microsoft Fabric, SQL Server, PostgreSQL, or Python, enforcing schema validation and idempotent upserts so upstream drift never corrupts executive KPIs.
             </p>
             <p>
-              Explore <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)' }}>Microsoft Fabric architecture</Link> and <Link href="/knowledge/data-quality" style={{ color: 'var(--accent)' }}>data quality patterns</Link>.
+              Explore <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Microsoft Fabric architecture</Link> and <Link href="/knowledge/data-quality" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>data quality patterns</Link>.
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export default function ContactPage() {
               When manual CSV reconciliation, invoice tracking, or operational portals slow down your team, we build deterministic automation via n8n, Python, and Next.js/TypeScript. Every workflow includes explicit retry paths, human-in-the-loop review gates, and audit logging.
             </p>
             <p>
-              See <Link href="/services" style={{ color: 'var(--accent)' }}>all consulting services</Link> and inspect live work in the <Link href="/portfolio" style={{ color: 'var(--accent)' }}>project portfolio</Link>.
+              See <Link href="/services" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>all consulting services</Link> and inspect live work in the <Link href="/portfolio" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>project portfolio</Link>.
             </p>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
             </li>
           </ul>
           <p style={{ marginTop: '0.75rem' }}>
-            If you would like help structuring these details before writing, use the <Link href="/project-planner" style={{ color: 'var(--accent)' }}>interactive Project Planner</Link> to generate an editable brief, or model manual reporting hours in the <Link href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)' }}>BI ROI Calculator</Link>.
+            If you would like help structuring these details before writing, use the <Link href="/project-planner" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>interactive Project Planner</Link> to generate an editable brief, or model manual reporting hours in the <Link href="/tools/bi-roi-calculator" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>BI ROI Calculator</Link>.
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function ContactPage() {
             Every custom build or advisory sprint is structured around short, inspectable milestones rather than multi-month black-box retainers. Following discovery, you receive a written architecture brief summarizing source mappings, measure definitions, acceptance checks, and explicit exclusions—so there are no surprises around licensing, gateway setup, or third-party API limits.
           </p>
           <p style={{ marginBottom: '0.75rem' }}>
-            During implementation, progress is demonstrated in your own staging workspace or Git repository so your internal analysts can validate edge cases early. At handover, you retain full ownership of all PBIX semantic models, SQL views, Python/n8n workflows, and documentation, with zero vendor lock-in. If you are preparing an internal business case first, test weighted KPI behavior in our <Link href="/labs/weighted-kpi" style={{ color: 'var(--accent)' }}>Weighted KPI Lab</Link>, read our <Link href="/research/weighted-kpi-aggregation" style={{ color: 'var(--accent)' }}>aggregation research</Link>, or browse <Link href="/blog" style={{ color: 'var(--accent)' }}>technical field notes</Link>.
+            During implementation, progress is demonstrated in your own staging workspace or Git repository so your internal analysts can validate edge cases early. At handover, you retain full ownership of all PBIX semantic models, SQL views, Python/n8n workflows, and documentation, with zero vendor lock-in. If you are preparing an internal business case first, test weighted KPI behavior in our <Link href="/labs/weighted-kpi" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Weighted KPI Lab</Link>, read our <Link href="/research/weighted-kpi-aggregation" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>aggregation research</Link>, or browse <Link href="/blog" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>technical field notes</Link>.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default function ContactPage() {
             Never paste confidential customer records, API keys, or proprietary financial tables into a public contact form. During initial discovery, anonymized schema samples or redacted screenshots are sufficient. Before inspecting any production database, semantic model, or internal repository, we execute a mutual Non-Disclosure Agreement (NDA) and operate strictly inside your organization&apos;s least-privilege IAM roles or dedicated dev/test workspaces.
           </p>
           <p>
-            For quick, zero-upload spreadsheet profiling on your own machine before sharing requirements, try <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link>. You can also review our <Link href="/trust/security" style={{ color: 'var(--accent)' }}>security documentation</Link>, <Link href="/knowledge/standards" style={{ color: 'var(--accent)' }}>engineering standards</Link>, and <Link href="/solutions" style={{ color: 'var(--accent)' }}>problem-based solution paths</Link>.
+            For quick, zero-upload spreadsheet profiling on your own machine before sharing requirements, try <Link href="/tools/open-mis" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Nexdial OpenMIS</Link>. You can also review our <Link href="/trust/security" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>security documentation</Link>, <Link href="/knowledge/standards" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>engineering standards</Link>, and <Link href="/solutions" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>problem-based solution paths</Link>.
           </p>
         </div>
 
@@ -144,16 +144,16 @@ export default function ContactPage() {
             What Happens After You Send an Enquiry
           </h3>
           <p style={{ marginBottom: '0.75rem' }}>
-            Every technical enquiry is reviewed directly rather than routed through an automated sales script. Within one to two business days, you receive a practical response outlining either follow-up questions about your data grain and gateway constraints, or a recommendation on the smallest sensible starting point—whether that is a 60-minute <Link href="/mentorship" style={{ color: 'var(--accent)' }}>architecture review</Link>, a 3-day semantic model audit, or a scoped Phase 1 build.
+            Every technical enquiry is reviewed directly rather than routed through an automated sales script. Within one to two business days, you receive a practical response outlining either follow-up questions about your data grain and gateway constraints, or a recommendation on the smallest sensible starting point—whether that is a 60-minute <Link href="/mentorship" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>architecture review</Link>, a 3-day semantic model audit, or a scoped Phase 1 build.
           </p>
           <p style={{ marginBottom: '0.75rem' }}>
-            If a simpler local workflow or <Link href="/knowledge/excel" style={{ color: 'var(--accent)' }}>Excel</Link>/<Link href="/knowledge/power-query" style={{ color: 'var(--accent)' }}>Power Query</Link> refactor solves your problem without new cloud licensing or custom engineering, we will tell you that upfront. Our goal is durable, maintainable reporting and automation—not unnecessary infrastructure.
+            If a simpler local workflow or <Link href="/knowledge/excel" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Excel</Link>/<Link href="/knowledge/power-query" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Power Query</Link> refactor solves your problem without new cloud licensing or custom engineering, we will tell you that upfront. Our goal is durable, maintainable reporting and automation—not unnecessary infrastructure.
           </p>
           <p>
-            Before our call, you may also find it helpful to inspect our <Link href="/research/sql-join-aggregation" style={{ color: 'var(--accent)' }}>SQL join aggregation research</Link>, compare <Link href="/knowledge/comparisons" style={{ color: 'var(--accent)' }}>workflow vs. agentic architectures</Link>, or sketch your current system handoffs in <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</Link> so we can focus immediately on bottlenecks and acceptance criteria.
+            Before our call, you may also find it helpful to inspect our <Link href="/research/sql-join-aggregation" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>SQL join aggregation research</Link>, compare <Link href="/knowledge/comparisons" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>workflow vs. agentic architectures</Link>, or sketch your current system handoffs in <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Mermaid Forge</Link> so we can focus immediately on bottlenecks and acceptance criteria.
           </p>
           <p>
-            To protect client confidentiality during initial scoping, never attach unredacted customer tables, production connection strings, or private API keys to your first inquiry. Sharing anonymized column headers, target refresh cadences, approximate row volumes, and the decisions your leadership team needs to make each week gives us everything required to propose a clean architecture, timeline, and fixed milestone estimate. You can also review our <Link href="/pricing" style={{ color: 'var(--accent)' }}>transparent pricing tiers</Link> and <Link href="/trust" style={{ color: 'var(--accent)' }}>Trust Center boundaries</Link> before booking.
+            To protect client confidentiality during initial scoping, never attach unredacted customer tables, production connection strings, or private API keys to your first inquiry. Sharing anonymized column headers, target refresh cadences, approximate row volumes, and the decisions your leadership team needs to make each week gives us everything required to propose a clean architecture, timeline, and fixed milestone estimate. You can also review our <Link href="/pricing" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>transparent pricing tiers</Link> and <Link href="/trust" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Trust Center boundaries</Link> before booking.
           </p>
         </div>
       </section>

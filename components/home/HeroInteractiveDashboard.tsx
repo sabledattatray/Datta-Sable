@@ -392,7 +392,7 @@ export default function HeroInteractiveDashboard() {
               </div>
             </div>
 
-            <svg className={styles.chartSvg} viewBox={`0 0 ${chartW} ${chartH}`} role="img" aria-label="Monthly performance bar chart with target line">
+            <svg className={styles.chartSvg} viewBox={`0 0 ${chartW} ${chartH}`} role="group" aria-label="Monthly performance bar chart with target line">
               {[0, 0.5, 1].map((ratio, i) => {
                 const y = padT + ratio * (chartH - padT - 18);
                 const labelVal = Math.round(yMax - ratio * ySpan);

@@ -55,7 +55,7 @@ const StatCard = ({ label, value, trend, icon: Icon, color }: any) => (
       <div className="p-2 bg-[var(--tag-bg)] border border-[var(--border)] text-[var(--accent)] group-hover:scale-110 transition-transform">
         <Icon size={20} />
       </div>
-      <div className={`flex items-center gap-1 text-[length:var(--text-small)] mono font-bold ${trend > 0 ? 'text-green-400' : 'text-red-400'}`}>
+      <div className={`flex items-center gap-1 text-[length:var(--text-small)] mono font-bold ${trend > 0 ? 'text-emerald-700' : 'text-red-700'}`}>
         {trend > 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
         {Math.abs(trend)}%
       </div>
@@ -312,9 +312,9 @@ export default function InteractiveDashboard() {
                         <td className="py-5">
                           <div className="flex justify-center">
                             <span className={`px-2.5 py-1 text-[length:var(--text-small)] font-bold uppercase tracking-widest ${
-                              tx.status === 'Completed' ? 'bg-green-500/10 text-green-400' :
-                              tx.status === 'Pending' ? 'bg-yellow-500/10 text-yellow-400' :
-                              'bg-red-500/10 text-red-400'
+                              tx.status === 'Completed' ? 'bg-emerald-500/10 text-emerald-700' :
+                              tx.status === 'Pending' ? 'bg-amber-500/10 text-amber-800' :
+                              'bg-red-500/10 text-red-700'
                             } border border-current/20`}>
                               {tx.status}
                             </span>
