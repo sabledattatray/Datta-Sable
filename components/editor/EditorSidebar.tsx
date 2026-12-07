@@ -15,7 +15,7 @@ export default function EditorSidebar() {
     width: '100%', padding: '10px 12px',
     background: css.inputBg, border: `1.5px solid ${css.border}`,
     borderRadius: 10, fontSize: 'var(--text-small)', color: css.text,
-    outline: 'none', fontFamily: "'Inter', sans-serif",
+    outline: 'none', fontFamily: 'var(--font-kanit), sans-serif',
     boxSizing: 'border-box',
   };
 
