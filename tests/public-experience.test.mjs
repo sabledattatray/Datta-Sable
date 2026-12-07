@@ -28,18 +28,18 @@ function themeEnvironment(initial) {
   render();first=false;const cleanup=effects[0]();
   return {render,classes,cleanup,listeners,setStorage(value){stored=value;},stored:()=>stored};
 }
-test('invalid saved themes never remove both color schemes, and valid changes persist',()=>{
-  for(const saved of [null,'invalid','LIGHT']) {
+test('invalid saved themes never remove light scheme, and single light theme stays enforced',()=>{
+  for(const saved of [null,'invalid','LIGHT','dark']) {
     const app=themeEnvironment(saved);
     assert.equal(app.render().theme,'light');assert.deepEqual([...app.classes],['light']);
-    app.render().setTheme('dark');assert.equal(app.stored(),'dark');assert.deepEqual([...app.classes],['dark']);
+    app.render().setTheme('dark');assert.equal(app.stored(),'light');assert.deepEqual([...app.classes],['light']);
     app.cleanup();assert.equal(app.listeners.size,0);
   }
 });
-test('theme follows changes and resets from another browser tab',()=>{
-  const app=themeEnvironment('dark');assert.equal(app.render().theme,'dark');
+test('theme stays locked to light across storage events from another browser tab',()=>{
+  const app=themeEnvironment('dark');assert.equal(app.render().theme,'light');
   app.setStorage('light');app.listeners.get('storage')({key:'theme'});assert.equal(app.render().theme,'light');
   app.setStorage('dark');app.listeners.get('storage')({key:'other'});assert.equal(app.render().theme,'light');
-  app.listeners.get('storage')({key:'theme'});assert.equal(app.render().theme,'dark');
+  app.listeners.get('storage')({key:'theme'});assert.equal(app.render().theme,'light');
   app.setStorage(null);app.listeners.get('storage')({key:null});assert.equal(app.render().theme,'light');
 });

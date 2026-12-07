@@ -253,13 +253,11 @@
 .searchLink{font-size:13px;color:var(--text);text-decoration:none;min-height:44px;display:flex;align-items:center}
 @media(max-width:760px){.searchLink{display:none}}
 
-/* Primary project action shares the global brand pair. */
-.projectCta{background:var(--accent);color:var(--color-on-accent);border-color:var(--accent);box-shadow:none;font-weight:600}.projectCta:hover{background:var(--brand-hover);color:var(--color-on-accent);border-color:var(--brand-hover);box-shadow:none}.projectCta:active{background:var(--brand-hover)}
-
-/* Soft editorial tab treatment requested for the project inquiry action. */
-.projectCta{background:color-mix(in srgb,var(--accent) 5%,var(--surface));color:var(--accent-ink,var(--accent));border:1px solid transparent;border-radius:12px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent);font-weight:500;transition:background .18s ease,box-shadow .18s ease,color .18s ease}
-.projectCta:hover{background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent-ink,var(--accent));border-color:transparent;box-shadow:inset 0 -2px 0 var(--accent)}
-.projectCta:active{background:color-mix(in srgb,var(--accent) 13%,var(--surface));box-shadow:inset 0 -2px 0 var(--accent)}
+/* Discuss a Project CTA matches the About active/hover pill with centered navy dot. */
+.projectCta{position:relative;background:color-mix(in srgb,var(--accent) 5%,var(--surface));color:var(--accent);border:1px solid transparent;border-radius:11px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 65%,transparent);font-weight:500;transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.projectCta::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:5px;width:3.5px;height:3.5px;background:var(--accent);border-radius:50%}
+.projectCta:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,var(--border));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 75%,transparent)}
+.projectCta:active{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
 .projectCta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.projectCta{transition:none}}
 

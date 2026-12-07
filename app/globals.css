@@ -263,20 +263,20 @@ input:-webkit-autofill:active {
   --surface2: #f4f4f5;
   --cta-bg: #f4f4f5;
   --border: #d1d5db;
-  --color-brand-accent: #0A66C2;
-  --color-brand-hover: #004182;
+  --color-brand-accent: #1E3A8A;
+  --color-brand-hover: #172554;
   --color-on-accent: #ffffff;
   --boxed-bg: var(--bg);
   --boxed-frame: var(--border);
   --boxed-shadow: none;
   --logo-d: #17212f;
-  --logo-bar-1: #0A66C2;
-  --logo-bar-2: #0055A4;
-  --logo-bar-3: #004182;
-  --logo-trend: #0A66C2;
+  --logo-bar-1: #1E3A8A;
+  --logo-bar-2: #1E40AF;
+  --logo-bar-3: #172554;
+  --logo-trend: #1E3A8A;
   --accent: var(--color-brand-accent);
-  --accent2: #0055A4;
-  --accent3: #004182;
+  --accent2: #1E40AF;
+  --accent3: #172554;
   --text: #17212f;
   --muted: #475569;
   --label-opacity: 1;
@@ -1571,7 +1571,7 @@ body:has(.admin-layout-root) {
 @media(max-width:360px){#main-content [data-consulting-home] #home-hero-title{font-size:36px!important}}
 /* One public brand palette, inherited by headers, drawers, footers and page CTAs. */
 :root{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:201,243,29}
-.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:10,102,194}
+.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:30,58,138}
 
 /* Shared public UI primitives. Components opt in; these do not override dashboards. */
 :root{--ui-radius:12px;--ui-radius-small:8px;--ui-control-height:44px;--ui-focus:2px solid var(--accent);--ui-section-space:clamp(40px,6vw,72px);--ui-reading-size:16px}
