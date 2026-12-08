@@ -1414,8 +1414,8 @@ body:has(.admin-layout-root) {
 
 /* Keep the generated single-post TOC text black in light mode, including
    module-scoped active and hover states. */
-html.light nav[aria-label="Article table of contents"],
-html.light nav[aria-label="Article table of contents"] :is(a, button, span, p) {
+html.light #main-content nav[aria-label="Article table of contents"],
+html.light #main-content nav[aria-label="Article table of contents"] :is(a, button, span, p) {
   color: #000000 !important;
 }
 
