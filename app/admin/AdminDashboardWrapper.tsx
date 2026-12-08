@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
-import { ArrowUpRight, Bell, ChevronDown, ChevronLeft, ChevronRight, Command, Globe, LayoutGrid, LogOut, Menu, Moon, Search, Settings, ShieldCheck, Sun, X } from 'lucide-react';
-import { useTheme } from '@/components/ThemeProvider';
+import { ArrowUpRight, Bell, ChevronDown, ChevronLeft, ChevronRight, Command, Globe, LayoutGrid, LogOut, Menu, Search, Settings, ShieldCheck, X } from 'lucide-react';
 import { readLocalStorage, writeLocalStorage } from '@/lib/browser-storage';
 import { getCompanyProfile } from './org-actions';
 import { activeAdminDestination, adminDestinations, adminNavigation } from '@/components/admin/navigation';
@@ -15,7 +14,6 @@ export default function AdminDashboardWrapper({ children, previewOnly = false, p
   const currentPath = usePathname();
   const pathname = previewOnly ? previewPath : currentPath || '/admin';
   const { data: session } = useSession();
-  const { theme, setTheme } = useTheme();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -126,7 +124,6 @@ export default function AdminDashboardWrapper({ children, previewOnly = false, p
         <div className={styles.topbarActions} ref={dropdowns}>
           <button ref={searchTrigger} className={styles.searchTrigger} onClick={() => { setQuery(''); setSearchOpen(true); }} aria-label="Search administration menu"><Search size={15} /><span>Find anything</span><kbd><Command size={10} /> K</kbd></button>
           <Link className={styles.siteLink} href="/" target="_blank" rel="noopener noreferrer">View site <ArrowUpRight size={13} /></Link>
-          <button className={styles.iconButton} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button>
           <div className={styles.dropdownAnchor}>
             <button
               className={styles.iconButton}

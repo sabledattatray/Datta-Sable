@@ -1393,7 +1393,7 @@ body:has(.admin-layout-root) {
 }
 
 .light .blog-toc h4 {
-  color: var(--accent) !important;
+  color: #000000 !important;
 }
 
 .light .blog-toc h4::after {
@@ -1401,15 +1401,15 @@ body:has(.admin-layout-root) {
 }
 
 .light .blog-toc li::before {
-  color: var(--accent);
+  color: #000000;
 }
 
 .light .blog-toc a {
-  color: #3f3f46 !important;
+  color: #000000 !important;
 }
 
 .light .blog-toc a:hover {
-  color: var(--accent) !important;
+  color: #000000 !important;
 }
 
 /* Mobile responsive override for sticky controls on the blog list page */

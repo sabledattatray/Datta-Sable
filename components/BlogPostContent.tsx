@@ -465,7 +465,7 @@ export default function BlogPostContent({
         {/* ── Related Articles Section (Semantic complementary navigation) ── */}
         {relatedPosts && relatedPosts.length > 0 && (
           <aside aria-label="Related articles" style={{ marginTop: '5rem', borderTop: '1px solid var(--border)', paddingTop: '4rem' }}>
-            <h3 style={{ fontSize: '1.75rem', marginBottom: '2rem', fontFamily: "'Syne', sans-serif" }}>Related <span className="hero-title">Reading</span></h3>
+            <h3 style={{ fontSize: '1.75rem', marginBottom: '2rem', fontFamily: "'Syne', sans-serif" }}>Related <span style={{ fontSize: 'inherit', fontWeight: 'inherit', lineHeight: 'inherit', letterSpacing: 'inherit', color: 'var(--accent)' }}>Reading</span></h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedPosts.map(p => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group no-underline block">
