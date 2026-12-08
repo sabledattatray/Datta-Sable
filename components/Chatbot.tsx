@@ -252,7 +252,7 @@ export default function Chatbot() {
                 style={{
                   flex: 1, background: 'transparent', border: '1px solid var(--border)',
                   borderRadius: 0, padding: '0.6rem 0.9rem', fontSize: 'var(--text-small)',
-                  color: 'var(--text)', outline: 'none', fontFamily: 'Space Grotesk, sans-serif',
+                  color: 'var(--text)', outline: 'none', fontFamily: 'var(--font-syne), sans-serif',
                 }}
                 onFocus={e => (e.target as HTMLElement).style.borderColor = 'var(--text)'}
                 onBlur={e => (e.target as HTMLElement).style.borderColor = 'var(--border)'}

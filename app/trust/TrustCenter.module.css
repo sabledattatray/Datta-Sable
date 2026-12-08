@@ -14,7 +14,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 12px;
   color: var(--muted);
   margin-bottom: 24px;
@@ -38,7 +38,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -129,7 +129,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -225,7 +225,7 @@
 }
 
 .policyTag {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.11em;
@@ -292,7 +292,7 @@
 }
 
 .matrix th {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -328,7 +328,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
   color: var(--accent);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;

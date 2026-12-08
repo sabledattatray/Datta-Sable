@@ -9,7 +9,7 @@ export const executionChainInfrastructureExplainedPost = {
   image: "/images/blog/execution_chains_hero.webp",
   tags: ["Execution Chains", "AI Infrastructure", "Workflow Engineering", "Deterministic AI"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">Execution Chain Infrastructure</span>
@@ -48,7 +48,7 @@ export const executionChainInfrastructureExplainedPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Stateful Execution Nodes in Python &amp; DuckDB Checkpointing</h2>
       <p>To implement this pattern, start with LangGraph-style typed state nodes that parse JSON outputs cleanly and track retry budgets programmatically:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from typing import Dict, TypedDict, List
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from typing import Dict, TypedDict, List
 from langgraph.graph import StateGraph, END
 import json
 
@@ -73,7 +73,7 @@ def validate_schema_node(state: AgentState) -&gt; AgentState:
     return state</code></pre>
 
       <p>To achieve crash recovery and replayability in enterprise <strong>Execution Chain Infrastructure</strong>, we pair Pydantic v2 schema validation with an embedded DuckDB checkpoint store. If step 4 fails due to a rate limit, the orchestrator resumes cleanly from step 3 without re-billing earlier LLM calls:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import json
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import json
 import duckdb
 from datetime import datetime, timezone
 from pydantic import BaseModel, ValidationError
@@ -168,7 +168,7 @@ def verify_and_checkpoint(cp: DuckDBCheckpointer, run_id: str, raw_json: str, at
 
       <h2 id="n8n-async-callbacks" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">5. n8n Asynchronous Chain Trigger &amp; Callback Pattern</h2>
       <p>Long-running <strong>Execution Chain Infrastructure</strong> jobs should never block synchronous HTTP gateways. In production, n8n dispatches the job asynchronously and waits on a correlation webhook before delivering downstream CRM or Slack updates:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "Async_Execution_Chain_Dispatcher",
   "nodes": [
     { "name": "Order_Event_Webhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "chain-dispatch", "httpMethod": "POST" } },

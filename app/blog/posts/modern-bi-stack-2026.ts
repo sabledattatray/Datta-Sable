@@ -49,7 +49,7 @@ export const modernBiStack2026Post = {
 <h2 id="dbt-incremental-contracts" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Modular dbt Transformations &amp; Schema Contracts</h2>
 <p>Version-controlled transformation models form the engineering core of a <strong>Modern BI Stack 2026</strong>. By enforcing explicit schema contracts, incremental merge strategies, and automated unit tests in Git, teams stop breaking downstream executive dashboards whenever upstream microservice schemas evolve.</p>
 <p>Below is a production-ready incremental dbt model paired with a schema contract YAML block that guarantees non-null keys, typed decimal precision, and clean order status normalization:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- models/silver/clean_orders.sql
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- models/silver/clean_orders.sql
 {{ config(
     materialized='incremental',
     unique_key='order_id',
@@ -80,7 +80,7 @@ WHERE order_id IS NOT NULL;</code></pre>
 
 <h3 style="font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Enforcing Schema Contracts &amp; DuckDB Slim CI in GitHub Actions</h3>
 <p>In a mature <strong>Modern BI Stack 2026</strong>, pull requests never burn expensive Snowflake or Fabric capacity just to validate SQL syntax and column contracts. Engineers define strict column data types, non-null constraints, and unit-test fixtures in YAML and execute <code>dbt build --select state:modified+</code> locally against an ephemeral DuckDB profile inside GitHub Actions.</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># models/silver/schema.yml
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># models/silver/schema.yml
 version: 2
 models:
   - name: clean_orders

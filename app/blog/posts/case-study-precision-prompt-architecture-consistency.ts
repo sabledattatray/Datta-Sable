@@ -9,7 +9,7 @@ export const caseStudyPrecisionPromptArchitectureConsistencyPost = {
   image: "/images/blog/case_study_prompt_architecture.webp",
   tags: ["Case Study", "AI Consistency", "Prompt Architecture", "Fidelity Benchmarks"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Blog</a> &gt; 
   <span style="color: var(--text);">Case Study: Achieving 99.8% Output Consistency via Precision Prompt Architecture™</span>
@@ -55,7 +55,7 @@ export const caseStudyPrecisionPromptArchitectureConsistencyPost = {
  
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">4. TypeScript Runtime Wrapper & Error Healing Loops</h2>
       <p>The production TypeScript module wraps the LLM API client, parses the response, and uses **Zod** to validate schema conformance. If a validation error is detected (such as a missing field or incorrect enum type), the module catches the Zod error logs, appends them to a structured fallback prompt, and resubmits the query to the LLM to "heal" its output:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { z } from 'zod';
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { z } from 'zod';
 
 // Define strict output expectations
 const ManifestSchema = z.object({
@@ -118,7 +118,7 @@ export class SecureExtractionPipeline {
  
       <h2 id="ab-testing-python" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">5. Python A/B Testing Evaluation Script</h2>
       <p>Before rolling out the prompt migration, we developed a Python evaluation harness to benchmark the new Precision Prompt templates against legacy prompts. The script measures latency, token count, and schema validity over 1,000 simulated manifests:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import json
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import json
 import time
 
 def evaluate_prompt_version(client, test_dataset, prompt_compiler_func) -> dict:
@@ -248,7 +248,7 @@ def evaluate_prompt_version(client, test_dataset, prompt_compiler_func) -> dict:
       <p>Migrating to Precision Prompt Architecture™ allowed the client to reduce pipeline parsing failures from 5.4% down to 0.2%, achieving a robust **99.8% schema consistency rate**. By treating prompts as typed code layers, escaping user variables, and enforcing schemas at runtime via Zod validator blocks, developers can build stable, production-grade AI systems that run continuously without database write conflicts or operational stalls.</p>
 <!-- TOOL_START -->
 <div class="tool-callout" style="margin: 2rem 0; padding: 1.5rem; background: var(--surface2); border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0;">
-  <span style="font-family: monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
+  <span style="font-family: var(--font-syne), sans-serif; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
   <h5 style="font-size: 1.05rem; margin: 0 0 0.5rem 0; font-family: Syne, sans-serif;">Optimize Your Technical Social Content</h5>
   <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem 0; line-height: 1.5;">Format your system engineering posts with surgical spacing, bold code blocks, and custom headers to maximize reach.</p>
   <a href="/tools/linkedin-formatter" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 700;">Format LinkedIn Post &rarr;</a>
@@ -259,27 +259,27 @@ def evaluate_prompt_version(client, test_dataset, prompt_compiler_func) -> dict:
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-surgical-prompt-architecture-consistency" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Achieving 99.8% Output Consistency via Surgical Prompt Architecture™</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-context-compression-token-waste" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Reducing AI Token Waste by 42.4% via Context Compression™</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-n8n-automated-authority-scaling" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Architecting the </a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-workflow-automation-roi" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Automating 400+ Manual MIS Hours for Global Logistics Stakeholders</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
       <a href="/blog/precision-prompt-architecture-framework" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Precision Prompt Architecture™: The Blueprint for Precision AI Outputs</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
       <a href="/blog/surgical-prompt-architecture-framework" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Surgical Prompt Architecture™: The Blueprint for Precision AI Outputs</a>
     </li>
   </ul>

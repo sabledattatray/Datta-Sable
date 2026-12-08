@@ -95,7 +95,7 @@ export default function StandardsPage() {
             </div>
 
             <div className="mb-12">
-              <h2 className="text-3xl font-bold mb-12" style={{ fontFamily: 'Syne, sans-serif' }}>Implementation <span className="text-emerald-500">Blueprint</span></h2>
+              <h2 className="text-3xl font-bold mb-12" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Implementation <span className="text-emerald-500">Blueprint</span></h2>
               <div className="bg-[var(--surface1)] border border-[var(--border)] rounded-sm overflow-hidden">
                 <div className="p-4 border-b border-[var(--border)] bg-[var(--surface2)] flex items-center justify-between">
                   <div className="flex gap-2">

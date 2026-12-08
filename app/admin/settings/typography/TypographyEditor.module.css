@@ -1,7 +1,7 @@
 .page { --studio-bg: var(--bg); --studio-panel: var(--surface); --studio-field: var(--surface2); --studio-border: var(--border); --studio-text: var(--text); --studio-muted: var(--muted); --studio-accent: var(--accent); padding: 34px 32px; max-width: 1700px; margin: auto; background: var(--studio-bg); color: var(--studio-text); min-width: 0; }
 
 .header { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin-bottom: 28px; padding: 30px; border: 1px solid var(--studio-border); border-radius: 18px; background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--studio-accent) 8%, transparent), transparent 65%), var(--studio-panel); }
-.eyebrow { color: var(--studio-accent); font: 600 var(--text-small)/1.6 var(--font-inter); text-transform: uppercase; letter-spacing: .15em; }
+.eyebrow { color: var(--studio-accent); font: 600 var(--text-small)/1.6 var(--font-syne); text-transform: uppercase; letter-spacing: .15em; }
 .header h1 { display: flex; gap: 12px; align-items: center; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -.04em; margin: 8px 0 10px; }
 .header p, .toolbar p { color: var(--studio-muted); font-size: var(--text-small); line-height: 1.7; margin: 0; }
 .status, .count { font-size: var(--text-small); padding: 8px 12px; border: 1px solid var(--studio-border); border-radius: 30px; white-space: nowrap; color: var(--studio-muted); }
@@ -54,7 +54,7 @@
 .preview { border-radius: 14px; overflow: auto; border: 1px solid #343945; padding: clamp(18px, 3vw, 30px); background: #0d0d12; color: #fff; transition: max-width .2s; margin: 0 auto; max-width: 100%; }
 .preview[data-preview-theme='light'] { background: #fff; color: #171717; border-color: #ddd; }
 .preview[data-viewport='mobile'] { max-width: 375px; }
-.sample { overflow-wrap: anywhere; font-family: var(--font-kanit), sans-serif; font-size: 16px; line-height: 1.6; }
+.sample { overflow-wrap: anywhere; font-family: var(--font-syne), sans-serif; font-size: 16px; line-height: 1.6; }
 .sample h1, .sample h2, .sample h3, .sample h4, .sample h5, .sample h6 { margin: 0 0 14px; color: inherit; letter-spacing: -.025em; }
 .sample h2 { margin-top: 28px; }
 .sample p { margin: 0 0 20px; color: inherit; }

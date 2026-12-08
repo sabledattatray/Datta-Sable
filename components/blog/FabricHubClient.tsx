@@ -89,10 +89,10 @@ export default function FabricHubClient({
       }}>
         <div style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <div style={{ width: '8px', height: '8px', background: 'var(--accent)', borderRadius: '50%', animation: 'pulse 2s infinite' }} />
-          <span style={{ fontSize: 'var(--text-small)', fontFamily: 'monospace', color: 'var(--muted)', textTransform: 'uppercase' }}>Interactive Curriculum Map</span>
+          <span style={{ fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Interactive Curriculum Map</span>
         </div>
 
-        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '2rem', fontFamily: 'Syne, sans-serif' }}>
+        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '2rem', fontFamily: 'var(--font-syne), sans-serif' }}>
           Microsoft Fabric <span style={{ color: 'var(--accent)' }}>Knowledge Graph</span>
         </h3>
 
@@ -187,7 +187,7 @@ export default function FabricHubClient({
                       fill={isSelected ? 'var(--text)' : 'var(--muted)'} 
                       style={{ 
                         fontSize: 'var(--text-small)',
-                        fontFamily: 'monospace', 
+                        fontFamily: 'var(--font-syne), sans-serif', 
                         fontWeight: isSelected ? '700' : '400',
                         transition: 'fill 0.2s, font-weight 0.2s'
                       }}
@@ -213,7 +213,7 @@ export default function FabricHubClient({
             {selectedNode ? (
               <div>
                 <span style={{ 
-                  fontFamily: 'monospace', 
+                  fontFamily: 'var(--font-syne), sans-serif', 
                   fontSize: 'var(--text-small)',
                   color: 'var(--accent)', 
                   textTransform: 'uppercase', 
@@ -228,7 +228,7 @@ export default function FabricHubClient({
                   fontSize: '1.25rem', 
                   fontWeight: 700, 
                   marginBottom: '0.75rem', 
-                  fontFamily: 'Syne, sans-serif',
+                  fontFamily: 'var(--font-syne), sans-serif',
                   color: 'var(--text)'
                 }}>
                   {selectedNode.title}
@@ -268,7 +268,7 @@ export default function FabricHubClient({
                         color: 'var(--muted)',
                         padding: '0.5rem 1rem',
                         fontSize: 'var(--text-small)',
-                        fontFamily: 'monospace',
+                        fontFamily: 'var(--font-syne), sans-serif',
                         cursor: 'pointer',
                         borderRadius: '2px'
                       }}
@@ -356,17 +356,17 @@ export default function FabricHubClient({
             onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent)'}
             onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border)'}
             >
-              <span style={{ fontSize: 'var(--text-small)', fontFamily: 'monospace', color: 'var(--accent)', marginBottom: '0.5rem', display: 'block', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif', color: 'var(--accent)', marginBottom: '0.5rem', display: 'block', textTransform: 'uppercase' }}>
                 {post.category}
               </span>
-              <h4 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.75rem 0', lineHeight: 1.3, fontFamily: 'Syne, sans-serif' }}>
+              <h4 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.75rem 0', lineHeight: 1.3, fontFamily: 'var(--font-syne), sans-serif' }}>
                 {post.title}
               </h4>
               <p style={{ color: 'var(--muted)', fontSize: 'var(--text-small)', lineHeight: 1.5, margin: 0, flexGrow: 1 }}>
                 {post.excerpt}
               </p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.5rem' }}>
-                <span style={{ fontSize: 'var(--text-small)', color: 'var(--muted)', fontFamily: 'monospace' }}>
+                <span style={{ fontSize: 'var(--text-small)', color: 'var(--muted)', fontFamily: 'var(--font-syne), sans-serif' }}>
                   {post.readTime} min read
                 </span>
                 <span style={{ fontSize: 'var(--text-small)', fontWeight: 600, color: 'var(--accent)' }}>

@@ -19,7 +19,7 @@ export const aiBiGenerativeIntelligenceConvergencePost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <span style="color: var(--text);">Generative Intelligence Convergence: Complete 2026 Enterprise Guide to Agentic BI</span>
@@ -68,7 +68,7 @@ export const aiBiGenerativeIntelligenceConvergencePost = {
 
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Analytics Prompt Compiler &amp; SQL AST Guardrails in Python</h2>
 <p>Start with a structured Python <a href="/tools/ai-prompt-generator" class="autolink" style="color: var(--accent); text-decoration: underline;" title="AI Prompt Generator">prompt</a> compiler that feeds pre-aggregated, verified metrics into an LLM executive-briefing template—ensuring the model interprets numbers rather than inventing them:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def compile_bi_prompt(metrics: dict) -&gt; str:
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def compile_bi_prompt(metrics: dict) -&gt; str:
     prompt = f"""
     Analyze the following regional sales metrics:
     Total Revenue: {metrics['revenue']}
@@ -79,7 +79,7 @@ export const aiBiGenerativeIntelligenceConvergencePost = {
     """
     return prompt.strip()</code></pre>
 <p>When your Generative Intelligence Convergence pipeline generates dynamic SQL instead of consuming pre-aggregated metrics, add an AST-level guardrail before any query touches <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL</a> or your cloud warehouse:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import re
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import re
 
 FORBIDDEN_SQL = re.compile(r"(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|GRANT)", re.I)
 
@@ -209,19 +209,19 @@ def validate_readonly_sql(sql: str, tenant_id: str) -&gt; str:
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/architecting-compound-ai-systems-microsoft-fabric" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Architecting Compound AI Systems: A Microsoft Fabric and Python Guide</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
       <a href="/blog/natural-language-query-engines" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Natural Language Query: Is Chat with Your Data Finally Ready?</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Product Management</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Product Management</span>
       <a href="/blog/data-driven-product-management-roi" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">The Data-Driven Product Manager: Bridging Engineering and ROI</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/retail-analytics-trends-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Predictive Retail: How Analytics is Reshaping Inventory Management</a>
     </li>
   </ul>

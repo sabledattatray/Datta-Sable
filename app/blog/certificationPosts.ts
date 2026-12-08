@@ -12,7 +12,7 @@ export const newCertificationPosts = [
     image: "/images/blog/dp-600-study-guide-2026.webp",
     tags: ["Microsoft Fabric", "DP-600", "Analytics Engineering", "Direct Lake", "Power BI", "Data Warehouse", "Study Guide"],
     content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Blog</a> &gt; 
   <a href="/blog/microsoft-fabric" style="color: var(--accent); text-decoration: none; font-weight: 600;">Microsoft Fabric Hub</a> &gt; 
@@ -126,27 +126,27 @@ export const newCertificationPosts = [
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
       <a href="/blog/why-microsoft-fabric-skills-will-dominate-the-data-industry-in-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Why Microsoft Fabric Skills Will Dominate the Data Industry in 2026</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
       <a href="/blog/microsoft-fabric-architecture-explained-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Microsoft Fabric Architecture Explained: The Complete 2026 Guide</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
       <a href="/blog/dp-600-study-guide-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">DP-600 Study Guide 2026: Complete Microsoft Fabric Analytics Engineer Exam Preparation</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Microsoft Fabric</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Microsoft Fabric</span>
       <a href="/blog/microsoft-fabric-onelake-architecture-guide" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">OneLake Explained: The Complete Microsoft Fabric OneLake Architecture Guide (2026 Edition)</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
       <a href="/blog/dp-600-exam-questions-and-scenarios" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">DP-600 Exam Questions & Scenarios: Pass Microsoft Fabric Analytics Engineer Exam</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Data Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Data Engineering</span>
       <a href="/blog/dp-700-study-guide-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">DP-700 Study Guide 2026: Complete Microsoft Fabric Data Engineer Certification Preparation</a>
     </li>
   </ul>
@@ -403,7 +403,7 @@ export const newCertificationPosts = [
 <p>An insurance provider wants to query customer policy files using natural language. Historically, their application retrieved the entire PDF, chunked it, converted chunks to vectors using a Python API, and queried a standalone vector store. You are tasked with migrating this complex, multi-hop pipeline to a native Azure SQL AI database.</p>
 <p><strong>Step-by-Step T-SQL Implementation Blueprint:</strong></p>
 <p>First, create the table structure. We use the native <code>VECTOR(1536)</code> data type to match our OpenAI model:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Create table with vector column for text chunks
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Create table with vector column for text chunks
 CREATE TABLE PolicyChunks (
     ChunkId INT IDENTITY(1,1) PRIMARY KEY,
     PolicyNumber VARCHAR(50) NOT NULL,
@@ -415,7 +415,7 @@ CREATE TABLE PolicyChunks (
 CREATE SPATIAL INDEX ix_policy_chunks_vector ON PolicyChunks(ChunkVector);</code></pre>
 
 <p>Next, we write a stored procedure that handles the outbound REST call to Azure OpenAI to retrieve embeddings for a user's natural language query, and queries the database using Cosine Similarity:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE PROCEDURE SearchPolicyChunks
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE PROCEDURE SearchPolicyChunks
     @SearchQuery NVARCHAR(MAX),
     @PolicyFilter VARCHAR(50)
 AS
@@ -830,7 +830,7 @@ END;</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Vector Search Execution Query in T-SQL</h2>
       <p>This T-SQL stored procedure demonstrates how to run a similarity search on a database using cosine distance metrics:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE PROCEDURE dbo.FindSimilarProducts
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE PROCEDURE dbo.FindSimilarProducts
   @QueryEmbedding VECTOR(1536),
   @MatchLimit INT = 5
 AS

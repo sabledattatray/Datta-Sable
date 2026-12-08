@@ -1,4 +1,4 @@
-import { Syne, Kanit } from 'next/font/google';
+import { Syne } from 'next/font/google';
 import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
@@ -24,14 +24,7 @@ const syne = Syne({
   subsets: ['latin'],
   variable: '--font-syne',
   display: 'swap',
-  weight: 'variable',
-});
-
-const kanit = Kanit({
-  subsets: ['latin'],
-  variable: '--font-kanit',
-  display: 'swap',
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
@@ -90,9 +83,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const typography = await getPublicTypography();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`light ${syne.variable} ${kanit.variable}`}>
+    <html lang="en" suppressHydrationWarning className={syne.variable}>
       <head>
-        <meta name="color-scheme" content="light" />
+        <meta name="color-scheme" content="light dark" />
         <meta name="google-adsense-account" content="ca-pub-4242010382827250" />
         {/* Machine-readable AI / LLM Context Discovery */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
@@ -115,8 +108,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ${googleConsentBootstrap}
               (function() {
                 try {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.classList.add('light');
+                  const savedTheme = localStorage.getItem('theme');
+                  const theme = savedTheme === 'dark' ? 'dark' : 'light';
+                  document.documentElement.classList.toggle('dark', theme === 'dark');
+                  document.documentElement.classList.toggle('light', theme === 'light');
                 } catch (e) {}
               })();
             `,

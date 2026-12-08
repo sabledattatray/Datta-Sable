@@ -29,7 +29,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
   color: var(--accent);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -110,7 +110,7 @@
 }
 
 .metaNote {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.04em;

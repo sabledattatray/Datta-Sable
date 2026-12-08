@@ -1,11 +1,26 @@
 /* Keep the bright brand blue for decoration. Use an AA-safe shade for text
    and solid actions on light surfaces. */
 .light {
-  --color-brand-readable: #0866A8;
-  --color-brand-action: #0866A8;
-  --color-brand-hover: #075E9B;
-  --brand-hover: #075E9B;
-  --accent-ink: #0866A8;
+  --color-brand-accent: #3376CD;
+  --color-brand-action: #2862B0;
+  --color-brand-readable: #2862B0;
+  --color-brand-hover: #24589E;
+  --brand-hover: #24589E;
+  --accent-ink: #3376CD;
+}
+
+/* Dark theme uses a quiet neutral highlight system; blue is reserved for light. */
+.dark {
+  --color-brand-accent: #F4F4F5;
+  --color-brand-hover: #D4D4D8;
+  --color-on-accent: #111113;
+  --accent: #F4F4F5;
+  --accent2: #D4D4D8;
+  --accent3: #A1A1AA;
+  --btn-primary-bg: #F4F4F5;
+  --btn-primary-text: #111113;
+  --accent-ink: #F4F4F5;
+  --brand-hover: #D4D4D8;
 }
 
 .light #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
@@ -50,17 +65,17 @@
   header > span,
   figcaption strong
 ) {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
 }
 
 .light [class*="Navbar_projectCta"] {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
 }
 
 /* Article code panels remain light in both site themes, so their text also
    uses the readable blue shade rather than the decorative accent blue. */
 #main-content .blog-content :is(code, pre [class*="language-"]) {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
 }
 
 /* TOC links follow the 16px reading size so the desktop navigation is easy to scan. */
@@ -73,7 +88,7 @@
 
 /* Close contrast gaps found by the full route and viewport audit. */
 .light [aria-controls="navigation-panel-Services"] {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
 }
 
 #main-content [class*="process"] small,
@@ -81,11 +96,11 @@
 #main-content a[href$="#project-library"] small,
 #main-content a[href$="#working-together"] small,
 #main-content a[href$="#contact-section"] small {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
 }
 
 #main-content [class*="heroCopy"] p a {
-  color: #0866A8 !important;
+  color: #2862B0 !important;
   text-decoration: underline !important;
   text-underline-offset: 0.16em;
 }

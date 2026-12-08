@@ -52,7 +52,7 @@ export default function RFC003() {
               </div>
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-bold mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h1 className="text-4xl md:text-6xl font-bold mb-8" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
               Operator Intent <span className="text-blue-500">Mapping.</span>
             </h1>
             

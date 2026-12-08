@@ -55,26 +55,26 @@ export const architecting10mRecordFraudSentinelPost = {
 <figure style="margin: 2rem 0; padding: 1.25rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;">
   <svg viewBox="0 0 820 180" width="100%" role="img" aria-label="Fraud Sentinel 10M-Record Streaming Architecture Diagram" style="display: block; max-width: 100%; height: auto;">
     <rect x="10" y="10" width="800" height="160" rx="10" fill="#0f172a" stroke="#334155" />
-    <text x="28" y="36" fill="#1591EA" font-family="monospace" font-size="13" font-weight="bold">FRAUD SENTINEL: 10M-RECORD SUB-SECOND PIPELINE</text>
+    <text x="28" y="36" fill="#1591EA" font-family="var(--font-syne), sans-serif" font-size="13" font-weight="bold">FRAUD SENTINEL: 10M-RECORD SUB-SECOND PIPELINE</text>
     <rect x="28" y="58" width="155" height="82" rx="6" fill="#1e293b" stroke="#475569" />
-    <text x="42" y="84" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">Payment Gateways</text>
-    <text x="42" y="106" fill="#94a3b8" font-family="monospace" font-size="11">10M+ Events / Day</text>
-    <text x="42" y="124" fill="#38bdf8" font-family="monospace" font-size="11">ISO-8583 / JSON</text>
+    <text x="42" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">Payment Gateways</text>
+    <text x="42" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">10M+ Events / Day</text>
+    <text x="42" y="124" fill="#38bdf8" font-family="var(--font-syne), sans-serif" font-size="11">ISO-8583 / JSON</text>
     <line x1="183" y1="99" x2="215" y2="99" stroke="#1591EA" stroke-width="2" />
     <rect x="215" y="58" width="165" height="82" rx="6" fill="#1e293b" stroke="#475569" />
-    <text x="230" y="84" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">Kafka Broker</text>
-    <text x="230" y="106" fill="#94a3b8" font-family="monospace" font-size="11">Key: user_id</text>
-    <text x="230" y="124" fill="#38bdf8" font-family="monospace" font-size="11">Micro-batch Sync</text>
+    <text x="230" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">Kafka Broker</text>
+    <text x="230" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Key: user_id</text>
+    <text x="230" y="124" fill="#38bdf8" font-family="var(--font-syne), sans-serif" font-size="11">Micro-batch Sync</text>
     <line x1="380" y1="99" x2="412" y2="99" stroke="#1591EA" stroke-width="2" />
     <rect x="412" y="58" width="180" height="82" rx="6" fill="#1e293b" stroke="#475569" />
-    <text x="426" y="84" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">ClickHouse MergeTree</text>
-    <text x="426" y="106" fill="#94a3b8" font-family="monospace" font-size="11">Materialized Views</text>
-    <text x="426" y="124" fill="#1591EA" font-family="monospace" font-size="11">&lt;15ms Velocity SQL</text>
+    <text x="426" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">ClickHouse MergeTree</text>
+    <text x="426" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Materialized Views</text>
+    <text x="426" y="124" fill="#1591EA" font-family="var(--font-syne), sans-serif" font-size="11">&lt;15ms Velocity SQL</text>
     <line x1="592" y1="99" x2="624" y2="99" stroke="#1591EA" stroke-width="2" />
     <rect x="624" y="58" width="166" height="82" rx="6" fill="#1e293b" stroke="#475569" />
-    <text x="638" y="84" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">DuckDB + Parquet</text>
-    <text x="638" y="106" fill="#94a3b8" font-family="monospace" font-size="11">Out-of-Core Audits</text>
-    <text x="638" y="124" fill="#38bdf8" font-family="monospace" font-size="11">180ms 10M-Row Scan</text>
+    <text x="638" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">DuckDB + Parquet</text>
+    <text x="638" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Out-of-Core Audits</text>
+    <text x="638" y="124" fill="#38bdf8" font-family="var(--font-syne), sans-serif" font-size="11">180ms 10M-Row Scan</text>
   </svg>
   <figcaption style="font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; text-align: center;">Decoupled Fraud Sentinel ingestion flow separating real-time Kafka + ClickHouse scoring from DuckDB historical forensics.</figcaption>
 </figure>
@@ -83,7 +83,7 @@ export const architecting10mRecordFraudSentinelPost = {
 
 <p>Let's construct the ClickHouse schema for our <strong>Fraud Sentinel</strong> transaction logs, ordered cleanly for high-speed user velocity filtering and merchant category lookups:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE TABLE transactions (
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">CREATE TABLE transactions (
     transaction_id UUID,
     user_id UInt64,
     amount Float64,
@@ -107,7 +107,7 @@ HAVING tx_count &gt; 10;</code></pre>
 
 <p>To keep real-time velocity alerts under 15 milliseconds even at 100 million historical rows, attach an incremental <code>SummingMergeTree</code> Materialized View that maintains per-minute user counters automatically at insert time, alongside an impossible-travel window rule:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Incremental 1-Minute Rollup Table for Instant Fraud Sentinel Scoring
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Incremental 1-Minute Rollup Table for Instant Fraud Sentinel Scoring
 CREATE TABLE user_velocity_1m (
     user_id UInt64,
     minute_bucket DateTime,
@@ -147,7 +147,7 @@ SETTINGS allow_experimental_window_functions = 1;</code></pre>
 
 <p>Rather than executing slow row-level <code>ALTER TABLE UPDATE</code> mutations, use ClickHouse's <code>ReplacingMergeTree(updated_version)</code> paired with <code>argMax()</code> aggregations in downstream views so duplicate <code>transaction_id</code> payloads collapse deterministically without blocking inserts:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Idempotent Fraud Case Ledger Using ReplacingMergeTree
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Idempotent Fraud Case Ledger Using ReplacingMergeTree
 CREATE TABLE fraud_decisions (
     transaction_id UUID,
     user_id UInt64,
@@ -170,7 +170,7 @@ GROUP BY transaction_id;</code></pre>
 
 <p>For zero-middleware streaming ingestion and automated storage cost control inside a 10M+ daily event <strong>Fraud Sentinel</strong>, pair ClickHouse's Kafka table engine with hot-to-cold TTL storage tiering:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Hot NVMe Retention (30 Days) -&gt; Cold S3 Object Storage Tiering
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Hot NVMe Retention (30 Days) -&gt; Cold S3 Object Storage Tiering
 ALTER TABLE transactions
 MODIFY TTL timestamp + INTERVAL 30 DAY TO VOLUME 'cold_s3',
            timestamp + INTERVAL 7 YEAR DELETE;</code></pre>
@@ -183,7 +183,7 @@ MODIFY TTL timestamp + INTERVAL 30 DAY TO VOLUME 'cold_s3',
 
 <p>DuckDB processes columnstore Parquet files directly from local NVMe or remote object storage via <code>httpfs</code> using HTTP range requests, evaluating SIMD chunks inside CPU L1/L2 cache with zero network serialization overhead:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- DuckDB Out-of-Core Forensic Join Across 10M Parquet Rows &amp; Watchlist
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- DuckDB Out-of-Core Forensic Join Across 10M Parquet Rows &amp; Watchlist
 SELECT
     t.merchant_category,
     COUNT(*) AS flagged_tx,

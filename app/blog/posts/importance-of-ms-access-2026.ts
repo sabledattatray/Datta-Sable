@@ -58,7 +58,7 @@ export const importanceOfMsAccess2026Post = {
 
 <p>A frequent use case in <strong>MS Access 2026</strong> is automating scheduled financial exports to Excel spreadsheets using VBA macros:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Sub ExportSalesData()
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Sub ExportSalesData()
     Dim outputFile As String
     outputFile = "D:Datta Sabledattasablesales_export.xlsx"
     
@@ -70,7 +70,7 @@ End Sub</code></pre>
 
 <p>For transactional updates in multi-user production environments, avoid string-concatenated <code>DoCmd.RunSQL</code> calls, which suppress errors silently and expose SQL injection risks. Instead, use parameterized DAO <code>QueryDef</code> objects wrapped inside explicit workspace transactions with <code>dbFailOnError</code>:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Function PostInvoiceAdjustment(ByVal InvoiceId As Long, ByVal DeltaAmt As Currency) As Boolean
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Function PostInvoiceAdjustment(ByVal InvoiceId As Long, ByVal DeltaAmt As Currency) As Boolean
     Dim ws As DAO.Workspace
     Dim db As DAO.Database
     Dim qdf As DAO.QueryDef
@@ -108,7 +108,7 @@ End Function</code></pre>
 
 <p>Better yet, migrate the backend tables into SQL Server Express or Azure SQL Database via ODBC Driver 18 while keeping the Access forms intact. When running heavy multi-table analytical queries against linked SQL tables, convert local Jet queries into <strong>SQL Pass-Through Queries</strong> (<code>ReturnsRecords = True</code>) so SQL Server executes joins and aggregations remotely rather than pulling entire tables across the network:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Executed remotely on SQL Server via Access Pass-Through Query
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Executed remotely on SQL Server via Access Pass-Through Query
 SELECT
     c.RegionCode,
     COUNT_BIG(o.OrderId) AS OrderCount,
@@ -124,7 +124,7 @@ GROUP BY c.RegionCode;</code></pre>
 
 <p>Manually configuring Windows ODBC Data Source Names (DSNs) on dozens of analyst laptops creates painful support overhead. In enterprise <strong>MS Access 2026</strong> deployments, use a startup VBA routine that attaches DSN-less connection strings directly to each <code>TableDef</code> using Trusted Connection or Microsoft Entra ID authentication:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Sub RelinkSqlTablesDsnLess(ByVal ServerName As String, ByVal DbName As String)
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">Public Sub RelinkSqlTablesDsnLess(ByVal ServerName As String, ByVal DbName As String)
     Dim db As DAO.Database
     Dim tdf As DAO.TableDef
     Dim connStr As String

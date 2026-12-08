@@ -24,7 +24,7 @@ export const apacheIcebergVsDeltaLakeUniformGuide2026Post = {
     "wordCount": 4191
   },
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <a href="/blog/microsoft-fabric" style="color: var(--accent); text-decoration: none; font-weight: 600;">Microsoft Fabric Hub</a> &gt; 
@@ -147,7 +147,7 @@ export const apacheIcebergVsDeltaLakeUniformGuide2026Post = {
 
 <p>A critical technical breakthrough in 2026 is the standardization of the <strong>Apache Iceberg REST Catalog API</strong>. The Iceberg REST specification defines a standardized OpenAPI interface for catalog operations: <code>GET /v1/namespaces/{namespace}/tables/{table}</code> returns the exact JSON metadata pointer, table schema, partition specs, and current snapshot ID. Because Unity Catalog, Apache Polaris, Project Nessie, and Snowflake Horizon all expose compliant Iceberg REST endpoints, query engines can authenticate via OAuth 2.0 and retrieve table metadata across heterogeneous cloud environments without requiring custom driver extensions.</p>
 
-<div class="code-block" style="background: var(--surface2); padding: 1.25rem; border-radius: 6px; border: 1px solid var(--border); margin: 1.5rem 0; font-family: monospace; font-size: 0.85rem; overflow-x: auto;">
+<div class="code-block" style="background: var(--surface2); padding: 1.25rem; border-radius: 6px; border: 1px solid var(--border); margin: 1.5rem 0; font-family: var(--font-syne), sans-serif; font-size: 0.85rem; overflow-x: auto;">
 <pre style="margin: 0; color: var(--text);"><code>// Example: Apache Iceberg REST Catalog Specification Endpoint
 // GET /v1/namespaces/sales_analytics/tables/fact_transactions
 {

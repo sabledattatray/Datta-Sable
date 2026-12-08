@@ -38,7 +38,7 @@ export default function DiagramRenderer({ name }: { name: string }) {
           borderRadius: '4px',
           color: '#ef4444',
           fontSize: 'var(--text-small)',
-          fontFamily: 'monospace'
+          fontFamily: 'var(--font-syne), sans-serif'
         }}>
           Error: Diagram token ID "{name}" is not registered in the rendering engine pipeline.
         </div>

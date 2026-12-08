@@ -64,7 +64,7 @@ export default function Tooltip({
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', gap: '1rem' }}>
         <span style={{ 
-          fontFamily: 'monospace', 
+          fontFamily: 'var(--font-syne), sans-serif', 
           fontSize: 'var(--text-small)',
           color: 'var(--accent)', 
           textTransform: 'uppercase', 
@@ -90,7 +90,7 @@ export default function Tooltip({
         fontSize: '1.15rem', 
         fontWeight: 700, 
         marginBottom: '0.5rem', 
-        fontFamily: 'Syne, sans-serif' 
+        fontFamily: 'var(--font-syne), sans-serif' 
       }}>
         {node.title}
       </h4>

@@ -272,9 +272,8 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           title="Font Style"
           className="toolbar-select"
         >
-          <option value="default" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000' }}>Font Style</option>
-          <option value="Kanit" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Kanit, sans-serif' }}>Kanit</option>
-          <option value="Syne" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'Syne, sans-serif' }}>Syne</option>
+          <option value="default" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000' }}>Default (Syne)</option>
+          <option value="Syne" style={{ background: isDark ? '#000000' : '#ffffff', color: isDark ? '#ffffff' : '#000000', fontFamily: 'var(--font-syne), sans-serif' }}>Syne</option>
         </select>
 
         {/* Font Size */}
@@ -475,7 +474,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
               border: 'none',
               outline: 'none',
               color: isDark ? '#38bdf8' : '#0f172a',
-              fontFamily: 'monospace',
+              fontFamily: 'var(--font-syne), sans-serif',
               fontSize: 14,
               lineHeight: 1.6,
               resize: 'vertical',
@@ -747,7 +746,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           border-radius: 8px;
           padding: 1em;
           overflow-x: auto;
-          font-family: monospace;
+          font-family: var(--font-syne), sans-serif;
           font-size: 0.9em;
           margin: 1em 0;
         }
@@ -757,7 +756,7 @@ export default function FullEditor({ content, onChange, isDark }: FullEditorProp
           padding: 2px 6px;
           border-radius: 4px;
           font-size: 0.9em;
-          font-family: monospace;
+          font-family: var(--font-syne), sans-serif;
         }
         .full-editor-content .tiptap pre code {
           background: none;

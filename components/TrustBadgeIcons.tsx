@@ -80,7 +80,7 @@ export function MicrosoftCertifiedBadge({ className = '', size = 46 }: TrustBadg
       <text
         x="100"
         y="56"
-        fontFamily="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontFamily="'Segoe UI', Roboto, Helvetica, var(--font-syne), sans-serif"
         fontSize="19"
         fontWeight="600"
         fill="#FFFFFF"
@@ -93,7 +93,7 @@ export function MicrosoftCertifiedBadge({ className = '', size = 46 }: TrustBadg
       <text
         x="101"
         y="77.5"
-        fontFamily="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontFamily="'Segoe UI', Roboto, Helvetica, var(--font-syne), sans-serif"
         fontSize="13"
         fontWeight="700"
         letterSpacing="4px"
@@ -107,7 +107,7 @@ export function MicrosoftCertifiedBadge({ className = '', size = 46 }: TrustBadg
       <text
         x="100"
         y="170"
-        fontFamily="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontFamily="'Segoe UI', Roboto, Helvetica, var(--font-syne), sans-serif"
         fontSize="15"
         fontWeight="800"
         letterSpacing="2.8px"
@@ -153,7 +153,7 @@ export function MicrosoftCertifiedBadge({ className = '', size = 46 }: TrustBadg
         <text
           x="100"
           y="118.5"
-          fontFamily="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          fontFamily="'Segoe UI', Roboto, Helvetica, var(--font-syne), sans-serif"
           fontSize="19.5"
           fontWeight="900"
           letterSpacing="1.2px"
@@ -167,7 +167,7 @@ export function MicrosoftCertifiedBadge({ className = '', size = 46 }: TrustBadg
         <text
           x="100"
           y="141"
-          fontFamily="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          fontFamily="'Segoe UI', Roboto, Helvetica, var(--font-syne), sans-serif"
           fontSize="16.5"
           fontWeight="900"
           letterSpacing="0.8px"

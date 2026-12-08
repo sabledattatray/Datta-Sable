@@ -770,7 +770,7 @@ export default function AiStudioPage() {
               Connect external AI agents (like Claude Desktop, Antigravity IDE, Cursor, or CLI) directly to your Content Studio services.
             </p>
 
-            <div style={{ padding: '14px', borderRadius: '10px', background: 'var(--bg)', border: '1px solid var(--border)', marginBottom: '18px', fontFamily: 'monospace', fontSize: 'var(--text-small)' }}>
+            <div style={{ padding: '14px', borderRadius: '10px', background: 'var(--bg)', border: '1px solid var(--border)', marginBottom: '18px', fontFamily: 'var(--font-syne), sans-serif', fontSize: 'var(--text-small)' }}>
               <div><strong>Endpoint:</strong> <code>https://dattasable.com/api/mcp</code></div>
               <div style={{ marginTop: '6px' }}><strong>Protocol:</strong> JSON-RPC 2.0 (MCP 2024-11-05)</div>
               <div style={{ marginTop: '6px' }}><strong>Authentication:</strong> <code>Authorization: Bearer &lt;MCP_API_KEY&gt;</code></div>
@@ -790,7 +790,7 @@ export default function AiStudioPage() {
                 { name: 'pause_automation', desc: 'Emergency pause killswitch' },
               ].map(tool => (
                 <div key={tool.name} style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--border)' }}>
-                  <div style={{ fontSize: 'var(--text-small)', fontWeight: 600, fontFamily: 'monospace', color: 'var(--accent)' }}>{tool.name}</div>
+                  <div style={{ fontSize: 'var(--text-small)', fontWeight: 600, fontFamily: 'var(--font-syne), sans-serif', color: 'var(--accent)' }}>{tool.name}</div>
                   <div style={{ fontSize: 'var(--text-small)', color: 'var(--text-muted)', marginTop: '2px' }}>{tool.desc}</div>
                 </div>
               ))}
@@ -1150,7 +1150,7 @@ export default function AiStudioPage() {
                       type="text"
                       value={editSlug}
                       onChange={(e) => setEditSlug(e.target.value)}
-                      style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 'var(--text-small)', fontFamily: 'monospace' }}
+                      style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif' }}
                     />
                   </div>
 
@@ -1180,7 +1180,7 @@ export default function AiStudioPage() {
                       rows={16}
                       value={editContent}
                       onChange={(e) => setEditContent(e.target.value)}
-                      style={{ width: '100%', padding: '14px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 'var(--text-small)', fontFamily: 'monospace', lineHeight: 1.6, resize: 'vertical' }}
+                      style={{ width: '100%', padding: '14px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif', lineHeight: 1.6, resize: 'vertical' }}
                     />
                   </div>
                 </div>

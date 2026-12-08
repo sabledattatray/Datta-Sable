@@ -40,7 +40,7 @@ export default function ContactPage() {
         }}
       >
         <header>
-          <span style={{ fontFamily: 'monospace', fontSize: '0.78rem', letterSpacing: '0.18em', color: 'var(--accent)', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: '0.78rem', letterSpacing: '0.18em', color: 'var(--accent)', textTransform: 'uppercase' }}>
             ENGAGEMENT ARCHITECTURE &amp; DISCOVERY GUIDE
           </span>
           <h2 id="consulting-guide-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 700, color: 'var(--text)', marginTop: '0.6rem', marginBottom: '0.75rem' }}>

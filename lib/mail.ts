@@ -13,7 +13,7 @@ export const sendVerificationEmail = async (email: string, token: string) => {
     to: email,
     subject: "Verify your email - Datta Sable Admin",
     html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; color: #fff; border-radius: 10px;">
+      <div style="font-family: var(--font-syne), sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; color: #fff; border-radius: 10px;">
         <h2 style="color: #1591EA; text-align: center;">Verify Your Account</h2>
         <p>Hello,</p>
         <p>Thank you for signing up for the Datta Sable Admin Dashboard. To complete your registration and secure your account, please click the button below:</p>
@@ -36,7 +36,7 @@ export const sendWelcomeEmail = async (email: string, name: string) => {
     to: email,
     subject: "Welcome to dattasable.com! 🚀",
     html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; background-color: #ffffff; color: #fff; border-radius: 10px; border: 1px solid #1a1a1a;">
+      <div style="font-family: var(--font-syne), sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; background-color: #ffffff; color: #fff; border-radius: 10px; border: 1px solid #1a1a1a;">
         <h2 style="color: #1591EA; text-align: center; margin-bottom: 20px;">Welcome aboard, ${escapeHtml(name)}!</h2>
         <p>Hello ${name},</p>
         <p>Thanks for registering on the <strong>dattasable.com</strong> data platform. Your account is active, and you can now explore the latest technical guides and resources.</p>

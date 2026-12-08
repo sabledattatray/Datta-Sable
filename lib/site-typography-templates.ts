@@ -5,7 +5,7 @@ export type TypographyTemplateId = 'default' | 'brand';
 
 export function brandTypography(): TypographySettings {
   const settings = defaultTypography();
-  for (const rule of Object.values(settings.elements)) rule.fontFamily = 'Kanit';
+  for (const rule of Object.values(settings.elements)) rule.fontFamily = 'Syne';
   for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const) settings.elements[id].fontFamily = 'Syne';
   const text = { fontSize: 18, mobileFontSize: 17, fontWeight: 400, lineHeight: 1.75, letterSpacing: 0, darkColor: '#D4D4D8', lightColor: '#27272A' } as const;
   Object.assign(settings.elements.body, text);

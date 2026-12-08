@@ -49,7 +49,7 @@ export const dataDemocratizationRiskPost = {
 <h2 id="postgresql-rls-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. PostgreSQL Row-Level Security &amp; Dynamic Masking Implementation</h2>
 <p>To eliminate lateral data exposure across regional business units, enforce <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">PostgreSQL Row-Level Security (RLS)</a> directly on base tables. Whenever a BI service or API opens a pooled connection, middleware injects verified OAuth2 claims into transaction-local session variables using <code>SET LOCAL</code>.</p>
 <p>The SQL blueprint below configures multi-tenant regional RLS alongside a <code>SECURITY INVOKER</code> masked view so general analysts can aggregate customer cohorts without viewing raw emails or tax identifiers:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- 1. Enable and force Row-Level Security on base customer table
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- 1. Enable and force Row-Level Security on base customer table
 ALTER TABLE analytics.customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE analytics.customers FORCE ROW LEVEL SECURITY;
 
@@ -89,7 +89,7 @@ FROM analytics.customers;</code></pre>
 <h3 style="font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Automated Query Audit Telemetry &amp; Bulk Exfiltration Detection</h3>
 <p>Even with strict Row-Level Security, authorized users with legitimate regional clearance can attempt slow scraping or unusually broad exports prior to departure. Mitigating <strong>Data Democratization Risk</strong> requires continuous query audit analysis over PostgreSQL <code>pgaudit</code> logs or warehouse query history tables.</p>
 <p>The detection query below flags anomalous analyst sessions that either scan restricted PII views at unusual volumes or spike more than 3x above their 30-day rolling row-egress baseline:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH daily_egress AS (
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH daily_egress AS (
     SELECT
         principal_email,
         DATE_TRUNC('day', query_ts) AS audit_day,

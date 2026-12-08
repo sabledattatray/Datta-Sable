@@ -19,7 +19,7 @@ export const salesPerformanceEcosystem2026Post = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; <span style="color: var(--text);">Sales Performance Ecosystem 2026</span>
 </div>
 <!-- BREADCRUMB_END -->
@@ -83,7 +83,7 @@ export const salesPerformanceEcosystem2026Post = {
       <h3 style="font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Multi-Currency Constant FX &amp; Net Revenue Retention (NRR) Modeling</h3>
       <p>Global revenue teams cannot compare EMEA bookings in EUR against APAC expansion in INR without normalizing exchange rate volatility. Inside a mature <strong>Sales Performance Ecosystem 2026</strong>, compute both Spot-Rate USD and Constant-Currency USD inside DAX measures so boards separate genuine commercial growth from currency tailwinds.</p>
       <p>Pair bookings attainment with SaaS/B2B expansion health using <strong>Net Revenue Retention (NRR)</strong> and <strong>Pipeline Coverage Ratio</strong> (Open Qualified Pipeline divided by Remaining Quarterly Quota, targeting &ge; 3.5x). Exposing pipeline coverage alongside win-rate velocity gives CROs 60 days of early warning before a quarter misses plan.</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.55;">// Multi-Currency Constant FX &amp; Net Revenue Retention (NRR) in DAX
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.55;">// Multi-Currency Constant FX &amp; Net Revenue Retention (NRR) in DAX
 TotalBookings_USD :=
 SUMX(
     'FactSalesOrders',
@@ -105,7 +105,7 @@ RETURN
  
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Writing a DAX Sales Performance Measure</h2>
       <p>To analyze month-over-month sales growth dynamically, we write an optimized Power BI DAX measure that handles calendar intelligence:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SalesMoMGrowthPct :=
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SalesMoMGrowthPct :=
 VAR CurrentMonthSales = [TotalSales]
 VAR PriorMonthSales =
     CALCULATE(
@@ -208,27 +208,27 @@ RETURN
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/architecting-q-commerce-dashboards" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Development Log: Architecting a Q-Commerce Dashboard (Blinkit Dataset)</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/architecting-mtd-lmtd-time-intelligence" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Architecting the Magnum Opus: A 7-Day Sprint into MTD/LMTD Intelligence</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/financial-bi-impact" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">The ROI of Real-Time Financial Visibility in SaaS</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/retail-analytics-trends-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Predictive Retail: How Analytics is Reshaping Inventory Management</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/telecom-collection-optimization-strategies" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Telecom Analytics: Optimizing Postpaid Collection Workflows</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/live-performance-benchmarking-2025" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Real-World Performance Benchmarking: A 2025 Production Deep-Dive</a>
     </li>
   </ul>

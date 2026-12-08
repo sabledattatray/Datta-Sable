@@ -645,7 +645,7 @@ export default function AdminCatchAllPage() {
                       { ref: 'tx_0d4a9b5f9022', ch: 'Refund Gateway', vol: '- ₹4,999', date: 'May 01, 15:10 IST', type: 'Debit' },
                     ].map((t, i) => (
                       <tr key={i} style={{ borderBottom: i < 3 ? `1px solid ${css.border}` : 'none' }}>
-                        <td style={{ padding: '16px 20px', fontSize: 'var(--text-small)', fontFamily: 'monospace', fontWeight: 700, color: css.text }}>{t.ref}</td>
+                        <td style={{ padding: '16px 20px', fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, color: css.text }}>{t.ref}</td>
                         <td style={{ padding: '16px 20px', fontSize: 'var(--text-small)', color: css.text }}>{t.ch}</td>
                         <td style={{ padding: '16px 20px', fontSize: 'var(--text-small)', fontWeight: 700, color: t.type === 'Credit' ? '#10b981' : '#ef4444' }}>{t.vol}</td>
                         <td style={{ padding: '16px 20px', fontSize: 'var(--text-small)', color: css.muted }}>{t.date}</td>
@@ -990,7 +990,7 @@ export default function AdminCatchAllPage() {
                       fontSize: 12,
                     }}>
                       <span style={{ color: css.muted }}>Protocol / Method:</span>
-                      <span style={{ fontWeight: 600, color: css.text, fontFamily: 'var(--font-mono, monospace)', fontSize: 11.5 }}>
+                      <span style={{ fontWeight: 600, color: css.text, fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)', fontSize: 11.5 }}>
                         RFC 6238 TOTP (SHA-256)
                       </span>
                     </div>
@@ -1160,7 +1160,7 @@ export default function AdminCatchAllPage() {
                             fontSize: 12,
                             fontWeight: 700,
                             color: css.text,
-                            fontFamily: 'var(--font-mono, monospace)',
+                            fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)',
                             background: css.surface,
                             border: `1px solid ${css.border}`,
                             padding: '2px 7px',
@@ -1244,7 +1244,7 @@ export default function AdminCatchAllPage() {
                         borderRadius: 6,
                         background: css.surface,
                         border: `1px solid ${css.border}`,
-                        fontFamily: 'var(--font-mono, monospace)',
+                        fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)',
                         fontSize: 12,
                         fontWeight: 600,
                         color: css.text,
@@ -1338,7 +1338,7 @@ export default function AdminCatchAllPage() {
                         borderRadius: 6,
                         background: css.surface2,
                         border: `1px solid ${css.border}`,
-                        fontFamily: 'var(--font-mono, monospace)',
+                        fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)',
                         fontSize: 12,
                         fontWeight: 700,
                         color: css.text,
@@ -1389,7 +1389,7 @@ export default function AdminCatchAllPage() {
                         letterSpacing: '0.28em',
                         textAlign: 'center',
                         fontWeight: 700,
-                        fontFamily: 'var(--font-mono, monospace)',
+                        fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)',
                         outline: 'none',
                       }}
                     />
@@ -1473,7 +1473,7 @@ export default function AdminCatchAllPage() {
                           background: css.surface,
                           color: css.text,
                           fontSize: 12.5,
-                          fontFamily: 'var(--font-mono, monospace)',
+                          fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)',
                         }}
                       />
                     </div>
@@ -1598,7 +1598,7 @@ export default function AdminCatchAllPage() {
                     <span style={{ fontSize: 'var(--text-small)', color: css.muted, fontWeight: 500 }}>Generated on {k.created}</span>
                   </div>
                   <div style={{ display: 'flex', gap: 10, background: css.surface2, border: `1px solid ${css.border}`, borderRadius: 10, padding: '10px 14px', alignItems: 'center' }}>
-                    <code style={{ fontSize: 'var(--text-small)', color: css.accent, fontFamily: 'monospace', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k.key}</code>
+                    <code style={{ fontSize: 'var(--text-small)', color: css.accent, fontFamily: 'var(--font-syne), sans-serif', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k.key}</code>
                     <button onClick={() => handleCopy(k.key)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: css.muted, display: 'flex' }}>
                       {copiedText === k.key ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
                     </button>
@@ -1647,7 +1647,7 @@ export default function AdminCatchAllPage() {
               </div>
             </div>
 
-            <div style={{ background: isDark ? '#050505' : '#1e293b', border: `1px solid ${css.border}`, borderRadius: 14, padding: 20, fontFamily: 'monospace', fontSize: 'var(--text-small)', color: '#38bdf8', minHeight: 380, maxHeight: '60vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6, boxShadow: 'inset 0 4px 20px rgba(0,0,0,0.5)' }}>
+            <div style={{ background: isDark ? '#050505' : '#1e293b', border: `1px solid ${css.border}`, borderRadius: 14, padding: 20, fontFamily: 'var(--font-syne), sans-serif', fontSize: 'var(--text-small)', color: '#38bdf8', minHeight: 380, maxHeight: '60vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6, boxShadow: 'inset 0 4px 20px rgba(0,0,0,0.5)' }}>
               <div><span style={{ color: '#8b5cf6' }}>[2026-06-11 14:45:00]</span> INFO: Next.js dev server hot-reload triggered successfully.</div>
               <div><span style={{ color: '#8b5cf6' }}>[2026-06-11 14:45:05]</span> PRISMA: Query executed: <span style={{ color: '#10b981' }}>SELECT &quot;public&quot;.&quot;User&quot;.&quot;id&quot;, ... FROM &quot;public&quot;.&quot;User&quot;</span> in 12ms.</div>
               <div><span style={{ color: '#8b5cf6' }}>[2026-06-11 14:45:12]</span> INFO: GET /api/admin/stats 200 - served in 115ms.</div>

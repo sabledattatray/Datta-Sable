@@ -83,6 +83,6 @@ export async function applyWebsiteTypographyTemplate(template: unknown, revision
   }
   revalidateTag(TYPOGRAPHY_TAG);
   revalidatePath('/', 'layout');
-  await logAudit({ userId: (session?.user as { id?: string })?.id, action: 'APPLY_TYPOGRAPHY_TEMPLATE', status: 'SUCCESS', details: `Applied ${template === 'brand' ? 'Kanit + Syne brand typography' : 'Default Font Template'}.` });
+  await logAudit({ userId: (session?.user as { id?: string })?.id, action: 'APPLY_TYPOGRAPHY_TEMPLATE', status: 'SUCCESS', details: `Applied ${template === 'brand' ? 'Syne site typography' : 'Default Font Template'}.` });
   return { success: true, ...published };
 }

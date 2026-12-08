@@ -50,7 +50,7 @@ export const financialBiImpactPost = {
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Automated SaaS Metrics Calculation in TypeScript &amp; DAX</h2>
 <p>Let's start with a typed TypeScript utility function that aggregates active subscription records, marketing spend, and new customer counts into deterministic SaaS health metrics:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface Subscription {
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface Subscription {
   id: string;
   monthlyValue: number;
   grossMarginPct: number;
@@ -79,7 +79,7 @@ function calculateSaaSMetrics(
 
 <p>Inside your enterprise Power BI semantic layer, mirror those exact unit economics using standardized <a href="https://learn.microsoft.com/en-us/dax/dax-function-reference" target="_blank" rel="noopener noreferrer">Microsoft DAX time-intelligence functions</a> such as <code>TOTALMTD</code> and <code>SAMEPERIODLASTYEAR</code> so Sales and Finance share one certified definition:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Certified SaaS Financial BI Measures
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Certified SaaS Financial BI Measures
 MTD Recognized MRR =
 TOTALMTD( SUM( FactSubscriptionLedger[RecognizedMRR] ), DimDate[Date] )
 
@@ -118,7 +118,7 @@ DIVIDE( ABS( [Net Cash Burn] ), [Net New ARR] )</code></pre>
 <p>Executive investors evaluate <strong>Financial BI Impact</strong> primarily through longitudinal customer retention cohorts. If new bookings accelerate while month-6 cohorts quietly contract by 15%, headline MRR growth masks structural churn.</p>
 <p>Materializing a clean monthly cohort retention matrix inside your SQL warehouse keeps Power BI matrix visuals instant across 10+ years of subscription invoices:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- SaaS Monthly Cohort Net Revenue Retention (NRR) Query
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- SaaS Monthly Cohort Net Revenue Retention (NRR) Query
 WITH CohortBase AS (
     SELECT
         customer_id,

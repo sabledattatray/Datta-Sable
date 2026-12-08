@@ -9,7 +9,7 @@ export const caseStudyN8nAutomatedAuthorityScalingPost = {
   image: "/images/blog/case_study_n8n_automation.webp",
   tags: ["Case Study", "n8n", "Automation", "Workflow Engineering", "ROI"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">n8n Automated Authority Scaling</span>
@@ -47,7 +47,7 @@ export const caseStudyN8nAutomatedAuthorityScalingPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Auto-Operator n8n Code Node &amp; Full JSON Workflow Topology</h2>
       <p>At the center of <strong>n8n Automated Authority Scaling</strong>, webhook triggers detect new Markdown commits in Git. First, an n8n Code node parses YAML frontmatter metadata and strips raw content cleanly:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// n8n Code Node: Parse Markdown and Extract Frontmatter
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// n8n Code Node: Parse Markdown and Extract Frontmatter
 const posts = items[0].json;
 const rawMarkdown = posts.content;
 
@@ -74,7 +74,7 @@ return [{
 }];</code></pre>
 
       <p>Next, inspect the complete sanitized n8n workflow JSON connecting Git webhooks, Context Compression™, multi-platform adaptation, and human Slack approval before syndication:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "Auto_Operator_Authority_Scaling",
   "nodes": [
     { "name": "Git_Push_Webhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "git-publish", "httpMethod": "POST" } },
@@ -89,7 +89,7 @@ return [{
 
       <h2 id="python-duckdb-guard" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">3. Python &amp; DuckDB Content Deduplication + Context Compression™</h2>
       <p>Autonomous publishing fails fast if an orchestrator republishes duplicate posts or sends bloated 4,000-word drafts into expensive rewrite prompts. Our Python companion service embeds DuckDB to guard against slug/keyword cannibalization while applying <a href="/blog/case-study-context-compression-token-waste" style="color: var(--accent); text-decoration: underline; font-weight: 600;">Context Compression™</a> to extract a 900-token factual skeleton prior to <a href="/tools/ai-prompt-generator" class="autolink" style="color: var(--accent); text-decoration: underline;" title="AI Prompt Generator">prompt</a> generation:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
 import duckdb
 
 class EditorialGuardService:
@@ -242,7 +242,7 @@ class EditorialGuardService:
       </ul>
 
       <div class="tool-callout" style="margin: 2rem 0; padding: 1.5rem; background: var(--surface2); border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0;">
-        <span style="font-family: monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
+        <span style="font-family: var(--font-syne), sans-serif; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
         <h5 style="font-size: 1.05rem; margin: 0 0 0.5rem 0; font-family: Syne, sans-serif;">Optimize Your Technical Social Content</h5>
         <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem 0; line-height: 1.5;">Format your system engineering posts with surgical spacing, bold code blocks, and custom headers to maximize reach.</p>
         <a href="/tools/linkedin-formatter" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 700;">Format LinkedIn Post &rarr;</a>

@@ -19,7 +19,7 @@ export const theSurgicalCockpitBiUxDesignPost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <span style="color: var(--text);">BI UX Design: Complete 2026 Guide to High-Fidelity Dashboards</span>
@@ -71,7 +71,7 @@ export const theSurgicalCockpitBiUxDesignPost = {
 
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Creating a Layout Wrapper &amp; Telemetry Card in Next.js</h2>
 <p>In Next.js, the foundation of deterministic <strong>BI UX Design</strong> starts with a rigid grid wrapper that prevents Cumulative Layout Shift (CLS) while telemetry modules stream in:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import React from 'react';
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import React from 'react';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -89,8 +89,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   );
 }</code></pre>
 
-<p>To prevent layout jitter and guarantee accessible WCAG AA contrast on live numbers, every KPI module in our <strong>BI UX Design</strong> system uses a typed <code>TelemetryCard</code> component with monospace tabular numerals, explicit freshness timestamps, and fixed container heights:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">type Severity = 'nominal' | 'warning' | 'critical';
+<p>To prevent layout jitter and guarantee accessible WCAG AA contrast on live numbers, every KPI module in our <strong>BI UX Design</strong> system uses a typed <code>TelemetryCard</code> component with var(--font-syne), sans-serif tabular numerals, explicit freshness timestamps, and fixed container heights:</p>
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">type Severity = 'nominal' | 'warning' | 'critical';
 
 interface TelemetryCardProps {
   label: string;
@@ -126,7 +126,7 @@ export function TelemetryCard({ label, value, deltaPct, status, verifiedAtUtc }:
         &lt;span style={{ fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#9ca3af' }}&gt;
           {label}
         &lt;/span&gt;
-        &lt;span style={{ fontSize: '0.7rem', color: token.badge, fontFamily: 'monospace' }}&gt;
+        &lt;span style={{ fontSize: '0.7rem', color: token.badge, fontFamily: 'var(--font-syne), sans-serif' }}&gt;
           {status.toUpperCase()}
         &lt;/span&gt;
       &lt;/div&gt;
@@ -158,9 +158,9 @@ export function TelemetryCard({ label, value, deltaPct, status, verifiedAtUtc }:
 </ul>
 
 <h2 id="performance-benchmarks" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">6. Performance Tuning &amp; Execution Benchmarks</h2>
-<p>Benchmarking Next.js layouts with React Server Components demonstrated a 65% improvement in Time to First Byte (TTFB) compared to legacy client-rendered SPA dashboards. Preloading critical monospace fonts and serving compressed WebP/AVIF visual assets reduced Largest Contentful Paint (LCP) from 2.8s down to 1.1s.</p>
+<p>Benchmarking Next.js layouts with React Server Components demonstrated a 65% improvement in Time to First Byte (TTFB) compared to legacy client-rendered SPA dashboards. Preloading critical var(--font-syne), sans-serif fonts and serving compressed WebP/AVIF visual assets reduced Largest Contentful Paint (LCP) from 2.8s down to 1.1s.</p>
 <p>Furthermore, enforcing fixed card heights (<code>minHeight: '148px'</code>) and matching skeleton placeholders kept Cumulative Layout Shift (CLS) at <code>0.00</code> during live query streaming. In high-frequency war-room telemetry, CSS token discipline prevents reflow storms when WebSocket deltas update dozens of numeric cells every second:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">/* Surgical Cockpit CSS tokens for zero-jitter BI UX Design */
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">/* Surgical Cockpit CSS tokens for zero-jitter BI UX Design */
 .kpi-numeric {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
@@ -232,27 +232,27 @@ export function TelemetryCard({ label, value, deltaPct, status, verifiedAtUtc }:
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/building-analytics-war-room" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Building the Surgical War Room: Engineering a High-Fidelity Live Analytics Dashboard</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Design</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Design</span>
       <a href="/blog/dashboard-ux-principles" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">7 UI/UX Principles for High-Stakes Executive Dashboards</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Design</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Design</span>
       <a href="/blog/psychology-of-high-fidelity-dashboard-design" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">The Cognitive Engine: Exploring the Psychology of High-Fidelity Dashboard Design</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Web Dev</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Web Dev</span>
       <a href="/blog/building-your-first-website-2025" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Building Your First Production Website in 2025</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/nextjs-vercel-cloudflare-free-stack" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Hosting Next.js on Vercel behind Cloudflare: The Ultimate Zero-Dollar Production Stack</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/precision-prompt-architecture-framework" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Precision Prompt Architecture&trade;: The Blueprint for Deterministic AI Outputs</a>
     </li>
   </ul>

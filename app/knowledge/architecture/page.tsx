@@ -99,7 +99,7 @@ export default function ArchitecturePage() {
             {/* Architecture Library (Link Magnets) */}
             <div className="mb-12">
               <div className="label-tech mb-8 text-cyan-500">Architecture Library</div>
-              <h2 className="text-4xl font-bold mb-12" style={{ fontFamily: 'Syne, sans-serif' }}>Downloadable <span className="text-cyan-500">Blueprints</span></h2>
+              <h2 className="text-4xl font-bold mb-12" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Downloadable <span className="text-cyan-500">Blueprints</span></h2>
 
               <div className="grid grid-cols-1 gap-12">
                 {ARCHITECTURES.map((arch) => (

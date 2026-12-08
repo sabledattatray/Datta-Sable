@@ -19,7 +19,7 @@ export const dataQualityFrameworksPost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <span style="color: var(--text);">Data Quality Frameworks: Complete 2026 Zero-Trust BI Guide</span>
@@ -71,7 +71,7 @@ export const dataQualityFrameworksPost = {
 
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Ingestion Schema Validation &amp; Contracts in Python</h2>
 <p>Below is the foundational Python validation function that intercepts anomalous transaction logs before writing to the database:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def validate_transaction_log(row: dict) -&gt; bool:
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def validate_transaction_log(row: dict) -&gt; bool:
     required_keys = ['tx_id', 'amount', 'timestamp']
     # Check key presence
     if not all(k in row for k in required_keys):
@@ -82,7 +82,7 @@ export const dataQualityFrameworksPost = {
     return True</code></pre>
 
 <p>In production <strong>Data Quality Frameworks</strong>, boolean filtering alone is insufficient because engineers need forensic visibility into <em>why</em> a record failed. Upgrading this gate with structured Pydantic contracts and deterministic SHA-256 row hashing enables automated quarantine routing without halting healthy records:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib, json
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib, json
 from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Literal
@@ -117,7 +117,7 @@ def route_batch_zero_trust(records: list[dict], batch_id: str) -&gt; tuple[list[
 <h2 id="sql-assertions" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">4. Production SQL Validation Assertions &amp; Quarantine Routing</h2>
 <p>Python catches row-level malformations during ingestion, but relational invariants—such as duplicate composite keys, orphan foreign keys, and cross-table reconciliation drift—must be verified inside the warehouse engine itself. Mature <strong>Data Quality Frameworks</strong> execute SQL validation assertions as blocking gates between Silver staging and Gold serving tables.</p>
 <p>The following SQL blueprint implements three zero-trust warehouse assertions: composite-key uniqueness, referential orphan detection, and rolling 30-day volume anomaly checks before promoting a batch to executive Power BI semantic models:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- 1. Isolate duplicate or negative-amount rows into quarantine before Gold merge
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- 1. Isolate duplicate or negative-amount rows into quarantine before Gold merge
 INSERT INTO quarantine.fact_transactions_dlq (tx_id, batch_id, raw_json, failure_code, detected_at)
 SELECT
     s.tx_id,
@@ -238,27 +238,27 @@ FROM incoming i CROSS JOIN stats s;</code></pre>
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/building-analytics-war-room" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Building the Surgical War Room: Engineering a High-Fidelity Live Analytics Dashboard</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/python-automation-pipelines" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Building Robust Data Pipelines with Python and Prefect</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/architecting-10m-record-fraud-sentinel" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Engineering the Sentinel: Architecting a 10M-Record Fraud Detection System</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/execution-chain-infrastructure-explained" style="color: var(--accent); color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Execution Chain Infrastructure: The Backbone of Deterministic AI</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/importance-of-ms-access-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">The Importance of MS Access in 2026: Still Relevant, Still Powerful</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/modern-bi-stack-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">The 2026 Modern Data Stack: Orchestrating Intelligence at Scale</a>
     </li>
   </ul>

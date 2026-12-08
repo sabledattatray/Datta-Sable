@@ -19,7 +19,7 @@ export const precisionPromptArchitectureFrameworkPost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Blog</a> &gt; 
   <span style="color: var(--text);">Precision Prompt Architecture: Complete 2026 Blueprint & Enterprise Guide</span>
@@ -66,7 +66,7 @@ export const precisionPromptArchitectureFrameworkPost = {
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Building a Precision Prompt Compiler in TypeScript</h2>
       <p>In production applications, prompts should never be concatenated manually using plain backticks. You must write a compiler class that sanitizes variables (escaping raw tags to prevent injection) and maps inputs to strict configurations.</p>
       <p>Below is a TypeScript prompt compiler that automatically sanitizes inputs and formats them into XML boundaries:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export class PrecisionPrompt {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export class PrecisionPrompt {
   constructor(private role: string, private rules: string, private schema: object) {}
 
   private sanitize(val: string): string {
@@ -83,7 +83,7 @@ export const precisionPromptArchitectureFrameworkPost = {
  
       <h2 id="python-pydantic-equivalent" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">4. Python and Pydantic equivalent implementation</h2>
       <p>For Python-based AI microservices, Pydantic is the industry standard for schema verification. Combining Pydantic models with structured formatting yields highly reliable pipelines:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from pydantic import BaseModel, Field
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from pydantic import BaseModel, Field
 import json
 
 class SentimentOutput(BaseModel):
@@ -99,7 +99,7 @@ def compile_python_prompt(user_text: str) -&gt; str:
       <h2 id="output-validation-zod" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">5. Runtime Output Validation & Error Healing Loops</h2>
       <p>Compiling templates with Precision Prompt Architecture is only half the battle. Even structured prompts can occasionally output invalid JSON or violate schema parameters under high network loads. To prevent application crashes, your software must validate the LLM's response at runtime.</p>
       <p>Using TypeScript libraries like **Zod**, you can validate the shape of the returned JSON dynamically. If validation fails, instead of returning an error to the user, you execute an **Error Healing Loop**: you send the invalid JSON and the schema violation error logs back to the LLM, prompting it to fix the output:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { z } from 'zod';
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { z } from 'zod';
 
 const sentimentSchema = z.object({
   sentiment: z.enum(['positive', 'negative', 'neutral']),
@@ -190,7 +190,7 @@ export function validateOutput(raw: string) {
       <p>As teams scale Precision Prompt Architecture across dozens of microservices, prompt templates must live under Git version control with semantic version tags alongside your application schemas—never edited ad-hoc in production database rows.</p>
       <p>Every pull request modifying XML boundaries or system instructions should trigger an automated evaluation suite measuring JSON parse rate, schema compliance, and latency against <a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">OpenAI Platform structured output specifications</a>.</p>
       <p>When runtime Zod validation catches a malformed field, Precision Prompt Architecture executes a bounded self-healing retry rather than crashing the request. Passing the exact validation error path back to the model resolves 90%+ of structural hiccups on the first retry:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export async function callWithHealing&lt;T&gt;(prompt: string, parseFn: (s: string) =&gt; T): Promise&lt;T&gt; {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export async function callWithHealing&lt;T&gt;(prompt: string, parseFn: (s: string) =&gt; T): Promise&lt;T&gt; {
   let raw = await invokeModel(prompt);
   for (let attempt = 0; attempt &lt; 2; attempt++) {
     try { return parseFn(raw); } catch (err: any) {
@@ -227,7 +227,7 @@ export function validateOutput(raw: string) {
       <p>Precision Prompt Architecture removes ambiguity from production model interactions. By enclosing role context, instructions, schemas, and parameters in secure XML boundaries, you ensure that LLM outputs conform strictly to your software's interface schemas. Dynamic validation at runtime is the final shield against formatting failures, providing the consistency required for production deployments.</p>
 <!-- TOOL_START -->
 <div class="tool-callout" style="margin: 2rem 0; padding: 1.5rem; background: var(--surface2); border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0;">
-  <span style="font-family: monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
+  <span style="font-family: var(--font-syne), sans-serif; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">LinkedIn Growth Utility</span>
   <h5 style="font-size: 1.05rem; margin: 0 0 0.5rem 0; font-family: Syne, sans-serif;">Optimize Your Technical Social Content</h5>
   <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem 0; line-height: 1.5;">Format your system engineering posts with surgical spacing, bold code blocks, and custom headers to maximize reach.</p>
   <a href="/tools/linkedin-formatter" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 700;">Format LinkedIn Post &rarr;</a>
@@ -238,27 +238,27 @@ export function validateOutput(raw: string) {
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Framework</span>
       <a href="/blog/surgical-prompt-architecture-framework" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Surgical Prompt Architecture™: The Blueprint for Precision AI Outputs</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-precision-prompt-architecture-consistency" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Achieving 99.8% Output Consistency via Precision Prompt Architecture™</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Growth Marketing</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Growth Marketing</span>
       <a href="/blog/precision-marketing-customer-data-platforms" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Precision Marketing: Using Customer Data Platforms (CDP) for Hyper-Personalized Growth</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
       <a href="/blog/mastering-autonomous-ai-agents-workflows-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">The Architect’s Dilemma: Mastering Autonomous Intelligence and the Evolution of Agentic Workflows in 2026</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Case Study</span>
       <a href="/blog/case-study-surgical-prompt-architecture-consistency" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Case Study: Achieving 99.8% Output Consistency via Surgical Prompt Architecture™</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/execution-chain-infrastructure-explained" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Execution Chain Infrastructure: The Backbone of Deterministic AI</a>
     </li>
   </ul>

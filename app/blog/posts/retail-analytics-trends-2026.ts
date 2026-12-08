@@ -19,7 +19,7 @@ export const retailAnalyticsTrends2026Post = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; <span style="color: var(--text);">Retail Analytics Trends 2026</span>
 </div>
 <!-- BREADCRUMB_END -->
@@ -85,7 +85,7 @@ export const retailAnalyticsTrends2026Post = {
       <h3 style="font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Measuring Forecast Value Added (FVA) &amp; Markdown Elasticity</h3>
       <p>Modern <strong>Retail Analytics Trends 2026</strong> evaluate planning teams using Forecast Value Added (FVA): did a planner's manual override actually beat the baseline statistical model's WAPE, or did human bias inflate safety stock? Tracking FVA alongside Forecast Bias (<code>SUM(Forecast - Actual) / SUM(Actual)</code>) eliminates systematic over-ordering across regional buyers.</p>
       <p>Furthermore, omnichannel retailers must track margin recovery through markdown elasticity modeling. Instead of applying flat 30% end-of-season discounts across all stores, store-level price elasticity curves identify which locations clear seasonal SKUs at 15% off versus 40% off—protecting gross margin dollars while freeing warehouse bin capacity ahead of new arrivals.</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.55;">// Power BI DAX: Forecast WAPE, Bias % &amp; GMROI Inventory KPIs
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.55;">// Power BI DAX: Forecast WAPE, Bias % &amp; GMROI Inventory KPIs
 Forecast WAPE % :=
 DIVIDE(
     SUMX('FactForecast', ABS('FactForecast'[ForecastUnits] - 'FactForecast'[ActualUnits])),
@@ -112,7 +112,7 @@ DIVIDE(
  
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Setting Up a Reorder Calculation in SQL</h2>
       <p>Write a T-SQL query that calculates inventory reorder points based on daily sales velocity and supplier lead times:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SELECT 
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SELECT 
     product_id,
     current_stock,
     avg_daily_sales,
@@ -215,27 +215,27 @@ FROM dbo.inventory_levels;</code></pre>
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/telecom-collection-optimization-strategies" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Telecom Analytics: Optimizing Postpaid Collection Workflows</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/architecting-q-commerce-dashboards" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Development Log: Architecting a Q-Commerce Dashboard (Blinkit Dataset)</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/financial-bi-impact" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">The ROI of Real-Time Financial Visibility in SaaS</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/sales-performance-ecosystem-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Enterprise Sales Orchestration: A Feb-2026 High-Fidelity Case Study</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/live-performance-benchmarking-2025" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Real-World Performance Benchmarking: A 2025 Production Deep-Dive</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/architecting-mtd-lmtd-time-intelligence" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Architecting the Magnum Opus: A 7-Day Sprint into MTD/LMTD Intelligence</a>
     </li>
   </ul>

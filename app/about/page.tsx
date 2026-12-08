@@ -44,7 +44,7 @@ export default function AboutPage() {
       >
         <div className="container" style={{ display: 'grid', gap: '2rem' }}>
           <header>
-            <span style={{ fontFamily: 'monospace', fontSize: '0.78rem', letterSpacing: '0.18em', color: 'var(--accent)', textTransform: 'uppercase' }}>
+            <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: '0.78rem', letterSpacing: '0.18em', color: 'var(--accent)', textTransform: 'uppercase' }}>
               05 / PRACTICE &amp; ARCHITECTURE
             </span>
             <h2 id="about-engineering-practice" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 700, color: 'var(--text)', marginTop: '0.6rem', marginBottom: '0.75rem' }}>

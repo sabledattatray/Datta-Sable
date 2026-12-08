@@ -53,7 +53,7 @@ export default function DesktopNav() {
                 ? 'text-[var(--accent)]' 
                 : 'text-[var(--text)] opacity-75 hover:opacity-100 hover:bg-white/[0.03]'
             }`}
-            style={{ fontFamily: 'Syne, sans-serif', whiteSpace: 'nowrap' }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', whiteSpace: 'nowrap' }}
           >
             {link.label}
             {link.mega && (

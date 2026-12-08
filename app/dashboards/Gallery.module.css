@@ -8,7 +8,7 @@
 .heroActionsBlock { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 2px; }
 .heroActionsBlock > div:first-child { margin-top: 0 !important; gap: 10px !important; }
 .heroActionsBlock :is(a, button) { min-height: 38px !important; padding: 7px 18px !important; font-size: 13px !important; }
-.heroProof { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 11.5px; font-family: var(--font-mono, monospace); margin-top: 3px; }
+.heroProof { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 11.5px; font-family: var(--font-mono, var(--font-syne), sans-serif); margin-top: 3px; }
 .heroProof>span { display: flex; align-items: center; gap: 6px; }
 .heroProof svg { color: var(--accent); }
 .landscapeDashboardContainer { width: 100%; max-width: 100%; position: relative; isolation: isolate; }

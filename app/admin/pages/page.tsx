@@ -366,7 +366,7 @@ export default function PagesManager() {
                         <div style={{ fontWeight: 600, color: 'var(--text)' }}>{page.title}</div>
                         {page.excerpt && <div style={{ fontSize: 'var(--text-small)', color: 'var(--muted)', marginTop: 2, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', maxWidth: 280 }}>{page.excerpt}</div>}
                       </td>
-                      <td className={adminStyles.td} style={{ color: 'var(--muted)', fontFamily: 'monospace', fontSize: 'var(--text-small)' }}>
+                      <td className={adminStyles.td} style={{ color: 'var(--muted)', fontFamily: 'var(--font-syne), sans-serif', fontSize: 'var(--text-small)' }}>
                         <span style={{ background: 'var(--surface2)', padding: '2px 6px', borderRadius: 4, color: 'var(--accent)', border: '1px solid var(--border)' }}>
                           {pageRoute}
                         </span>

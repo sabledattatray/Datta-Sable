@@ -12,7 +12,7 @@ export default function OGPreviewPage() {
       color: '#fff', 
       overflow: 'hidden', 
       position: 'relative',
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: 'var(--font-syne), sans-serif',
       display: 'flex',
       border: '1px solid #1a1a1a'
     }}>

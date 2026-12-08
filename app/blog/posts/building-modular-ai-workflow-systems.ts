@@ -9,7 +9,7 @@ export const buildingModularAiWorkflowSystemsPost = {
   image: "/images/blog/modular_ai_hero.webp",
   tags: ["Modular AI", "Workflow Systems", "System Architecture", "Scalability"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">Modular AI Workflow Systems</span>
@@ -48,7 +48,7 @@ export const buildingModularAiWorkflowSystemsPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Modular Tool Registry in TypeScript &amp; Python Adapter Telemetry</h2>
       <p>First, define a clean TypeScript <code>ToolRegistry</code> where external integrations register dynamically with standardized input contracts:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface Tool {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface Tool {
   name: string;
   description: string;
   execute(args: any): Promise&lt;string&gt;;
@@ -69,7 +69,7 @@ class ToolRegistry {
 }</code></pre>
 
       <p>On the Python orchestration plane, <strong>Modular AI Workflow Systems</strong> wrap every model provider behind a unified <code>Protocol</code> and record per-adapter latency, token usage, and failure rates in DuckDB so routing policies stay data-driven:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from typing import Protocol, Any
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from typing import Protocol, Any
 import time
 import duckdb
 
@@ -107,7 +107,7 @@ class ModularRouter:
       <h2 id="architectural-deepdive" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">3. n8n Queue-Mode Architecture &amp; Worker JSON Topology</h2>
       <p>When orchestrating <strong>Modular AI Workflow Systems</strong> with <a href="/glossary/n8n-workflow-orchestration" class="glossary-term-link" title="A source-available workflow automation tool that allows for complex, multi-node technical orchestrations." style="color: var(--accent); border-bottom: 1px dashed var(--accent); text-decoration: none;">n8n</a>, self-hosting on Docker or Kubernetes enables unlimited execution logs and full control over data residency. To absorb concurrent webhook spikes, deploy n8n in queue mode using Redis as a broker and PostgreSQL for state persistence.</p>
       <p>Production issues in n8n typically stem from bloated payloads inside Code nodes or stalled sub-workflows. Cap inter-node payload sizes, enforce node-level timeouts, and connect an error-trigger dead-letter sub-workflow as shown in this modular JSON topology:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "Modular_Queue_Worker_Orchestrator",
   "nodes": [
     { "name": "Webhook_Ingress", "type": "n8n-nodes-base.webhook", "parameters": { "path": "modular-dispatch", "httpMethod": "POST" } },

@@ -663,7 +663,7 @@ export default function PowerBIHeroDashboard() {
                           y={y + 3}
                           fill="var(--muted)"
                           fontSize="8"
-                          fontFamily="monospace"
+                          fontFamily="var(--font-syne), sans-serif"
                           textAnchor="end"
                         >
                           {Math.round(maxVal * ratio)}M
@@ -1014,7 +1014,7 @@ export default function PowerBIHeroDashboard() {
                               y={y + 3}
                               fill="var(--muted)"
                               fontSize="8"
-                              fontFamily="monospace"
+                              fontFamily="var(--font-syne), sans-serif"
                               textAnchor="end"
                             >
                               {Math.round(maxVal * ratio)}M
@@ -1340,7 +1340,7 @@ export default function PowerBIHeroDashboard() {
                               y={y + 3}
                               fill="var(--muted)"
                               fontSize="8"
-                              fontFamily="monospace"
+                              fontFamily="var(--font-syne), sans-serif"
                               textAnchor="end"
                             >
                               {Math.round(maxCap * ratio)}k

@@ -17,7 +17,7 @@ export const microsoftFabricWarehouseExplained2026Post = {
   content: `
 <!-- PREREQUISITE_START -->
 <div class="prereq-callout" style="margin: 2rem 0; padding: 1.5rem; background: rgba(201, 243, 29, 0.01); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0;">
-  <span style="font-family: monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">Recommended Prerequisites</span>
+  <span style="font-family: var(--font-syne), sans-serif; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">Recommended Prerequisites</span>
   <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 0.75rem 0; line-height: 1.5;">To master Microsoft Fabric Warehouse, we suggest reviewing our core Fabric architecture and storage guides first:</p>
   <a href="/blog/microsoft-fabric-architecture-explained-2026" style="color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: block; margin-top: 0.25rem;">&rarr; Microsoft Fabric Architecture Explained (2026)</a>
   <a href="/blog/microsoft-fabric-onelake-architecture-guide" style="color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: block; margin-top: 0.25rem;">&rarr; OneLake Explained: Delta Parquet & Shortcuts</a>
@@ -27,7 +27,7 @@ export const microsoftFabricWarehouseExplained2026Post = {
 <!-- PREREQUISITE_END -->
 
 <!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Blog</a> &gt; 
   <a href="/blog/microsoft-fabric" style="color: var(--accent); text-decoration: none; font-weight: 600;">Microsoft Fabric Hub</a> &gt; 
@@ -346,7 +346,7 @@ Data written using Fabric Warehouse automatically applies V-Order sorting, which
 <h2 id="section10">10. Capacity Planning & SKU Allocation</h2>
 <div style="margin: 2.5rem 0; text-align: center;">
   <img src="/images/blog/Microsoft Fabric Warehouse Guide.webp" alt="Microsoft Fabric Warehouse Architecture and Sizing Map" style="max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-lg);" />
-  <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem;">Figure: Microsoft Fabric Warehouse Architecture & Sizing Reference Map</span>
+  <span style="display: block; font-family: var(--font-syne), sans-serif; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem;">Figure: Microsoft Fabric Warehouse Architecture & Sizing Reference Map</span>
 </div>
 <p>Microsoft Fabric billing is based on shared workspace capacity, represented by F-SKUs (Fabric Capacity Units). Let's review the available capacity tiers and their performance profiles:</p>
 

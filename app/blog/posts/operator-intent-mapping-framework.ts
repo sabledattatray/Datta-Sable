@@ -19,7 +19,7 @@ export const operatorIntentMappingFrameworkPost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <span style="color: var(--text);">Operator Intent Mapping: Complete 2026 Enterprise Guide to Deterministic AI Routing</span>
@@ -66,7 +66,7 @@ export const operatorIntentMappingFrameworkPost = {
 
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Implementing an Intent Routing Node in Python</h2>
 <p>Start with typed enumeration routing so downstream handlers consume validated intents rather than brittle string comparisons. Below is the core <code>UserIntent</code> router expanded with confidence gating and safe disambiguation fallback:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from enum import Enum
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from enum import Enum
 from typing import TypedDict
 
 class UserIntent(str, Enum):
@@ -105,7 +105,7 @@ def route_query(query: str, semantic_score: float = 0.0) -&gt; ClassificationRes
 <p>Intent distributions shift whenever new product features launch or seasonal workflows kick in. Without continuous evaluation, an Operator Intent Mapping router tuned in Q1 silently misroutes 15% of queries by Q3.</p>
 <p>Maintain a golden evaluation set of 500+ labeled operator queries across every intent class and run automated confusion-matrix checks in CI before updating embedding anchors or prompts. In live traffic, log every <code>AMBIGUOUS</code> fallback, user correction, and shadow-router disagreement so engineers convert edge cases into new deterministic rules weekly.</p>
 <p>When calibrating Tier 2 embedding thresholds, compute the separation margin between the top-1 and top-2 cosine similarity scores rather than relying on a single raw score. If a query scores <code>0.84</code> for <code>ANALYTICS</code> and <code>0.82</code> for <code>DATA_EXPORT</code>, the narrow margin signals ambiguity and should escalate to Tier 3 or ask for clarification.</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def calibrate_margin(scores: dict[str, float], min_top: float = 0.78, min_gap: float = 0.08) -&gt; str:
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def calibrate_margin(scores: dict[str, float], min_top: float = 0.78, min_gap: float = 0.08) -&gt; str:
     ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     top_intent, top_val = ranked[0]
     gap = top_val - ranked[1][1] if len(ranked) &gt; 1 else top_val
@@ -204,19 +204,19 @@ def route_query(query: str, semantic_score: float = 0.0) -&gt; ClassificationRes
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Workflow</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Workflow</span>
       <a href="/blog/building-modular-ai-workflow-systems" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Building Modular AI Workflow Systems for Scale</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">AI</span>
       <a href="/blog/mastering-autonomous-ai-agents-workflows-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Autonomous AI Agents Workflows: Enterprise Guide</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Automation &amp; AI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Automation &amp; AI</span>
       <a href="/blog/architecting-production-multi-agent-ai-systems" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Multi-Agent AI Systems: State Management &amp; Reliability</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/architecting-compound-ai-systems-microsoft-fabric" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4;">Architecting Compound AI Systems: Microsoft Fabric and Python</a>
     </li>
   </ul>

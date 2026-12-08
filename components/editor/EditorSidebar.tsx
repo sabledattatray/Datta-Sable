@@ -15,7 +15,7 @@ export default function EditorSidebar() {
     width: '100%', padding: '10px 12px',
     background: css.inputBg, border: `1.5px solid ${css.border}`,
     borderRadius: 10, fontSize: 'var(--text-small)', color: css.text,
-    outline: 'none', fontFamily: 'var(--font-kanit), sans-serif',
+    outline: 'none', fontFamily: 'var(--font-syne), sans-serif',
     boxSizing: 'border-box',
   };
 
@@ -69,7 +69,7 @@ export default function EditorSidebar() {
             <div>
               <label style={labelStyle}>URL Slug</label>
               <input type="text" value={postMetadata.slug} onChange={e => updatePostMetadata({ slug: e.target.value })}
-                placeholder="my-awesome-post" style={{ ...inputStyle, fontFamily: 'monospace' }}
+                placeholder="my-awesome-post" style={inputStyle}
                 onFocus={focusAccent} onBlur={blurAccent} />
             </div>
 

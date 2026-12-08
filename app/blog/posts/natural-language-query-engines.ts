@@ -9,7 +9,7 @@ export const naturalLanguageQueryEnginesPost = {
   image: "/images/blog/nlq_engines_hero_1777410174899.webp",
   tags: ["NLQ", "Search-Based BI", "AI Research", "Data Adoption", "LLMs"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">Natural Language Query Engines</span>
@@ -48,7 +48,7 @@ export const naturalLanguageQueryEnginesPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Entity Metadata Schema in TypeScript &amp; Python DuckDB Sandbox</h2>
       <p>First, define a strongly typed TypeScript metadata registry that maps business terminology and synonyms onto validated physical warehouse entities:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface TableMetadata {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">interface TableMetadata {
   tableName: string;
   synonyms: string[];
   columns: Record&lt;string, string&gt;;
@@ -66,7 +66,7 @@ const semanticSchema: TableMetadata[] = [
 ];</code></pre>
 
       <p>Next, pair that metadata registry with a Python dry-run validator backed by an in-memory DuckDB catalog and <code>sqlglot</code>. Before any query touches your production warehouse, the validator compiles the SQL against an empty schema clone using <code>EXPLAIN</code> and verifies that every column and join path is authorized:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import duckdb
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import duckdb
 import sqlglot
 from sqlglot import exp
 
@@ -167,7 +167,7 @@ def dry_run_nlq_sql(generated_sql: str, tenant_id: str) -&gt; str:
 
       <h2 id="n8n-nlq-workflow" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">5. n8n Slack-to-SQL Human-in-the-Loop Workflow</h2>
       <p>When business stakeholders query metrics from Slack or Teams, high-cost scans or low-confidence SQL must pause for engineer sign-off. Below is a compact n8n workflow pattern orchestrating our <strong>Natural Language Query Engines</strong> service with an automatic confidence threshold gate:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "NLQ_Slack_Governance_Pipeline",
   "nodes": [
     { "name": "Slack_Command_Webhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "nlq-ask", "httpMethod": "POST" } },

@@ -606,7 +606,7 @@ export default function UsersSubscribersAdmin() {
                 <div>
                   <h3 style={{ margin: 0, fontSize: 16 }}>Edit User Account</h3>
                   <div style={{ fontSize: 'var(--text-small)', color: 'var(--muted)', marginTop: 2 }}>
-                    ID: <span style={{ fontFamily: 'monospace' }}>{editingUser.id}</span>
+                    ID: <span style={{ fontFamily: 'var(--font-syne), sans-serif' }}>{editingUser.id}</span>
                   </div>
                 </div>
               </div>

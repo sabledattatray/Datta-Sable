@@ -19,7 +19,7 @@ export const cybersecurityBiDataVaultHardeningPost = {
   }
 ,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none; hover: text-[var(--accent)]">Blog</a> &gt; 
   <span style="color: var(--text);">BI Data Vault Hardening: Complete 2026 Security Guide</span>
@@ -73,7 +73,7 @@ export const cybersecurityBiDataVaultHardeningPost = {
       
       <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Node.js (pg client configuration)</h3>
       <p>The following blueprint demonstrates how to configure a Node.js database client using <code>node-postgres</code> to enforce strict SSL CA validation, load database credentials from secure environment variables, and manage connection timeouts:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const pg = require('pg');
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const pg = require('pg');
 const fs = require('fs');
 
 const config = {
@@ -98,7 +98,7 @@ module.exports = pool;</code></pre>
 <p>This Node.js pool enforces <strong>BI Data Vault Hardening</strong> certificate verification.</p>
 <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">Python (SQLAlchemy & Psycopg2 configuration)</h3>
       <p>Data engineering pipelines and ETL tasks often rely on Python. The following SQLAlchemy configuration enforces identical SSL parameters when connecting to PostgreSQL databases:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from sqlalchemy import create_engine
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from sqlalchemy import create_engine
 import os
 
 db_url = os.environ.get('DATABASE_URL')
@@ -122,7 +122,7 @@ engine = create_engine(
 <h2 id="row-level-security-deepdive" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">4. Dynamic Row-Level Security (RLS) & Column Masking</h2>
       <p>Even if access to the database is encrypted, exposing all records to every dashboard viewer violates the principle of least privilege. Row-Level Security (RLS) allows database administrators to control which specific rows a user is allowed to read. This is crucial for multi-tenant analytical databases where store managers or regional units query the same logical tables but must only see their own department's rows.</p>
       <p>Under <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">PostgreSQL Row Security Policies</a>, you enable RLS on a table and define security policies based on the database user account or custom session variables set by the BI application. Below is a production blueprint for setting up RLS on a transaction fact table:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Step 1: Enable RLS on the sales table
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Step 1: Enable RLS on the sales table
 ALTER TABLE sales_transactions ENABLE ROW LEVEL SECURITY;
 
 -- Step 2: Create a secure policy restricting access based on a session context variable
@@ -131,7 +131,7 @@ CREATE POLICY regional_sales_isolation_policy ON sales_transactions
     TO sales_analyst_role
     USING (region_id = NULLIF(current_setting('app.current_user_region_id', true), '')::integer);</code></pre>
       <p>When the BI app queries the database on behalf of a user, it wraps the query in a transaction that sets the local context parameter first. This ensures the database engine automatically filters out restricted records before returning the result set to the server:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">BEGIN;
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">BEGIN;
 -- Set region context for a manager in Region 42
 SET LOCAL app.current_user_region_id = '42';
 SELECT * FROM sales_transactions;
@@ -144,7 +144,7 @@ COMMIT;</code></pre>
       <p>When your web application or BI tools are hosted in the cloud, they must connect to the database subnet via secure private endpoints, such as <strong>Azure Private Link</strong> or <strong>AWS PrivateLink</strong>. This routes all traffic through the cloud provider's internal physical network backbone, ensuring that the database does not have a public IP address at all. For administrative access or external developers, connection traffic must flow through a secure <strong>Bastion Host</strong> (jump box) or a Client VPN endpoint that enforces Multi-Factor Authentication (MFA).</p>
       
       <div style="background: var(--surface2); padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; margin: 2rem 0; overflow-x: auto;">
-        <pre style="background: transparent; border: none; padding: 0; font-size: 0.85rem; line-height: 1.4; font-family: monospace; color: var(--text); white-space: pre;">
+        <pre style="background: transparent; border: none; padding: 0; font-size: 0.85rem; line-height: 1.4; font-family: var(--font-syne), sans-serif; color: var(--text); white-space: pre;">
 [Public Client] ──(HTTPS/MFA)──> [Azure Web App / BI Server]
                                           │
                                  (Virtual Network)
@@ -261,27 +261,27 @@ COMMIT;</code></pre>
   <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin: 0 0 1.5rem 0; font-family: Syne, sans-serif;">Related Reading</h3>
   <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Strategy</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Strategy</span>
       <a href="/blog/data-democratization-risk" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Data Democratization: Balancing Access with Security in 2026</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Engineering</span>
       <a href="/blog/execution-chain-infrastructure-explained" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Execution Chain Infrastructure: The Backbone of Deterministic AI</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture & BI</span>
       <a href="/blog/microsoft-fabric-pricing-guide-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Microsoft Fabric Pricing Explained (2026): Complete Guide to F-SKUs, Capacity Planning, Cost Optimization & Enterprise Sizing</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/architecting-compound-ai-systems-microsoft-fabric" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Most Enterprises Build Fragile RAG Pipelines — Here is How to Architect Compound AI Systems Using Microsoft Fabric and Python</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Architecture</span>
       <a href="/blog/building-enterprise-web-architectures" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Masterclass: Building Scalable Web Infrastructures from Scratch</a>
     </li>
     <li style="border-left: 2px solid var(--accent); padding-left: 1rem;">
-      <span style="font-family: monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
+      <span style="font-family: var(--font-syne), sans-serif; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Analysis</span>
       <a href="/blog/sales-performance-ecosystem-2026" style="color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; hover: text-[var(--accent)]">Enterprise Sales Orchestration: A Feb-2026 High-Fidelity Case Study</a>
     </li>
   </ul>

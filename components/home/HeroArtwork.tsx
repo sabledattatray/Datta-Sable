@@ -37,8 +37,8 @@ export default function HeroArtwork() {
 
         <rect x="14" y="16" width="692" height="448" rx="16" fill="var(--art-frame)" />
         <rect x="47" y="42" width="626" height="396" fill="var(--art-board)" />
-        <text x="68" y="70" fill="var(--art-muted)" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing=".6">CONNECTED SYSTEMS</text>
-        <text x="651" y="70" textAnchor="end" fill="var(--art-muted)" fontFamily="Arial, sans-serif" fontSize="10" letterSpacing=".6">DATA / INTELLIGENCE</text>
+        <text x="68" y="70" fill="var(--art-muted)" fontFamily="var(--font-syne), sans-serif" fontSize="10" letterSpacing=".6">CONNECTED SYSTEMS</text>
+        <text x="651" y="70" textAnchor="end" fill="var(--art-muted)" fontFamily="var(--font-syne), sans-serif" fontSize="10" letterSpacing=".6">DATA / INTELLIGENCE</text>
 
         <rect x="86" y="97" width="548" height="294" rx="22" stroke="var(--art-ink)" strokeWidth="1.4" />
         <path d="M87 132h546" stroke="var(--art-outline)" />

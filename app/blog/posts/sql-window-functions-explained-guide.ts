@@ -12,7 +12,7 @@ export const sqlWindowFunctionsExplainedGuidePost = {
   tags: ["SQL", "Window Functions", "T-SQL", "Performance Tuning", "Database Architecture", "Microsoft Fabric", "PostgreSQL", "Analytics Engineering"],
   published: true,
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.85rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt; 
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt; 
   <a href="/blog" style="color: var(--accent); text-decoration: none; font-weight: 600;">SQL &amp; Data Engineering</a> &gt; 
@@ -108,61 +108,61 @@ WHERE ROW_NUMBER() OVER(PARTITION BY Region ORDER BY Sales DESC) &lt;= 3;</code>
     <tbody>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">1</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">FROM</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">FROM</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Identifies tables and forms Cartesian cross-products.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;">Unavailable</td>
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">2</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">ON / JOIN</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">ON / JOIN</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Applies join conditions; filters unmatched rows in outer joins.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;">Unavailable</td>
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">3</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">WHERE</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">WHERE</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Filters row sets based on boolean predicates.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;"><strong>Unavailable (Window not formed yet)</strong></td>
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">4</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">GROUP BY</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">GROUP BY</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Collapses rows into aggregate groups.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;">Unavailable</td>
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">5</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">HAVING</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">HAVING</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Filters aggregated groups.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;">Unavailable</td>
       </tr>
       <tr style="background: rgba(201, 243, 29, 0.08); font-weight: bold;">
         <td style="padding: 10px; border: 1px solid var(--border); color: var(--accent);">6</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace; color: var(--accent);">WINDOW CLAUSE</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif; color: var(--accent);">WINDOW CLAUSE</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Computes OVER() partitions, orderings, and sliding frames.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">Active Calculation Phase</td>
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">7</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">SELECT</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">SELECT</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Evaluates expressions, projections, and aliases.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">Exposed to output projection</td>
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">8</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">DISTINCT</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">DISTINCT</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Removes duplicate output tuples.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">Operates on calculated values</td>
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">9</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">ORDER BY</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">ORDER BY</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Sorts final cursor for presentation.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">Can sort by window calculation</td>
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">10</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">OFFSET / FETCH</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">OFFSET / FETCH</td>
         <td style="padding: 10px; border: 1px solid var(--border);">Applies pagination bounds.</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">Paginates final rows</td>
       </tr>
@@ -275,7 +275,7 @@ WINDOW FRAME BOUNDARY MODEL
     <tbody>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">Emma Chen</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$95,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$95,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">1</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">1</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">1</td>
@@ -283,7 +283,7 @@ WINDOW FRAME BOUNDARY MODEL
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">Sarah Miller</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$95,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$95,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">2</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">1</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #4ade80;">1</td>
@@ -291,7 +291,7 @@ WINDOW FRAME BOUNDARY MODEL
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">John Doe</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$90,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$90,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">3</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;"><strong>3 (Gap created)</strong></td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;"><strong>2 (No gap)</strong></td>
@@ -299,7 +299,7 @@ WINDOW FRAME BOUNDARY MODEL
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">Alex Rivera</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$85,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$85,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">4</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">4</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">3</td>
@@ -307,7 +307,7 @@ WINDOW FRAME BOUNDARY MODEL
       </tr>
       <tr>
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">Priya Sharma</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$85,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$85,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">5</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">4</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #38bdf8;">3</td>
@@ -315,7 +315,7 @@ WINDOW FRAME BOUNDARY MODEL
       </tr>
       <tr style="background: rgba(255, 255, 255, 0.02);">
         <td style="padding: 10px; border: 1px solid var(--border); font-weight: bold;">David Kim</td>
-        <td style="padding: 10px; border: 1px solid var(--border); font-family: monospace;">$72,000</td>
+        <td style="padding: 10px; border: 1px solid var(--border); font-family: var(--font-syne), sans-serif;">$72,000</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #e2e8f0;">6</td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #f87171;"><strong>6 (Skips 5)</strong></td>
         <td style="padding: 10px; border: 1px solid var(--border); color: #e2e8f0;"><strong>4</strong></td>

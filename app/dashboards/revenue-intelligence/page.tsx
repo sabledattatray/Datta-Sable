@@ -103,12 +103,12 @@ export default function RevenueIntelligence() {
       type: 'category',
       data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       axisLine: { lineStyle: { color: '#222' } },
-      axisLabel: { color: chartText, fontSize: 14, fontFamily: 'JetBrains Mono' }
+      axisLabel: { color: chartText, fontSize: 14, fontFamily: 'Syne' }
     },
     yAxis: {
       type: 'value',
       splitLine: { lineStyle: { color: '#111' } },
-      axisLabel: { color: chartText, fontSize: 14, fontFamily: 'JetBrains Mono', formatter: '${value}k' }
+      axisLabel: { color: chartText, fontSize: 14, fontFamily: 'Syne', formatter: '${value}k' }
     },
     series: [
       {

@@ -49,7 +49,7 @@ export const strategicBiGuideIndia2026Post = {
 <h2 id="tsql-columnstore-optimization" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. T-SQL Columnstore &amp; Partitioned Aggregation Blueprint</h2>
 <p>Across Indian manufacturing, NBFC, and retail firms running SQL Server or Azure SQL, heavy ERP and POS tables often lock up operational reporting during month-end GST closing. Deploying <a href="https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">T-SQL Nonclustered Columnstore Indexes</a> unlocks 10x columnar compression and batch-mode execution without migrating off familiar infrastructure.</p>
 <p>Rather than scanning rowstores with unsafe <code>WITH (NOLOCK)</code> hints that cause ghost-record errors in financial ledgers, enable <code>READ_COMMITTED_SNAPSHOT</code> isolation and query compressed columnstore segments directly:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Enable snapshot isolation to eliminate reader/writer blocking safely
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Enable snapshot isolation to eliminate reader/writer blocking safely
 ALTER DATABASE EnterpriseBI SET READ_COMMITTED_SNAPSHOT ON;
 GO
 
@@ -81,7 +81,7 @@ ORDER BY gross_revenue_inr DESC;</code></pre>
 <h3 style="font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">WhatsApp Cloud API &amp; Low-Bandwidth MIS Delivery Pipeline</h3>
 <p>A core differentiator in this <strong>Strategic BI Guide India 2026</strong> is decoupling heavy analytical queries from mobile notification delivery. Instead of forcing 800 area sales managers to load interactive Power BI canvases over congested cellular links at 08:30 IST, an orchestrator executes parameterized T-SQL queries at 07:00 IST and pushes concise regional metrics over the WhatsApp Cloud API.</p>
 <p>The Python dispatcher below fetches branch-scoped Gold MIS rows, verifies employee opt-in flags, and dispatches structured daily KPI templates with zero raw PII leakage:</p>
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import httpx
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import httpx
 
 async def dispatch_morning_mis(branch_rows: list[dict], whatsapp_token: str, phone_id: str):
     url = f"https://graph.facebook.com/v20.0/{phone_id}/messages"

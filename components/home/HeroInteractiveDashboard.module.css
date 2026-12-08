@@ -49,7 +49,7 @@
 }
 
 .modelTag {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: 10px;
   padding: 2px 7px;
   border-radius: 4px;
@@ -139,7 +139,7 @@
 }
 
 .slicerLabel {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -398,7 +398,7 @@
 .axisText {
   fill: var(--muted);
   font-size: 9.5px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
 }
 
 .barTooltipBg {
@@ -409,7 +409,7 @@
   fill: var(--bg);
   font-size: 9px;
   font-weight: 600;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
 }
 
 .barGroup {
@@ -531,7 +531,7 @@
 }
 
 .mixVal {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: 10px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;

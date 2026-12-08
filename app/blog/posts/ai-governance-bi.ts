@@ -9,7 +9,7 @@ export const aiGovernanceBiPost = {
   image: "/images/blog/ai_governance_hero_1777410191025.webp",
   tags: ["AI Ethics", "Governance", "Explainable AI", "Data Trust", "Compliance"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">AI Governance BI</span>
@@ -48,7 +48,7 @@ export const aiGovernanceBiPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Python Compliance Auditing Hook &amp; DuckDB Immutable Ledger</h2>
       <p>Start with a deterministic Python auditing hook that records user identity, raw analytical prompt, and output digests for every inference call:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import datetime
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import datetime
 import json
 
 def log_compliance_event(user_id: int, query: str, output: str) -&gt; None:
@@ -64,7 +64,7 @@ def log_compliance_event(user_id: int, query: str, output: str) -&gt; None:
 ')</code></pre>
 
       <p>In production <strong>AI Governance BI</strong> deployments, flat log files are insufficient for real-time forensics. We upgrade that hook with deterministic PII tokenization and an append-only DuckDB audit ledger that blocks prompt injection and flushes Parquet compliance snapshots:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import re
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import re
 import hashlib
 import duckdb
 from datetime import datetime, timezone
@@ -152,7 +152,7 @@ class GovernanceFirewall:
 
       <h2 id="n8n-compliance-alerts" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">5. n8n Automated Policy Drift &amp; Injection Alert Workflow</h2>
       <p>Continuous monitoring ensures governance rules do not silently erode as schemas evolve. The following n8n workflow polls the DuckDB compliance ledger every 15 minutes and escalates blocked policy violations to SecOps:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "AI_Governance_BI_Compliance_Watchdog",
   "nodes": [
     { "name": "Poll_Every_15m", "type": "n8n-nodes-base.scheduleTrigger", "parameters": { "rule": { "interval": [{ "field": "minutes", "minutesInterval": 15 }] } } },

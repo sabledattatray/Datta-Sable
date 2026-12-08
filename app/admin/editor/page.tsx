@@ -169,7 +169,7 @@ function EditorContent() {
                   placeholder="Post Title..."
                   value={postMetadata.title}
                   onChange={e => updatePostMetadata({ title: e.target.value })}
-                  style={{ width: '100%', fontSize: '2rem', fontWeight: 800, background: 'none', border: 'none', outline: 'none', color: css.text, letterSpacing: '-0.02em', lineHeight: 1.3, fontFamily: "'Inter', sans-serif" }}
+                  style={{ width: '100%', fontSize: '2rem', fontWeight: 800, background: 'none', border: 'none', outline: 'none', color: css.text, letterSpacing: '-0.02em', lineHeight: 1.3, fontFamily: "var(--font-syne), sans-serif" }}
                 />
               </div>
             )}

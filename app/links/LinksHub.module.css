@@ -112,7 +112,7 @@
 
 .profileEyebrow, .eyebrow {
   margin: 0;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: .62rem;
   font-weight: 500;
   letter-spacing: .13em;
@@ -430,7 +430,7 @@
 }
 
 .categoryIndex {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: .61rem;
   letter-spacing: 0;
   color: var(--accent);
@@ -601,7 +601,7 @@
 
 .cardDestination {
   color: var(--muted);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: .6rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -919,7 +919,7 @@
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-size: 0.78rem;
 }
 

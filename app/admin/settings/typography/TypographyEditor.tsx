@@ -109,7 +109,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
           localStorage.setItem(TYPOGRAPHY_DRAFT_KEY, JSON.stringify(result.settings));
           localStorage.setItem(TYPOGRAPHY_PUBLISHED_KEY, JSON.stringify(result.settings));
         } catch { /* Publication is already saved in the database. */ }
-        setMessage({ text: template === 'brand' ? 'Kanit + Syne typography is now published. Your Default Font Template is safely saved; restore it any time with one click.' : 'Default Font Template restored and published. Your website is back to its saved default typography.' });
+        setMessage({ text: template === 'brand' ? 'Syne typography is now published. Your Default Font Template is safely saved; restore it any time with one click.' : 'Default Font Template restored and published. Your website is back to its saved default typography.' });
       }
     } catch {
       setMessage({ error: true, text: 'Could not reach the server. No template was confirmed as published. Please try again.' });
@@ -170,8 +170,8 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
               <div className={styles.templateActions}><button type="button" onClick={() => applyTemplate('default')}><RotateCcw size={15} /> Restore default fonts</button><button type="button" onClick={() => previewTemplate(defaultTemplate)}>Preview default</button></div>
             </article>
             <article className={`${styles.templateCard} ${styles.brandCard}`}>
-              <div className={styles.templateTitle}><h3>Kanit + Syne · Brand Style</h3>{JSON.stringify(saved) === JSON.stringify(brandTypography()) && <span className={styles.activeTemplate}>Active</span>}</div>
-              <p>Kanit for body text and Syne for headings, with balanced reading sizes, coordinated theme colors, and weights that suit both typefaces.</p>
+              <div className={styles.templateTitle}><h3>Syne · Site Typography</h3>{JSON.stringify(saved) === JSON.stringify(brandTypography()) && <span className={styles.activeTemplate}>Active</span>}</div>
+              <p>Syne across body text, headings, controls, and captions, with balanced reading sizes and coordinated theme colors.</p>
               <div className={styles.templateActions}><button type="button" className={styles.primary} onClick={() => applyTemplate('brand')}><Type size={15} /> Apply brand fonts</button><button type="button" onClick={() => previewTemplate(brandTypography())}>Preview brand fonts</button></div>
             </article>
           </div>
@@ -203,7 +203,7 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
               {numericField('letterSpacing', 'Letter spacing (em)', -0.1, 0.3, 0.005, 'Site default · e.g. 0.01')}
             </div>
             {!valid && <p role="alert" className={styles.validation}>Check your values: sizes 10–120px (mobile 10–80px), line height 1–2.5, spacing −0.1–0.3em, and colors like #FFFFFF.</p>}
-            <p className={styles.help}>Kanit and Syne are the available site fonts. A generic sans-serif fallback keeps text readable while web fonts load. Typography affects the public website; admin controls, cookie consent, and advertising settings stay separate.</p>
+            <p className={styles.help}>Syne is used throughout the site, including body text, headings, controls, and captions.</p>
           </section>
 
           <section className={`${styles.panel} ${styles.previewPanel}`} aria-label="Live typography preview">
@@ -216,15 +216,15 @@ export default function TypographyEditor({ initialSettings, defaultSettings: ini
               <style>{previewCss}</style>
               <div id="typography-sample" className={styles.sample}>
                 <div className={styles.sampleTag}>DATTA SABLE / TYPE SPECIMEN</div>
-                <h1 style={{ fontSize: 'clamp(2rem, 4vw, 48px)', fontWeight: 700, lineHeight: 1.15, fontFamily: 'Syne, sans-serif' }}>Ideas worth sharing.</h1>
+                <h1 style={{ fontSize: 'clamp(2rem, 4vw, 48px)', fontWeight: 700, lineHeight: 1.15, fontFamily: 'var(--font-syne), sans-serif' }}>Ideas worth sharing.</h1>
                 <p style={{ fontSize: 16, lineHeight: 1.75 }}>Practical guides for curious minds. Build your knowledge of <strong>Microsoft Fabric</strong>, Power BI, and modern data engineering.</p>
-                <h2 style={{ fontSize: 32, fontWeight: 700, fontFamily: 'Syne, sans-serif' }}>A clearer perspective</h2>
+                <h2 style={{ fontSize: 32, fontWeight: 700, fontFamily: 'var(--font-syne), sans-serif' }}>A clearer perspective</h2>
                 <h3 style={{ fontSize: 24, fontWeight: 600 }}>Turn knowledge into action</h3>
                 <p style={{ fontSize: 16, lineHeight: 1.75 }}>Good typography makes every article easier to explore. <a href="#typography-preview" onClick={event => event.preventDefault()} style={{ color: previewTheme === 'dark' ? 'var(--accent)' : 'var(--accent)', textDecoration: 'underline' }}>Explore a practical guide</a> and discover what you can create.</p>
                 <div className={styles.sampleDivider} />
                 <h4 style={{ fontSize: 22, fontWeight: 600 }}>H4 · The details matter</h4><h5 style={{ fontSize: 18, fontWeight: 600 }}>H5 · Designed for reading</h5><h6 style={{ fontSize: 16, fontWeight: 600 }}>H6 · One step further</h6>
                 <small style={{ fontSize: 'var(--text-small)' }}>A small caption · Updated weekly · 8 minute read</small>
-                <pre><code style={{ fontFamily: 'monospace', fontSize: 'var(--text-small)' }}>SELECT insight FROM ideas;</code></pre>
+                <pre><code style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 'var(--text-small)' }}>SELECT insight FROM ideas;</code></pre>
                 <button type="button" style={{ background: previewTheme === 'dark' ? 'var(--accent)' : 'var(--accent)', color: previewTheme === 'dark' ? '#000' : '#fff', fontSize: 14, fontWeight: 600, border: 0, padding: '12px 20px', borderRadius: 10 }}>Start learning ↗</button>
               </div>
             </div>

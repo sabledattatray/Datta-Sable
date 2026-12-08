@@ -50,7 +50,7 @@ export const telecomCollectionOptimizationStrategiesPost = {
 <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Writing an Attrition &amp; Payment-Lag SQL Scoring Query</h2>
 <p>First, use <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/window-functions-transact-sql" target="_blank" rel="noopener noreferrer">SQL Server window functions</a> to locate postpaid accounts exhibiting consecutive late payments across their three most recent invoices:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH PaymentLag AS (
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH PaymentLag AS (
     SELECT 
         account_id,
         payment_date,
@@ -69,7 +69,7 @@ HAVING AVG(days_late) &gt; 15;</code></pre>
 
 <p>To operationalize full <strong>Telecom Collection Optimization</strong> at scale, extend that lag baseline into a composite Delinquency Risk &amp; Aging Bucket table joining open AR balances, usage velocity, and broken-promise flags:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Composite Postpaid Collection Risk &amp; Aging Bucket Query
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Composite Postpaid Collection Risk &amp; Aging Bucket Query
 WITH AccountSignals AS (
     SELECT
         a.account_id,
@@ -159,7 +159,7 @@ ORDER BY risk_score DESC, open_balance_usd DESC;</code></pre>
 <p>A critical failure mode in legacy dunning engines is sending "Overdue Warning" calls two hours after a subscriber already settled their balance via UPI or card portal. Real-time payment suppression webhooks prevent wasted call-center minutes and protect brand trust.</p>
 <p>Below is a Python scoring helper used in <strong>Telecom Collection Optimization</strong> pipelines to compute expected net recovery value per treatment channel before dispatching outreach jobs:</p>
 
-<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def select_optimal_dunning_channel(
+<pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">def select_optimal_dunning_channel(
     balance_usd: float,
     propensity_sms: float,
     propensity_ivr: float,

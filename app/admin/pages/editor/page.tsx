@@ -301,7 +301,7 @@ function EditorContent() {
                 onChange={e => setTitle(e.target.value)}
                 style={{
                   width: '100%', fontSize: '1.8rem', fontWeight: 800, background: 'none', border: 'none',
-                  color: css.text, outline: 'none', resize: 'none', fontFamily: "'Inter', sans-serif",
+                  color: css.text, outline: 'none', resize: 'none', fontFamily: "var(--font-syne), sans-serif",
                   lineHeight: 1.3, marginBottom: '1.5rem',
                 }}
               />
@@ -347,7 +347,7 @@ function EditorContent() {
                   }}
                   style={{
                     width: '100%', fontSize: '2.2rem', fontWeight: 800, background: 'none', border: 'none',
-                    color: css.text, outline: 'none', resize: 'none', fontFamily: "'Inter', sans-serif",
+                    color: css.text, outline: 'none', resize: 'none', fontFamily: "var(--font-syne), sans-serif",
                     lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '1.5rem',
                     minHeight: '2.8rem', overflow: 'hidden'
                   }}
@@ -423,7 +423,7 @@ function EditorContent() {
                         }}
                         style={{
                           width: '100%', background: css.inputBg, border: `1px solid ${slugError ? '#ef4444' : css.border}`, color: css.text,
-                          padding: '10px 12px', borderRadius: 10, outline: 'none', fontSize: 'var(--text-small)', fontFamily: 'monospace'
+                          padding: '10px 12px', borderRadius: 10, outline: 'none', fontSize: 'var(--text-small)', fontFamily: 'var(--font-syne), sans-serif'
                         }}
                       />
                       {slugError && (
@@ -461,7 +461,7 @@ function EditorContent() {
                         style={{
                           width: '100%', background: css.inputBg, border: `1px solid ${css.border}`, color: css.text,
                           padding: '10px 12px', borderRadius: 10, outline: 'none', fontSize: 'var(--text-small)', resize: 'none',
-                          lineHeight: 1.5, fontFamily: "'Inter', sans-serif"
+                          lineHeight: 1.5, fontFamily: "var(--font-syne), sans-serif"
                         }}
                       />
                     </div>

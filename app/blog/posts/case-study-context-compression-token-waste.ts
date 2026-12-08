@@ -9,7 +9,7 @@ export const caseStudyContextCompressionTokenWastePost = {
   image: "/images/blog/case_study_token_compression.webp",
   tags: ["Case Study", "Token Optimization", "Cost Reduction", "AI Performance"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">Context Compression Token Waste</span>
@@ -48,7 +48,7 @@ export const caseStudyContextCompressionTokenWastePost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Information-Density Filter in Node.js &amp; DuckDB Forensics in Python</h2>
       <p>We initially deployed a fast Node.js information-density filter that prunes non-matching sentences from retrieved RAG blocks before compiling the final <a href="/tools/ai-prompt-generator" class="autolink" style="color: var(--accent); text-decoration: underline;" title="AI Prompt Generator">prompt</a>:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function compressContext(rawDocument: string, queryKeywords: string[]): string {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function compressContext(rawDocument: string, queryKeywords: string[]): string {
   const sentences = rawDocument.split(/[.!?]/);
   const matchedSentences = sentences.filter(sentence =&gt; {
     const cleanSentence = sentence.toLowerCase();
@@ -60,7 +60,7 @@ export const caseStudyContextCompressionTokenWastePost = {
 }</code></pre>
 
       <p>Before tuning compression rules, you must measure exactly where <strong>Context Compression Token Waste</strong> originates. We used Python, <code>tiktoken</code>, and DuckDB to scan 30 days of Parquet LLM request traces and pinpoint oversized prompt segments in under two seconds:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import duckdb
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import duckdb
 import tiktoken
 
 enc = tiktoken.get_encoding("cl100k_base")
@@ -161,7 +161,7 @@ def analyze_token_waste(trace_glob: str = "logs/llm_traces/*.parquet") -&gt; lis
 
       <h2 id="n8n-circuit-breaker" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">5. n8n Token-Spike Circuit Breaker Workflow</h2>
       <p>Whenever a buggy retry loop triggers sudden <strong>Context Compression Token Waste</strong>, automated telemetry must halt runaway spend immediately. This n8n circuit-breaker workflow inspects hourly DuckDB cost rollups and disables anomalous workflow keys automatically:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "Token_Waste_Circuit_Breaker",
   "nodes": [
     { "name": "Hourly_Telemetry_Poll", "type": "n8n-nodes-base.scheduleTrigger", "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 1 }] } } },

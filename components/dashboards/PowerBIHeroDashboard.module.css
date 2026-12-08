@@ -62,7 +62,7 @@
 
 .pbiSubBadge {
   font-size: 11px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   color: var(--muted);
   font-weight: 500;
   margin-top: 1px;
@@ -70,7 +70,7 @@
 
 .demoBadge {
   font-size: 11px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -322,7 +322,7 @@
 
 .kpiDaxTag {
   font-size: 9.5px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   padding: 1.5px 5px;
   border-radius: 3px;
   background: color-mix(in srgb, var(--text) 6%, transparent);
@@ -356,7 +356,7 @@
   align-items: center;
   gap: 2px;
   font-size: 11px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 4px;
@@ -447,7 +447,7 @@
 
 .cardSubtitle {
   font-size: 10.5px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   color: var(--muted);
   margin-top: 1px;
 }
@@ -732,7 +732,7 @@
 .mapCalloutValue {
   font-size: 11px;
   font-weight: 800;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   color: var(--text);
   line-height: 1.1;
   margin-bottom: 2px;
@@ -788,7 +788,7 @@
   flex-direction: column;
   justify-content: space-between;
   font-size: 9px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   font-weight: 600;
   color: var(--muted);
   line-height: 1;
@@ -841,7 +841,7 @@
 
 .gaugeTargetLabel {
   font-size: 10px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   color: var(--muted);
   font-weight: 600;
   margin-top: 1px;
@@ -893,7 +893,7 @@
 .stockStratAmount {
   font-size: 10px;
   color: var(--muted);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
 }
 
 /* ── Bottom Page Tabs ── */
@@ -947,7 +947,7 @@
   align-items: center;
   gap: 8px;
   font-size: 10px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono, var(--font-syne), sans-serif);
   color: var(--muted);
 }
 

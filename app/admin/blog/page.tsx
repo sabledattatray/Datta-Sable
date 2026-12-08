@@ -1643,7 +1643,7 @@ export default function AdminBlog() {
         background: css.bg,
         display: 'flex', flexDirection: 'column',
         color: css.text, zIndex: 1000,
-        fontFamily: "'Inter', sans-serif",
+        fontFamily: "var(--font-syne), sans-serif",
       }}
     >
       {/* Unsaved Changes Confirmation Modal */}
@@ -2126,7 +2126,7 @@ export default function AdminBlog() {
                     background: 'none', border: 'none',
                     color: css.text, outline: 'none', resize: 'none',
                     lineHeight: 1.2, letterSpacing: '-0.03em', marginBottom: '1.5rem',
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "var(--font-syne), sans-serif",
                     height: 'auto',
                     minHeight: '2.8rem',
                     overflow: 'hidden',
@@ -2375,7 +2375,7 @@ export default function AdminBlog() {
                       border: `1px solid ${css.border}`, color: css.text,
                       padding: '10px 12px', borderRadius: 10, outline: 'none',
                       fontSize: 'var(--text-small)', resize: 'none', lineHeight: 1.6,
-                      fontFamily: "'Inter', sans-serif",
+                      fontFamily: "var(--font-syne), sans-serif",
                     }}
                   />
                 </div>
@@ -2560,7 +2560,7 @@ export default function AdminBlog() {
                             borderRadius: 12,
                             padding: 14,
                             boxShadow: css.shadow,
-                            fontFamily: 'arial, sans-serif',
+                            fontFamily: 'var(--font-syne), sans-serif',
                             marginBottom: 16,
                             width: '100%',
                             boxSizing: 'border-box',

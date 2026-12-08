@@ -9,7 +9,7 @@ export const contextCompressionFrameworkBenchmarksPost = {
   image: "/images/blog/context_window_optimization.webp",
   tags: ["Context Compression", "Token Optimization", "AI Engineering", "Benchmarking"],
   content: `<!-- BREADCRUMB_START -->
-<div class="breadcrumb-container" style="font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+<div class="breadcrumb-container" style="font-family: var(--font-syne), sans-serif; font-size: 0.8rem; margin-bottom: 2rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
   <a href="/" style="color: var(--muted); text-decoration: none;">Home</a> &gt;
   <a href="/blog" style="color: var(--muted); text-decoration: none;">Blog</a> &gt;
   <span style="color: var(--text);">Context Compression Framework</span>
@@ -48,7 +48,7 @@ export const contextCompressionFrameworkBenchmarksPost = {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">2. Token-Pruning Pipelines in TypeScript &amp; Python DuckDB</h2>
       <p>At the ingestion edge, start with a fast TypeScript boilerplate filter that strips navigation chrome, cookie notices, and empty formatting lines from retrieved documents:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function pruneBoilerplate(text: string): string {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function pruneBoilerplate(text: string): string {
   const lines = text.split('
 ');
   const cleanLines = lines.filter(line =&gt; {
@@ -63,7 +63,7 @@ export const contextCompressionFrameworkBenchmarksPost = {
 }</code></pre>
 
       <p>For production RAG and multi-agent pipelines, our Python <strong>Context Compression Framework</strong> applies deterministic sentence deduplication, query-aligned BM25/lexical packing under a strict token budget, and DuckDB telemetry logging so engineers can audit compression ratios per tenant:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
 import re
 import duckdb
 
@@ -204,7 +204,7 @@ class ContextCompressor:
 
       <h2 id="n8n-compression-pipeline" style="font-size: 1.5rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 1rem; color: var(--text);">5. n8n Automated RAG Ingestion &amp; Compression Workflow</h2>
       <p>Before documents enter your vector store, an n8n ingestion workflow can pre-compress raw HTML and store clean, high-density chunks alongside their source metadata:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.75rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">{
   "name": "Context_Compression_RAG_Ingestor",
   "nodes": [
     { "name": "Doc_Update_Webhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "rag-ingest", "httpMethod": "POST" } },

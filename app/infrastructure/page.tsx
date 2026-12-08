@@ -64,7 +64,7 @@ export default async function InfrastructureHub() {
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
             <div className="label-tech mb-6 text-[var(--accent)] mx-auto">Infrastructure Hub</div>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontFamily: 'Syne, sans-serif' }} className="mb-8">
+            <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', fontFamily: 'var(--font-syne), sans-serif' }} className="mb-8">
               Surgical <span className="text-[var(--accent)]">Infrastructure</span> for Creators
             </h1>
             <p className="text-xl text-[var(--muted)] mb-12 max-w-2xl mx-auto">
@@ -107,7 +107,7 @@ export default async function InfrastructureHub() {
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="flex-1">
               <div className="label-tech mb-6 text-cyan-500">Asset 1</div>
-              <h2 className="text-4xl font-bold mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>Downloadable <span className="text-cyan-500">Frameworks</span></h2>
+              <h2 className="text-4xl font-bold mb-6" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>Downloadable <span className="text-cyan-500">Frameworks</span></h2>
               <p className="text-[var(--muted)] mb-8 text-lg">
                 Inspect example workflow sketches, SQL schemas, and prompt sequences. Configure credentials separately and validate each step on non-sensitive sample data before adapting a design.
               </p>
@@ -152,7 +152,7 @@ export default async function InfrastructureHub() {
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="label-tech mb-4 text-[var(--accent)]">Architecture Standards</div>
-            <h2 className="text-3xl font-bold mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h2 className="text-3xl font-bold mb-6" style={{ fontFamily: 'var(--font-syne), sans-serif' }}>
               Why Deterministic Infrastructure Beats Ad-Hoc Prompting
             </h2>
             <p className="text-[var(--muted)] mb-6 leading-relaxed">

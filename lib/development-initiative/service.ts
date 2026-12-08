@@ -256,7 +256,7 @@ export async function sendLeadSubmissionEmails(lead: {
         to: lead.email,
         subject: 'Your Website Development Application Has Been Received',
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0a0a0a; color: #f4f4f5; border-radius: 10px; border: 1px solid #27272a;">
+          <div style="font-family: var(--font-syne), sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0a0a0a; color: #f4f4f5; border-radius: 10px; border: 1px solid #27272a;">
             <h2 style="color: #1591EA; margin-top: 0;">Application Received</h2>
             <p>Hi ${escapeHtml(lead.fullName)},</p>
             <p>Thank you for submitting your project requirements for the <strong>Founder's Website Development Initiative</strong>.</p>
@@ -282,7 +282,7 @@ export async function sendLeadSubmissionEmails(lead: {
         to: adminEmail,
         subject: `[New Initiative Lead] ${lead.fullName} — ${lead.selectedOffer}`,
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; background: #09090b; color: #fafafa; border-radius: 10px; border: 1px solid #27272a;">
+          <div style="font-family: var(--font-syne), sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; background: #09090b; color: #fafafa; border-radius: 10px; border: 1px solid #27272a;">
             <h2 style="color: #1591EA; margin-top: 0;">New Founder's Initiative Application</h2>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px;">
               <tr><td style="padding: 6px 0; color: #a1a1aa;">Applicant</td><td><strong>${escapeHtml(lead.fullName)}</strong></td></tr>

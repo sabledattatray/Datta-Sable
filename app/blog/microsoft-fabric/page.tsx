@@ -55,8 +55,8 @@ export default async function MicrosoftFabricHub() {
           
           {/* Hero Header */}
           <div style={{ marginBottom: '4rem', borderBottom: '1px solid var(--border)', paddingBottom: '3rem' }}>
-            <span style={{ fontFamily: 'monospace', fontSize: 'var(--text-small)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Topical Knowledge Base</span>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.1, marginTop: '0.5rem', marginBottom: '1.5rem', fontFamily: 'Syne, sans-serif' }}>
+            <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontSize: 'var(--text-small)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Topical Knowledge Base</span>
+            <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.1, marginTop: '0.5rem', marginBottom: '1.5rem', fontFamily: 'var(--font-syne), sans-serif' }}>
               Microsoft Fabric <span style={{ color: 'var(--accent)' }}>Hub</span>
             </h1>
             <p style={{ fontSize: '1.15rem', color: 'var(--muted)', maxWidth: '800px', lineHeight: 1.7 }}>
@@ -70,7 +70,7 @@ export default async function MicrosoftFabricHub() {
             {/* Spoke 1: Core Architecture */}
             <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', padding: '2rem', borderRadius: '4px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>🏗️</div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'Syne, sans-serif' }}>Core Architecture</h2>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'var(--font-syne), sans-serif' }}>Core Architecture</h2>
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>
                 Understand OneLake virtualization, storage files vs. tables, Synapse engines, and the exact query lifecycle inside Direct Lake semantic models.
               </p>
@@ -84,7 +84,7 @@ export default async function MicrosoftFabricHub() {
             {/* Spoke 2: Sizing & FinOps */}
             <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', padding: '2rem', borderRadius: '4px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>💰</div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'Syne, sans-serif' }}>Sizing & FinOps</h2>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'var(--font-syne), sans-serif' }}>Sizing & FinOps</h2>
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>
                 Master Capacity Units (CU), Reserved Capacity economics, pay-as-you-go variables, and strategies to scale F2 up to F2048 pools.
               </p>
@@ -97,7 +97,7 @@ export default async function MicrosoftFabricHub() {
             {/* Spoke 3: Certifications */}
             <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', padding: '2rem', borderRadius: '4px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>🎓</div>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'Syne, sans-serif' }}>Certifications & Careers</h2>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '1rem', fontFamily: 'var(--font-syne), sans-serif' }}>Certifications & Careers</h2>
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>
                 Syllabus breakdowns, study guides, and comparison metrics for DP-600, DP-700, and DP-800 exams.
               </p>

@@ -1719,7 +1719,7 @@ graph TD
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Deploying a Streaming Edge Component in Next.js 15</h2>
       <p>The following TypeScript code illustrates how to configure a Next.js edge route that streams dynamic product catalog data using React Suspense:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export const runtime = 'edge';
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">export const runtime = 'edge';
 
 interface Product {
   id: string;
@@ -1956,7 +1956,7 @@ export default async function EdgeCatalog() {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Agent SQL Compilation and DuckDB Execution</h2>
       <p>This Node.js script initializes a local DuckDB connection, loads a parquet dataset, and queries it using generated SQL:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const duckdb = require('duckdb');
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const duckdb = require('duckdb');
 const db = new duckdb.Database(':memory:');
 
 const query = (sql) => new Promise((resolve, reject) => {
@@ -2075,7 +2075,7 @@ executeAgentTask();</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Production Docker-Compose Configuration</h2>
       <p>This docker-compose file shows how to set up WordPress, MariaDB, and Redis in a secure, isolated container network:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">version: '3.8'
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">version: '3.8'
 services:
   db:
     image: mariadb:10.6
@@ -2198,7 +2198,7 @@ volumes:
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Memory-Efficient Database Connection Wrapper</h2>
       <p>This TypeScript class shows how to implement a connection wrapper with automated timeout and resource cleanup:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { Pool } from 'pg';
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import { Pool } from 'pg';
 
 export class RobustQueryExecutor {
   private pool = new Pool({ max: 20, idleTimeoutMillis: 30000 });
@@ -2321,7 +2321,7 @@ export class RobustQueryExecutor {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. DAX Pattern for LMTD Calculation</h2>
       <p>This DAX code snippet demonstrates how to calculate LMTD while preventing future-date comparison errors:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">LMTD Sales = 
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">LMTD Sales = 
 VAR MaxDate = MAX(dim_date[Date])
 VAR LastMonthDate = EDATE(MaxDate, -1)
 RETURN
@@ -2433,7 +2433,7 @@ CALCULATE(
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. PostgreSQL Analytical Query Optimization</h2>
       <p>If you are optimizing PostgreSQL for report queries, you should leverage indexes and query planning techniques:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Optimization: Creating composite indexes for aggregation queries
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Optimization: Creating composite indexes for aggregation queries
 CREATE INDEX idx_sales_reporting 
 ON fact_sales (order_date, region_key) 
 INCLUDE (sales_amount, tax_amount);
@@ -2544,7 +2544,7 @@ GROUP BY region_key;</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Prefect Flow and Task Definition in Python</h2>
       <p>This script shows how to structure a Prefect data extraction pipeline with automated retries:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from prefect import task, flow
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from prefect import task, flow
 import requests
 
 @task(retries=3, retry_delay_seconds=60)
@@ -2665,7 +2665,7 @@ if __name__ == '__main__':
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. SQL Join Query Optimization Analysis</h2>
       <p>This SQL snippet compares inner and outer joins, showing how to read query plans to verify join performance:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Standard Join Query with filter conditions
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">-- Standard Join Query with filter conditions
 EXPLAIN ANALYZE
 SELECT c.customer_name, SUM(s.sales_amount) 
 FROM dim_customer c
@@ -2780,7 +2780,7 @@ GROUP BY c.customer_name;
       <p>To avoid rendering bugs and incorrect numbers, developers must understand Tableau's **Order of Operations** (the query pipeline). This pipeline determines the order in which database queries are executed, filters are applied, and calculations are computed. If you filter a dimension without knowing where it sits in relation to your LOD expression, your dashboard will display incorrect results.</p>
       
       <div style="background: var(--surface2); padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; margin: 2rem 0; overflow-x: auto;">
-        <pre style="background: transparent; border: none; padding: 0; font-size: 0.85rem; line-height: 1.4; font-family: monospace; color: var(--text); white-space: pre;">
+        <pre style="background: transparent; border: none; padding: 0; font-size: 0.85rem; line-height: 1.4; font-family: var(--font-syne), sans-serif; color: var(--text); white-space: pre;">
 1. [Extract Filters]
       │
 2. [Data Source Filters]
@@ -2803,19 +2803,19 @@ GROUP BY c.customer_name;
       <h2 id="fixed-lod-deepdive" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">3. Deep Dive: FIXED Level of Detail Expressions</h2>
       <p>A FIXED LOD expression computes values using only the specified dimensions, completely ignoring the dimensions represented in the visualization. This is highly useful for cohort analysis and benchmark tracking.</p>
       <p>For example, if you want to find the first purchase date for every customer in a database to build an acquisition cohort, a row-level or view-level calculation cannot help. You must isolate each customer and find their minimum order date. The FIXED syntax does exactly this:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Customer Acquisition Cohort Date
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Customer Acquisition Cohort Date
 { FIXED [Customer ID] : MIN([Order Date]) }</code></pre>
       <p>Once compiled, Tableau attaches this cohort date to every corresponding customer row, allowing you to drag the date into the view and analyze cohort sales growth over time. Another common pattern is comparing individual store sales to regional averages:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Compare individual sales to regional average
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Compare individual sales to regional average
 SUM([Sales]) / SUM({ FIXED [Region] : AVG([Sales]) })</code></pre>
  
       <h2 id="include-exclude-deepdive" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">4. Deep Dive: INCLUDE & EXCLUDE LOD Expressions</h2>
       <p>INCLUDE and EXCLUDE expressions compute values at a lower or higher granularity than the view, responding dynamically to dimension filters.</p>
       <p><strong>INCLUDE LOD</strong>: Instructs Tableau to calculate an aggregation using the specified dimension *in addition* to the dimensions present in the view. For example, if you want to calculate the average daily sales by region, you want the database to aggregate sales to the day level first, and then take the average of those daily aggregates in the view:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Calculate average daily sales across regions
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Calculate average daily sales across regions
 AVG({ INCLUDE [Order Date] : SUM([Sales]) })</code></pre>
       <p><strong>EXCLUDE LOD</strong>: Instructs Tableau to omit specific dimensions from the calculation granularity. This is commonly used to calculate percentage-of-total metrics when dimensions like <code>Product Name</code> are present in the row shelf, ensuring the denominator remains aggregated at the category or regional level:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Calculate percent contribution of product within category
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">// Calculate percent contribution of product within category
 SUM([Sales]) / SUM({ EXCLUDE [Product Name] : SUM([Sales]) })</code></pre>
  
       <h2 id="performance-optimization" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">5. Performance Tuning LOD Expressions for Enterprise Scale</h2>
@@ -2962,7 +2962,7 @@ SUM([Sales]) / SUM({ EXCLUDE [Product Name] : SUM([Sales]) })</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. VertiPaq Compression Diagnostic Query</h2>
       <p>You can run this DMV query inside DAX Studio to identify columns consuming the most memory in your database:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SELECT 
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">SELECT 
     [Table_Name], [Column_Name], 
     [Dictionary_Size] / 1024 AS Dict_KB, 
     [Data_Size] / 1024 AS Data_KB
@@ -3072,7 +3072,7 @@ ORDER BY [Dictionary_Size] DESC;</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. JavaScript Extension to Extract Tableau Selections</h2>
       <p>This script captures selections from an active Tableau sheet to prepare the LLM context prompt:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">tableau.extensions.initializeAsync().then(() => {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">tableau.extensions.initializeAsync().then(() => {
   const worksheet = tableau.extensions.dashboardContent.dashboard.worksheets[0];
   worksheet.addEventListener(tableau.TableauEventType.FilterChanged, (event) => {
     worksheet.getFiltersAsync().then((filters) => {
@@ -3188,7 +3188,7 @@ ORDER BY [Dictionary_Size] DESC;</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Playwright Scraping Script in Python</h2>
       <p>This script launches a headless Chromium browser, signs in, and downloads a data report file from a portal:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import asyncio
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import asyncio
 from playwright.async_api import async_playwright
 
 async def run_scraper():
@@ -3309,7 +3309,7 @@ asyncio.run(run_scraper())</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Headless Selenium Scraper in Python</h2>
       <p>This script shows how to configure a headless Chrome driver, log in to an analytical portal, and locate data rows:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from selenium import webdriver
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
@@ -3433,7 +3433,7 @@ finally:
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Memory-Optimized Python Compare Engine</h2>
       <p>This Python script reads database rows in chunks and compares them against target report data using row hashing:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import hashlib
 
 def generate_row_hash(row_data):
     serialized = "|".join(str(val) for val in row_data).encode('utf-8')
@@ -3550,7 +3550,7 @@ def reconcile_datasets(source_cursor, target_cursor, chunk_size=1000):
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. JSON-LD Organization and Article Schema</h2>
       <p>This script injects a structured JSON-LD schema into your document head to optimize search listings:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const schemaData = {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const schemaData = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "The Comprehensive 2026 Guide to SEO",
@@ -3670,7 +3670,7 @@ document.head.appendChild(scriptEl);</code></pre>
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Script to Automate Metadata Integrity Checks</h2>
       <p>This Node.js script checks if your pages have correct title and meta description tags before publishing:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const fs = require('fs');
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const fs = require('fs');
 const cheerio = require('cheerio');
 
 function auditHtmlSeo(filePath) {
@@ -3788,7 +3788,7 @@ function auditHtmlSeo(filePath) {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Automating SVG Asset Compiler in Node.js</h2>
       <p>This code script demonstrates how to automate the optimization of raw SVG vector icons to compress your assets:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const fs = require('fs');
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const fs = require('fs');
 const { optimize } = require('svgo');
 
 function compressSvgFile(filePath) {
@@ -3900,7 +3900,7 @@ function compressSvgFile(filePath) {
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Advanced SQL: Cohort Tracking Query</h2>
       <p>This query calculates month-over-month sales retention using CTEs and window functions:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH customer_orders AS (
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">WITH customer_orders AS (
   SELECT 
     customer_key,
     DATE_TRUNC('month', order_date) AS order_month,
@@ -4020,7 +4020,7 @@ GROUP BY order_month;</code></pre>
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Step-by-Step Implementation Blueprint</h2>
       <p>To successfully deploy these capabilities in a production environment, engineering teams must execute a structured pipeline. The code snippet below demonstrates how a professional-grade configuration is structured:</p>
       
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># Example of Memory-Efficient Chunked ETL Pipeline in Python
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># Example of Memory-Efficient Chunked ETL Pipeline in Python
 import pandas as pd
 
 def process_data(file_path):
@@ -4135,7 +4135,7 @@ def process_data(file_path):
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Feature Engineering Pipeline in Python Pandas</h2>
       <p>This script calculates customer cohort features, including rolling transaction rates and aggregate sales volume:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import pandas as pd
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">import pandas as pd
 
 def calculate_customer_features(transaction_df):
     # Sort transactions by user and date
@@ -4252,7 +4252,7 @@ def calculate_customer_features(transaction_df):
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Event Tracking Script for CDP Profiles</h2>
       <p>This script tracks custom user interactions and sends them to your CDP endpoint:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function trackUserAction(userId, eventName, attributes) {
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">function trackUserAction(userId, eventName, attributes) {
   const payload = {
     userId,
     eventName,
@@ -4368,7 +4368,7 @@ def calculate_customer_features(transaction_df):
 
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. 2. Server-Side Consent Router Configuration</h2>
       <p>This Node.js middleware route verifies consent flags before writing user profile events to the analytics database:</p>
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const express = require('express');
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;">const express = require('express');
 const app = express();
 
 app.post('/analytics/event', express.json(), (req, res) => {
@@ -4484,7 +4484,7 @@ app.post('/analytics/event', express.json(), (req, res) => {
       <h2 id="implementation-blueprint" style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--text);">2. Step-by-Step Implementation Blueprint</h2>
       <p>To successfully deploy these capabilities in a production environment, engineering teams must execute a structured pipeline. The code snippet below demonstrates how a professional-grade configuration is structured:</p>
       
-      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># Example of Memory-Efficient Chunked ETL Pipeline in Python
+      <pre style="background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0;"><code style="font-family: var(--font-syne), sans-serif; font-size: 0.85rem; color: var(--accent); line-height: 1.5;"># Example of Memory-Efficient Chunked ETL Pipeline in Python
 import pandas as pd
 
 def process_data(file_path):

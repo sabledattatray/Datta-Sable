@@ -4,8 +4,7 @@ export const TYPOGRAPHY_DRAFT_KEY = 'website-typography-draft-v1';
 export const TYPOGRAPHY_PUBLISHED_KEY = 'website-typography-published-v1';
 
 export const FONT_FAMILIES = [
-  { name: 'Syne', fallback: 'sans-serif', weights: [400, 600, 700, 800] },
-  { name: 'Kanit', fallback: 'sans-serif', weights: [300, 400, 500, 600] },
+  { name: 'Syne', fallback: 'sans-serif', weights: [400, 500, 600, 700, 800] },
 ] as const;
 
 export const ELEMENT_IDS = ['body', 'paragraph', 'link', 'button', 'small', 'code', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
@@ -70,7 +69,7 @@ export function parseStoredTypography(value: string | null | undefined): Typogra
       const rule = legacy.elements[id];
       if (!rule || typeof rule !== 'object' || !('fontFamily' in rule) || typeof rule.fontFamily !== 'string') continue;
       if (rule.fontFamily && !FONT_FAMILIES.some(font => font.name === rule.fontFamily)) {
-        (rule as { fontFamily: string }).fontFamily = headings.has(id) ? 'Syne' : 'Kanit';
+        (rule as { fontFamily: string }).fontFamily = 'Syne';
       }
     }
     return parseTypography(stored);
@@ -85,7 +84,7 @@ const TAGS: Record<TypographyElement, string[]> = {
 
 export function typographyFontCss(settings: TypographySettings): string {
   const names = new Set(Object.values(settings.elements).map(rule => rule.fontFamily));
-  return FONT_FAMILIES.filter(font => names.has(font.name) && !['Syne', 'Kanit'].includes(font.name)).map(font => {
+  return FONT_FAMILIES.filter(font => names.has(font.name) && font.name !== 'Syne').map(font => {
     const slug = font.name.toLowerCase().replaceAll(' ', '-');
     return `@font-face{font-family:'${font.name}';font-style:normal;font-weight:${font.weights[0]} ${font.weights[font.weights.length - 1]};font-display:swap;src:url('/fonts/typography/${slug}-latin-variable.woff2') format('woff2');}`;
   }).join('\n');

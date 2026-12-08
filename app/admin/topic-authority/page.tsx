@@ -68,7 +68,7 @@ export default function TopicAuthorityDashboard() {
       <div className={adminStyles.page}>
         <div className={adminStyles.panel} style={{ textAlign: 'center', padding: '60px 20px' }}>
           <Activity className="animate-spin" size={28} style={{ color: 'var(--accent)', margin: '0 auto 12px' }} />
-          <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'var(--text-small)', color: 'var(--muted)' }}>
+          <div style={{ fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)', fontSize: 'var(--text-small)', color: 'var(--muted)' }}>
             Calculating Topical Link Equity Graph...
           </div>
         </div>
@@ -173,7 +173,7 @@ export default function TopicAuthorityDashboard() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {data.categoryCoverage.map(cat => (
                 <div key={cat.name}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-small)', fontFamily: 'var(--font-mono, monospace)', marginBottom: '5px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-small)', fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)', marginBottom: '5px' }}>
                     <span style={{ color: 'var(--text)', fontWeight: 500 }}>{cat.name}</span>
                     <span style={{ color: 'var(--accent)' }}>{cat.percentage}% ({cat.matched}/{cat.total})</span>
                   </div>
@@ -281,7 +281,7 @@ export default function TopicAuthorityDashboard() {
                       fill={isHovered ? 'var(--text)' : 'var(--muted)'}
                       style={{ 
                         fontSize: 'var(--text-small)',
-                        fontFamily: 'var(--font-mono, monospace)', 
+                        fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)', 
                         fontWeight: isHovered ? '700' : '400',
                         transition: 'fill 0.2s'
                       }}
@@ -310,7 +310,7 @@ export default function TopicAuthorityDashboard() {
                 zIndex: 10
               }}>
                 <div style={{ fontWeight: 600, marginBottom: '2px', color: 'var(--text)', fontSize: 'var(--text-small)' }}>{hoveredNode.title}</div>
-                <div style={{ color: 'var(--muted)', marginBottom: '8px', fontFamily: 'var(--font-mono, monospace)', textTransform: 'uppercase', fontSize: 'var(--text-small)' }}>{hoveredNode.category}</div>
+                <div style={{ color: 'var(--muted)', marginBottom: '8px', fontFamily: 'var(--font-mono, var(--font-syne), sans-serif)', textTransform: 'uppercase', fontSize: 'var(--text-small)' }}>{hoveredNode.category}</div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', borderTop: '1px solid var(--border)', paddingTop: '8px' }}>
                   <div>
                     <span style={{ color: 'var(--muted)', display: 'block', fontSize: 'var(--text-small)' }}>Inbound</span>

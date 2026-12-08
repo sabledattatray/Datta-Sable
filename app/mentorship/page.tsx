@@ -311,7 +311,7 @@ export default function MentorshipPage() {
   };
 
   return (
-    <div style={{ background: css.bg, minHeight: '100vh', color: css.text, fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ background: css.bg, minHeight: '100vh', color: css.text, fontFamily: "var(--font-syne), sans-serif" }}>
       <Navbar />
 
       <main style={{ maxWidth: 1200, margin: '0 auto', padding: '110px 20px 40px' }}>
