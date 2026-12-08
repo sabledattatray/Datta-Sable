@@ -69,7 +69,7 @@ function UnsubscribeContent() {
             <div className="pt-4 border-t border-slate-800">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#1591EA] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#2862B0] hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Return to dattasable.com Blog
               </Link>
@@ -92,7 +92,7 @@ function UnsubscribeContent() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-700 bg-[#161c2b] text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1591EA]"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-700 bg-[#161c2b] text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2862B0]"
               />
 
               <button

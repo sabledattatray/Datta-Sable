@@ -122,7 +122,7 @@ export default function InteractiveDashboard() {
       smooth: true,
       data: liveData,
       symbol: 'none',
-      lineStyle: { width: 3, color: '#1591EA' },
+      lineStyle: { width: 3, color: '#2862B0' },
       areaStyle: {
         color: {
           type: 'linear',
@@ -149,7 +149,7 @@ export default function InteractiveDashboard() {
       label: { show: false },
       emphasis: { label: { show: true, fontSize: '14', fontWeight: 'bold', color: '#fff' } },
       data: [
-        { value: 1048, name: 'North America', itemStyle: { color: '#1591EA' } },
+        { value: 1048, name: 'North America', itemStyle: { color: '#2862B0' } },
         { value: 735, name: 'Europe', itemStyle: { color: '#00d4ff' } },
         { value: 580, name: 'Asia', itemStyle: { color: '#8b5cf6' } },
         { value: 484, name: 'Others', itemStyle: { color: '#333' } }

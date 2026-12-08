@@ -1,41 +1,38 @@
-/* Keep the bright brand blue for decoration. Use an AA-safe shade for text
-   and solid actions on light surfaces. */
-.light {
-  --color-brand-accent: #3376CD;
+/* Keep one brand accent across both theme modes. */
+:root, .light, .dark {
+  --color-brand-accent: #2862B0;
   --color-brand-action: #2862B0;
   --color-brand-readable: #2862B0;
-  --color-brand-hover: #24589E;
-  --brand-hover: #24589E;
-  --accent-ink: #3376CD;
+  --color-brand-hover: #3376CD;
+  --brand-hover: #3376CD;
+  --accent: #2862B0;
+  --accent2: #2862B0;
+  --accent3: #2862B0;
+  --accent-ink: #2862B0;
+  --btn-primary-bg: #2862B0;
+  --btn-primary-text: #fff;
+  --color-on-accent: #fff;
 }
 
-/* Dark theme uses a quiet neutral highlight system; blue is reserved for light. */
-.dark {
-  --color-brand-accent: #F4F4F5;
-  --color-brand-hover: #D4D4D8;
-  --color-on-accent: #111113;
-  --accent: #F4F4F5;
-  --accent2: #D4D4D8;
-  --accent3: #A1A1AA;
-  --btn-primary-bg: #F4F4F5;
-  --btn-primary-text: #111113;
-  --accent-ink: #F4F4F5;
-  --brand-hover: #D4D4D8;
+/* Keep every boxed page on the same dark canvas, including pages that request transparency. */
+.dark .boxed-wrapper {
+  --boxed-bg: #1F1F1F;
+  background: #1F1F1F !important;
 }
 
-.light #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
+:is(.light, .dark) #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
   color: var(--color-brand-readable) !important;
 }
 
-.light #main-content :is([class*="eyebrow"], [class*="Eyebrow"], [class*="kicker"], [class*="Kicker"], [class*="mono"], .mono, [class*="badge"], [class*="Badge"], [class*="productToolsLabel"], [class*="label"], [class*="Label"], dd, .flow span) {
+:is(.light, .dark) #main-content :is([class*="eyebrow"], [class*="Eyebrow"], [class*="kicker"], [class*="Kicker"], [class*="mono"], .mono, [class*="badge"], [class*="Badge"], [class*="productToolsLabel"], [class*="label"], [class*="Label"], dd, .flow span) {
   color: var(--color-brand-readable) !important;
 }
 
-.light #main-content :is([class*="engagementScope"] > span, [class*="letterTop"] > span, [class*="nextSteps"] > div > span, [class*="container"] > div > span, li > span) {
+:is(.light, .dark) #main-content :is([class*="engagementScope"] > span, [class*="letterTop"] > span, [class*="nextSteps"] > div > span, [class*="container"] > div > span, li > span) {
   color: var(--color-brand-readable) !important;
 }
 
-.light #main-content :is([class*="primary"], [class*="Primary"], [class*="btn-primary"], [class*="Btn-primary"], [class*="launchBtn"], [class*="pageTabActive"], [class*="site-action"]) {
+:is(.light, .dark) #main-content :is([class*="primary"], [class*="Primary"], [class*="btn-primary"], [class*="Btn-primary"], [class*="launchBtn"], [class*="pageTabActive"], [class*="site-action"]) {
   color: #fff !important;
   background-color: var(--color-brand-action) !important;
   border-color: var(--color-brand-action) !important;
@@ -45,7 +42,7 @@
   color: inherit !important;
 }
 
-.light #main-content :is(button[type="submit"], [class*="submitButton"], [class*="Planning_actions"] > a[href*="project-planner"]) {
+:is(.light, .dark) #main-content :is(button[type="submit"], [class*="submitButton"], [class*="Planning_actions"] > a[href*="project-planner"]) {
   color: #fff !important;
   background-color: var(--color-brand-action) !important;
   border-color: var(--color-brand-action) !important;
@@ -68,7 +65,7 @@
   color: #2862B0 !important;
 }
 
-.light [class*="Navbar_projectCta"] {
+:is(.light, .dark) [class*="Navbar_projectCta"] {
   color: #2862B0 !important;
 }
 
@@ -87,7 +84,7 @@
 
 
 /* Close contrast gaps found by the full route and viewport audit. */
-.light [aria-controls="navigation-panel-Services"] {
+:is(.light, .dark) [aria-controls="navigation-panel-Services"] {
   color: #2862B0 !important;
 }
 

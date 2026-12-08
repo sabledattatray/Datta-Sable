@@ -1547,8 +1547,8 @@ graph TD
             Email --> Agent
             Agent --> Final[User Output: Flight Booked & Email Sent]
             
-            style Agent fill:#1591EA,stroke:#000000,color:#ffffff000
-            style Final fill:#111111,stroke:#1591EA,stroke-width:2px,color:#ffffff
+            style Agent fill:#2862B0,stroke:#000000,color:#ffffff000
+            style Final fill:#111111,stroke:#2862B0,stroke-width:2px,color:#ffffff
         </pre>
       </div>
 
@@ -4688,7 +4688,7 @@ spark.sql("VACUUM gold_sales_reporting RETAIN 168 HOURS")</code></pre>
 <p>By shifting your data modeling and transformation pipeline upstream into Spark and keeping your semantic models clean, you can fully exploit the raw speed of Direct Lake. Combine Delta compaction, V-Order sorting, and efficient column selection to build enterprise-scale dashboards that load in milliseconds at zero extra capacity cost.</p>`,
     readTime: 12,
     date: "June 25, 2026",
-    color: "#1591EA",
+    color: "#2862B0",
     icon: "Database",
     image: "/images/blog/advanced-power-bi-direct-lake-performance-tuning.webp",
     tags: ["Microsoft Fabric","Power BI","Direct Lake","Performance","Data Architecture"]

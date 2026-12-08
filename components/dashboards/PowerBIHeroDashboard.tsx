@@ -23,12 +23,12 @@ export const COLOR_TONES: AccentToneOption[] = [
   {
     id: 'signature',
     name: 'Signature',
-    dotColor: '#CCF51E',
-    primary: '#CCF51E',
+    dotColor: '#2862B0',
+    primary: '#2862B0',
     secondary: '#38bdf8',
     accent3: '#c084fc',
     accent4: '#34d399',
-    lightPrimary: '#005bbb',
+    lightPrimary: '#2862B0',
     lightSecondary: '#0284c7',
   },
   {
@@ -344,7 +344,7 @@ export default function PowerBIHeroDashboard() {
         ...t,
         primary: t.lightPrimary || t.primary,
         secondary: t.lightSecondary || t.secondary,
-        dotColor: t.id === 'signature' ? '#005bbb' : t.dotColor,
+        dotColor: t.id === 'signature' ? '#2862B0' : t.dotColor,
       };
     }
     return t;
@@ -437,7 +437,7 @@ export default function PowerBIHeroDashboard() {
           <div className={styles.toneGroup} role="group" aria-label="Palette tone">
             {COLOR_TONES.map((tone) => {
               const isSelected = activeToneId === tone.id;
-              const displayDot = isLight && tone.id === 'signature' ? '#005bbb' : tone.dotColor;
+              const displayDot = isLight && tone.id === 'signature' ? '#2862B0' : tone.dotColor;
               const activeBorderColor = isLight ? (tone.lightPrimary || tone.primary) : tone.primary;
 
               return (

@@ -60,7 +60,7 @@ export const PRODUCT_CATEGORIES: ProductCategoryDef[] = [
     title: 'Professional Resource Bundles',
     shortDesc: 'Curated end-to-end data analytics toolkits combining guides, templates, and scripts.',
     iconName: 'Package',
-    accentColor: '#1591EA',
+    accentColor: '#2862B0',
     accentGradient: 'linear-gradient(135deg, rgba(201, 243, 29, 0.15) 0%, rgba(181, 218, 26, 0.15) 100%)',
   },
 ];

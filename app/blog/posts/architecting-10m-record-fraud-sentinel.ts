@@ -55,22 +55,22 @@ export const architecting10mRecordFraudSentinelPost = {
 <figure style="margin: 2rem 0; padding: 1.25rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;">
   <svg viewBox="0 0 820 180" width="100%" role="img" aria-label="Fraud Sentinel 10M-Record Streaming Architecture Diagram" style="display: block; max-width: 100%; height: auto;">
     <rect x="10" y="10" width="800" height="160" rx="10" fill="#0f172a" stroke="#334155" />
-    <text x="28" y="36" fill="#1591EA" font-family="var(--font-syne), sans-serif" font-size="13" font-weight="bold">FRAUD SENTINEL: 10M-RECORD SUB-SECOND PIPELINE</text>
+    <text x="28" y="36" fill="#2862B0" font-family="var(--font-syne), sans-serif" font-size="13" font-weight="bold">FRAUD SENTINEL: 10M-RECORD SUB-SECOND PIPELINE</text>
     <rect x="28" y="58" width="155" height="82" rx="6" fill="#1e293b" stroke="#475569" />
     <text x="42" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">Payment Gateways</text>
     <text x="42" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">10M+ Events / Day</text>
     <text x="42" y="124" fill="#38bdf8" font-family="var(--font-syne), sans-serif" font-size="11">ISO-8583 / JSON</text>
-    <line x1="183" y1="99" x2="215" y2="99" stroke="#1591EA" stroke-width="2" />
+    <line x1="183" y1="99" x2="215" y2="99" stroke="#2862B0" stroke-width="2" />
     <rect x="215" y="58" width="165" height="82" rx="6" fill="#1e293b" stroke="#475569" />
     <text x="230" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">Kafka Broker</text>
     <text x="230" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Key: user_id</text>
     <text x="230" y="124" fill="#38bdf8" font-family="var(--font-syne), sans-serif" font-size="11">Micro-batch Sync</text>
-    <line x1="380" y1="99" x2="412" y2="99" stroke="#1591EA" stroke-width="2" />
+    <line x1="380" y1="99" x2="412" y2="99" stroke="#2862B0" stroke-width="2" />
     <rect x="412" y="58" width="180" height="82" rx="6" fill="#1e293b" stroke="#475569" />
     <text x="426" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">ClickHouse MergeTree</text>
     <text x="426" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Materialized Views</text>
-    <text x="426" y="124" fill="#1591EA" font-family="var(--font-syne), sans-serif" font-size="11">&lt;15ms Velocity SQL</text>
-    <line x1="592" y1="99" x2="624" y2="99" stroke="#1591EA" stroke-width="2" />
+    <text x="426" y="124" fill="#2862B0" font-family="var(--font-syne), sans-serif" font-size="11">&lt;15ms Velocity SQL</text>
+    <line x1="592" y1="99" x2="624" y2="99" stroke="#2862B0" stroke-width="2" />
     <rect x="624" y="58" width="166" height="82" rx="6" fill="#1e293b" stroke="#475569" />
     <text x="638" y="84" fill="#e2e8f0" font-family="var(--font-syne), sans-serif" font-size="12" font-weight="bold">DuckDB + Parquet</text>
     <text x="638" y="106" fill="#94a3b8" font-family="var(--font-syne), sans-serif" font-size="11">Out-of-Core Audits</text>

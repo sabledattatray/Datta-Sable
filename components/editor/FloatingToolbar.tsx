@@ -14,7 +14,7 @@ export default function FloatingToolbar({ editor }: FloatingToolbarProps) {
     return null;
   }
 
-  const colors = ['#0f172a', '#1591EA', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+  const colors = ['#0f172a', '#2862B0', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
 
   const Menu = BubbleMenu as any;
 

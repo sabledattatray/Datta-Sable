@@ -455,7 +455,7 @@ export default function AdminBlog() {
             textColor: '#000000',
             actorTextColor: '#000000',
             actorBkg: '#ffffff',
-            signalColor: '#0059B3',
+            signalColor: '#2862B0',
             signalLineColor: '#cbd5e1',
           } : {
             background: '#0d1117',

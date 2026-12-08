@@ -257,7 +257,7 @@ export async function sendLeadSubmissionEmails(lead: {
         subject: 'Your Website Development Application Has Been Received',
         html: `
           <div style="font-family: var(--font-syne), sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0a0a0a; color: #f4f4f5; border-radius: 10px; border: 1px solid #27272a;">
-            <h2 style="color: #1591EA; margin-top: 0;">Application Received</h2>
+            <h2 style="color: #2862B0; margin-top: 0;">Application Received</h2>
             <p>Hi ${escapeHtml(lead.fullName)},</p>
             <p>Thank you for submitting your project requirements for the <strong>Founder's Website Development Initiative</strong>.</p>
             <p>Your application has been received successfully and will be reviewed based on your requirements, project scope and campaign eligibility.</p>
@@ -269,7 +269,7 @@ export async function sendLeadSubmissionEmails(lead: {
             </div>
             <p>We will contact you regarding the next steps.</p>
             <p>Thank you for considering us for your digital development requirements.</p>
-            <p style="margin-bottom: 0;">Best regards,<br/><strong>Datta Sable</strong><br/><a href="${site}" style="color: #1591EA;">dattasable.com</a></p>
+            <p style="margin-bottom: 0;">Best regards,<br/><strong>Datta Sable</strong><br/><a href="${site}" style="color: #2862B0;">dattasable.com</a></p>
           </div>
         `,
       },
@@ -283,7 +283,7 @@ export async function sendLeadSubmissionEmails(lead: {
         subject: `[New Initiative Lead] ${lead.fullName} — ${lead.selectedOffer}`,
         html: `
           <div style="font-family: var(--font-syne), sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; background: #09090b; color: #fafafa; border-radius: 10px; border: 1px solid #27272a;">
-            <h2 style="color: #1591EA; margin-top: 0;">New Founder's Initiative Application</h2>
+            <h2 style="color: #2862B0; margin-top: 0;">New Founder's Initiative Application</h2>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px;">
               <tr><td style="padding: 6px 0; color: #a1a1aa;">Applicant</td><td><strong>${escapeHtml(lead.fullName)}</strong></td></tr>
               <tr><td style="padding: 6px 0; color: #a1a1aa;">Business</td><td>${escapeHtml(lead.businessName)}</td></tr>
@@ -295,7 +295,7 @@ export async function sendLeadSubmissionEmails(lead: {
             <div style="background: #18181b; padding: 14px; border-radius: 8px; margin-bottom: 18px; font-size: 14px;">
               <strong>Requirements:</strong><br/>${escapeHtml(lead.requirements)}
             </div>
-            <a href="${adminUrl}" style="display: inline-block; background: #1591EA; color: #ffffff; padding: 10px 18px; border-radius: 6px; font-weight: bold; text-decoration: none;">Review Lead in Admin Panel</a>
+            <a href="${adminUrl}" style="display: inline-block; background: #2862B0; color: #ffffff; padding: 10px 18px; border-radius: 6px; font-weight: bold; text-decoration: none;">Review Lead in Admin Panel</a>
           </div>
         `,
       },

@@ -260,8 +260,7 @@
 .swatches button{justify-content:flex-start;border-color:var(--border);min-height:40px;padding:7px 10px}
 .swatches button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
 @media(max-width:600px){.appearance .swatches{width:100%}.swatches button{min-height:44px;padding:7px 6px;justify-content:center;gap:5px}}
-.swatches button[data-swatch=signature] i{background:#c8f000}
-:global(.light) .swatches button[data-swatch=signature] i{background:#005bbb}
+.swatches button[data-swatch=signature] i{background:#2862B0}
 @media(max-width:360px){.appearance .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* A single palette row on desktop, with the compact grid retained on phones. */
 @media(min-width:901px){

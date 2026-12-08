@@ -27,7 +27,7 @@ export default function WorldBusinessDashboardPage() {
         <header className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-[#00F0FF]/20 via-[#1591EA]/20 to-purple-600/20 border border-[#00F0FF]/30 rounded-2xl flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(0,240,255,0.2)]">
+              <div className="w-14 h-14 bg-gradient-to-br from-[#00F0FF]/20 via-[#2862B0]/20 to-purple-600/20 border border-[#00F0FF]/30 rounded-2xl flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(0,240,255,0.2)]">
                 🌐
               </div>
               <div>

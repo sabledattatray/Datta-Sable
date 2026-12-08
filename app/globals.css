@@ -105,20 +105,20 @@ input:-webkit-autofill:active {
   --surface2: #222222;
   --cta-bg: #131313;
   --border: #2b2b2b;
-  --color-brand-accent: #F4F4F5;
-  --color-brand-hover: #D4D4D8;
+  --color-brand-accent: #2862B0;
+  --color-brand-hover: #3376CD;
   --color-on-accent: #ffffff;
-  --boxed-bg: #070707;
+  --boxed-bg: #1F1F1F;
   --boxed-frame: color-mix(in srgb, #F4F4F5 12%, #2b2b2b);
   --boxed-shadow: 0 24px 72px rgba(0, 0, 0, 0.38);
   --logo-d: #ffffff;
-  --logo-bar-1: #F4F4F5;
-  --logo-bar-2: #D4D4D8;
-  --logo-bar-3: #A1A1AA;
-  --logo-trend: #F4F4F5;
+  --logo-bar-1: #2862B0;
+  --logo-bar-2: #2862B0;
+  --logo-bar-3: #2862B0;
+  --logo-trend: #2862B0;
   --accent: var(--color-brand-accent);
-  --accent2: #D4D4D8;
-  --accent3: #A1A1AA;
+  --accent2: #2862B0;
+  --accent3: #2862B0;
   --text: #ffffff;
   --muted: #b1b1b1;
   --tag-bg: #1b1b1b;
@@ -132,7 +132,7 @@ input:-webkit-autofill:active {
   --page-gutter: 48px;
   --grid-size: 100px;
   --crosshair-offset: -20px;
-  --hero-title-bg: linear-gradient(135deg, #FFFFFF 0%, #D4D4D8 100%);
+  --hero-title-bg: linear-gradient(135deg, #FFFFFF 0%, #2862B0 100%);
   --hero-title-color: transparent;
   --btn-primary-bg: var(--accent);
   --btn-primary-text: #ffffff;
@@ -170,20 +170,20 @@ input:-webkit-autofill:active {
   --surface2: #f4f4f5;
   --cta-bg: #f4f4f5;
   --border: #d1d5db;
-  --color-brand-accent: #3376CD;
-  --color-brand-hover: #2862B0;
+  --color-brand-accent: #2862B0;
+  --color-brand-hover: #3376CD;
   --color-on-accent: #ffffff;
   --boxed-bg: var(--bg);
   --boxed-frame: var(--border);
   --boxed-shadow: none;
   --logo-d: #17212f;
-  --logo-bar-1: #3376CD;
+  --logo-bar-1: #2862B0;
   --logo-bar-2: #2862B0;
-  --logo-bar-3: #3376CD;
-  --logo-trend: #3376CD;
+  --logo-bar-3: #2862B0;
+  --logo-trend: #2862B0;
   --accent: var(--color-brand-accent);
   --accent2: #2862B0;
-  --accent3: #3376CD;
+  --accent3: #2862B0;
   --text: #17212f;
   --muted: #475569;
   --label-opacity: 1;
@@ -1262,16 +1262,16 @@ body:has(.admin-layout-root) {
   cursor: pointer;
 }
 .blog-content a:hover {
-  color: #fff;
+  color: var(--accent);
   text-decoration-color: var(--accent);
 }
 .light .blog-content a {
-  color: #0070f3;
-  text-decoration-color: rgba(0, 112, 243, 0.4);
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .light .blog-content a:hover {
-  color: #0050c8;
-  text-decoration-color: #0050c8;
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* Callout Box styling helper */
@@ -1530,8 +1530,8 @@ body:has(.admin-layout-root) {
 @media(max-width:480px){#main-content [data-consulting-home] #home-hero-title{font-size:clamp(30px,8.4vw,35px)!important;line-height:1.08!important}}
 @media(max-width:360px){#main-content [data-consulting-home] #home-hero-title{font-size:30px!important;line-height:1.08!important}}
 /* One public brand palette, inherited by headers, drawers, footers and page CTAs. */
-:root{--brand-lime:var(--accent);--brand-ink:#111113;--brand-hover:var(--color-brand-hover);--accent-rgb:244,244,245}
-.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:51,118,205}
+:root{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:40,98,176}
+.light{--brand-lime:var(--accent);--brand-ink:var(--color-on-accent);--brand-hover:var(--color-brand-hover);--accent-rgb:40,98,176}
 
 /* Shared public UI primitives. Components opt in; these do not override dashboards. */
 :root{--ui-radius:12px;--ui-radius-small:8px;--ui-control-height:44px;--ui-focus:2px solid var(--accent);--ui-section-space:clamp(40px,6vw,72px);--ui-reading-size:16px}
@@ -1556,7 +1556,7 @@ body:has(.cookie-banner) :is(.whatsapp-float,.back-to-top-btn){visibility:hidden
 .btn-primary:hover,.light .btn-primary:hover{background:var(--brand-hover);color:var(--color-on-accent);box-shadow:0 5px 20px rgba(var(--accent-rgb),.18)}
 :where(a,button,input,select,textarea):focus-visible{outline-color:var(--accent)}
 
-:root{--accent-ink:var(--accent)}.light{--accent-ink:#3376CD}
+:root{--accent-ink:#2862B0}.light{--accent-ink:#2862B0}
 
 /* Remove decorative body frames; interactive focus indicators remain intact. */
 .boxed-wrapper>.crosshair{display:none}

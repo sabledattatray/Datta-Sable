@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
         description: description || desc || '',
         impact: impact || '',
         tools: parsedTools,
-        color: color || '#1591EA',
+        color: color || '#2862B0',
         imageUrl: imageUrl || image || null,
         client: client || '',
         problem: problem || '',
