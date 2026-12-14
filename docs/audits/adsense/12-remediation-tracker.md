@@ -40,7 +40,7 @@ This section supersedes earlier current-status descriptions while preserving bas
 - ADS-005: **CONTAINED / OWNER_ACTION_REQUIRED BEFORE ADVERTISING ENABLEMENT**. Advertising is off by default and in development; actual CMP/account checks remain required before production opt-in. Verification metadata/ads.txt retained.
 - ADS-011: **FIXED in local source**. Both previously proposed factual corrections applied following the owner's renewed fix-all instruction. Visible rendering is included in the expanded browser gate; broader legal applicability remains unverified.
 - ADS-013: **FIXED / verification in progress**. Superseded CMS blocks could override a reviewed article body. The exact-match revision clears old blocks; regression test preserves future/unmatched versions.
-- ADS-014: **FIXED in touched routes**. Privacy/cookies/editorial/Open MIS nested main landmarks and Open MIS duplicate content ID corrected. Root main, styles and controls preserved.
-- ADS-015: **ENVIRONMENT_BLOCKED**. Linux runtime checks found missing disks for both Ubuntu distributions and no Docker daemon. Requires a functioning isolated Linux runner, not a production change.
+- ADS-014: **FIXED in touched routes + `/trust`**. Privacy/cookies/editorial/Open MIS nested main landmarks, Open MIS duplicate content ID, and `/trust` 360px `scrollable-region-focusable` matrix (`d96af15`) corrected. Root main, styles and controls preserved.
+- ADS-015: **VERIFIED on GitHub Actions `ubuntu-latest` CI** (`#49214079347`, commit `d96af15`). Local Windows WSL/Docker runtimes remain unavailable, so isolated Linux build, PostgreSQL and 48-view browser/accessibility checks ran in GitHub Actions `Quality gates`.
 
 Detailed evidence and current gate results: `17-resumed-verification-2026-12-14.md`.
