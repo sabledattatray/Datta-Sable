@@ -14,10 +14,12 @@ const stockParagraphs = new Set<string>([
   "Success at scale requires a strategic commitment to modular systems, clean data flows, and active monitoring. By implementing these practices, you lay the foundation for a resilient, performant technology ecosystem.",
   "When scaling enterprise systems, architects must build modular, decoupled components. Decoupling storage from compute ensures independent scaling and high availability. Event-driven message brokers (like RabbitMQ) serialize transactions, while caching policies (such as Redis or CDN edge rules) offload database reads.",
   "Production operational challenges include handling concurrent user spikes, memory leaks in server runtimes, and database pool depletion. Developers should set container memory limits under Kubernetes, configure autoscaling, use database connection poolers, and run regular query execution profiling.",
-  "Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes."
+  "Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes.",
+  "By storing static pages and resources close to the user geographically, reducing the round-trip network latency to the origin server."
 ]);
 const normalize = (html: string) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const repeatedTopicIntroduction = /^Mastering [^.\n]{1,220} empowers data engineering and analytics teams to design resilient, production-ready solutions that scale efficiently across enterprise cloud infrastructures\.$/;
+const repeatedBenchmark45 = /^Organizations that integrate structured .{1,220} patterns into their development lifecycle report an average 45% reduction in query latencies/;
 // Verified corrections for exact legacy passages. Distinct future prose is kept.
 const factualParagraphCorrections = new Map([
   ['When building enterprise mcp servers, architects must enforce strict separation between Resources and Tools. Exposing database reads through Resources guarantees idempotent, read-only guarantees, whereas mutation queries must be restricted to authenticated, audited Tools.',
@@ -48,8 +50,9 @@ export function correctEditorialContent<T extends { slug: string; content?: stri
     content = dp600StudyCompanionNotebookPost.content;
     post = { ...post, updatedAt: dp600StudyCompanionNotebookPost.updatedAt, readTime: dp600StudyCompanionNotebookPost.readTime };
   } else {
+    content = content.replace(/<div[^>]*>\s*<h4[^>]*>Q2:\s*How does edge caching improve page speed\?<\/h4>\s*<p[^>]*>By storing static pages and resources close to the user geographically, reducing the round-trip network latency to the origin server\.<\/p>\s*<\/div>/gi, '');
     content = content.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi,
-      paragraph => stockParagraphs.has(normalize(paragraph)) || repeatedTopicIntroduction.test(normalize(paragraph)) ? '' : paragraph);
+      paragraph => stockParagraphs.has(normalize(paragraph)) || repeatedTopicIntroduction.test(normalize(paragraph)) || repeatedBenchmark45.test(normalize(paragraph)) ? '' : paragraph);
     if (content !== post.content) {
       const emptyIds: string[] = [];
       content = content.replace(/<h([23])\b[^>]*\bid=["'](architectural-deepdive|production-challenges|performance-benchmarks|strategic-considerations|final-takeaway)["'][^>]*>(?:(?!<\/h[23]>)[\s\S])*?<\/h\1>\s*(?=<h[23]\b|$)/gi,

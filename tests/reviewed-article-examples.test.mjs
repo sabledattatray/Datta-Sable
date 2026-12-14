@@ -12,7 +12,7 @@ const reviewed = JSON.parse(fs.readFileSync('docs/audits/adsense/02-reviewed-rev
 
 test('editorial rubric scores attach only to the exact reviewed body and respect category maxima', () => {
   const assessment = JSON.parse(fs.readFileSync('content/editorial/reviews/assessment.json', 'utf8'));
-  assert.equal(assessment.articles.length, 7);
+  assert.equal(assessment.articles.length, 10);
   for (const article of assessment.articles) {
     const revision = revisions.find(revision => revision.slug === article.slug);
     assert.equal(article.contentHash, createHash('sha256').update(revision.content).digest('hex'));
@@ -110,4 +110,32 @@ test('structured response example rejects invalid shape without claiming model r
   assert.equal(context.validSummary({ period: '2026-11', revenue: 150, status: 'ready' }), true);
   for (const value of [null, [], { period: '2026-13', revenue: 150, status: 'ready' }, { period: '2026-11', revenue: '150', status: 'ready' }, { period: '2026-11', revenue: 150, status: 'ready', command: 'write' }]) assert.equal(context.validSummary(value), false);
   assert.doesNotMatch(revision.content, /99\.8%|5\.4%/);
+});
+
+test('self-healing ETL example separates valid records from deterministic dead-letter failures', () => {
+  const revision = revisions.find(revision => revision.slug === 'self-healing-etl-pipelines');
+  const rawCode = load(revision.content)('code.language-js').text().replace('export function ', 'function ');
+  const context = {}; vm.runInNewContext(rawCode, context);
+  const res = context.classifyAndRouteBatch([
+    { id: 'r1', updatedAt: '2026-12-01T00:00:00Z', amount: 120.5 },
+    { id: 'r2', updatedAt: '', amount: 50 },
+    { id: 'r3', updatedAt: '2026-12-01T00:00:00Z', amount: 'NaN' },
+  ]);
+  assert.equal(res.accepted.length, 1);
+  assert.equal(res.accepted[0].id, 'r1');
+  assert.equal(res.deadLetter.length, 2);
+  assert.match(res.deadLetter[0].reason, /Missing fields: updatedAt/);
+  assert.match(res.deadLetter[1].reason, /Invalid numeric amount/);
+  assert.doesNotMatch(revision.content, /99\.9%\s+uptime/i);
+});
+
+test('SQL tuning and BI evaluation revisions avoid fabricated speedup or ranking claims', () => {
+  const sqlRev = revisions.find(revision => revision.slug === 'video-sql-tuning-live');
+  assert.match(sqlRev.content, /OrderDate &gt;= &#39;2026-11-01&#39;/);
+  assert.match(sqlRev.content, /OrderDate &lt;\s+&#39;2026-12-01&#39;/);
+  assert.doesNotMatch(sqlRev.content, /60x|10 Minutes to 10 Seconds/i);
+
+  const biRev = revisions.find(revision => revision.slug === 'gartner-magic-quadrant-2026-bi');
+  assert.match(biRev.content, /gartner\.com\/en\/research\/methodologies\/magic-quadrants/);
+  assert.doesNotMatch(biRev.content, /Formula Engine \(FE\) and Storage Engine \(SE\)/);
 });
