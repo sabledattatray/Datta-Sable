@@ -300,3 +300,16 @@ test('human-first Batch 2 copy, experience, privacy contact, and homepage showca
  assert.ok(workMatch, 'ConsultingHome should define selected work list');
  assert.doesNotMatch(workMatch[1], /fabric-master|excel-dashboard-generator/);
 });
+
+test('correctEditorialContent neutralizes unverified percentages, multipliers, and absolute guarantees', () => {
+ const sample = '<p>(25 tokens/tool) -79% reduction and 73% Reduction in recurring LLM API operational costs to guarantee 99.9% uptime and zero data leakage. Also 6.8x faster anomaly triage and enforces zero-leakage privacy.</p>';
+ const out = editorial.correctEditorialContent({ slug: 'sample-hr', content: sample }).content;
+ assert.doesNotMatch(out, /79% reduction|73% Reduction|99\.9% uptime|6\.8x faster|zero-leakage privacy/i);
+});
+
+test('tool hub and tool cards use natural human-first labels without cyber-HUD jargon', () => {
+ const toolCard = fs.readFileSync('components/tools/ToolCard.tsx', 'utf8');
+ assert.doesNotMatch(toolCard, /ACCESS_UTILITY|INITIALIZING_NODE/);
+ const toolsPage = fs.readFileSync('app/tools/page.tsx', 'utf8');
+ assert.doesNotMatch(toolsPage, /Meta-Force SEO Generator|Image-Blade Compressor|JSON-LD Schema Forge|Mermaid Diagram Forge/);
+});

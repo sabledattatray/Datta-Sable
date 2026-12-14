@@ -104,7 +104,7 @@ const TOOLS = [
   },
   {
     id: 'seo-meta-generator',
-    title: 'Meta-Force SEO Generator',
+    title: 'SEO Meta Generator',
     description: 'Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click.',
     icon: <Search size={24} />,
     category: 'SEO',
@@ -113,7 +113,7 @@ const TOOLS = [
   },
   {
     id: 'image-blade-compressor',
-    title: 'Image-Blade Compressor',
+    title: 'Client-Side Image Compressor',
     description: 'Fast, client-side image optimization to WebP/AVIF without visible quality loss.',
     icon: <ImageIcon size={24} />,
     category: 'Utility',
@@ -140,7 +140,7 @@ const TOOLS = [
   },
   {
     id: 'json-schema-forge',
-    title: 'JSON-LD Schema Forge',
+    title: 'JSON-LD Schema Generator',
     description: 'Create technical structured data for Articles, Products, and Videos to boost Google indexing.',
     icon: <FileJson size={24} />,
     category: 'Developer',
@@ -149,7 +149,7 @@ const TOOLS = [
   },
   {
     id: 'mermaid-diagram-forge',
-    title: 'Mermaid Diagram Forge',
+    title: 'Mermaid Diagram Editor',
     description: 'Transform technical logic and system prompts into high-fidelity visual architecture diagrams.',
     icon: <LayoutDashboard size={24} />,
     category: 'Developer',

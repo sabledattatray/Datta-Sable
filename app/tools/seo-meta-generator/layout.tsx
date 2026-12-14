@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <SchemaScript schema={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Meta-Force SEO Generator",
+        "name": "SEO Meta Generator",
         "description": "Generate SEO-optimized titles, meta descriptions, and JSON-LD schema in one click for Google rich results.",
         "url": "https://dattasable.com/tools/seo-meta-generator",
         "applicationCategory": "WebApplication",

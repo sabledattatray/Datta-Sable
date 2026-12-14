@@ -86,10 +86,10 @@ export default function SEOMetaGenerator() {
                 <div style={{ color: 'var(--accent)', padding: '8px', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '6px' }}>
                   <Search size={20} />
                 </div>
-                <div className="label-tech">SEO-ORCHESTRATION</div>
+                <div className="label-tech">SEO METADATA</div>
               </div>
               <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.1, marginBottom: '1.5rem' }}>
-                Meta-Force SEO <span className="hero-title">Generator</span>
+                SEO Meta <span className="hero-title">Generator</span>
               </h1>
               <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.6 }}>
                 Generate professional-grade metadata and JSON-LD schema for your blog posts. Optimized for Google Search Console and maximum Click-Through Rate (CTR).

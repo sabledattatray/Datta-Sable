@@ -29,7 +29,7 @@ export default function WorkspaceClient() {
     const meta: Record<string, any> = {
       'linkedin-draft': { name: 'LinkedIn Formatter', href: '/tools/linkedin-formatter', color: '#0077b5' },
       'prompt-state': { name: 'Prompt Engineer', href: '/tools/ai-prompt-generator', color: 'var(--accent)' },
-      'seo-meta': { name: 'Meta-Force SEO', href: '/tools/seo-meta-generator', color: '#34a853' },
+      'seo-meta': { name: 'SEO Meta Generator', href: '/tools/seo-meta-generator', color: '#34a853' },
     };
     return meta[id] || { name: 'Utility Tool', href: '/tools', color: 'var(--muted)' };
   };
@@ -39,7 +39,7 @@ export default function WorkspaceClient() {
       {/* Sidebar Stats */}
       <div className="lg:col-span-1">
         <div className="card p-6" style={{ background: 'var(--surface2)' }}>
-          <h3 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--muted)] mb-6">System_Status</h3>
+          <h3 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--muted)] mb-6">Workspace Status</h3>
           <div className="flex flex-col gap-4">
             <div className="flex justify-between items-center">
               <span className="text-[length:var(--text-small)] mono text-[var(--muted)]">ACTIVE_NODES</span>

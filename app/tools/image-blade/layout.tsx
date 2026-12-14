@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <SchemaScript schema={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Image-Blade Compressor",
+        "name": "Client-Side Image Compressor",
         "description": "Process, compress, and optimize images for the web. Convert formats, resize, and enhance without losing quality.",
         "url": "https://dattasable.com/tools/image-blade",
         "applicationCategory": "WebApplication",

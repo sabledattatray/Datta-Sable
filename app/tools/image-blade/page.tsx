@@ -110,13 +110,13 @@ export default function ImageBlade() {
                 <div style={{ color: 'var(--accent)', padding: '8px', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '6px' }}>
                   <ImageIcon size={20} />
                 </div>
-                <div className="label-tech">VISUAL-OPTIMIZATION</div>
+                <div className="label-tech">IMAGE OPTIMIZATION</div>
               </div>
               <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.1, marginBottom: '1.5rem' }}>
-                Image-Blade <span className="hero-title">Compressor</span>
+                Client-Side Image <span className="hero-title">Compressor</span>
               </h1>
               <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.6 }}>
-                Surgically optimize your images for the web. Convert to high-efficiency WebP format while maintaining executive-grade visual fidelity.
+                Optimize your images for the web directly in the browser. Convert to high-efficiency WebP format while maintaining clear visual fidelity.
               </p>
             </div>
 

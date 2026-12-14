@@ -1,48 +1,58 @@
-> **Scope & Execution Note:** This guide documents reproducible SQL query-plan patterns using a small synthetic order table. Index seeks, scans, and logical reads depend on engine statistics, data distribution, and concurrency; always measure `SET STATISTICS IO, TIME ON` in your target environment rather than assuming fixed speedup ratios.
+> **Scope & Execution Note:** This guide documents reproducible SQL query-plan patterns using a small synthetic `Orders` table. Index seeks, scans, and logical reads depend on engine statistics, selectivity, data distribution, and concurrency; always inspect the actual execution plan and `SET STATISTICS IO, TIME ON` (SQL Server) or Query Insights (Fabric Warehouse) rather than assuming fixed speedup ratios or guaranteed seek behavior.
 
-## Why SARGable Predicates Matter More Than Hardware
+## Why SARGable Predicates Matter (and Why Key Order Still Governs Seeks)
 
-When a warehouse or OLTP query degrades from milliseconds to minutes, the culprit is often a **non-SARGable** (Search ARGument-able) predicate rather than insufficient CPU. Wrapping an indexed column in a function forces the optimizer to scan every row because it cannot traverse the B-tree in key order.
+When an OLTP or analytical query slows down, two distinct issues are often conflated: **non-SARGable predicates** and **composite index leading-key mismatches**.
 
-Consider a synthetic `Orders` table with an index on `(CustomerId, OrderDate)`:
+- **SARGability (Search ARGument-able):** Wrapping a column in a scalar function (`YEAR(OrderDate) = 2026`) prevents the SQL Server optimizer from using ordered range boundaries on that column.
+- **Composite Key Order:** Even with a SARGable predicate on `OrderDate`, a composite B-tree index `(CustomerId, OrderDate)` is ordered first by `CustomerId`. Filtering on `OrderDate` alone without constraining `CustomerId` leaves the leading key open and typically results in a scan rather than a seek.
+
+Consider a synthetic `Orders` table with a composite index on `(CustomerId, OrderDate)`:
 
 ```sql
--- Non-SARGable: prevents an index seek on OrderDate
+-- Non-SARGable on OrderDate: even with CustomerId = 42, the optimizer
+-- cannot seek the OrderDate range and must evaluate YEAR/MONTH per row.
 SELECT OrderId, CustomerId, TotalAmount
 FROM dbo.Orders
-WHERE YEAR(OrderDate) = 2026
+WHERE CustomerId = 42
+  AND YEAR(OrderDate) = 2026
   AND MONTH(OrderDate) = 11;
 
--- SARGable: allows a range seek on OrderDate
+-- SARGable + leading key aligned: eligible for an index seek on
+-- (CustomerId, OrderDate) when selectivity and statistics support it.
 SELECT OrderId, CustomerId, TotalAmount
 FROM dbo.Orders
-WHERE OrderDate >= '2026-11-01'
+WHERE CustomerId = 42
+  AND OrderDate >= '2026-11-01'
   AND OrderDate <  '2026-12-01';
 ```
 
 Notice the half-open interval (`>=` start, `<` next month). It handles `DATETIME2` fractional seconds cleanly without `BETWEEN` boundary bugs.
 
-## Composite Index Key Order and Covering Columns
+## Composite Index Key Order, Covering Columns, and Engine Differences
 
-A composite B-tree index `(A, B)` is sorted first by `A`, then by `B`. That means:
+In **SQL Server / Azure SQL Database**, a composite B-tree index `(A, B)` is sorted first by `A`, then by `B`:
 
-| Query Filter | Index `(CustomerId, OrderDate)` | Why |
+| Query Filter | Index `(CustomerId, OrderDate)` | Optimizer Behavior (Subject to Statistics & Selectivity) |
 |---|---|---|
-| `WHERE CustomerId = 42 AND OrderDate >= '2026-11-01'` | Range Seek | Equality on leading key, range on second key |
-| `WHERE CustomerId = 42` | Seek | Leading key predicate present |
-| `WHERE OrderDate >= '2026-11-01'` | Scan (or separate index) | Leading key `CustomerId` is unconstrained |
+| `WHERE CustomerId = 42 AND OrderDate >= '2026-11-01'` | Range Seek eligible | Equality on leading key, SARGable range on second key |
+| `WHERE CustomerId = 42` | Seek eligible | Leading key predicate present; depends on estimated row selectivity |
+| `WHERE OrderDate >= '2026-11-01'` | Typically Index Scan | Leading key `CustomerId` is unconstrained (needs a separate index starting with `OrderDate` for seek eligibility) |
 
-When a query selects extra columns like `TotalAmount` and `Status`, adding them via `INCLUDE (TotalAmount, Status)` eliminates expensive key lookups back to the clustered index or heap—at the cost of wider leaf pages and slightly slower writes.
+In SQL Server / Azure SQL, when a query selects extra columns like `TotalAmount` and `Status`, adding them via `INCLUDE (TotalAmount, Status)` can avoid key lookups back to the clustered index or heap—at the cost of wider leaf pages and additional write overhead.
+
+**SQL Server vs. Microsoft Fabric Data Warehouse:** User-created B-tree indexes (`CREATE INDEX ... INCLUDE`) and `SET STATISTICS IO` page-read counters apply to **SQL Server and Azure SQL**. **Microsoft Fabric Data Warehouse** stores tables as **Delta Parquet** files in OneLake and does not support traditional user-managed B-tree indexes; instead, it relies on automatic Parquet min/max row-group pruning, V-Order optimization, data clustering, and `queryinsights.exec_requests_history` for diagnostics.
 
 ## Reproducible Diagnostic Checklist
 
-1. **Capture baseline reads**: Run `SET STATISTICS IO, TIME ON;` (SQL Server / Fabric Warehouse equivalent) and record **logical reads** rather than relying solely on wall-clock duration, which fluctuates with buffer-pool cache warmth.
-2. **Inspect the actual execution plan**: Look for **Key Lookups**, **Implicit Conversions** (e.g., `VARCHAR` parameter compared against an `NVARCHAR` column), and **Spills to `tempdb`** caused by underestimated row counts.
-3. **Update stale statistics**: After bulk loads exceeding 20% of table rows, verify statistics freshness before adding new indexes.
-4. **Re-test under realistic concurrency**: Validate write overhead on `INSERT`/`UPDATE` paths before promoting any new covering index.
+1. **Capture baseline metrics**: In SQL Server / Azure SQL, run `SET STATISTICS IO, TIME ON;` and compare **logical reads** alongside CPU/elapsed time. In Fabric Data Warehouse, inspect `queryinsights.exec_requests_history` and distributed query-plan operators.
+2. **Inspect the actual execution plan**: Look for **Key Lookups** (SQL Server), **Implicit Conversions** (e.g., `VARCHAR` parameter compared against an `NVARCHAR` column), and **Spills to `tempdb`** caused by cardinality estimation skew.
+3. **Verify statistics freshness**: After large batch loads or deletes, ensure statistics reflect current data distribution before modifying indexes or clustering.
+4. **Test write impact**: In OLTP systems, validate `INSERT`/`UPDATE` overhead under realistic concurrency before adding covering indexes.
 
 ## Primary references
 
 - [Microsoft Learn — Query Processing Architecture Guide](https://learn.microsoft.com/en-us/sql/relational-databases/query-processing-architecture-guide)
 - [Microsoft Learn — Clustered and Nonclustered Indexes](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described)
 - [Microsoft Learn — SET STATISTICS IO (Transact-SQL)](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql)
+- [Microsoft Learn — Performance guidelines in Fabric Data Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance)

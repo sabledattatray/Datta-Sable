@@ -217,7 +217,7 @@
     {
       "slug": "video-sql-tuning-live",
       "reviewedTitle": "SQL Tuning Live: SARGable Predicates, Composite Indexes & Execution Plans",
-      "contentHash": "231df6f1fb8ca1be37221591ad2d95f91f0dd821f4bc9e1339753cd78a817224",
+      "contentHash": "bfb5e02096275d5c3010143e1954695b2cdc759ff0a9f8d8344500a45b1c6523",
       "assessedAt": "2026-12-14",
       "dimensions": {
         "originalContribution": 16,

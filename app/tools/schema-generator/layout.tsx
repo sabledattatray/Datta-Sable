@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <SchemaScript schema={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "JSON-LD Schema Forge",
+        "name": "JSON-LD Schema Generator",
         "description": "Generate valid JSON-LD structured data markup for Articles, FAQs, How-To guides, Breadcrumbs, and more to improve Google rich results.",
         "url": "https://dattasable.com/tools/schema-generator",
         "applicationCategory": "WebApplication",

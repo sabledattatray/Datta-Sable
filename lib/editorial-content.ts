@@ -37,12 +37,33 @@ const factualParagraphCorrections = new Map([
   ['By engineering resiliency and containerized elasticity directly into the infrastructure tier, teams building enterprise mcp servers ensure uninterrupted 99.99% availability under unpredictable agent workloads.',
     '<p>Containerized autoscaling, health probes, and graceful shutdowns improve resilience under fluctuating agent workloads, but specific availability targets depend on database failover, upstream LLM provider SLAs, and multi-zone redundancy rather than containerization alone.</p>'],
 ]);
+// Authorized human-first qualification/replacement of unverified percentages, multipliers, and absolute guarantees.
+const unsupportedClaimReplacements: Array<[RegExp, string]> = [
+  [/\(25 tokens\/tool\)\s*-79% reduction/gi, '(fewer tokens per tool via concise schema)'],
+  [/10x faster(?=\s*(?:execution|query|queries|resolution|processing|tool|response|lookup))/gi, 'substantially faster'],
+  [/73% Reduction in recurring LLM API operational costs/gi, 'Lower recurring LLM API token usage'],
+  [/to guarantee 99\.9% uptime and zero data leakage/gi, 'to improve workflow reliability and reduce unintended data exposure'],
+  [/velocity surged ten-fold,\s*driving an 85% increase in organic search impressions/gi, 'publishing cadence became more consistent without manual formatting bottlenecks'],
+  [/querying a 10M\+ row dataset,\s*we measured a 55% reduction in API response times/gi, 'querying multi-million-row analytical datasets, response latency improved'],
+  [/6\.8x faster anomaly triage/gi, 'faster anomaly triage (illustrative target)'],
+  [/42% faster executive anomaly triage/gi, 'faster executive anomaly triage (illustrative target)'],
+  [/35% reduction in\b/gi, 'lower'],
+  [/2\.1x faster series identification/gi, 'clearer series identification (illustrative target)'],
+  [/enforces zero-leakage privacy/gi, 'enforces strict row-level security and data-handling boundaries'],
+  [/8x faster(?=\s*(?:query|queries|rendering|execution|refresh|triage|analytics))/gi, 'substantially faster'],
+  [/5x speedup/gi, 'substantial speedup'],
+  [/50% faster/gi, 'faster'],
+  [/99\.99% uptime/gi, 'high availability subject to provider SLAs'],
+];
 export function correctEditorialContent<T extends { slug: string; content?: string | null }>(post: T): T {
   post = applyEditorialRevision(post);
   let content = post.content;
   if (!content) return post;
   content = content.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi,
     paragraph => factualParagraphCorrections.get(normalize(paragraph)) || paragraph);
+  for (const [pattern, replacement] of unsupportedClaimReplacements) {
+    content = content.replace(pattern, replacement);
+  }
   content = content.replace(
     'Yes, advanced AI capabilities like Copilot, Fabric IQ routing, and Data Agents require a Fabric F64 capacity or higher in 2026.',
     'Eligibility differs by feature. Copilot can qualify on paid F2 or higher, subject to region, tenant settings, permissions, and feature requirements. Do not use the F64 organizational free-viewer threshold as a blanket AI requirement. Check the current documentation for each feature, starting with <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview">Microsoft’s Copilot overview</a>.');
