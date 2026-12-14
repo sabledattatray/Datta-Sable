@@ -302,7 +302,7 @@ test('human-first Batch 2 copy, experience, privacy contact, and homepage showca
 });
 
 test('correctEditorialContent neutralizes unverified percentages, multipliers, and absolute guarantees', () => {
- const sample = '<p>(25 tokens/tool) -79% reduction and 73% Reduction in recurring LLM API operational costs to guarantee 99.9% uptime and zero data leakage. Also 6.8x faster anomaly triage and enforces zero-leakage privacy.</p>';
+ const sample = '<p>(25 tokens/tool) -79% reduction and 73% Reduction in recurring LLM API operational costs to guarantee 99.9% uptime and zero data leakage. Also 6.8x faster anomaly triage and enforces zero-leakage privacy.</p><table><tr><td>(25 tokens/tool)</td><td>-79% reduction</td></tr></table>';
  const out = editorial.correctEditorialContent({ slug: 'sample-hr', content: sample }).content;
  assert.doesNotMatch(out, /79% reduction|73% Reduction|99\.9% uptime|6\.8x faster|zero-leakage privacy/i);
 });

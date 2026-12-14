@@ -40,6 +40,7 @@ const factualParagraphCorrections = new Map([
 // Authorized human-first qualification/replacement of unverified percentages, multipliers, and absolute guarantees.
 const unsupportedClaimReplacements: Array<[RegExp, string]> = [
   [/\(25 tokens\/tool\)\s*-79% reduction/gi, '(fewer tokens per tool via concise schema)'],
+  [/-79%\s*reduction/gi, 'Lower token overhead via concise schema'],
   [/10x faster(?=\s*(?:execution|query|queries|resolution|processing|tool|response|lookup))/gi, 'substantially faster'],
   [/73% Reduction in recurring LLM API operational costs/gi, 'Lower recurring LLM API token usage'],
   [/to guarantee 99\.9% uptime and zero data leakage/gi, 'to improve workflow reliability and reduce unintended data exposure'],
