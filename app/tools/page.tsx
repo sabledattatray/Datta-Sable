@@ -59,8 +59,8 @@ const TOOLS = [
   },
   {
     id: 'execution-chains',
-    title: 'Surgical Execution Chains™',
-    description: 'Automated multi-node orchestration. One input, multiple high-authority outputs across LinkedIn, SEO, and AI.',
+    title: 'Multi-Step Content Workflows',
+    description: 'Chained content utilities: turn one draft input into LinkedIn, SEO meta, and structured schema outputs.',
     icon: <Zap size={24} className="text-[var(--accent)]" />,
     category: 'Orchestration',
     href: '/chains',
@@ -68,8 +68,8 @@ const TOOLS = [
   },
   {
     id: 'ai-workspace',
-    title: 'Surgical AI Workspace',
-    description: 'The command center for your creative technical workflow. Resume recent sessions and manage cross-tool pipelines.',
+    title: 'Browser Session Workspace',
+    description: 'Local workspace view to resume recent browser-saved drafts and switch between content and utility tools.',
     icon: <LayoutDashboard size={24} />,
     category: 'Platform',
     href: '/tools/workspace',
@@ -77,8 +77,8 @@ const TOOLS = [
   },
   {
     id: 'template-packs',
-    title: 'Operator Template Packs',
-    description: 'Scalable knowledge assets: Viral LinkedIn hooks, AI research pipelines, and SEO blueprints.',
+    title: 'Reusable Template Packs',
+    description: 'Practical templates for LinkedIn formatting, AI research outlines, and technical SEO checklists.',
     icon: <Library size={24} />,
     category: 'Knowledge',
     href: '/templates',
@@ -86,8 +86,8 @@ const TOOLS = [
   },
   {
     id: 'linkedin-formatter',
-    title: 'LinkedIn Authority Formatter',
-    description: 'Transform messy thoughts into viral LinkedIn hooks with professional spacing and surgical precision.',
+    title: 'LinkedIn Post Formatter',
+    description: 'Format technical notes into readable LinkedIn drafts with clean spacing and clear hooks.',
     icon: <Share2 size={24} />,
     category: 'Social',
     href: '/tools/linkedin-formatter',
@@ -95,8 +95,8 @@ const TOOLS = [
   },
   {
     id: 'ai-prompt-generator',
-    title: 'Surgical Prompt Engineer',
-    description: 'Generate high-fidelity AI prompts for Gemini, GPT-4, and Claude. Optimized for technical and creative tasks.',
+    title: 'Structured Prompt Builder',
+    description: 'Draft clear, structured prompts for Gemini, GPT-4, and Claude tailored to technical and editorial tasks.',
     icon: <Wand2 size={24} />,
     category: 'AI',
     href: '/tools/ai-prompt-generator',
@@ -114,7 +114,7 @@ const TOOLS = [
   {
     id: 'image-blade-compressor',
     title: 'Image-Blade Compressor',
-    description: 'Fast, client-side image optimization to WebP/AVIF without losing surgical quality.',
+    description: 'Fast, client-side image optimization to WebP/AVIF without visible quality loss.',
     icon: <ImageIcon size={24} />,
     category: 'Utility',
     href: '/tools/image-blade',
@@ -123,7 +123,7 @@ const TOOLS = [
   {
     id: 'ai-context-optimizer',
     title: 'AI Context Optimizer',
-    description: 'Surgically condense long prompts and technical logs to save tokens and fit into context windows.',
+    description: 'Condense long prompts and technical logs to save tokens and fit into context windows.',
     icon: <Minimize2 size={24} />,
     category: 'AI',
     href: '/tools/context-optimizer',
@@ -131,7 +131,7 @@ const TOOLS = [
   },
   {
     id: 'word-reading-time',
-    title: 'Precision Word Counter',
+    title: 'Word & Readability Counter',
     description: 'Detailed analysis of your content: Word count, reading time, and readability score.',
     icon: <Type size={24} />,
     category: 'Content',
@@ -174,18 +174,18 @@ export default function ToolsHub() {
         <section className="section" style={{ paddingTop: 'clamp(6rem, 10vw, 8rem)' }}>
           <div className="container">
             <div style={{ maxWidth: 800, marginBottom: '4rem' }}>
-              <div className="label-tech mb-4">SURGICAL-WORKSPACE-V1.1</div>
+              <div className="label-tech mb-4">UTILITIES &amp; WORKFLOWS</div>
               <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 4rem)', lineHeight: 1, marginBottom: '1.5rem' }}>
-                AI Workflow <span className="hero-title">Infrastructure</span>
+                Engineering &amp; Content <span className="hero-title">Utilities</span>
               </h1>
               <p style={{ color: 'var(--muted)', fontSize: '1.1rem', lineHeight: 1.6 }}>
-                A precision-engineered AI workspace for creators, developers, and strategists — built to streamline content workflows, prompt engineering, SEO execution, and technical optimization.
+                Browser-based utilities I built for my own technical writing, diagramming, SEO, and analytics documentation workflows.
               </p>
             </div>
 
             <div className="flex items-center gap-2 mb-8">
               <Zap size={16} className="text-[var(--accent)]" />
-              <h4 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--text)]">Precision_Modules</h4>
+              <h4 className="mono text-[length:var(--text-small)] uppercase tracking-widest text-[var(--text)]">Available Tools</h4>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

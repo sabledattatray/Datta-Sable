@@ -166,7 +166,7 @@ export default function ServicesContent() {
             </h1>
 
             <p className={styles.heroDesc}>
-              Independent Business Intelligence Consultant, Data Architect & Full-Stack Engineer with 8+ years of enterprise experience. 
+              Independent Business Intelligence Consultant, Data Architect & Full-Stack Engineer with 10+ years of enterprise experience. 
               Delivering executive-ready Power BI & Tableau dashboards, automated Python ETL pipelines, and robust data platforms with documented validation and reconciliation checks.
             </p>
 

@@ -286,3 +286,17 @@ test('OpenMIS descriptions across app/ accurately describe synthetic preset demo
   }
  }
 });
+
+test('human-first Batch 2 copy, experience, privacy contact, and homepage showcase deduplication hold', () => {
+ assert.doesNotMatch(fs.readFileSync('components/ServicesContent.tsx', 'utf8'), /8\+ years/i);
+ const privacy = fs.readFileSync('app/privacy/page.tsx', 'utf8');
+ assert.doesNotMatch(privacy, /Data Protection Office|Data Privacy Officer/i);
+ const startHere = fs.readFileSync('app/start-here/page.tsx', 'utf8');
+ assert.doesNotMatch(startHere, /KNOWLEDGE_BASE_2026|MODERN_DATA_STACK_RADAR|97\+/);
+ const tools = fs.readFileSync('app/tools/page.tsx', 'utf8');
+ assert.doesNotMatch(tools, /SURGICAL-WORKSPACE-V1\.1|Surgical Execution Chains|Surgical AI Workspace|surgical precision/i);
+ const home = fs.readFileSync('components/home/ConsultingHome.tsx', 'utf8');
+ const workMatch = home.match(/const work = \[([^\]]+)\]/);
+ assert.ok(workMatch, 'ConsultingHome should define selected work list');
+ assert.doesNotMatch(workMatch[1], /fabric-master|excel-dashboard-generator/);
+});
