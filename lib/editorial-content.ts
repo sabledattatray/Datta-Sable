@@ -14,10 +14,12 @@ const stockParagraphs = new Set<string>([
   "Success at scale requires a strategic commitment to modular systems, clean data flows, and active monitoring. By implementing these practices, you lay the foundation for a resilient, performant technology ecosystem.",
   "When scaling enterprise systems, architects must build modular, decoupled components. Decoupling storage from compute ensures independent scaling and high availability. Event-driven message brokers (like RabbitMQ) serialize transactions, while caching policies (such as Redis or CDN edge rules) offload database reads.",
   "Production operational challenges include handling concurrent user spikes, memory leaks in server runtimes, and database pool depletion. Developers should set container memory limits under Kubernetes, configure autoscaling, use database connection poolers, and run regular query execution profiling.",
-  "Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes."
+  "Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes.",
+  "By storing static pages and resources close to the user geographically, reducing the round-trip network latency to the origin server."
 ]);
 const normalize = (html: string) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const repeatedTopicIntroduction = /^Mastering [^.\n]{1,220} empowers data engineering and analytics teams to design resilient, production-ready solutions that scale efficiently across enterprise cloud infrastructures\.$/;
+const repeatedBenchmark45 = /^(?:In high-stakes enterprise deployments, applying the technical guidelines from this .{1,220} analysis yields dramatic operational efficiencies\.\s*)?Organizations that integrate (?:structured|standardized) .{1,220} patterns into their development lifecycle report an average 45% reduction in query latencies/;
 // Verified corrections for exact legacy passages. Distinct future prose is kept.
 const factualParagraphCorrections = new Map([
   ['When building enterprise mcp servers, architects must enforce strict separation between Resources and Tools. Exposing database reads through Resources guarantees idempotent, read-only guarantees, whereas mutation queries must be restricted to authenticated, audited Tools.',
@@ -30,6 +32,10 @@ const factualParagraphCorrections = new Map([
     '<p>OneLake is built on Azure Data Lake Storage. That architectural relationship does not establish a universal durability percentage, throughput guarantee, or replication configuration for every Fabric workload. Verify the applicable service documentation and your configuration before making an availability or performance commitment. See <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview">Microsoft’s OneLake overview</a>.</p>'],
   ['A government statistics agency migrated national economic data reporting to Fabric with a 99.9% availability requirement. Rather than one F64, they run two F32 capacities in active-active configuration — Production Workspace on Capacity A, standby on Capacity B. If Capacity A experiences unexpected throttling, an administrator reassigns the public reporting workspace to Capacity B within minutes via the Fabric Admin Portal, without data loss (since data lives in OneLake, not in the capacity).',
     '<p>Illustrative resilience planning exercise: compare a single-capacity deployment with a design that has an independently tested recovery path. Workspace reassignment is not itself evidence of active-active availability, zero interruption, or zero data loss. Define recovery objectives, supported service behavior, permissions, regional constraints, and a representative failure test before relying on the design. This is a hypothetical exercise, not a verified government engagement.</p>'],
+  ['Benchmarking Next.js layouts with React Server Components demonstrated a 65% improvement in Time to First Byte (TTFB) compared to legacy client-rendered SPA dashboards. Preloading critical monospace fonts and serving compressed WOFF2 assets eliminates Flash of Unstyled Text (FOUT), preserving high-density analytical scannability.',
+    '<p>Server Components and preloaded WOFF2 assets can reduce client JavaScript and layout shift, but actual Time to First Byte (TTFB) depends on server rendering latency, database round-trips, caching headers, and CDN proximity. Measure TTFB and Core Web Vitals on comparable production routes before and after each change rather than assuming a fixed percentage improvement.</p>'],
+  ['By engineering resiliency and containerized elasticity directly into the infrastructure tier, teams building enterprise mcp servers ensure uninterrupted 99.99% availability under unpredictable agent workloads.',
+    '<p>Containerized autoscaling, health probes, and graceful shutdowns improve resilience under fluctuating agent workloads, but specific availability targets depend on database failover, upstream LLM provider SLAs, and multi-zone redundancy rather than containerization alone.</p>'],
 ]);
 export function correctEditorialContent<T extends { slug: string; content?: string | null }>(post: T): T {
   post = applyEditorialRevision(post);
@@ -48,8 +54,9 @@ export function correctEditorialContent<T extends { slug: string; content?: stri
     content = dp600StudyCompanionNotebookPost.content;
     post = { ...post, updatedAt: dp600StudyCompanionNotebookPost.updatedAt, readTime: dp600StudyCompanionNotebookPost.readTime };
   } else {
+    content = content.replace(/<div[^>]*>\s*<h4[^>]*>Q2:\s*How does edge caching improve page speed\?<\/h4>\s*<p[^>]*>By storing static pages and resources close to the user geographically, reducing the round-trip network latency to the origin server\.<\/p>\s*<\/div>/gi, '');
     content = content.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi,
-      paragraph => stockParagraphs.has(normalize(paragraph)) || repeatedTopicIntroduction.test(normalize(paragraph)) ? '' : paragraph);
+      paragraph => stockParagraphs.has(normalize(paragraph)) || repeatedTopicIntroduction.test(normalize(paragraph)) || repeatedBenchmark45.test(normalize(paragraph)) ? '' : paragraph);
     if (content !== post.content) {
       const emptyIds: string[] = [];
       content = content.replace(/<h([23])\b[^>]*\bid=["'](architectural-deepdive|production-challenges|performance-benchmarks|strategic-considerations|final-takeaway)["'][^>]*>(?:(?!<\/h[23]>)[\s\S])*?<\/h\1>\s*(?=<h[23]\b|$)/gi,

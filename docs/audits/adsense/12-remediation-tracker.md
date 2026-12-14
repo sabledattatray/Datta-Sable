@@ -36,7 +36,7 @@ The table above preserves the baseline. Updated statuses:
 
 This section supersedes earlier current-status descriptions while preserving baseline history.
 
-- ADS-003: **IN_PROGRESS**. Seven specific bodies rewritten/reviewed with exact source guards and rubric scores; remaining 124 catalog entries await full factual review. No blanket content certification.
+- ADS-003: **PHASE 4 COMPLETE ON AUDIT BRANCH** (`20-phase4-blocker-resolution-report.md`). Ten exact bodies have hash-guarded rewrites/rubric scores (`82–89`); zero 15-paragraph boilerplate articles remain; `next.config.ts` broken `/blog/video-sql-tuning-live` -> `404` redirect and 7 stale redirects removed; templated `45% reduction`, `65% TTFB`, and `99.99% availability` claims resolved via `lib/editorial-content.ts`. Classification across all 131 articles: `64 PASS`, `29 REVISE`, `0 REWRITE`, `5 MERGE`, `5 NOINDEX CANDIDATE`, `28 HUMAN REVIEW REQUIRED`. No unauthorized deletions, merges, or noindex changes applied.
 - ADS-005: **CONTAINED / OWNER_ACTION_REQUIRED BEFORE ADVERTISING ENABLEMENT**. Advertising is off by default and in development; actual CMP/account checks remain required before production opt-in. Verification metadata/ads.txt retained.
 - ADS-011: **FIXED in local source**. Both previously proposed factual corrections applied following the owner's renewed fix-all instruction. Visible rendering is included in the expanded browser gate; broader legal applicability remains unverified.
 - ADS-013: **FIXED / verification in progress**. Superseded CMS blocks could override a reviewed article body. The exact-match revision clears old blocks; regression test preserves future/unmatched versions.

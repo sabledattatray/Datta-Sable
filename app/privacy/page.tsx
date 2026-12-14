@@ -149,8 +149,8 @@ const standards = [
         <p>The application does not currently apply one automated deletion schedule to every data category. The operator reviews retention and deletion requests, and some transaction records may require continued retention for accounting or legal purposes. Contact <a href="mailto:info@dattasable.com">info@dattasable.com</a> to discuss a specific record or request.</p>
         <h3 style={h3Style}>Related governance &amp; security disclosures</h3>
         <p>For responsible vulnerability reporting and application security boundaries, visit <Link href="/trust/security">Security Reporting</Link>. You can also review our <Link href="/trust">Trust Center</Link>, <Link href="/trust/accessibility">Accessibility Statement</Link>, <Link href="/editorial-policy">Editorial Policy</Link>, <Link href="/delivery-policy">Digital Product Delivery Policy</Link>, <Link href="/refund-policy">Refund Policy</Link>, and <Link href="/terms">Terms of Service</Link>.</p>
-        <h3 style={h3Style}>Contacting the Data Privacy Desk</h3>
-        <p>All privacy inquiries, GDPR/CCPA access or erasure requests, and consent questions can be sent directly to <a href="mailto:info@dattasable.com">info@dattasable.com</a> or submitted through <Link href="/contact">the contact page</Link>. Please include the email address associated with your account or order so we can verify ownership and respond promptly.</p>
+        <h3 style={h3Style}>Contacting the Website Owner for Privacy Requests</h3>
+        <p>All privacy inquiries, GDPR/CCPA access or erasure requests, and consent questions can be sent directly to <a href="mailto:info@dattasable.com">info@dattasable.com</a> or submitted through <Link href="/contact">the contact page</Link>. Please include the email address associated with your account or order so I can verify ownership and respond promptly.</p>
       </>
     ),
   },
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
               <Mail size={18} aria-hidden="true" />
               <p>Need to exercise your data rights or request account deletion?</p>
               <a href="#privacy-contact">
-                Contact Data Protection <ArrowUpRight size={14} aria-hidden="true" />
+                Privacy &amp; Data Requests <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </aside>
@@ -233,12 +233,12 @@ export default function PrivacyPage() {
 
             <section id="privacy-contact" className={styles.contact} aria-labelledby="privacy-contact-title">
               <div>
-                <span className={styles.eyebrow}>Data Protection Office</span>
+                <span className={styles.eyebrow}>Privacy Contact</span>
                 <h2 id="privacy-contact-title">Have privacy questions or data requests?</h2>
-                <p>Send an email to our data privacy desk to request an export of your stored details or initiate full account deletion.</p>
+                <p>Send an email directly to Datta Sable to request an export of your stored details or initiate full account deletion.</p>
               </div>
               <a href="mailto:info@dattasable.com" className={styles.contactButton}>
-                Contact Data Privacy Officer <ArrowUpRight size={17} aria-hidden="true" />
+                Email Privacy Contact <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </section>
           </div>

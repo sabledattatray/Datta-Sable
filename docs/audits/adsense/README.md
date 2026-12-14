@@ -6,7 +6,7 @@ Started 13 December 2026 (Asia/Calcutta). Target completion: 22 December; owner-
 
 ## Current progress
 
-- **Latest checkpoint: [resumed verification, 14 December](17-resumed-verification-2026-12-14.md).** Seven guarded article revisions and rubric assessments, factual privacy corrections, default-off advertising and landmark fixes are now implemented. Final resumed verification is recorded in that checkpoint.
+- **Latest checkpoint: [Phase 2 131-article audit, 14 December](18-phase2-131-article-audit.md) & [resumed verification](17-resumed-verification-2026-12-14.md).** Ten guarded article revisions and rubric assessments (`0` remaining 15-paragraph boilerplate articles), all `131` articles individually classified (`61 PASS`, `29 REVISE`, `5 MERGE`, `5 NOINDEX CANDIDATE`, `31 HUMAN REVIEW REQUIRED`), factual privacy corrections, default-off advertising, `/trust` & landmark fixes, and `ubuntu-latest` CI pass are now recorded.
 - Phase 0: baseline retained; remediation checks now pass all 312 tests, types and lint; connected Windows build passes with local Syne fonts. Final latest-source rebuild recorded separately.
 - Phase 1: 487 merged records; 353 production responses, 239 sitemap entries, zero observed incoming broken links or sitemap/indexability conflicts. Authenticated/parameterized/template coverage remains limited.
 - Phase 2: 131 merged published CMS/source records structurally assessed; seven exact reviewed bodies have rubric scores and explicit testing limitations; full factual/rubric review of the other 124 remains OPEN.

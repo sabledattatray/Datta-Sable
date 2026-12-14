@@ -296,7 +296,7 @@ export default async function ProductsPage() {
                       <tr style={{ borderBottom: '1px solid var(--border)' }}>
                         <td style={{ padding: '0.75rem 1rem', color: 'var(--text)', fontWeight: 600 }}>Execution &amp; Privacy</td>
                         <td style={{ padding: '0.75rem 1rem' }}>Runs inside your own Power BI Desktop, Fabric workspace, or local Python environment</td>
-                        <td style={{ padding: '0.75rem 1rem' }}>Client-side Web Worker execution with zero server upload for spreadsheet payloads</td>
+                        <td style={{ padding: '0.75rem 1rem' }}>Client-side browser execution with zero server upload (interactive synthetic MIS presets and client-side diagrams)</td>
                         <td style={{ padding: '0.75rem 1rem' }}>Executed inside your corporate tenant under mutual NDA and least-privilege IAM</td>
                       </tr>
                       <tr style={{ borderBottom: '1px solid var(--border)' }}>
@@ -340,7 +340,7 @@ export default async function ProductsPage() {
                     <strong style={{ color: 'var(--text)' }}>Microsoft Fabric &amp; Lakehouse Readiness:</strong> Data engineers migrating from legacy SQL Server or Import-mode Power BI datasets use the <Link href="/products/engineering" style={{ color: 'var(--accent)' }}>engineering product ecosystem</Link> and <Link href="/knowledge/microsoft-fabric" style={{ color: 'var(--accent)' }}>Microsoft Fabric knowledge tracks</Link> to evaluate Direct Lake framing, Delta Parquet compaction, and Medallion layer separation before committing capacity units.
                   </li>
                   <li>
-                    <strong style={{ color: 'var(--text)' }}>Zero-Upload MIS Profiling:</strong> Finance, logistics, and HR operations analysts who cannot upload sensitive payroll or ledger CSVs to cloud BI tools use <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link> in-browser to profile distributions, detect IQR outliers, and verify Excel formulas locally.
+                    <strong style={{ color: 'var(--text)' }}>Interactive MIS &amp; Threshold Reference:</strong> Finance, logistics, and HR operations analysts reviewing executive reporting structures can explore synthetic MIS KPIs, threshold alerts, and formula-audit patterns in <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link> directly in the browser with zero server uploads.
                   </li>
                   <li>
                     <strong style={{ color: 'var(--text)' }}>Structured Exam &amp; Architecture Preparation:</strong> Practitioners preparing for DP-600 or DP-700 pair hands-on Lakehouse labs with independent study blueprints that emphasize failure modes—such as V-Order trade-offs, fallback to DirectQuery, and incremental refresh partitioning—rather than rote memorization.

@@ -27,7 +27,7 @@
   background: #1F1F1F !important;
 }
 
-:is(.light, .dark) #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
+:is(.light, .dark) #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *, #mobile-navigation *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
   color: var(--color-brand-readable) !important;
 }
 

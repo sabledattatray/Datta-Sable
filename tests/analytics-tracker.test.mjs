@@ -45,3 +45,71 @@ test('consented active pages still record once through the existing endpoint', a
   assert.equal(active.requests[0][0], '/api/track');
   assert.equal(JSON.parse(active.requests[0][1].body).url, '/blog/example');
 });
+
+function loadTrackRoute() {
+  const exports = {};
+  const created = [];
+  const source = ts.transpileModule(fs.readFileSync('app/api/track/route.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  vm.runInNewContext(source, {
+    exports,
+    module: { exports },
+    require(name) {
+      if (name === 'next/server') {
+        return {
+          NextResponse: {
+            json(body, init = {}) {
+              return { status: init.status ?? 200, body, headers: init.headers ?? {} };
+            },
+          },
+        };
+      }
+      if (name === '@/lib/prisma') {
+        return { prisma: { pageView: { async create(arg) { created.push(arg.data); } } } };
+      }
+      if (name === '@/lib/security') return { rateLimit: () => true };
+      if (name === '@/lib/analytics-url') return { analyticsPath: (v) => v, referrerOrigin: (v) => v };
+      if (name === 'zod') {
+        return {
+          z: {
+            object: () => ({
+              safeParse: (data) => ({ success: true, data }),
+            }),
+            string: () => ({ max: () => ({ nullish: () => ({}) }) }),
+          },
+        };
+      }
+      if (name === 'node:crypto') return { default: { createHash: () => ({ update: () => ({ digest: () => 'abcdef1234567890' }) }) } };
+      throw Error('Unexpected dependency: ' + name);
+    },
+  });
+  return { POST: exports.POST, created };
+}
+
+test('/api/track accepts reverse-proxy same-origin requests and rejects cross-origin requests', async () => {
+  const { POST, created } = loadTrackRoute();
+  const makeReq = (headerMap) => ({
+    headers: { get: (k) => headerMap[k.toLowerCase()] ?? null },
+    nextUrl: { origin: 'http://127.0.0.1:3000', protocol: 'http:' },
+    async json() { return { url: '/blog/example', referrer: 'https://dattasable.com' }; },
+  });
+
+  const ok = await POST(makeReq({
+    origin: 'https://dattasable.com',
+    'x-forwarded-host': 'dattasable.com',
+    'x-forwarded-proto': 'https',
+    host: '127.0.0.1:3000',
+  }));
+  assert.equal(ok.status, 200);
+  assert.equal(created.length, 1);
+
+  const denied = await POST(makeReq({
+    origin: 'https://evil.example',
+    'x-forwarded-host': 'dattasable.com',
+    'x-forwarded-proto': 'https',
+    host: 'dattasable.com',
+  }));
+  assert.equal(denied.status, 403);
+  assert.equal(created.length, 1);
+});

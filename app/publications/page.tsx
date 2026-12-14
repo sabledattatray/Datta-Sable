@@ -255,7 +255,7 @@ WHERE EXISTS (
           </li>
           <li>
             <strong>Document Architecture &amp; Security Boundaries:</strong> Sketch data lineage and RLS boundaries in{' '}
-            <Link href="/tools/mermaid-forge">Mermaid Forge</Link>, and profile raw operational exports locally in{' '}
+            <Link href="/tools/mermaid-forge">Mermaid Forge</Link>, and inspect synthetic MIS KPI and threshold presets in{' '}
             <Link href="/tools/open-mis">Nexdial OpenMIS</Link> before writing production{' '}
             <Link href="/knowledge/power-query">Power Query</Link> or <Link href="/knowledge/automation">automation</Link>{' '}
             pipelines.

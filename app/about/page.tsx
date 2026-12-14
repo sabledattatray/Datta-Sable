@@ -70,7 +70,7 @@ export default function AboutPage() {
                 Local-First Tooling &amp; Open Engineering
               </h3>
               <p>
-                Analysts frequently need fast answers on sensitive payroll, collections, or inventory spreadsheets without uploading company files to third-party SaaS clouds. That constraint led me to build <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link> (client-side Web Worker profiling with zero server uploads) and <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</Link>, both documented with dated evidence in the <Link href="/products/engineering" style={{ color: 'var(--accent)' }}>engineering ecosystem</Link>.
+                Analysts frequently need to inspect MIS KPI structures, threshold alerts, and formula-pattern examples without uploading company files to third-party SaaS clouds. That constraint led me to build <Link href="/tools/open-mis" style={{ color: 'var(--accent)' }}>Nexdial OpenMIS</Link> (an interactive client-side synthetic MIS KPI and threshold preset demonstration with zero server uploads) and <Link href="/tools/mermaid-forge" style={{ color: 'var(--accent)' }}>Mermaid Forge</Link>, both documented with dated evidence in the <Link href="/products/engineering" style={{ color: 'var(--accent)' }}>engineering ecosystem</Link>.
               </p>
             </article>
 

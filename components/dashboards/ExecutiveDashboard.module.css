@@ -111,7 +111,7 @@
 .variance > span { color: var(--muted); font-size: 10px; }
 .variance strong { display: flex; align-items: center; gap: 4px; color: var(--studio-positive); font-size: 15px; font-weight: 500; }
 .panel [data-negative=true] { color: #b46b4d; }
-.tableWrap { overflow-x: auto; }
+.tableWrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; }
 .tableWrap table { width: 100%; border-collapse: collapse; font-size: 10px; font-variant-numeric: tabular-nums; }
 .tableWrap th, .tableWrap td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .tableWrap th:first-child { text-align: left; padding-left: 0; }
@@ -140,10 +140,10 @@
 }
 @media (max-width: 540px) {
   .topbar { padding: 12px 14px; }.brand strong > span { display: none; }.demo { font-size: 9px; }.demo > span { display: none; }
-  .workspace { padding: 17px 13px; }.heading { flex-wrap: wrap; gap: 14px; }.heading h2 { font-size: 29px; }.horizon > span { text-align: left; }
-  .tabs { gap: 21px; }.tabs button { font-size: 10px; gap: 6px; }
-  .slicers { gap: 10px; align-items: flex-end; }.slicers > span { flex-basis: 100%; }.slicers label { flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 3px; }.slicers select { width: 100%; max-width: 100%; padding-right: 10px; }.slicers > small { font-size: 8px; line-height: 1.6; }
-  .scorecards { grid-template-columns: repeat(2,minmax(0,1fr)); }.scorecard:nth-child(3) { border-left: 0; }.scorecard:nth-child(n+3) { border-top: 1px solid var(--border); }.scorecard > div > svg { display: block; width: 40px; }.scorecard strong { font-size: 25px; }
+  .workspace { padding: 17px 13px; min-width: 0; }.heading { flex-wrap: wrap; gap: 14px; }.heading h2 { font-size: clamp(22px, 6.8vw, 29px); }.horizon > span { text-align: left; }
+  .tabs { flex-wrap: wrap; gap: 12px 18px; }.tabs button { font-size: 10px; gap: 6px; }
+  .slicers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }.slicers > span, .slicers > button, .slicers > small { grid-column: 1 / -1; }.slicers label { width: 100%; min-width: 0; flex-direction: column; align-items: flex-start; gap: 4px; }.panel .slicers select { width: 100%; max-width: none; padding-right: 22px; }.slicers > small { font-size: 8px; line-height: 1.6; }
+  .scorecards { grid-template-columns: repeat(2,minmax(0,1fr)); }.scorecard:nth-child(3) { border-left: 0; }.scorecard:nth-child(n+3) { border-top: 1px solid var(--border); }.scorecard > div > svg { display: block; width: 40px; }.scorecard strong { font-size: clamp(20px, 6vw, 25px); }
   .visualGrid { grid-template-columns: minmax(0,1fr); gap: 12px; }.trendVisual, .matrixVisual { grid-column: auto; }.visualGrid > .visual:nth-child(2) { grid-row: auto; }.visual { padding: 14px 12px; }.visualHeading h3 { font-size: 13px; }.visualUnit { font-size: 8px; }.axis { font-size: 17px; }.chartLegend { font-size: 9px; gap: 11px; }.chartLegend strong { font-size: 9px; }.chartFoot { font-size: 8px; gap: 6px; }
   .marketBars { gap: 13px; }.marketBars button > span:first-child { font-size: 11px; }.marketBars small { font-size: 9px; }
   .donutLayout { gap: 17px; }.donut { width: 130px; height: 130px; }.channelLegend { gap: 10px; }.channelLegend button { font-size: 10px; }

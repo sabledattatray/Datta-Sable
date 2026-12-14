@@ -24,6 +24,9 @@ import {
   Award,
 } from 'lucide-react';
 import styles from './StartHerePage.module.css';
+import { getPublishedBlogPostSummaries } from '@/lib/blog-posts';
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: 'Start Your Data Journey — Curated Pathways & Knowledge Hub | Datta Sable' },
@@ -222,7 +225,7 @@ const faqs = [
   },
   {
     q: 'Are all tutorials, blueprints, and code examples on this site free?',
-    a: 'Yes, 100%. All 97+ technical deep-dives, architectural blueprints, cheat sheets, and code repositories are published as open-access resources without paywalls. They reflect real production deployments designed over 10+ years in enterprise analytics.',
+    a: 'Yes. All published technical guides, architectural blueprints, and reference examples are open-access without paywalls, reflecting over 10 years of work in enterprise analytics and BI engineering.',
   },
   {
     q: 'How can I get custom roadmap guidance or enterprise consultation?',
@@ -242,7 +245,10 @@ function LearningMap({ id, title }: { id: string; title: string }) {
   return <div className={styles.learningMap}><div className={styles.mapCaption}><span>YOUR CONCEPT MAP</span><span>LEARN → CONNECT → APPLY</span></div><svg viewBox="0 0 380 70" role="img" aria-label={`${title}: ${nodes.join(' → ')}`}><defs><marker id={`${id}-arrow`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="var(--accent)" strokeWidth="1.3" /></marker></defs>{[0, 1].map(index => <path key={index} d={`M${110 + index * 133} 35H${132 + index * 133}`} fill="none" stroke="var(--accent)" strokeOpacity=".6" markerEnd={`url(#${id}-arrow)`} />)}{nodes.map((node, index) => <g key={node} transform={`translate(${2 + index * 133},14)`}><rect width="108" height="42" rx="8" fill="var(--surface)" stroke="var(--border)" /><rect x="0" y="11" width="2" height="20" rx="1" fill="var(--accent)" opacity={.35 + index * .3} /><text x="12" y="26" fill="var(--text)" fontFamily="var(--font-syne)" fontSize="14" fontWeight="500">{node}</text></g>)}</svg></div>;
 }
 
-export default function StartHerePage() {
+export default async function StartHerePage() {
+  const publishedPosts = await getPublishedBlogPostSummaries().catch(() => []);
+  const guideCountLabel = publishedPosts.length > 0 ? String(publishedPosts.length) : '125+';
+
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--text)' }}>
       <Navbar />
@@ -258,7 +264,7 @@ export default function StartHerePage() {
                 <div className={styles.heroCopy}>
                   <div className={styles.eyebrow}>
                     <span className={styles.eyebrowDot} />
-                    <span>// KNOWLEDGE_BASE_2026 // ARCHITECTURAL_START_HERE</span>
+                    <span>LEARNING PATHWAYS · START HERE</span>
                   </div>
 
                   <h1 id="start-here-heading" className={styles.heroTitle}>
@@ -267,7 +273,7 @@ export default function StartHerePage() {
                   </h1>
 
                   <p className={styles.heroDesc}>
-                    A structured, battle-tested curriculum designed by Datta Sable (10+ years in Enterprise BI &amp; Analytics).
+                    A structured, production-grounded curriculum designed by Datta Sable (10+ years in Enterprise BI &amp; Analytics).
                     Connect the dots between raw databases, Microsoft Fabric lakehouses, high-performance DAX, and autonomous AI orchestration.
                   </p>
 
@@ -282,8 +288,8 @@ export default function StartHerePage() {
 
                   <div className={styles.heroStats}>
                     <div className={styles.statItem}>
-                      <span className={styles.statValue}>97+</span>
-                      <span className={styles.statLabel}>DEEP GUIDES</span>
+                      <span className={styles.statValue}>{guideCountLabel}</span>
+                      <span className={styles.statLabel}>PUBLISHED GUIDES</span>
                     </div>
                     <div className={styles.statItem}>
                       <span className={styles.statValue}>04</span>
@@ -305,9 +311,9 @@ export default function StartHerePage() {
                   <div className={styles.radarCard}>
                     <div className={styles.radarHeader}>
                       <div className={styles.radarTitle}>
-                        <Terminal size={14} /> MODERN_DATA_STACK_RADAR
+                        <Terminal size={14} /> ARCHITECTURE OVERVIEW
                       </div>
-                      <span className={styles.radarBadge}>ONLINE // 2026</span>
+                      <span className={styles.radarBadge}>ACTIVE PATHWAYS</span>
                     </div>
 
                     <div className={styles.radarScreen}>
@@ -707,7 +713,7 @@ export default function StartHerePage() {
                   BOOK AN ARCHITECTURAL CONSULTATION <Target size={16} />
                 </Link>
                 <Link href="/blog" className="secondary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  BROWSE ALL 97+ GUIDES <ArrowRight size={14} />
+                  BROWSE ALL {guideCountLabel} GUIDES <ArrowRight size={14} />
                 </Link>
               </div>
             </section>

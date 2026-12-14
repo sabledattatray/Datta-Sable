@@ -7,8 +7,12 @@ export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPublicLinkHubData();
 
+  const title = profile.seoTitle.includes('Datta Sable')
+    ? { absolute: profile.seoTitle }
+    : profile.seoTitle;
+
   return {
-    title: profile.seoTitle,
+    title,
     description: profile.seoDescription,
     alternates: {
       canonical: 'https://dattasable.com/links',

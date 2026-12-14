@@ -243,3 +243,60 @@ test('analytics removes queries and fragments and excludes account paths', () =>
  assert.equal(urls.referrerOrigin('https://example.com/private?email=person@example.com#secret'), 'https://example.com');
  assert.equal(urls.referrerOrigin('javascript:alert(1)'), '');
 });
+
+test('next.config.ts does not shadow rewritten articles or redirect to missing destinations', async () => {
+ const nextConfigSource = fs.readFileSync('next.config.ts', 'utf8');
+ for (const restoredSlug of [
+  '/blog/video-sql-tuning-live',
+  '/blog/self-healing-etl-pipelines',
+  '/blog/gartner-magic-quadrant-2026-bi',
+  '/blog/video-fabric-end-to-end',
+  '/blog/data-mesh-adoption-trends-2026',
+  '/blog/global-data-privacy-regulations-2026',
+  '/blog/cdo-playbook-2026-strategy',
+  '/blog/video-building-c-suite-dashboard',
+ ]) {
+  assert.doesNotMatch(nextConfigSource, new RegExp(`"source"\\s*:\\s*"${restoredSlug}"`));
+ }
+ assert.doesNotMatch(nextConfigSource, /\/blog\/sql-query-optimization-guide/);
+});
+
+test('OpenMIS descriptions across app/ accurately describe synthetic preset demos rather than file-upload profiling', () => {
+ const files = [
+  'app/about/page.tsx',
+  'app/blog/page.tsx',
+  'app/contact/page.tsx',
+  'app/glossary/GlossaryClient.tsx',
+  'app/pricing/page.tsx',
+  'app/products/page.tsx',
+  'app/project-planner/page.tsx',
+  'app/publications/page.tsx',
+  'app/research/page.tsx',
+  'app/solutions/page.tsx',
+  'app/tools/page.tsx',
+ ];
+ for (const file of files) {
+  const src = fs.readFileSync(file, 'utf8');
+  assert.doesNotMatch(src, /Web Worker profiling/i, `${file} still claims Web Worker profiling`);
+  assert.doesNotMatch(src, /Zero-Upload MIS Profiling/i, `${file} still claims Zero-Upload MIS Profiling`);
+  assert.doesNotMatch(src, /spreadsheet profiling/i, `${file} still claims spreadsheet profiling`);
+  if (file === 'app/tools/page.tsx') {
+   const openMisBlock = src.slice(src.indexOf("id: 'open-mis'"), src.indexOf("id: 'execution-chains'"));
+   assert.doesNotMatch(openMisBlock, /Excel & CSV dashboard builder/i, `${file} OpenMIS block still claims Excel & CSV dashboard builder`);
+  }
+ }
+});
+
+test('human-first Batch 2 copy, experience, privacy contact, and homepage showcase deduplication hold', () => {
+ assert.doesNotMatch(fs.readFileSync('components/ServicesContent.tsx', 'utf8'), /8\+ years/i);
+ const privacy = fs.readFileSync('app/privacy/page.tsx', 'utf8');
+ assert.doesNotMatch(privacy, /Data Protection Office|Data Privacy Officer/i);
+ const startHere = fs.readFileSync('app/start-here/page.tsx', 'utf8');
+ assert.doesNotMatch(startHere, /KNOWLEDGE_BASE_2026|MODERN_DATA_STACK_RADAR|97\+/);
+ const tools = fs.readFileSync('app/tools/page.tsx', 'utf8');
+ assert.doesNotMatch(tools, /SURGICAL-WORKSPACE-V1\.1|Surgical Execution Chains|Surgical AI Workspace|surgical precision/i);
+ const home = fs.readFileSync('components/home/ConsultingHome.tsx', 'utf8');
+ const workMatch = home.match(/const work = \[([^\]]+)\]/);
+ assert.ok(workMatch, 'ConsultingHome should define selected work list');
+ assert.doesNotMatch(workMatch[1], /fabric-master|excel-dashboard-generator/);
+});

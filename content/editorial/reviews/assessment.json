@@ -1,5 +1,5 @@
 {
-  "scope": "Subjective project-rubric editorial assessment of seven exact reviewed bodies; not Google scores or full platform/runtime certification. Future content changes invalidate the matching assessment.",
+  "scope": "Subjective project-rubric editorial assessment of 10 exact reviewed bodies; not Google scores or full platform/runtime certification. Future content changes invalidate the matching assessment.",
   "maxima": [
     20,
     20,
@@ -213,6 +213,93 @@
         "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
       },
       "limitations": "Exact JavaScript validator executed against positive and negative fixtures. No measured model consistency or production reliability rate."
+    },
+    {
+      "slug": "video-sql-tuning-live",
+      "reviewedTitle": "SQL Tuning Live: SARGable Predicates, Composite Indexes & Execution Plans",
+      "contentHash": "231df6f1fb8ca1be37221591ad2d95f91f0dd821f4bc9e1339753cd78a817224",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 13,
+        "practicalImplementation": 12,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 85,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/video-sql-tuning-live.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs and explicit checklist steps; only identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "SQL predicate and half-open boundary logic checked; execution plans and logical reads depend on live table statistics and engine concurrency."
+    },
+    {
+      "slug": "self-healing-etl-pipelines",
+      "reviewedTitle": "Self-Healing ETL Pipelines: Idempotent Merges, Backoff & Dead-Letter Queues",
+      "contentHash": "dc17d4d7fcd1eda09008d042020a2ea003ca30f68e3c836166edee5f15cb12cf",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 17,
+        "userUsefulness": 18,
+        "technicalAccuracy": 13,
+        "practicalImplementation": 13,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 87,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/self-healing-etl-pipelines.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs and explicit checklist steps; only identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Deterministic JavaScript classification/DLQ fixture executed; distributed retries and Delta MERGE behavior depend on production orchestrator and storage configuration."
+    },
+    {
+      "slug": "gartner-magic-quadrant-2026-bi",
+      "reviewedTitle": "Evaluating Enterprise BI Platforms Beyond Magic Quadrant Labels",
+      "contentHash": "4541a66e6606fbc6c1223186d46ca7e0234eec9ddd0216d0c1cd2343daf5149a",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 11,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 83,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/gartner-magic-quadrant-2026-bi.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs and explicit checklist steps; only identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Vendor-evaluation framework checked against primary Gartner methodology and Microsoft documentation; does not reproduce paywalled Magic Quadrant rankings."
     }
   ]
 }
