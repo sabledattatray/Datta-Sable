@@ -48,6 +48,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm test
       - run: pnpm run audit:editorial
+      - run: pnpm run audit:adsense
       - run: pnpm run build
       - id: standalone
         run: node scripts/package-standalone.mjs

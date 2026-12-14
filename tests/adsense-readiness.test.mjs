@@ -73,6 +73,19 @@ test('analytics consent fails closed without affirmative current-version consent
 });
 
 const companion = load('content/editorial/dp600-practice-companion.ts');
+
+test('revoking analytics disables the loaded measurement tag without granting advertising consent', () => {
+ const calls = [];
+ const browser = { gtag: (...args) => calls.push(args) };
+ const consent = load('lib/google-consent.ts', { window: browser });
+ consent.applyAnalyticsChoice(false, 'G-TEST');
+ assert.equal(browser['ga-disable-G-TEST'], true);
+ assert.equal(calls[0][2].analytics_storage, 'denied');
+ assert.deepEqual(Object.keys(calls[0][2]), ['analytics_storage']);
+ consent.applyAnalyticsChoice(true, 'G-TEST');
+ assert.equal(browser['ga-disable-G-TEST'], false);
+ assert.equal(calls[1][2].analytics_storage, 'granted');
+});
 const revisionData = load('content/editorial/revisions.ts');
 const revisionEngine = load('lib/editorial-revisions.ts', { 'node:crypto': { createHash }, '@/content/editorial/revisions': revisionData });
 const notebook = load('app/blog/posts/dp600-study-companion-notebook.ts', { '@/content/editorial/dp600-practice-companion': companion });
@@ -96,6 +109,22 @@ test('repeated unsupported automation benchmark is removed from CMS and source H
  assert.doesNotMatch(result, /250 workflows|450ms|60%|id="performance-benchmarks"/);
  const unique = '<p>In a documented experiment, 250 workflows completed over a ten-minute observation window.</p>';
  assert.equal(editorial.correctEditorialContent({ slug: 'measured-result', content: unique }).content, unique);
+});
+
+test('exact repeated filler is removed while a specific maintainability explanation remains', () => {
+ const stock = 'Furthermore, standardizing on verified engineering protocols across enterprise technical teams ensures consistent delivery quality, simplified peer review workflows, and long-term architectural maintainability.';
+ const unique = '<p>Version the input schema so a producer upgrade can be tested before deployment.</p>';
+ const result = editorial.correctEditorialContent({ slug: 'fixture', content: '<p>' + stock + '</p>' + unique }).content;
+ assert.equal(result, unique);
+ assert.equal(editorial.correctEditorialContent({ slug: 'fixture', content: '<p>Our protocol uses schema version 2.</p>' }).content, '<p>Our protocol uses schema version 2.</p>');
+});
+
+test('repeated keyword introductions are removed without matching a substantive topic introduction', () => {
+ const filler = '<p>Mastering Fabric Capacity Sizing empowers data engineering and analytics teams to design resilient, production-ready solutions that scale efficiently across enterprise cloud infrastructures.</p>';
+ const specific = '<p>Fabric capacity sizing starts with the workload schedule, observed consumption and acceptable queueing.</p>';
+ assert.equal(editorial.correctEditorialContent({ slug: 'sizing', content: filler + specific + filler }).content, specific);
+ const guarantee = '<p>When building enterprise mcp servers, architects must enforce strict separation between Resources and Tools. Exposing database reads through Resources guarantees idempotent, read-only guarantees, whereas mutation queries must be restricted to authenticated, audited Tools.</p>';
+ assert.match(editorial.correctEditorialContent({ slug: 'mcp', content: guarantee }).content, /do not enforce database privileges/);
 });
 test('mismatched DP-600 guide gets topic-correct practice content without overriding a future corrected CMS article', () => {
  const slug = 'dp-600-fabric-analytics-engineer-study-companion-notebook';
@@ -156,6 +185,8 @@ test('revision matching preserves a future CMS rewrite, new title and publicatio
  assert.equal(revised.title, 'Reviewed guide'); assert.equal(revised.published, false);
  assert.equal(engine.applyEditorialRevision({ ...post, content: '<p>New CMS review.</p>' }).content, '<p>New CMS review.</p>');
  assert.equal(engine.applyEditorialRevision({ ...post, title: 'New title' }).title, 'New title');
+ const withBlocks = engine.applyEditorialRevision({ ...post, blocks: [{ type: 'paragraph', content: '<p>Known superseded block.</p>' }] });
+ assert.equal(withBlocks.blocks, undefined, 'Superseded blocks cannot mask reviewed HTML');
 });
 test('worked example calculations reproduce their stated outcomes', () => {
  assert.equal((40-12)*25-300, 400); assert.equal(6000/400, 15);

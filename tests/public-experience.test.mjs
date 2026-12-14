@@ -33,13 +33,13 @@ test('invalid saved themes never remove light scheme, and single light theme sta
     const app=themeEnvironment(saved);
     assert.equal(app.render().theme,'light');assert.deepEqual([...app.classes],['light']);
     app.render().setTheme('dark');assert.equal(app.stored(),'light');assert.deepEqual([...app.classes],['light']);
-    app.cleanup();assert.equal(app.listeners.size,0);
+    app.cleanup?.();assert.equal(app.listeners.size,0);
   }
 });
-test('theme stays locked to light across storage events from another browser tab',()=>{
+test('disabled dark mode ignores cross-tab preferences and enforces light when a theme is requested',()=>{
   const app=themeEnvironment('dark');assert.equal(app.render().theme,'light');
-  app.setStorage('light');app.listeners.get('storage')({key:'theme'});assert.equal(app.render().theme,'light');
-  app.setStorage('dark');app.listeners.get('storage')({key:'other'});assert.equal(app.render().theme,'light');
-  app.listeners.get('storage')({key:'theme'});assert.equal(app.render().theme,'light');
-  app.setStorage(null);app.listeners.get('storage')({key:null});assert.equal(app.render().theme,'light');
+  assert.equal(app.listeners.has('storage'),false, 'Locked theme needs no preference listener');
+  app.setStorage('dark');assert.equal(app.render().theme,'light');
+  app.render().setTheme('dark');assert.equal(app.stored(),'light');
+  assert.deepEqual([...app.classes],['light']);
 });

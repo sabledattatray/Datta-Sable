@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
 
@@ -75,21 +74,20 @@ test('malformed settings, CSS injection, unsupported weights and out-of-range va
   assert.equal(typography.parseStoredTypography('x'.repeat(16001)), null);
 });
 
-test('the two brand fonts use sans-serif fallback and do not load external font assets', () => {
-  assert.deepEqual(Array.from(typography.FONT_FAMILIES, font => [font.name, font.fallback]), [['Syne', 'sans-serif'], ['Kanit', 'sans-serif']]);
+test('the current Syne brand uses sans-serif fallback and migrates legacy font preferences', () => {
+  assert.deepEqual(Array.from(typography.FONT_FAMILIES, font => [font.name, font.fallback]), [['Syne', 'sans-serif']]);
   const settings = typography.defaultTypography();
   assert.equal(typography.typographyFontCss(settings), '');
   settings.elements.h1.fontFamily = 'Syne'; settings.elements.h2.fontFamily = 'Syne';
-  settings.elements.body.fontFamily = 'Kanit';
+  settings.elements.body.fontFamily = 'Syne';
   const css = typography.buildTypographyCss(settings);
   assert.equal((css.match(/@font-face/g) || []).length, 0);
   assert.match(css, /font-family:'Syne',sans-serif!important/);
-  assert.match(css, /font-family:'Kanit',sans-serif!important/);
   assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic|\/fonts\/typography/);
   const legacy = typography.defaultTypography(); legacy.elements.h1.fontFamily = 'Segoe UI'; legacy.elements.body.fontFamily = 'Inter';
   const migrated = typography.parseStoredTypography(JSON.stringify(legacy));
   assert.equal(migrated.elements.h1.fontFamily, 'Syne');
-  assert.equal(migrated.elements.body.fontFamily, 'Kanit');
+  assert.equal(migrated.elements.body.fontFamily, 'Syne');
 });
 
 function actionEnvironment({ role = 'ADMIN', fail = false, row = null } = {}) {
@@ -128,7 +126,7 @@ test('anonymous and non-admin users cannot publish typography', async () => {
   }
 });
 
-test('Kanit and Syne brand template matches recommended typography without replacing links or button colors', () => {
+test('Syne brand template preserves recommended sizes without replacing links or button colors', () => {
   const settings = templates.brandTypography();
   assert.ok(typography.parseTypography(settings));
   for (const [id, desktop, mobile, weight, height, spacing] of [
@@ -141,7 +139,7 @@ test('Kanit and Syne brand template matches recommended typography without repla
     const rule = settings.elements[id];
     assert.deepEqual([rule.fontSize, rule.mobileFontSize, rule.fontWeight, rule.lineHeight, rule.letterSpacing], [desktop, mobile, weight, height, spacing]);
   }
-  for (const id of ['body', 'paragraph', 'link', 'button', 'small', 'code']) assert.equal(settings.elements[id].fontFamily, 'Kanit');
+  for (const id of ['body', 'paragraph', 'link', 'button', 'small', 'code']) assert.equal(settings.elements[id].fontFamily, 'Syne');
   for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) assert.equal(settings.elements[id].fontFamily, 'Syne');
   for (const id of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) {
     assert.equal(settings.elements[id].darkColor, '#FAFAFA'); assert.equal(settings.elements[id].lightColor, '#18181B');
@@ -149,7 +147,7 @@ test('Kanit and Syne brand template matches recommended typography without repla
   assert.equal(settings.elements.paragraph.darkColor, '#D4D4D8'); assert.equal(settings.elements.paragraph.lightColor, '#27272A');
   assert.equal(settings.elements.small.darkColor, '#B3BDCC'); assert.equal(settings.elements.small.lightColor, '#475569');
   for (const id of ['button', 'link', 'code']) { assert.equal(settings.elements[id].lightColor, ''); assert.equal(settings.elements[id].darkColor, ''); }
-  assert.equal(settings.elements.code.fontFamily, 'Kanit');
+  assert.equal(settings.elements.code.fontFamily, 'Syne');
   assert.equal(settings.elements.link.fontSize, null); assert.equal(settings.elements.link.fontWeight, null);
   settings.elements.h1.fontSize = 100;
   assert.equal(templates.brandTypography().elements.h1.fontSize, 48, 'each template application returns fresh settings');

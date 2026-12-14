@@ -37,6 +37,7 @@ export function estimateTokenCost(model: string, promptTokens: number, completio
 }
 
 export function estimateTaskReservationCost(task: string, model: string): number {
+  void model;
   switch (task) {
     case 'ARTICLE_DRAFT':
     case 'ARTICLE_WRITER':

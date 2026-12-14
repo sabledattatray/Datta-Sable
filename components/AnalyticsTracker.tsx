@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { analyticsPath, referrerOrigin } from '@/lib/analytics-url';
+import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 
 export default function AnalyticsTracker() {
   const pathname = usePathname();
@@ -13,7 +14,9 @@ export default function AnalyticsTracker() {
       return;
     }
 
+    let cancelled = false;
     const trackView = async () => {
+      if (cancelled || !hasAnalyticsConsent()) return;
       try {
         const url = analyticsPath(pathname);
         
@@ -38,9 +41,11 @@ export default function AnalyticsTracker() {
 
     // Use requestIdleCallback to ensure tracking doesn't block critical rendering
     if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => trackView());
+      const idle = window.requestIdleCallback(() => trackView());
+      return () => { cancelled = true; window.cancelIdleCallback?.(idle); };
     } else {
-      setTimeout(trackView, 1000);
+      const timer = setTimeout(trackView, 1000);
+      return () => { cancelled = true; clearTimeout(timer); };
     }
   }, [pathname]);
 

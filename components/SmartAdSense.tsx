@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { advertisingEnabled } from '@/lib/advertising';
 
 
 export default function SmartAdSense({ client }: { client: string }) {
   const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
+    if (!advertisingEnabled) return;
     // Wait for the page to be fully interactive + a small buffer to prioritize LCP
     const timer = setTimeout(() => {
       if ('requestIdleCallback' in window) {
@@ -19,7 +21,7 @@ export default function SmartAdSense({ client }: { client: string }) {
     return () => clearTimeout(timer);
   }, []);
 
-  if (!shouldLoad) return null;
+  if (!advertisingEnabled || !shouldLoad) return null;
 
   return (
     <script

@@ -21,6 +21,7 @@ minimumReleaseAgeExclude:
   - js-yaml
 
 overrides:
+  css-what: 8.1.0
   js-yaml: 4.3.3
   cross-spawn: ^7.1.1
   flatted: ^3.5.0

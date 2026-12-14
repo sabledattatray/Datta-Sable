@@ -46,9 +46,11 @@ const standards = [
             is documented by the vendor.
           </li>
           <li>
-            <strong>Code verification:</strong> Non-trivial DAX, Power Query M, Python, and SQL blocks are checked for
+            <strong>Code verification:</strong> Non-trivial DAX, Power Query M, Python, and SQL blocks should be checked for
             syntactic validity and logical edge cases (such as <code>DIVIDE</code> zero-handling, <code>NULL</code>{' '}
-            propagation, and filter-context transitions) before publication.
+            propagation, and filter-context transitions). An example is not evidence of an executed test. Check each
+            article for its tested environment, reproducible inputs and stated limitations; where these are absent,
+            treat the code as illustrative and validate it before use.
           </li>
         </ul>
       </>
@@ -236,7 +238,7 @@ const standards = [
 export default function EditorialPolicyPage() {
   return <div className={styles.page}>
     <Navbar />
-    <main className={styles.container}>
+    <div className={styles.container}>
       <header className={styles.hero}>
         <div className={styles.eyebrow}><ShieldCheck size={15} aria-hidden="true" /> Behind the articles</div>
         <h1>Editorial policy<br /><span>and research standards.</span></h1>
@@ -267,7 +269,7 @@ export default function EditorialPolicyPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
     <Footer />
   </div>;
 }

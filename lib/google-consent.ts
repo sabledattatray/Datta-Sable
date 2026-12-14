@@ -7,6 +7,16 @@ export const googleConsentBootstrap =
   'window.dataLayer = window.dataLayer || [];' +
   'window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};' +
   "window.gtag('consent','default'," + JSON.stringify(GOOGLE_CONSENT_DEFAULTS) + ');';
+
+// Revoke an already loaded tag as well as stopping our React trackers. An
+// analytics choice must never grant or replace the CMP's advertising choices.
+export function applyAnalyticsChoice(allowed: boolean, measurementId?: string) {
+  if (typeof window === 'undefined') return;
+  if (measurementId) {
+    (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = !allowed;
+  }
+  window.gtag?.('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
+}
 export function buildAnalyticsInitialization(id: string) {
   return 'window.dataLayer = window.dataLayer || [];' +
     'window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};' +

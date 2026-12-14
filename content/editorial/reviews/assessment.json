@@ -1,0 +1,218 @@
+{
+  "scope": "Subjective project-rubric editorial assessment of seven exact reviewed bodies; not Google scores or full platform/runtime certification. Future content changes invalidate the matching assessment.",
+  "maxima": [
+    20,
+    20,
+    15,
+    15,
+    10,
+    10,
+    5,
+    5
+  ],
+  "articles": [
+    {
+      "slug": "mastering-dax-patterns-2026",
+      "reviewedTitle": "DAX Measures: Validate Margin, Filter Context and Safe Ratios",
+      "contentHash": "1b72d088528d6f5d1c78d6ef7ee5c2e78105b842351e51850f51d60ffad08513",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 18,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 12,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 86,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/mastering-dax-patterns-2026.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Arithmetic and JavaScript fixture checked; DAX not executed in Power BI. Validate relationships, types and engine behavior before production use."
+    },
+    {
+      "slug": "ai-driven-data-quality-2026",
+      "reviewedTitle": "AI-Assisted Data Quality: Rules, Review Queues and Measurable Errors",
+      "contentHash": "c2897c91db67a9c26c6d8d2480bb7da07565be836d7c417fb449deab73dee4ec",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 17,
+        "userUsefulness": 19,
+        "technicalAccuracy": 13,
+        "practicalImplementation": 14,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 89,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/ai-driven-data-quality-2026.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Exact JavaScript rule fixture executed. No real model evaluation, email syntax validation or customer identity resolution performed."
+    },
+    {
+      "slug": "edge-first-era-web-performance-2026",
+      "reviewedTitle": "Edge or Regional Rendering? Follow the Data Before Moving Compute",
+      "contentHash": "0d35021c8480f26d6e4563d1c9f37df9acd74f05cdc90c4cadba4b49033874ac",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 11,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 83,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/edge-first-era-web-performance-2026.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Header helper executed and Next.js 15 API history checked. Latency model is illustrative; no provider deployment benchmark or trusted-header configuration audit."
+    },
+    {
+      "slug": "agentic-shift-autonomous-intelligence-2026",
+      "reviewedTitle": "Enterprise AI Agents: Read-Only Tools and Reviewable Mutation Boundaries",
+      "contentHash": "33eea5cbdac90c5f3c6ba66729f8023cd7b159014ea9cbaece6154170b174a19",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 12,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 84,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/agentic-shift-autonomous-intelligence-2026.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Permission/approval fixture executed. No deployed backend, live agent or penetration test; shape checks do not certify real authorization."
+    },
+    {
+      "slug": "scaling-data-culture-enterprise",
+      "reviewedTitle": "A Data Champions Pilot: Reconcile One Metric Before Scaling",
+      "contentHash": "227fe6f3ec80588e6a206b9fa02f99a6fd96b6f290a186d05de2a0531e836a48",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 10,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 82,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/scaling-data-culture-enterprise.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Reconciliation arithmetic checked and Microsoft endorsement documentation reviewed. Proposed pilot; no real organizational adoption result."
+    },
+    {
+      "slug": "case-study-context-compression-token-waste",
+      "reviewedTitle": "Context Compression: Verify the Information Before Claiming Savings",
+      "contentHash": "2fd67828ff5ebe6b5b64e44948d1f9a67e3295e1742815f8a18c6ea5eaed92c0",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 17,
+        "userUsefulness": 18,
+        "technicalAccuracy": 12,
+        "practicalImplementation": 13,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 86,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/case-study-context-compression-token-waste.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Exact serialization fixture executed. No model-token, accuracy, cost or latency experiment."
+    },
+    {
+      "slug": "case-study-precision-prompt-architecture-consistency",
+      "reviewedTitle": "Structured AI Responses: Validate Shape, Meaning and Failure Paths",
+      "contentHash": "d527694e519668f566187d2ed0a8e1a3fa2b169a10eefa5bc378e7f05f2b1dba",
+      "assessedAt": "2026-12-14",
+      "dimensions": {
+        "originalContribution": 17,
+        "userUsefulness": 18,
+        "technicalAccuracy": 13,
+        "practicalImplementation": 14,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 9,
+        "authorTransparency": 4,
+        "readabilityStructure": 5
+      },
+      "score": 88,
+      "classification": "Strong",
+      "evidence": {
+        "originalContribution": "Article-specific synthetic walkthrough and authoring source in content/editorial/reviews/case-study-precision-prompt-architecture-consistency.md; not independently certified web originality.",
+        "userUsefulness": "Clear decision, stated prerequisites/assumptions, expected outputs and failure cases reviewed.",
+        "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
+        "practicalImplementation": "tests/reviewed-article-examples.test.mjs; only the explicitly identified fixtures executed.",
+        "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
+        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
+        "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
+      },
+      "limitations": "Exact JavaScript validator executed against positive and negative fixtures. No measured model consistency or production reliability rate."
+    }
+  ]
+}

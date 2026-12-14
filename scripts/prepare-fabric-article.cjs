@@ -61,7 +61,8 @@ async function main() {
     try {
       const existing=await p.post.findUnique({where:{slug},select:{id:true,published:true}});
       if(existing?.published) throw Error('Refusing to overwrite a published article');
-      const {blocks:unused,...data}=post;
+      const data={...post};
+      delete data.blocks;
       const saved=existing?await p.post.update({where:{slug},data:{...data,blocks:post.blocks}}):await p.post.create({data:post});
       console.log(JSON.stringify({draftId:saved.id,published:saved.published,slug:saved.slug}));
     } finally {await p.$disconnect();}

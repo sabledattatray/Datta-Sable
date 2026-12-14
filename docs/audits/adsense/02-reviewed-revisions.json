@@ -1,0 +1,61 @@
+{
+  "scope": "Individually reviewed existing articles; original CMS records untouched. Markdown is canonical authoring source for these revisions.",
+  "articles": [
+    {
+      "slug": "mastering-dax-patterns-2026",
+      "title": "DAX Measures: Validate Margin, Filter Context and Safe Ratios",
+      "words": 734,
+      "sourceTitle": "Mastering DAX Patterns 2026: 12 Advanced High-Performance Calculation Guide for Microsoft Fabric",
+      "sourceHash": "4a85b849e8e0aa0e6997696fc319be48cc6c5b90f732f2c6874b809ee5a1b046",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "ai-driven-data-quality-2026",
+      "title": "AI-Assisted Data Quality: Rules, Review Queues and Measurable Errors",
+      "words": 745,
+      "sourceTitle": "AI-Driven Data Quality 2026: Complete Enterprise Guide to Autonomous Data Trust",
+      "sourceHash": "e428a061f34588246bb82fd7789d9fa164803703f39487919d63359d4d577e9e",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "edge-first-era-web-performance-2026",
+      "title": "Edge or Regional Rendering? Follow the Data Before Moving Compute",
+      "words": 787,
+      "sourceTitle": "Edge-First Era Web Performance 2026: Complete Guide to Serverless Architecture",
+      "sourceHash": "b399e90627d07c30ccc0f78a6947567e62e6ca75d4beaeff0ff1023612218b2f",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "agentic-shift-autonomous-intelligence-2026",
+      "title": "Enterprise AI Agents: Read-Only Tools and Reviewable Mutation Boundaries",
+      "words": 770,
+      "sourceTitle": "Agentic Shift Autonomous Intelligence 2026: Complete Guide to Enterprise AI Workflows",
+      "sourceHash": "c74b911cef574bf334cc02a6afe2366f57ebc48bba5614193131c1f267dbf3bf",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "scaling-data-culture-enterprise",
+      "title": "A Data Champions Pilot: Reconcile One Metric Before Scaling",
+      "words": 803,
+      "sourceTitle": "Scaling Data Culture Enterprise: Complete Roadmap and Strategy Guide for 2026",
+      "sourceHash": "37fcb2b9889f4b86eee311713610538e633fb7c855824079576c59999fbf8508",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "case-study-context-compression-token-waste",
+      "title": "Context Compression: Verify the Information Before Claiming Savings",
+      "words": 773,
+      "sourceTitle": "Context Compression Token Waste: Proven 42.4% Reduction Guide (2026)",
+      "sourceHash": "5b60769050df21b2c595a34c445cae477b4530057a698718b8eeed88646bfe22",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "slug": "case-study-precision-prompt-architecture-consistency",
+      "title": "Structured AI Responses: Validate Shape, Meaning and Failure Paths",
+      "words": 778,
+      "sourceTitle": "Precision Prompt Architecture Consistency: High-Performance 99.8% Enterprise Case Study (2026)",
+      "sourceHash": "cab66f5336e268aa4d0c722a41036eeedbee15c49bcd3068724963b68c1809d9",
+      "reviewedAt": "2026-12-13"
+    }
+  ]
+}

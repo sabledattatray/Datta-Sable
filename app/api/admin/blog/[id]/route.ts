@@ -48,7 +48,10 @@ export async function PUT(
     const body = await req.json();
     
     // Prevent overriding the ID in prisma updates
-    const { id: _, createdAt: __, updatedAt: ___, ...updateData } = body;
+    const updateData = { ...body };
+    delete updateData.id;
+    delete updateData.createdAt;
+    delete updateData.updatedAt;
 
     // Convert readTime to number if it is provided
     if (updateData.readTime !== undefined) {

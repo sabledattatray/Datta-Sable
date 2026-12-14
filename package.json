@@ -16,6 +16,11 @@
     "test:browser": "node scripts/quality-browser.cjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run audit:editorial",
     "audit:discovery": "node scripts/audit-discovery.mjs",
+    "audit:adsense": "tsx scripts/audit-adsense-baseline.ts",
+    "audit:adsense:merge": "node scripts/merge-adsense-evidence.mjs",
+    "audit:content": "tsx scripts/editorial-audit.ts",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:links": "node scripts/audit-adsense-live.mjs",
     "audit:dependency-floors": "node scripts/check-dependency-floors.cjs"
   },
   "dependencies": {
@@ -121,6 +126,7 @@
     "safari >= 15"
   ],
   "overrides": {
+    "css-what": "8.1.0",
     "js-yaml": "4.3.3",
     "zod": "^4.6.7",
     "postcss": "^8.5.33",

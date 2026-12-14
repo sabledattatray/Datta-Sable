@@ -41,7 +41,6 @@ function calculateJaccardSimilarity(setA: Set<string>, setB: Set<string>): numbe
 export async function detectDuplicateContent({
   title,
   slug,
-  category,
 }: {
   title: string;
   slug: string;

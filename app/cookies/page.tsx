@@ -140,7 +140,7 @@ export default function CookiesPage() {
   return (
     <div className={styles.page}>
       <Navbar />
-      <main className={styles.container}>
+      <div className={styles.container}>
         <header className={styles.hero}>
           <div className={styles.eyebrow}>
             <Cookie size={15} aria-hidden="true" /> Transparency &amp; privacy controls
@@ -223,7 +223,7 @@ export default function CookiesPage() {
             </section>
           </div>
         </div>
-      </main>
+      </div>
       <Footer />
     </div>
   );

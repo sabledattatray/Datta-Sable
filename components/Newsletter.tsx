@@ -2,20 +2,22 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle } from 'lucide-react';
+import Link from 'next/link';
+import { subscribeToNewsletter } from '@/lib/newsletter-client';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || status === 'loading') return;
     setStatus('loading');
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      await subscribeToNewsletter(email);
       setStatus('success');
       setEmail('');
-    }, 1500);
+    } catch { setStatus('error'); }
   };
 
   return (
@@ -64,6 +66,7 @@ export default function Newsletter() {
           </div>
         </div>
 
+        {status === 'error' && <p role="alert">Subscription could not be saved. Please try again.</p>}
         {status === 'success' ? (
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }} 
@@ -114,7 +117,7 @@ export default function Newsletter() {
           </form>
         )}
         <div className="mono" style={{ fontSize: 'var(--text-small)', color: 'var(--muted)', marginTop: '1.5rem', lineHeight: 1.6, letterSpacing: '0.02em' }}>
-          SECURE_ENCRYPTION: AES-256 // ZERO_SPAM_POLICY: TRUE
+          Unsubscribe anytime. Read our <Link href="/privacy">privacy policy</Link>.
         </div>
       </div>
     </section>

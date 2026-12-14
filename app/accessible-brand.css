@@ -1,4 +1,11 @@
 /* Keep one brand accent across both theme modes. */
+/* Inline links must remain recognizable without relying on accent color. */
+#main-content :is(p, li, dd) a:not([class*="btn-"]):not([role="button"]) {
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+
 :root, .light, .dark {
   --color-brand-accent: #2862B0;
   --color-brand-action: #2862B0;

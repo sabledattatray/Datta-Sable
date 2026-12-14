@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 
 import { useTheme } from '@/components/ThemeProvider';
 import Link from 'next/link';
+import { subscribeToNewsletter } from '@/lib/newsletter-client';
 import { CheckCircle, ChevronDown, ChevronRight, Download, HelpCircle, Lock, ArrowRight, Heart, Sparkles, Code, BookOpen, AlertTriangle, Award } from 'lucide-react';
 
 interface Track {
@@ -98,15 +99,19 @@ export default function MentorshipPage() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [newsletterLoading, setNewsletterLoading] = useState(false);
+  const [newsletterError, setNewsletterError] = useState('');
 
   const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail) return;
+    if (!newsletterEmail || newsletterLoading) return;
     setNewsletterLoading(true);
-    // Simulate API registration delay
-    await new Promise(resolve => setTimeout(resolve, 800));
-    setNewsletterSubscribed(true);
-    setNewsletterLoading(false);
+    setNewsletterError('');
+    try {
+      await subscribeToNewsletter(newsletterEmail);
+      setNewsletterSubscribed(true);
+      setNewsletterEmail('');
+    } catch { setNewsletterError('Subscription could not be saved. Please try again.'); }
+    finally { setNewsletterLoading(false); }
   };
 
   // Fetch basic tracks, cohorts, resources
@@ -770,6 +775,7 @@ export default function MentorshipPage() {
               <p style={{ fontSize: 'var(--text-small)', color: css.muted, margin: 0, lineHeight: 1.5 }}>
                 Get weekly Fabric/Azure updates, mock interview questions, ATS resume templates, and challenges directly in your inbox.
               </p>
+              {newsletterError && <p role="alert">{newsletterError}</p>}
               {newsletterSubscribed ? (
                 <div style={{ padding: '16px', background: 'rgba(16,185,129,0.08)', border: '1px solid #10b981', borderRadius: 12, color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: 8, justifyContent: 'center', margin: '10px auto 0', maxWidth: 450, width: '100%', fontSize: 'var(--text-small)', fontWeight: 700 }}>
                   <CheckCircle size={16} /> Subscription successful! Welcome to the community.
@@ -777,7 +783,7 @@ export default function MentorshipPage() {
               ) : (
                 <form onSubmit={handleNewsletterSubmit} style={{ display: 'flex', gap: 10, maxWidth: 450, margin: '10px auto 0', width: '100%' }}>
                   <input
-                    type="email" required placeholder="Enter your professional email"
+                    type="email" required placeholder="Enter your professional email" aria-label="Email address for mentorship newsletter" maxLength={254}
                     value={newsletterEmail}
                     onChange={e => setNewsletterEmail(e.target.value)}
                     style={{ flex: 1, padding: '10px 14px', background: css.surface, border: `1px solid ${css.border}`, borderRadius: 10, color: css.text, fontSize: 'var(--text-small)', outline: 'none' }}
