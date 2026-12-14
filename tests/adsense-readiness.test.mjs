@@ -243,3 +243,20 @@ test('analytics removes queries and fragments and excludes account paths', () =>
  assert.equal(urls.referrerOrigin('https://example.com/private?email=person@example.com#secret'), 'https://example.com');
  assert.equal(urls.referrerOrigin('javascript:alert(1)'), '');
 });
+
+test('next.config.ts does not shadow rewritten articles or redirect to missing destinations', async () => {
+ const nextConfigSource = fs.readFileSync('next.config.ts', 'utf8');
+ for (const restoredSlug of [
+  '/blog/video-sql-tuning-live',
+  '/blog/self-healing-etl-pipelines',
+  '/blog/gartner-magic-quadrant-2026-bi',
+  '/blog/video-fabric-end-to-end',
+  '/blog/data-mesh-adoption-trends-2026',
+  '/blog/global-data-privacy-regulations-2026',
+  '/blog/cdo-playbook-2026-strategy',
+  '/blog/video-building-c-suite-dashboard',
+ ]) {
+  assert.doesNotMatch(nextConfigSource, new RegExp(`"source"\\s*:\\s*"${restoredSlug}"`));
+ }
+ assert.doesNotMatch(nextConfigSource, /\/blog\/sql-query-optimization-guide/);
+});

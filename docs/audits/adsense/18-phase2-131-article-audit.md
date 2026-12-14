@@ -6,12 +6,12 @@ Date: 2026-12-14 | Branch: `audit/mission-adsense-approval` | Scope: All 131 mer
 
 | Classification | Count | Meaning |
 |---|---:|---|
-| **PASS** | 61 | Meets editorial requirements (including 10 hash-guarded reviewed/rewritten articles in `content/editorial/reviews/`) |
+| **PASS** | 64 | Meets editorial requirements (including 10 hash-guarded reviewed/rewritten articles in `content/editorial/reviews/`) |
 | **REVISE** | 29 | Targeted fixes needed (missing/invalid publication date, minor shared callout, or < 1,000 words) |
 | **REWRITE** | 0 | Substantial rewrite required (all 8 historical 15-paragraph boilerplate articles have now been rewritten and verified) |
 | **MERGE** | 5 | Significant topic/keyword overlap with another pillar guide (no deletion/merge without owner approval) |
 | **NOINDEX CANDIDATE** | 5 | Off-niche or introductory topic with weaker standalone AdSense value (no noindex applied without owner approval) |
-| **HUMAN REVIEW REQUIRED** | 31 | Contains specific percentage/multiplier/10M-row/case-study claims requiring owner verification or qualification |
+| **HUMAN REVIEW REQUIRED** | 28 | Contains specific percentage/multiplier/10M-row/case-study claims requiring owner verification or qualification |
 | **TOTAL** | **131** | **100% of published catalog audited** |
 
 ## Before-and-After Content Quality Comparison (Phase 1 -> Phase 2)
@@ -26,7 +26,7 @@ Date: 2026-12-14 | Branch: `audit/mission-adsense-approval` | Scope: All 131 mer
 |---:|---|---:|---:|:---:|---|---|
 | 1 | `dp-700-exam-questions-and-scenarios` | 3108 | 1 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 2 | `free-website-development-launch-offer` | 1853 | 4 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
-| 3 | `building-enterprise-mcp-servers` | 5396 | 5 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 79% reduction; multiplier-claim: 10x faster |
+| 3 | `building-enterprise-mcp-servers` | 5404 | 5 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 79% reduction; multiplier-claim: 10x faster |
 | 4 | `apache-iceberg-vs-delta-lake-uniform-guide-2026` | 4332 | 2 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 5 | `microsoft-fabric-free-certification-voucher-2026` | 3955 | 21 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 6 | `sql-window-functions-explained-the-ultimate-guide-2026-rownumber-rank-denserank-over-deep-dive` | 2890 | 1 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: absolute-guarantee-wording: guaranteed |
@@ -52,14 +52,14 @@ Date: 2026-12-14 | Branch: `audit/mission-adsense-approval` | Scope: All 131 mer
 | 26 | `dp-600-study-guide-2026` | 4395 | 2 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 27 | `dp-700-study-guide-2026` | 1535 | 3 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 28 | `dp-800-study-guide` | 1916 | 1 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
-| 29 | `dp-600-exam-questions-and-scenarios` | 1651 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 45% reduction |
-| 30 | `dp-700-vs-dp-203-comparison` | 1619 | 4 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 45% reduction |
-| 31 | `dp-800-career-path-opportunities` | 1538 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 45% reduction |
+| 29 | `dp-600-exam-questions-and-scenarios` | 1605 | 3 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
+| 30 | `dp-700-vs-dp-203-comparison` | 1573 | 4 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
+| 31 | `dp-800-career-path-opportunities` | 1492 | 3 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 32 | `microsoft-fabric-certification-roadmap-2026` | 1614 | 4 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
-| 33 | `dp-600-fabric-analytics-engineer-study-companion-notebook` | 1634 | 3 | Yes | **MERGE** | Significant keyword/topic overlap with primary pillar guide; candidate for owner-approved consolidation. |
+| 33 | `dp-600-fabric-analytics-engineer-study-companion-notebook` | 1586 | 3 | Yes | **MERGE** | Significant keyword/topic overlap with primary pillar guide; candidate for owner-approved consolidation. |
 | 34 | `power-bi-direct-lake-performance-tuning-fabric` | 1591 | 3 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 35 | `architecting-production-multi-agent-ai-systems` | 1538 | 1 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
-| 36 | `sql-server-columnstore-indexes-optimization-guide` | 1657 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 45% reduction; multiplier-claim: 10x faster |
+| 36 | `sql-server-columnstore-indexes-optimization-guide` | 1609 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: multiplier-claim: 10x faster |
 | 37 | `free-microsoft-certifications-fabric-data-days-2026` | 2826 | 3 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 38 | `why-microsoft-fabric-skills-will-dominate-the-data-industry-in-2026` | 2907 | 1 | Yes | **MERGE** | Significant keyword/topic overlap with primary pillar guide; candidate for owner-approved consolidation. |
 | 39 | `microsoft-fabric-career-roadmap-2026` | 5797 | 1 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
@@ -143,7 +143,7 @@ Date: 2026-12-14 | Branch: `audit/mission-adsense-approval` | Scope: All 131 mer
 | 117 | `natural-language-query-engines` | 1537 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: absolute-guarantee-wording: Zero-Leakage |
 | 118 | `ai-governance-bi` | 1556 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: absolute-guarantee-wording: zero-leakage |
 | 119 | `dashboard-ux-principles` | 1316 | 2 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: multiplier-claim: 1x faster |
-| 120 | `bi-performance-tuning` | 1531 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: percentage-improvement-claim: 45% reduction; multiplier-claim: 8x faster |
+| 120 | `bi-performance-tuning` | 1485 | 3 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: multiplier-claim: 8x faster |
 | 121 | `data-quality-frameworks` | 1848 | 2 | Yes | **HUMAN REVIEW REQUIRED** | Requires owner evidence/qualification for: benchmark-or-case-claim: 10M-Record, 10M-Record |
 | 122 | `telecom-collection-optimization-strategies` | 1491 | 2 | Yes | **PASS** | Topic-specific structure, valid date, >= 1,000 words, >= 1 external reference, no detected unverified benchmark claims. |
 | 123 | `sales-performance-ecosystem-2026` | 1239 | 2 | Yes | **REVISE** | 1 shared callout/link paragraph(s). |
