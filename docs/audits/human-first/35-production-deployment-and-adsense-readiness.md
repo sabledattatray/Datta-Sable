@@ -1,13 +1,13 @@
 # Phase 35 — Production Deployment and Final AdSense Readiness
 
-Date: 2026-12-14 | Production Commit: `07ee231` (`main`) | Hostinger Build: `01a274ab-e153-7747-bc3b-0d43c665b48c` (`completed` at `2026-12-14T13:13:00Z`)
+Date: 2026-12-14 | Production Commit: `1607a6f` (`main`) | Hostinger Build: `01a274bf-cc11-7b0a-a508-34015fe5e97b` (`completed` at `2026-12-14T13:34:57Z`)
 
 ---
 
 ## 1. Production Deployment & Live Verification
 
-- **GitHub `origin/main`:** Pushed `07ee231` (`73ff7c1..07ee231`).
-- **Hostinger Production Deployment:** Build `01a274ab-e153-7747-bc3b-0d43c665b48c` completed cleanly on `07ee231`.
+- **GitHub `origin/main`:** Pushed `1607a6f` (`07ee231..1607a6f`).
+- **Hostinger Production Deployment:** Build `01a274bf-cc11-7b0a-a508-34015fe5e97b` completed cleanly on `1607a6f` (`3m 49s`, prior `07ee231` build was `01a274ab-e153-7747-bc3b-0d43c665b48c`).
 - **Live Production SEO Crawl (`node scripts/audit-seo.mjs https://dattasable.com`):**
   - Routes checked: **`239/239`**
   - Issues: **`0`**
@@ -20,7 +20,7 @@ Date: 2026-12-14 | Production Commit: `07ee231` (`main`) | Hostinger Build: `01a
   - `/tools` (`1440x900` & `390x844`): **PASS** (`SEO Meta Generator`, `Client-Side Image Compressor`, `JSON-LD Schema Generator`, `Mermaid Diagram Editor`, `Open tool`; no `Meta-Force`, `Image-Blade`, `Schema Forge`, `Mermaid Diagram Forge`, or `ACCESS_UTILITY`). Screenshots: `steps\26\media_0.png`, `steps\33\media_0.png`
   - `/blog/case-study-n8n-automated-authority-scaling` (`1440x900`): **PASS** (`85% increase` absent). Screenshot: `steps\57\media_0.png`
   - `/` (`1440x900` & `390x844`): **PASS** (cookie banner `Accept` -> `analytics-consent-v2=accepted`, `POST /api/track` -> `200`, mobile drawer `"Let’s build something"`, `0` console errors, `0` failed requests). Screenshots: `steps\68\media_0.png`, `steps\87\media_0.png`
-  - `/blog/building-enterprise-mcp-servers` (`1440x900`): **FAIL on `07ee231`** — `<td>-79% reduction</td>` remained because the prior regex expected `(25 tokens/tool)` and `-79% reduction` in the same text node. Fixed in `lib/editorial-content.ts` post-`07ee231` (committed locally, pending deploy). Screenshot: `steps\42\media_0.png`
+  - `/blog/building-enterprise-mcp-servers` (`1440x900` on `1607a6f`): **PASS** — `-79% reduction` is completely absent from rendered HTML, Section 9 table (now `"Lower token overhead via concise schema"`), and raw HTML/metadata (`matches79: 0`). Screenshot: `C:\Users\sable\.gemini\antigravity\brain\7a59a91a-e891-4eb2-bff9-b201d07adab3\.system_generated\steps\109\media_0.png` (prior `07ee231` fail screenshot: `steps\42\media_0.png`)
 
 ---
 
