@@ -18,7 +18,9 @@ onlyBuiltDependencies:
 
 minimumReleaseAgeExclude:
   - flatted
+  - form-data
   - js-yaml
+  - nodemailer
 
 overrides:
   css-what: 8.1.0
