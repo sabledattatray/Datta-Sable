@@ -2,6 +2,8 @@
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  min-width: 0;
+  overflow-x: clip;
   padding: clamp(28px, 3vw, 48px) clamp(20px, 4vw, 60px) 84px;
 }
 
@@ -159,6 +161,7 @@
 
 .section {
   margin-top: 56px;
+  min-width: 0;
 }
 
 .sectionHead {
@@ -278,6 +281,9 @@
 }
 
 .matrixWrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
@@ -323,6 +329,7 @@
 
 .scopePill {
   display: inline-block;
+  max-width: 100%;
   padding: 4px 10px;
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
   border-radius: 999px;
@@ -331,7 +338,8 @@
   font-family: var(--font-mono), var(--font-syne), sans-serif;
   font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .splitGrid {
@@ -394,14 +402,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .splitGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .postureGrid,
   .policyGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .infoPanel {
+    padding: 20px 16px;
   }
 }
 

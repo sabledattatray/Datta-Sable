@@ -50,8 +50,8 @@ const TOOLS = [
   },
   {
     id: 'open-mis',
-    title: 'Nexdial OpenMIS™',
-    description: 'Free, privacy-first Excel & CSV dashboard builder. 100% in-browser processing with zero cloud telemetry or data uploads.',
+    title: 'Nexdial OpenMIS',
+    description: 'Interactive client-side synthetic MIS KPI and threshold preset demonstration. Runs in the browser with zero server uploads or telemetry.',
     icon: <BarChart3 size={24} className="text-[var(--accent)]" />,
     category: 'Analytics',
     href: '/tools/open-mis',
@@ -164,8 +164,8 @@ export default function ToolsHub() {
       <Navbar />
       
       <main className="boxed-wrapper" style={{ position: 'relative', marginBottom: '80px' }}>
-        {/* Precision Decorators */}
-        <div className="hidden sm:block" aria-hidden="true" style={{ position: 'absolute', top: '-20px', left: '-20px', width: '40px', height: '40px', zIndex: 10 }}>
+        {/* Precision Decorators removed */}
+        <div className="hidden" aria-hidden="true" style={{ position: 'absolute', top: '-20px', left: '-20px', width: '40px', height: '40px', zIndex: 10 }}>
           <div style={{ position: 'absolute', width: '100%', height: '100%', border: '1px solid rgba(201, 243, 29, 0.4)', borderRadius: '50%' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '1px', height: '24px', background: 'var(--accent)' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '24px', height: '1px', background: 'var(--accent)' }} />
@@ -197,7 +197,7 @@ export default function ToolsHub() {
         </section>
 
         {/* Bottom Decorator */}
-        <div className="hidden sm:block" aria-hidden="true" style={{ position: 'absolute', bottom: '-20px', right: '-20px', width: '40px', height: '40px', zIndex: 10 }}>
+        <div className="hidden" aria-hidden="true" style={{ position: 'absolute', bottom: '-20px', right: '-20px', width: '40px', height: '40px', zIndex: 10 }}>
           <div style={{ position: 'absolute', width: '100%', height: '100%', border: '1px solid rgba(201, 243, 29, 0.4)', borderRadius: '50%' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '1px', height: '24px', background: 'var(--accent)' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '24px', height: '1px', background: 'var(--accent)' }} />

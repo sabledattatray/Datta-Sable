@@ -464,7 +464,7 @@ export default function Research() {
               <h3>2. Assert Invariants in SQL or Browser Tools</h3>
               <p>
                 Encode your hand-calculated expectation as an explicit assertion in{' '}
-                <Link href="/knowledge/sql">SQL</Link> or profile the fixture locally in{' '}
+                <Link href="/knowledge/sql">SQL</Link> or inspect synthetic MIS KPI presets in{' '}
                 <Link href="/tools/open-mis">Nexdial OpenMIS</Link>. If a{' '}
                 <Link href="/knowledge/power-query">Power Query</Link> merge or{' '}
                 <Link href="/knowledge/dax">DAX</Link> measure fails on 10 rows, it will silently corrupt 10 million rows.

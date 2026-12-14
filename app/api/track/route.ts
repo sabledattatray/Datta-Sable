@@ -10,9 +10,19 @@ const payload = z.object({
   referrer: z.string().max(2000).nullish(),
 });
 const headers = { 'Cache-Control': 'private, no-store' };
-export async function POST(req: NextRequest) {
+function isSameOrigin(req: NextRequest): boolean {
   const origin = req.headers.get('origin');
-  if (origin && origin !== req.nextUrl.origin) return NextResponse.json({ success: false }, { status: 403, headers });
+  if (!origin) return true;
+  if (origin === req.nextUrl.origin) return true;
+  const forwardedHost = req.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const host = forwardedHost || req.headers.get('host')?.split(',')[0]?.trim();
+  if (!host) return false;
+  const proto = req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim() || req.nextUrl.protocol.replace(':', '') || 'https';
+  return origin === `${proto}://${host}` || origin === `https://${host}`;
+}
+
+export async function POST(req: NextRequest) {
+  if (!isSameOrigin(req)) return NextResponse.json({ success: false }, { status: 403, headers });
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim().slice(0,128) || 'unknown';
   if (!rateLimit(`analytics:${ip}`, 100)) return NextResponse.json({ success: false }, { status: 429, headers });
   try {

@@ -260,3 +260,29 @@ test('next.config.ts does not shadow rewritten articles or redirect to missing d
  }
  assert.doesNotMatch(nextConfigSource, /\/blog\/sql-query-optimization-guide/);
 });
+
+test('OpenMIS descriptions across app/ accurately describe synthetic preset demos rather than file-upload profiling', () => {
+ const files = [
+  'app/about/page.tsx',
+  'app/blog/page.tsx',
+  'app/contact/page.tsx',
+  'app/glossary/GlossaryClient.tsx',
+  'app/pricing/page.tsx',
+  'app/products/page.tsx',
+  'app/project-planner/page.tsx',
+  'app/publications/page.tsx',
+  'app/research/page.tsx',
+  'app/solutions/page.tsx',
+  'app/tools/page.tsx',
+ ];
+ for (const file of files) {
+  const src = fs.readFileSync(file, 'utf8');
+  assert.doesNotMatch(src, /Web Worker profiling/i, `${file} still claims Web Worker profiling`);
+  assert.doesNotMatch(src, /Zero-Upload MIS Profiling/i, `${file} still claims Zero-Upload MIS Profiling`);
+  assert.doesNotMatch(src, /spreadsheet profiling/i, `${file} still claims spreadsheet profiling`);
+  if (file === 'app/tools/page.tsx') {
+   const openMisBlock = src.slice(src.indexOf("id: 'open-mis'"), src.indexOf("id: 'execution-chains'"));
+   assert.doesNotMatch(openMisBlock, /Excel & CSV dashboard builder/i, `${file} OpenMIS block still claims Excel & CSV dashboard builder`);
+  }
+ }
+});
