@@ -82,11 +82,16 @@ export const getPublishedBlogPostSummaries = cache(async function getPublishedBl
   }
   return mergePublishedPosts(
     staticPosts.map(({ content, ...rest }: any) => {
-      const { blocks: _b, ...summary } = rest;
+      const summary = { ...rest };
+      delete summary.blocks;
       return { ...summary, content: content ? 'summary' : '' } as CatalogPost;
     }),
     databasePosts
-  ).map(({ content: _c, ...rest }: any) => rest) as PublicBlogPost[];
+  ).map((post: any) => {
+    const summary = { ...post };
+    delete summary.content;
+    return summary;
+  }) as PublicBlogPost[];
 });
 
 export const getPublishedBlogPosts = cache(async function getPublishedBlogPosts() {

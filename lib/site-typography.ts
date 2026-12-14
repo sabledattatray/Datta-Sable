@@ -64,7 +64,6 @@ export function parseStoredTypography(value: string | null | undefined): Typogra
     const stored: unknown = JSON.parse(value);
     if (!stored || typeof stored !== 'object' || !('elements' in stored) || !stored.elements || typeof stored.elements !== 'object') return null;
     const legacy = stored as { elements: Record<string, unknown> };
-    const headings = new Set<TypographyElement>(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
     for (const id of ELEMENT_IDS) {
       const rule = legacy.elements[id];
       if (!rule || typeof rule !== 'object' || !('fontFamily' in rule) || typeof rule.fontFamily !== 'string') continue;

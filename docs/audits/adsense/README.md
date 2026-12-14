@@ -1,0 +1,22 @@
+# Mission AdSense Approval
+
+Source of truth: [preserved owner PRD](../../requirements/MISSION-ADSENSE-APPROVAL-PRD.md).
+
+Started 13 December 2026 (Asia/Calcutta). Target completion: 22 December; owner-controlled review eligibility: 23 December. These are planning dates, not evidence of readiness or a scheduled automation.
+
+## Current progress
+
+- **Latest checkpoint: [resumed verification, 14 December](17-resumed-verification-2026-12-14.md).** Seven guarded article revisions and rubric assessments, factual privacy corrections, default-off advertising and landmark fixes are now implemented. Final resumed verification is recorded in that checkpoint.
+- Phase 0: baseline retained; remediation checks now pass all 312 tests, types and lint; connected Windows build passes with local Syne fonts. Final latest-source rebuild recorded separately.
+- Phase 1: 487 merged records; 353 production responses, 239 sitemap entries, zero observed incoming broken links or sitemap/indexability conflicts. Authenticated/parameterized/template coverage remains limited.
+- Phase 2: 131 merged published CMS/source records structurally assessed; seven exact reviewed bodies have rubric scores and explicit testing limitations; full factual/rubric review of the other 124 remains OPEN.
+- Phases 3–11: reports now record source/production/browser evidence, implemented safe fixes and explicit remaining limitations. Privacy approval, certified advertising consent evidence and wider factual/UX review remain required.
+- No deployment or AdSense review authorized or performed.
+
+Run `npm run audit:adsense` to regenerate the repository inventory and preliminary editorial backlog. This command is read-only with respect to CMS and production. It writes audit artifacts under this directory. Null means unverified, not absent. Dynamic route templates are included separately and must not be counted as verified concrete URLs.
+
+Baseline logs: `output/adsense-baseline-check.log` and `output/adsense-baseline-build.log` (local ignored artifacts; may contain environment-sensitive diagnostics and are not published).
+
+Current decision: **NOT READY**. The **61/100** figure is the prior 13 December provisional checkpoint and has not been recomputed for the resumed changes. Read the latest resumed checkpoint and tracker before resuming. This is not completed PRD acceptance.
+
+Reproduce merged evidence: run the source audit with the approved local published CMS export, run `npm run audit:links -- https://dattasable.com`, then `npm run audit:adsense:merge`. Reads of CMS/public production require available authorized network access. Do not run publishing/seed/migration scripts as audit commands.

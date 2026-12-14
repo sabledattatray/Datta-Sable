@@ -14,6 +14,7 @@ Use this index to distinguish current project guidance from historical audit evi
 
 ## Requirements and acceptance
 
+- [Mission AdSense Approval PRD](requirements/MISSION-ADSENSE-APPROVAL-PRD.md) and [active audit progress](audits/adsense/README.md)
 - [Original Mission 95+ PRD](MISSION-95-PRD.md)
 - [Phase II instructions](MISSION-95-PHASE-II.md)
 - [Requirements traceability](REQUIREMENTS-TRACEABILITY-MATRIX.md)

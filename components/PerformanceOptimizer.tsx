@@ -6,6 +6,8 @@ import SmartAdSense from './SmartAdSense';
 import WebVitals from './WebVitals';
 import { CONSENT_EVENT, hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { usePathname } from 'next/navigation';
+import { analyticsPath } from '@/lib/analytics-url';
+import { applyAnalyticsChoice } from '@/lib/google-consent';
 
 interface PerformanceOptimizerProps {
   gtmId?: string; googleAnalyticsId?: string; googleSignInClientId?: string; nonce?: string;
@@ -14,11 +16,15 @@ export default function PerformanceOptimizer({ googleAnalyticsId, nonce }: Perfo
   const pathname = usePathname();
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
-    const sync = () => setAllowed(hasAnalyticsConsent());
+    const sync = () => {
+      const next = hasAnalyticsConsent();
+      applyAnalyticsChoice(next && Boolean(analyticsPath(pathname)), googleAnalyticsId);
+      setAllowed(next);
+    };
     sync(); window.addEventListener(CONSENT_EVENT, sync); window.addEventListener('storage', sync);
     return () => { window.removeEventListener(CONSENT_EVENT, sync); window.removeEventListener('storage', sync); };
-  }, []);
-  if (!allowed || /^\/ebooks\/(library|access|download|order|checkout)(\/|$)/.test(pathname)) return null;
+  }, [googleAnalyticsId, pathname]);
+  if (!allowed || !analyticsPath(pathname)) return null;
   return <>
     <WebVitals />
     <Suspense fallback={null}><AnalyticsTracker /></Suspense>

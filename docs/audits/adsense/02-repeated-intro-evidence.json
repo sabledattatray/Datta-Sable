@@ -1,0 +1,75 @@
+{
+  "scope": "Exact repeated stock introduction in the read-only published CMS export. Only whole matching paragraphs are corrected; article-specific prose and CMS originals are preserved.",
+  "affectedArticles": 17,
+  "totalOccurrences": 228,
+  "affected": [
+    {
+      "slug": "microsoft-fabric-direct-lake-mode-architecture-fallback-elimination-enterprise-performance-tuning-2026",
+      "occurrences": 17
+    },
+    {
+      "slug": "free-microsoft-certifications-fabric-data-days-2026",
+      "occurrences": 8
+    },
+    {
+      "slug": "microsoft-fabric-cicd-deployment-pipelines-complete-automation-guide",
+      "occurrences": 13
+    },
+    {
+      "slug": "video-sql-tuning-live",
+      "occurrences": 4
+    },
+    {
+      "slug": "case-study-precision-prompt-architecture-consistency",
+      "occurrences": 5
+    },
+    {
+      "slug": "tableau-lods-tutorial",
+      "occurrences": 4
+    },
+    {
+      "slug": "dp-800-study-guide",
+      "occurrences": 4
+    },
+    {
+      "slug": "dp-600-vs-dp-700-vs-dp-800-microsoft-fabric-certification-comparison",
+      "occurrences": 4
+    },
+    {
+      "slug": "microsoft-fabric-career-roadmap-2026",
+      "occurrences": 18
+    },
+    {
+      "slug": "sql-window-functions-explained-the-ultimate-guide-2026-rownumber-rank-denserank-over-deep-dive",
+      "occurrences": 8
+    },
+    {
+      "slug": "microsoft-fabric-governance-purview-guide-2026",
+      "occurrences": 13
+    },
+    {
+      "slug": "microsoft-fabric-architecture-explained-2026",
+      "occurrences": 57
+    },
+    {
+      "slug": "microsoft-fabric-security-guide-2026",
+      "occurrences": 11
+    },
+    {
+      "slug": "microsoft-fabric-onelake-architecture-guide",
+      "occurrences": 30
+    },
+    {
+      "slug": "microsoft-fabric-capacity-sizing-guide-2026",
+      "occurrences": 11
+    },
+    {
+      "slug": "power-bi-calculation-groups-in-2026-enterprise-dax-architecture-dynamic-formatting-model-optimization",
+      "occurrences": 7
+    },
+    {
+      "slug": "microsoft-fabric-data-factory-vs-azure-data-factory-feature-parity-cost-migration-strategy-in-2026",
+      "occurrences": 14
+    }
+  ]
+}

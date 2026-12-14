@@ -2,20 +2,22 @@
 
 import { useState } from 'react';
 import { Send, Check, Sparkles, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { subscribeToNewsletter } from '@/lib/newsletter-client';
 
 export default function NewsletterCapture() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || status === 'loading') return;
     setStatus('loading');
-    // Simulated capture - in a real app, this links to Beehiiv/ConvertKit/Substack
-    setTimeout(() => {
+    try {
+      await subscribeToNewsletter(email);
       setStatus('success');
       setEmail('');
-    }, 1500);
+    } catch { setStatus('error'); }
   };
 
   return (
@@ -53,6 +55,7 @@ export default function NewsletterCapture() {
 
             {/* Capture Form */}
             <div className="card p-8 md:p-12" style={{ background: 'var(--bg)' }}>
+              {status === 'error' && <p role="alert">Subscription could not be saved. Please try again.</p>}
               {status === 'success' ? (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 bg-[var(--accent)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -91,7 +94,7 @@ export default function NewsletterCapture() {
 
                   <div className="mt-6 flex items-center justify-center gap-2 text-[length:var(--text-small)] mono text-[var(--muted)] opacity-60">
                     <ShieldCheck size={12} />
-                    ENCRYPTED_SIGNUP // OPERATOR_INFRASTRUCTURE
+                    Unsubscribe anytime. <Link href="/privacy">Privacy policy</Link>
                   </div>
                 </form>
               )}

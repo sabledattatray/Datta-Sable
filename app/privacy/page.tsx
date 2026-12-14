@@ -72,7 +72,7 @@ const standards = [
           <li><strong>Legal &amp; Regulatory Compliance:</strong> To maintain verifiable accounting records, dispute logs, and tax compliance documentation (such as GST invoicing where applicable).</li>
         </ul>
         <h3 style={h3Style}>Third-party infrastructure processors</h3>
-        <p>To operate reliably, limited data passes through trusted infrastructure providers solely for the purposes above: Vercel (application hosting and edge delivery), PostgreSQL/Prisma database hosting (account and entitlement records), Razorpay (PCI-DSS payment processing), and Google (OAuth authentication, and—only with consent—Google Analytics 4 and Google AdSense).</p>
+        <p>To operate reliably, limited data passes through trusted infrastructure providers solely for the purposes above: Hostinger (application hosting), PostgreSQL/Prisma database hosting (account and entitlement records), Razorpay (PCI-DSS payment processing), and Google (OAuth authentication, and—only with consent—Google Analytics 4 and Google AdSense).</p>
       </>
     ),
   },
@@ -85,7 +85,7 @@ const standards = [
       <>
         <div className={styles.highlightBox}>
           <p>
-            <strong>📢 Official Advertising Disclosure:</strong> This website, <strong>dattasable.com</strong>, has applied to and participates in the <strong>Google AdSense programme</strong>. When advertising is active, Google and third-party advertising vendors may use cookies, device identifiers, and similar technologies to serve and measure advertisements, including personalized ads based on your prior visits to this and other websites across the Internet, subject to your explicit consent choices where required by regional law.
+            <strong>📢 Official Advertising Disclosure:</strong> This website, <strong>dattasable.com</strong>, has applied to use the <strong>Google AdSense programme</strong>. When advertising is active, Google and third-party advertising vendors may use cookies, device identifiers, and similar technologies to serve and measure advertisements, including personalized ads based on your prior visits to this and other websites across the Internet, subject to your explicit consent choices where required by regional law.
           </p>
         </div>
         <p>Google&apos;s use of advertising cookies enables it and its certified advertising partners to serve relevant ads based on browsing history. You have complete freedom to control or disable personalized advertising at any time:</p>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
   return (
     <div className={styles.page}>
       <Navbar />
-      <main className={styles.container}>
+      <div className={styles.container}>
         <header className={styles.hero}>
           <div className={styles.eyebrow}>
             <ShieldCheck size={15} aria-hidden="true" /> Data protection &amp; transparency
@@ -243,7 +243,7 @@ export default function PrivacyPage() {
             </section>
           </div>
         </div>
-      </main>
+      </div>
       <Footer />
     </div>
   );

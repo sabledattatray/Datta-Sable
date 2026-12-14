@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { advertisingEnabled } from '@/lib/advertising';
 
 interface AdSenseProps {
   slot: string;
@@ -14,6 +15,7 @@ export default function AdSense({ slot, format = 'auto', responsive = 'true', st
   const formattedAdsenseId = adsenseId.startsWith('ca-') ? adsenseId : `ca-${adsenseId}`;
 
   useEffect(() => {
+    if (!advertisingEnabled) return;
     try {
       // @ts-expect-error - adsbygoogle is dynamically injected on the window object
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -21,6 +23,8 @@ export default function AdSense({ slot, format = 'auto', responsive = 'true', st
       console.error('AdSense error:', err);
     }
   }, []);
+
+  if (!advertisingEnabled) return null;
 
   return (
     <div style={{ 

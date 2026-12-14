@@ -107,10 +107,7 @@ const infraSections = [
   { title: 'Execution Chains', description: 'Serialized logic structures for repeatable business and technical outcomes.', icon: '🌿', link: '/knowledge/architecture' }
 ];
 
-const projects = [
-  { title: 'Blinkit Sales Analysis Dashboard', category: 'Dashboard', description: 'Interactive sales and operations analysis dashboard resolving data freshness bottlenecks.', image: '/images/blog/bi_performance_hero_1777410226286.webp', liveUrl: '/dashboards/blinkit-sales', githubUrl: '#' },
-  { title: 'Collection Intelligence Suite', category: 'Analysis', description: 'Enterprise collections performance tracking framework with deep telemetry logs.', image: '/images/blog/postgres_snowflake_1777410225102.webp', liveUrl: '/dashboards/collection-intelligence', githubUrl: '#' }
-];
+// Historical static projects list removed (unused in sync script)
 
 const jobs = [
   { title: "Field Collection Officer", department: "Operations", location: "Mumbai & Nearby Areas", salary: "₹18,000 - ₹25,000 + Incentives", experience: "Freshers & Experienced", description: "Responsible for field collection of outstanding payments from clients in assigned territories." },

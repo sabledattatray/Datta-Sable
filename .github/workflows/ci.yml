@@ -1,7 +1,7 @@
 name: Quality gates
 on:
   push:
-    branches: [main, develop, codex/mission95-phase2]
+    branches: [main, develop, codex/mission95-phase2, audit/mission-adsense-approval]
     paths-ignore: ['docs/**', 'README.md']
   pull_request:
     branches: [main]
@@ -48,6 +48,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm test
       - run: pnpm run audit:editorial
+      - run: pnpm run audit:adsense
       - run: pnpm run build
       - id: standalone
         run: node scripts/package-standalone.mjs

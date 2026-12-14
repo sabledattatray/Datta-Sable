@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, CheckCircle2, Mail, Loader2 } from 'lucide-react';
 import styles from './HomeFinish.module.css';
+import { subscribeToNewsletter } from '@/lib/newsletter-client';
 
 export default function FinalCTA() {
   const [email,setEmail]=useState('');
@@ -14,8 +15,7 @@ export default function FinalCTA() {
     if(status==='loading') return;
     setStatus('loading');setError('');
     try {
-      const response=await fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
-      if(!response.ok) throw new Error('Subscription could not be saved. Please try again.');
+      await subscribeToNewsletter(email);
       setStatus('success');setEmail('');
     } catch {setStatus('error');setError('Subscription could not be saved. Please try again.');}
   }

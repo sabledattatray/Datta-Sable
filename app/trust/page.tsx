@@ -195,7 +195,12 @@ export default function TrustCenterPage() {
               <h2 id="data-boundaries-heading">Data Handling &amp; Product Boundaries</h2>
               <p>Clear separation between local-first tools, explicit consulting submissions, and external applications.</p>
             </div>
-            <div className={styles.matrixWrap}>
+            <div
+              className={styles.matrixWrap}
+              tabIndex={0}
+              role="region"
+              aria-label="Data handling and product boundaries table"
+            >
               <table className={styles.matrix}>
                 <thead>
                   <tr>

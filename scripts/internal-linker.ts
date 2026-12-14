@@ -296,6 +296,7 @@ function injectBreadcrumbs(html: string, post: PostMeta): string {
 
 // Injects Graph Prerequisite callouts
 function injectGraphPrerequisites(html: string, post: PostMeta, allPosts: PostMeta[]): string {
+  void allPosts;
   const node = knowledgeGraph.topics.find(t => t.slug === post.slug);
   if (!node || node.prerequisites.length === 0) return html;
   
@@ -377,6 +378,7 @@ function injectAutoCta(html: string, post: PostMeta): string {
 
 // Dynamic tools callouts
 function injectTools(html: string, post: PostMeta): string {
+  void post;
   let toolBoxHtml = '';
   const contentLower = html.toLowerCase();
   

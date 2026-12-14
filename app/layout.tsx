@@ -1,4 +1,4 @@
-import { Syne } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteStructuredData } from '@/lib/site-structured-data';
 import { googleConsentBootstrap } from '@/lib/google-consent';
 import type { Metadata } from "next";
@@ -20,11 +20,16 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-const syne = Syne({
-  subsets: ['latin'],
+const syne = localFont({
+  src: [
+    { path: '../public/fonts/syne-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/syne-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/syne-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/syne-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../public/fonts/syne-latin-800-normal.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-syne',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
