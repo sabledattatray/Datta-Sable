@@ -2,6 +2,8 @@
 
 This checkpoint supersedes earlier current-status summaries, not their historical evidence. Verdict: **NOT READY**. The PRD is not fully accepted.
 
+**Later same-day superseding report:** `27-current-readiness-and-approvals.md` records the successful 282-page pooled build, 339-test check, 32 passing browser views, direct account verification and 16 assessed / 115 pending article records. Early same-day counts and “not yet analyzed” account statements below are preserved as history, not current status.
+
 ## Repository and implementation
 
 Work is on `audit/mission-adsense-approval`. The branch was fast-forwarded from `73ff911` to the existing `docs/relaunch-phase0` history at `34f69a3`, preserving all eight later commits. No merge to main or production deployment was performed in this session. The working tree was clean before these changes.
@@ -23,6 +25,13 @@ Patched three npm-lock semver 6.3.1 entries to 6.3.2. The pnpm lock already cont
 | Refreshed inventory | 487 merged records; production observations in merged inventory retain their original dates | `01-url-inventory.json`; the fresh 239-route crawl is separate evidence |
 | Article assessment | 131 structural records; ten exact rubric assessments; **121 pending manual rubric review** | `02-article-scores.csv` |
 | Build/browser | Final results appended below when executed | Do not infer passing from compilation alone |
+
+### Additional executed verification
+
+- Network-enabled local production build exited **0**, with resume packaging guard passing (`488` traces, `444` chunks). **269** pages generated rather than the historical 282: CMS connection errors/connection-limit exhaustion caused existing fallback behavior. This is a degraded-content build, not a fully connected release verification. Evidence: `output/adsense-dec16-connected-build.log`. No production database settings or infrastructure were changed.
+- Expanded local Chromium/axe scan: six routes at 360/1440 pixels, **12/12 views pass** after correcting CMS article list contrast and Open MIS scenario-button hover contrast. Zero axe A/AA findings, overflow, page errors or advertising requests. Evidence: `output/adsense-dec16-browser-final.json`. Initial failing scan retained in `output/adsense-dec16-browser.json`.
+- Dev server: separate `.next-adsense-dev` build directory, port 3012, health HTTP 200. Its availability is session-specific, not a permanent deployment claim.
+- User confirmed account evidence is available in the accounts but not yet exported. Requested Search Console three-month performance/Pages/Queries and Indexing Pages reports, GA4 90-day acquisition/pages reports, plus AdSense status/eligibility/CMP screenshots. No private report was received or analyzed yet.
 
 The first sandboxed live crawl failed with network EACCES; the network-enabled read-only retry passed. The sandboxed build failed reaching the configured CMS database. These failed attempts are retained in local logs. The initial new test harness needed its explicit dependency map updated; a cross-context object assertion was normalized. Final test results above supersede those failed development runs.
 

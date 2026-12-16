@@ -57,3 +57,21 @@ Detailed evidence and current gate results: `17-resumed-verification-2026-12-14.
 - Optional merge/noindex proposals are **not required fixes** without supporting search/content evidence. Retain existing URLs/indexability; explicit approval remains necessary if those proposals are pursued.
 
 Current source of truth: `24-current-verification-2026-12-16.md` and `25-prd-traceability.md`. No fabricated readiness score, dates or editorial certification.
+
+## 16 December verification and editorial follow-up
+
+Latest source of truth: `27-current-readiness-and-approvals.md` and `26-account-and-search-verification.md`; these supersede early same-day counts.
+
+- ADS-003: **OPEN**. Six more bodies read and conservatively scored 48–57; 16 exact rubric records now exist and 115 remain pending. Unsupported ROI/client, neuroscience, product-removal, hosting and performance claims corrected narrowly. Repetition and original-value deficits remain priority editorial work, not certified PASS.
+- ADS-005: **PARTIALLY VERIFIED / OWNER_ACTION_REQUIRED before advertising enablement**. Account rejection and 23 December eligibility read directly. One European message is Published. Regional rendering and legal applicability remain unverified; no settings changed.
+- ADS-006: **VERIFIED locally**. 339 tests, type/lint pass; zero npm and pnpm registry findings. Build reaches 282 pages with a temporary bounded local connection pool; earlier 269-page degraded build retained. 32 local views pass bounded browser gates, plus three schema interactions.
+- ADS-018 / SEO / P1: Two reviewed bodies fell below the unchanged eligibility rule and are noindex in production. **FIXED / VERIFIED locally**, individually expanded to 799/806 words with useful replay/evaluation steps. Local HTTP 200, index/follow and matching canonicals verified. **OWNER_ACTION_REQUIRED for deployment**; no global rule changed.
+- ADS-019 / Structured data / P1: Missing dates silently became today, database-creation time or 1 January 2026; video schema invented counts/duration. **FIXED locally**, unknown dates omitted; unsupported video markup omitted while visible media retained. Date regression tests pass. Verified video metadata needed before restoring accurate VideoObject markup.
+- ADS-020 / Tool accuracy/accessibility / P2: Schema date/URL/author inputs and breadcrumb branch incomplete; SEO-tool unnamed buttons/low-contrast preview and nested landmarks found. **VERIFIED locally** by date/breadcrumb interactions and mobile/desktop axe rerun.
+- ADS-021 / Publisher account / P1: Account table says ads.txt Not found, while fresh public GET is HTTP 200 text/plain with correct publisher entry. **OPEN / evidence conflict**, cause not established; no review or validation request submitted.
+- ADS-022 / Analytics / P2: Private account reports contain historical admin traffic and other application titles. **OPEN for clean segmentation**, source exclusions retained; no blanket interpretation of property totals as genuine public-root engagement.
+
+Approvals remain deployment/merge, any optional destructive URL/indexability action, material legal/CMP changes, advertising enablement, and a separate AdSense review. Routine corrections/read-only verification need no further approval.
+
+- ADS-015: **VERIFIED on current implementation** `419e043`, Linux run [49799101470](https://github.com/sabledattatray/Datta-Sable/actions/runs/49799101470), including build/standalone/browser/isolated PostgreSQL/restore gates. Earlier cancelled runs are superseded, not passing evidence.
+- Current internal evidence assessment: **63/100 / NOT READY**, as itemized in report 27. This does not close FR-008/009 or the remaining original-value/owner-evidence work.

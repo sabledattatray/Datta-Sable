@@ -122,8 +122,8 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## gartner-magic-quadrant-2026-bi
 
 - Priority: P2; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 83/100 (subjective project rubric).
-- Evidence: 355 source-body words; 3 HTTPS body links.
-- Review: Vendor-evaluation framework checked against primary Gartner methodology and Microsoft documentation; does not reproduce paywalled Magic Quadrant rankings.; Publication date missing or invalid.
+- Evidence: 806 source-body words; 3 HTTPS body links.
+- Review: Practical evaluation checklist reviewed; Gartner methodology URL could not be fetched on 16 December. No paywalled positions, current vendor ranking, pricing result or executed multi-vendor evaluation is claimed.; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -131,7 +131,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## self-healing-etl-pipelines
 
 - Priority: P2; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 87/100 (subjective project rubric).
-- Evidence: 364 source-body words; 3 HTTPS body links.
+- Evidence: 799 source-body words; 3 HTTPS body links.
 - Review: Deterministic JavaScript classification/DLQ fixture executed; distributed retries and Delta MERGE behavior depend on production orchestrator and storage configuration.; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -562,9 +562,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## nextjs-vercel-cloudflare-free-stack
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 962 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 57/100 (subjective project rubric).
+- Evidence: 823 source-body words; 1 HTTPS body links.
+- Review: Full body read. Corrected free-commercial-hosting claims, cache safety, mutual-TLS confusion and fixed quotas/latency promises. Vercel Hobby documentation accessed. Remaining repeated sections and version-specific proxy/ISR instructions need a real staged deployment test; no cache-hit, cost or latency measurement executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -670,9 +670,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## case-study-workflow-automation-roi
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 991 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 54/100 (subjective project rubric).
+- Evidence: 968 source-body words; 1 HTTPS body links.
+- Review: Full body read. Cost model arithmetic reviewed; Python example only matches keys and does not verify amounts or duplicate-cardinality. Unsupported client/audit framing qualified. Repeated sections and unspecific McKinsey links still require substantive editing; no Python execution or client logs attested..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -715,9 +715,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## deep-work-protocol-technical-focus-2026
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 949 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 48/100 (subjective project rubric).
+- Evidence: 952 source-body words; 2 HTTPS body links.
+- Review: Full body read. Unsupported biological timing and neurotransmitter statements qualified; practical scheduling remains illustrative. Repeated sections, universal productivity promises and remaining broad research links need further editing. GitLab communication guidance accessed; no neurological or productivity experiment executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -769,9 +769,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## data-driven-product-management-roi
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 979 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 55/100 (subjective project rubric).
+- Evidence: 982 source-body words; 2 HTTPS body links.
+- Review: Full body read. Fixed automatic low-usage deprecation rule and invalid inference from unrelated percentages. Repeated topic sections, general references and lack of a worked experiment/financial fixture remain. No product experiment or client financial outcome attested..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -814,9 +814,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## how-to-improve-website-performance-100-gtmetrix
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 984 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 53/100 (subjective project rubric).
+- Evidence: 892 source-body words; 2 HTTPS body links.
+- Review: Full body read. GTmetrix methodology and web.dev Vitals accessed. Fixed universal score thresholds, permanent-score guarantees and fixed compression/latency claims. Sample font values remain illustrative; no GTmetrix run, before/after device comparison or independent retention result executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -1111,9 +1111,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## live-performance-benchmarking-2025
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 937 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 48/100 (subjective project rubric).
+- Evidence: 848 source-body words; 1 HTTPS body links.
+- Review: Full body read. Historical query-count/concurrency/platform figures now explicitly illustrative; no reproducible historical logs supplied. Fixed unsupported HTTP/3 latency and comparative claims. Broad tuning suggestions and repeated sections need engine-specific review and a real dataset/test harness before numerical conclusions..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.

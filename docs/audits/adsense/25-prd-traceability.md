@@ -11,12 +11,12 @@ All 66 identifiers are accounted for. A report link establishes audit coverage, 
 | FR-005 | Classify every URL | PARTIAL — audit and limitations documented | [Evidence](01-indexability-report.md) |
 | FR-006 | Detect problematic URL patterns | PARTIAL — audit and limitations documented | [Evidence](01-indexability-report.md) |
 | FR-007 | Generate machine-readable inventory | VERIFIED — repository evidence | [Evidence](01-indexability-report.md) |
-| FR-008 | Audit all published articles | OPEN — 10 exact rubric reviews; 121 pending | [Evidence](02-content-quality-report.md) |
-| FR-009 | Article-level quality scoring | OPEN — 10 exact rubric reviews; 121 pending | [Evidence](02-content-quality-report.md) |
+| FR-008 | Audit all published articles | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
+| FR-009 | Article-level quality scoring | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
 | FR-010 | Detect generic content patterns | PARTIAL — audit and limitations documented | [Evidence](02-content-quality-report.md) |
-| FR-011 | Identify original contribution opportunities | OPEN — 10 exact rubric reviews; 121 pending | [Evidence](02-content-quality-report.md) |
-| FR-012 | Prioritize existing high-value content | OPEN — 10 exact rubric reviews; 121 pending | [Evidence](02-content-quality-report.md) |
-| FR-013 | Establish editorial improvement backlog | OPEN — 10 exact rubric reviews; 121 pending | [Evidence](02-content-quality-report.md) |
+| FR-011 | Identify original contribution opportunities | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
+| FR-012 | Prioritize existing high-value content | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
+| FR-013 | Establish editorial improvement backlog | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
 | FR-014 | Audit locale architecture | PARTIAL — audit and limitations documented | [Evidence](03-multilingual-quality-report.md) |
 | FR-015 | Detect incomplete localized pages | PARTIAL — audit and limitations documented | [Evidence](03-multilingual-quality-report.md) |
 | FR-016 | Implement locale-specific indexability controls | NOT APPLICABLE to discovered English-only route architecture; no broad change | [Evidence](03-multilingual-quality-report.md) |
@@ -35,11 +35,11 @@ All 66 identifiers are accounted for. A report link establishes audit coverage, 
 | FR-029 | Review thin taxonomy pages | PARTIAL — audit and limitations documented | [Evidence](06-information-architecture-report.md) |
 | FR-030 | Resolve orphan content | PARTIAL — audit and limitations documented | [Evidence](06-information-architecture-report.md) |
 | FR-031 | Privacy policy audit | PARTIAL — audit and limitations documented | [Evidence](07-publisher-compliance-report.md) |
-| FR-032 | Advertising privacy requirements | OWNER EVIDENCE — account/CMP; ads disabled | [Evidence](07-publisher-compliance-report.md) |
-| FR-033 | Consent architecture | OWNER EVIDENCE — account/CMP; ads disabled | [Evidence](07-publisher-compliance-report.md) |
+| FR-032 | Advertising privacy requirements | PARTIAL — account and published message verified; regional operation pending; ads disabled | [Evidence](07-publisher-compliance-report.md) |
+| FR-033 | Consent architecture | PARTIAL — account and published message verified; regional operation pending; ads disabled | [Evidence](07-publisher-compliance-report.md) |
 | FR-034 | Review policy and contact pages | PARTIAL — audit and limitations documented | [Evidence](07-publisher-compliance-report.md) |
 | FR-035 | Audit publisher ownership configuration | PARTIAL — audit and limitations documented | [Evidence](07-publisher-compliance-report.md) |
-| FR-036 | Advertising placement readiness | OWNER EVIDENCE — account/CMP; ads disabled | [Evidence](07-publisher-compliance-report.md) |
+| FR-036 | Advertising placement readiness | PARTIAL — account and published message verified; regional operation pending; ads disabled | [Evidence](07-publisher-compliance-report.md) |
 | FR-037 | Sitemap integrity | PARTIAL — audit and limitations documented | [Evidence](08-technical-seo-report.md) |
 | FR-038 | Robots.txt audit | PARTIAL — audit and limitations documented | [Evidence](08-technical-seo-report.md) |
 | FR-039 | Canonical integrity | PARTIAL — audit and limitations documented | [Evidence](08-technical-seo-report.md) |
@@ -48,16 +48,16 @@ All 66 identifiers are accounted for. A report link establishes audit coverage, 
 | FR-042 | Error handling | PARTIAL — audit and limitations documented | [Evidence](08-technical-seo-report.md) |
 | FR-043 | Preserve existing visual identity | PARTIAL — audit and limitations documented | [Evidence](09-ux-performance-report.md) |
 | FR-044 | Accessibility audit | PARTIAL — audit and limitations documented | [Evidence](09-ux-performance-report.md) |
-| FR-045 | Performance regression protection | OPEN — current representative lab/field performance evidence incomplete | [Evidence](09-ux-performance-report.md) |
+| FR-045 | Performance regression protection | PARTIAL — browser budgets and bounded Search Console field coverage; comprehensive metrics incomplete | [Evidence](09-ux-performance-report.md) |
 | FR-046 | Remove intrusive experience patterns | PARTIAL — audit and limitations documented | [Evidence](09-ux-performance-report.md) |
 | FR-047 | Analytics implementation audit | PARTIAL — audit and limitations documented | [Evidence](10-analytics-engagement-report.md) |
-| FR-048 | Search Console evidence | OWNER EVIDENCE — private reports unavailable | [Evidence](10-analytics-engagement-report.md) |
-| FR-049 | Genuine engagement indicators | OWNER EVIDENCE — private reports unavailable | [Evidence](10-analytics-engagement-report.md) |
+| FR-048 | Search Console evidence | PARTIAL — direct private report inspection completed; clean segmentation pending | [Evidence](10-analytics-engagement-report.md) |
+| FR-049 | Genuine engagement indicators | PARTIAL — direct private report inspection completed; clean segmentation pending | [Evidence](10-analytics-engagement-report.md) |
 | FR-050 | Sustainable growth plan | PARTIAL — audit and limitations documented | [Evidence](10-analytics-engagement-report.md) |
 | FR-051 | Implement reusable audit tooling | PARTIAL — audit and limitations documented | [Evidence](11-quality-governance-report.md) |
 | FR-052 | Content quality checks | PARTIAL — audit and limitations documented | [Evidence](11-quality-governance-report.md) |
 | FR-053 | Package scripts | VERIFIED — repository evidence | [Evidence](11-quality-governance-report.md) |
-| FR-054 | Continuous integration | PARTIAL — CI implemented; current commit Linux run pending | [Evidence](11-quality-governance-report.md) |
+| FR-054 | Continuous integration | VERIFIED — implementation 419e043 Linux run 49799101470 | [Evidence](11-quality-governance-report.md) |
 | NFR-001 | Security | PARTIAL — audit and limitations documented | [Evidence](24-current-verification-2026-12-16.md) |
 | NFR-002 | Maintainability | PARTIAL — audit and limitations documented | [Evidence](24-current-verification-2026-12-16.md) |
 | NFR-003 | Performance | PARTIAL — audit and limitations documented | [Evidence](24-current-verification-2026-12-16.md) |
@@ -68,5 +68,5 @@ All 66 identifiers are accounted for. A report link establishes audit coverage, 
 | AC-003 | Indexability | PARTIAL — audit and limitations documented | [Evidence](24-current-verification-2026-12-16.md) |
 | AC-004 | Multilingual quality | PARTIAL — audit and limitations documented | [Evidence](24-current-verification-2026-12-16.md) |
 | AC-005 | Trust and compliance | OWNER EVIDENCE — privacy/account applicability | [Evidence](24-current-verification-2026-12-16.md) |
-| AC-006 | Technical integrity | IN PROGRESS — current build/browser; local check passes | [Evidence](24-current-verification-2026-12-16.md) |
+| AC-006 | Technical integrity | VERIFIED within executed scope — 339 tests, pooled Windows build and current Linux gates pass | [Evidence](24-current-verification-2026-12-16.md) |
 | AC-007 | Final readiness | NOT ACCEPTED — NOT READY; approvals outstanding | [Evidence](24-current-verification-2026-12-16.md) |
