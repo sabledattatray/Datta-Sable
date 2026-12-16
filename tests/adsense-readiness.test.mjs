@@ -89,7 +89,7 @@ test('revoking analytics disables the loaded measurement tag without granting ad
 const revisionData = load('content/editorial/revisions.ts');
 const revisionEngine = load('lib/editorial-revisions.ts', { 'node:crypto': { createHash }, '@/content/editorial/revisions': revisionData });
 const notebook = load('app/blog/posts/dp600-study-companion-notebook.ts', { '@/content/editorial/dp600-practice-companion': companion });
-const editorial = load('lib/editorial-content.ts', { '@/app/blog/posts/dp600-study-companion-notebook': notebook, './editorial-revisions': revisionEngine });
+const editorial = load('lib/editorial-content.ts', { '@/app/blog/posts/dp600-study-companion-notebook': notebook, './editorial-revisions': revisionEngine, './editorial-claim-corrections': load('lib/editorial-claim-corrections.ts') });
 test('editorial correction removes only exact stock text and preserves useful neighboring sections', () => {
  const stock = 'Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes.';
  const content = '<h2 id="architectural-deepdive">Architecture</h2><p>A useful architecture explanation.</p>' +
@@ -312,4 +312,16 @@ test('tool hub and tool cards use natural human-first labels without cyber-HUD j
  assert.doesNotMatch(toolCard, /ACCESS_UTILITY|INITIALIZING_NODE/);
  const toolsPage = fs.readFileSync('app/tools/page.tsx', 'utf8');
  assert.doesNotMatch(toolsPage, /Meta-Force SEO Generator|Image-Blade Compressor|JSON-LD Schema Forge|Mermaid Diagram Forge/);
+});
+
+test('legacy claim corrections cover titles, excerpts, CMS-only guarantees and rich-text masking', () => {
+ const out = editorial.correctEditorialContent({ slug: 'architecting-10m-record-fraud-sentinel', title: 'Fraud Sentinel: Complete Enterprise Guide to 10M-Record Detection 2026', content: '<p>Our Fraud Sentinel pipeline processes 10M+ transaction events using Kafka partitioning, ClickHouse MergeTree, and DuckDB.</p>', blocks: { content: 'old unsupported claim' } });
+ assert.match(out.title, /Architecture Planning/);
+ assert.match(out.content, /not a measured deployment result/);
+ assert.equal(out.blocks, undefined);
+ const sql = editorial.correctEditorialContent({ slug: 'sql-deadlock-prevention-strategies', content: '<p>Sorting rows via ORDER BY account_id ASC FOR UPDATE guarantees that two concurrent transfers between the same pair of accounts always acquire locks in identical sequence, making circular SQL Deadlock Prevention mathematically guaranteed.</p>' });
+ assert.doesNotMatch(sql.content, /mathematically guaranteed/);
+ assert.match(sql.content, /bounded deadlock retries/);
+ const future = { slug: 'architecting-10m-record-fraud-sentinel', title: 'New measured study', content: '<p>New evidence and independent measurements.</p>', blocks: { version: 2 } };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
 });
