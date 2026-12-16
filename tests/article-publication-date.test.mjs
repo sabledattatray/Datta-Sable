@@ -15,4 +15,5 @@ test('publication metadata preserves known dates and omits unknown or impossible
   const article = fs.readFileSync('components/BlogPostContent.tsx', 'utf8');
   assert.doesNotMatch(article, /fallbackDate|parseSafeDate/);
   assert.match(article, /"datePublished": knownPublicationDate\(post.date\)/);
+  assert.doesNotMatch(article, /"duration": "PT5M"|"userInteractionCount": 1250|"uploadDate": knownPublicationDate\(post.date\)/);
 });

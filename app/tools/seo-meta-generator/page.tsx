@@ -49,8 +49,7 @@ export default function SEOMetaGenerator() {
           "@type": "ImageObject",
           "url": "https://dattasable.com/logo.webp"
         }
-      },
-      "datePublished": new Date().toISOString()
+      }
     };
     setSchema(JSON.stringify(jsonLd, null, 2));
   }, [title, description]);
@@ -71,7 +70,7 @@ export default function SEOMetaGenerator() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Navbar />
       
-      <main className="boxed-wrapper" style={{ marginBottom: '80px' }}>
+      <div className="boxed-wrapper" style={{ marginBottom: '80px' }}>
         <section className="section" style={{ paddingTop: 'clamp(6rem, 10vw, 8rem)' }}>
           <div className="container">
             <Link 
@@ -102,7 +101,7 @@ export default function SEOMetaGenerator() {
                 <div className="card p-8" style={{ background: 'var(--surface2)' }}>
                   <div className="flex items-center justify-between mb-8">
                     <h4 className="mono text-xs uppercase tracking-widest text-[var(--muted)]">Input_Parameters</h4>
-                    <button onClick={clearAll} className="text-[var(--muted)] hover:text-red-500 transition-colors">
+                    <button aria-label="Clear all fields" onClick={clearAll} className="text-[var(--muted)] hover:text-red-500 transition-colors">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -179,13 +178,13 @@ export default function SEOMetaGenerator() {
                   </div>
                   
                   <div className="p-4 bg-[var(--bg)] rounded border border-[var(--border)]">
-                    <div className="text-[#8ab4f8] text-lg mb-1 hover:underline cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap">
+                    <div className="text-[#2862b0] text-lg mb-1 hover:underline cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap">
                       {title || 'Example Page Title | Datta Sable'}
                     </div>
-                    <div className="text-[#34a853] text-sm mb-2">
+                    <div className="text-[#23733b] text-sm mb-2">
                       https://dattasable.com › ...
                     </div>
-                    <div className="text-[#bdc1c6] text-sm leading-relaxed line-clamp-2">
+                    <div className="text-[var(--text)] text-sm leading-relaxed line-clamp-2">
                       {description || 'This is how your description will appear in Google search results. Make it compelling to increase your click-through rate.'}
                     </div>
                   </div>
@@ -216,6 +215,7 @@ export default function SEOMetaGenerator() {
                       <h4 className="mono text-xs uppercase tracking-widest text-[var(--text)]">JSON-LD_Schema</h4>
                     </div>
                     <button 
+                      aria-label="Copy JSON-LD draft"
                       onClick={() => handleCopy(schema, 'schema')}
                       className="text-[var(--accent)] hover:opacity-80 transition-all"
                     >
@@ -230,7 +230,7 @@ export default function SEOMetaGenerator() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <section style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', padding: '5rem 0', marginTop: '2rem' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 2rem' }}>

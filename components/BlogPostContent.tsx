@@ -514,60 +514,7 @@ export default function BlogPostContent({
           }}
         />
 
-        {/* ── VideoObject Schema (SEO) ── */}
-        {(() => {
-          // 1. Check for YouTube
-          const youtubeMatch = post.content.match(/youtube\.com\/embed\/([^"?\s]+)/);
-          const youtubeId = youtubeMatch ? youtubeMatch[1] : null;
-          
-          // 2. Check for local video
-          const localVideoMatch = post.content.match(/src="([^"]+\.(mp4|webm|ogg))"/);
-          const localVideoUrl = localVideoMatch ? localVideoMatch[1] : null;
-
-          if (youtubeId || localVideoUrl) {
-            // Helper to clean up video URLs
-            const getAbsoluteUrl = (url: string) => {
-              if (url.startsWith('http')) return url;
-              return `https://dattasable.com${url.startsWith('/') ? '' : '/'}${url}`;
-            };
-
-            const videoData = {
-              "@context": "https://schema.org",
-              "@type": "VideoObject",
-              "name": post.title,
-              "description": post.excerpt || `Video presentation for ${post.title}`,
-              "thumbnailUrl": youtubeId 
-                ? [
-                    `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`, 
-                    `https://img.youtube.com/vi/${youtubeId}/sddefault.jpg`,
-                    `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
-                  ]
-                : [getAbsoluteUrl(post.image || "/images/og-main.webp")],
-              "uploadDate": knownPublicationDate(post.date),
-              "embedUrl": youtubeId ? `https://www.youtube.com/embed/${youtubeId}` : getAbsoluteUrl(localVideoUrl || ''),
-              "contentUrl": localVideoUrl ? getAbsoluteUrl(localVideoUrl) : undefined,
-              "duration": "PT5M", // Default duration for SEO richness
-              "interactionStatistic": {
-                "@type": "InteractionCounter",
-                "interactionType": { "@type": "WatchAction" },
-                "userInteractionCount": 1250
-              },
-              "potentialAction": localVideoUrl ? {
-                "@type": "SeekToAction",
-                "target": `${getAbsoluteUrl(localVideoUrl)}?t={seek_to_second_number}`,
-                "startOffset-input": "required name=seek_to_second_number"
-              } : undefined
-            };
-
-            return (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(videoData) }}
-              />
-            );
-          }
-          return null;
-        })()}
+        {/* Video markup requires verified upload date, duration and media metadata. */}
         </div>
       </div>
     </>
