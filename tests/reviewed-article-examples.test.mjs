@@ -129,6 +129,14 @@ test('self-healing ETL example separates valid records from deterministic dead-l
   assert.doesNotMatch(revision.content, /99\.9%\s+uptime/i);
 });
 
+test('all scored reviewed bodies satisfy the unchanged article eligibility rule', () => {
+ const scored = JSON.parse(fs.readFileSync('content/editorial/reviews/assessment.json', 'utf8')).articles;
+ for (const article of scored) {
+  const revision = revisions.find(row => row.slug === article.slug);
+  assert.ok(load(revision.content).text().trim().split(/\s+/).length >= 550, article.slug + ' lost eligibility under the existing rule');
+ }
+});
+
 test('SQL tuning and BI evaluation revisions avoid fabricated speedup or ranking claims', () => {
   const sqlRev = revisions.find(revision => revision.slug === 'video-sql-tuning-live');
   assert.match(sqlRev.content, /OrderDate &gt;= &#39;2026-11-01&#39;/);

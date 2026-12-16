@@ -9,7 +9,7 @@ Most pipeline failures fall into two distinct classes that require opposite hand
 
 ## Idempotent Writes and Deterministic Schema Validation
 
-Retries are only safe if your sink write is **idempotent**. Writing into a Delta Lake or warehouse staging table via `MERGE` on a deterministic business key (`source_system + record_id`) ensures that re-running a failed batch never creates duplicate rows.
+Retries require an **idempotent** sink design. A Delta Lake `MERGE` on a deterministic business key (`source_system + record_id`) can support this design, but the statement alone does not guarantee deduplication: deduplicate the incoming batch, define version ordering, and account for concurrent writers and transaction boundaries.
 
 ```js
 export function classifyAndRouteBatch(records, requiredFields = ['id', 'updatedAt', 'amount']) {
@@ -46,6 +46,30 @@ export function classifyAndRouteBatch(records, requiredFields = ['id', 'updatedA
 | Duplicate delivery of same key | Upsert (`MERGE`) on deterministic key | Compare `updatedAt` watermark before overwriting |
 
 Always test DLQ replay on a staging partition before re-ingesting quarantined batches into production tables.
+
+## Decide What “Recovered” Means Before Retrying
+
+Consider an illustrative invoice import with records A, B and C. The sink commits A and B, then the worker loses its connection before receiving confirmation. Retrying the entire batch is reasonable only if writing A and B again produces the same business state. A new random identifier on every attempt defeats that property even when the transport message is identical. Retain the source identifier, source system and business version independently of the worker's attempt identifier.
+
+Define how out-of-order versions behave. If version 12 arrives before version 11, a late retry must not overwrite the newer value. If two different payloads share the same key and version, quarantine the conflict rather than silently selecting whichever worker finishes last. The classifier above checks required values and finite numeric amounts; it does not validate timestamp syntax, currency, duplicate keys or business-version ordering. Add those checks for the real contract before using its output as a trusted load boundary.
+
+## Keep Checkpoints and Side Effects Consistent
+
+Advance a source checkpoint only after the corresponding sink outcome is durable. Where the source checkpoint and destination write cannot share a transaction, document the replay window and reconcile committed business keys after a crash. A checkpoint saved too early can lose records; one saved late can replay them. Idempotency and reconciliation address different parts of that problem.
+
+Include downstream side effects in this analysis. An upsert may leave the table unchanged while a notification or payment request is issued twice. Give each external operation its own deduplication or reconciliation strategy. A timeout does not prove that the remote service rejected the operation; query its status when the provider supports that workflow.
+
+## A Replay Drill With Observable Acceptance Criteria
+
+Run the following exercise against isolated staging data, never by injecting failures into a customer's production load:
+
+1. Record the input count, unique business keys, accepted records and quarantined records for a fixed fixture.
+2. Stop the worker after a confirmed sink commit but before checkpoint persistence, then replay the fixture.
+3. Verify final row counts and business totals, not merely a successful job status.
+4. Replay an older version and confirm the newer destination value survives.
+5. Correct one quarantined record, retain its original error history, and verify that only the authorized correction is loaded.
+
+Alert on oldest unresolved quarantine age, retry exhaustion and reconciliation differences. Restrict access to raw failed payloads and apply retention rules because they may contain personal or commercial data. These are proposed operational checks; the executed JavaScript fixture does not establish distributed recovery, a throughput result or a service availability percentage.
 
 ## Primary references
 
