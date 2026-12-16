@@ -19,7 +19,7 @@ import { flagshipProjects } from '../app/portfolio/data';
 
 const destination = 'docs/audits/adsense';
 const origin = 'https://dattasable.com';
-const reviewedAssessments = JSON.parse(fs.readFileSync('content/editorial/reviews/assessment.json', 'utf8')).articles as {
+const reviewedAssessments = ['assessment.json', 'catalog-assessment.json'].flatMap(file => JSON.parse(fs.readFileSync('content/editorial/reviews/' + file, 'utf8')).articles) as {
   slug: string; contentHash: string; score: number; dimensions: Record<string, number>; limitations: string;
 }[];
 const sourceSlugs = new Set<string>();
@@ -89,7 +89,8 @@ const articles = mergePublishedPosts<CatalogPost>(posts, cmsRecords).map(correct
   return { slug: post.slug, title: post.title, words: text ? text.split(' ').length : 0, references: [...new Set(references)],
     paragraphs, findings, score: assessment?.score ?? null,
     dimensions: assessment?.dimensions ?? null,
-    scoreStatus: assessment ? 'REVIEWED_WITH_EXECUTION_LIMITS' : 'PENDING_MANUAL_RUBRIC_REVIEW', priority: /dp-600|dp-700|dp-800|fabric|sql|power-bi|data-quality|semantic|medallion/i.test(post.slug) ? 'P1' : 'P2' };
+    classification: !assessment ? 'UNASSESSED' : assessment.score >= 90 ? 'Excellent' : assessment.score >= 80 ? 'Strong' : assessment.score >= 65 ? 'Needs improvement' : 'Priority editorial review',
+    scoreStatus: assessment ? 'REVIEWED_WITH_EXECUTION_LIMITS' : 'PENDING_MANUAL_RUBRIC_REVIEW', priority: (assessment && assessment.score < 65) || /dp-600|dp-700|dp-800|fabric|sql|power-bi|data-quality|semantic|medallion/i.test(post.slug) ? 'P1' : 'P2' };
 });
 const repeated = new Map<string, Set<string>>();
 for (const article of articles) for (const paragraph of article.paragraphs) {
@@ -107,7 +108,7 @@ fs.writeFileSync(`${destination}/01-url-inventory.json`, JSON.stringify({ genera
 fs.writeFileSync(`${destination}/01-url-inventory.csv`, csv(rows));
 fs.writeFileSync(`${destination}/02-article-scores.csv`, csv(articles.map(article => ({
   slug: article.slug, title: article.title, words: article.words, references: article.references,
-  findings: article.findings, score: article.score, dimensions: article.dimensions, scoreStatus: article.scoreStatus, priority: article.priority,
+  findings: article.findings, score: article.score, dimensions: article.dimensions, classification: article.classification, scoreStatus: article.scoreStatus, priority: article.priority,
 }))));
 fs.writeFileSync(`${destination}/02-editorial-backlog.md`, '# Preliminary editorial backlog\n\nRepository articles only, after existing editorial corrections. Scores are awarded only for exact bodies with a recorded rubric review; automated signals do not establish factual accuracy or originality. CMS-only articles remain unassessed.\n\n' + articles.map(article => `## ${article.slug}\n\n- Priority: ${article.priority}; status: ${article.score == null ? "OPEN" : "REVIEWED_WITH_EXECUTION_LIMITS"}; score: ${article.score == null ? "pending manual assessment" : article.score + "/100 (subjective project rubric)"}.\n- Evidence: ${article.words} source-body words; ${article.references.length} HTTPS body links.\n- Review: ${article.findings.join('; ')}.\n- Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.\n- Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.\n- Effort: not estimated until factual review; benefit: more reliable practical guidance.\n`).join('\n'));
 fs.writeFileSync(`${destination}/02-content-quality-report.md`, '# Preliminary content assessment\n\n' + `Assessed structural signals for ${articles.length} repository-published articles after existing corrections. CMS-only articles are not included. ${articles.filter(article => !article.references.length).length} articles have no HTTPS links in their body. ${similarities.length} exact paragraphs occur across multiple articles. Similarity is an investigation signal, not proof of low quality. No numerical article scores have been invented.\n\n` + '## Repeated paragraphs\n\n' + similarities.map(item => `- ${item.slugs.join(', ')}: ${item.excerpt.replaceAll('\n', ' ')}`).join('\n') + '\n');

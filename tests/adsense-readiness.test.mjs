@@ -325,3 +325,29 @@ test('legacy claim corrections cover titles, excerpts, CMS-only guarantees and r
  const future = { slug: 'architecting-10m-record-fraud-sentinel', title: 'New measured study', content: '<p>New evidence and independent measurements.</p>', blocks: { version: 2 } };
  assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
 });
+
+test('legacy ROI, focus and product guidance do not present assumptions as measured facts', () => {
+ const roi = editorial.correctEditorialContent({ slug: 'case-study-workflow-automation-roi', title: 'Workflow Automation ROI: Complete Guide and Case Study Saving 400+ Hours in 2026', content: '<p>This real-world case study documents results.</p><p>A rigorous audit of this initiative confirmed savings.</p>' });
+ assert.match(roi.title, /Illustrative/);
+ assert.match(roi.content, /hypothetical assumptions/);
+ assert.doesNotMatch(roi.content, /rigorous audit.*confirmed/i);
+ const focus = editorial.correctEditorialContent({ slug: 'deep-work-protocol-technical-focus-2026', content: '<p>Deep concentration consumes glycogen and neurotransmitters rapidly.</p>' });
+ assert.doesNotMatch(focus.content, /consumes glycogen/);
+ const product = editorial.correctEditorialContent({ slug: 'data-driven-product-management-roi', content: '<p>Features utilized by less than 2% of accounts should be removed.</p>' });
+ assert.match(product.content, /not an automatic deprecation threshold/);
+ const revised = { slug: 'case-study-workflow-automation-roi', title: 'New independently documented study', excerpt: 'Preserve future author text', content: '<p>Different evidence.</p>' };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(revised))), revised);
+});
+
+test('performance guide corrections distinguish provider limits, illustrative results and lab scores', () => {
+ const hosting = editorial.correctEditorialContent({ slug: 'nextjs-vercel-cloudflare-free-stack', title: 'Vercel Cloudflare Free Stack: Complete Guide to Zero-Dollar Hosting in 2026', content: '<p>Deploy with zero monthly hosting fees.</p><p>Configure rules to cache static assets, next/image outputs, and public JSON endpoints.</p>' });
+ assert.match(hosting.content, /personal, non-commercial/);
+ assert.match(hosting.content, /Do not apply Cache Everything/);
+ assert.doesNotMatch(hosting.title, /Zero-Dollar/);
+ const study = editorial.correctEditorialContent({ slug: 'live-performance-benchmarking-2025', content: '<p>This is an empirical study evaluating throughput.</p><table><tr><td>85ms</td></tr></table>' });
+ assert.match(study.content, /illustrative, not observed platform rankings/);
+ assert.match(study.content, /85ms/);
+ const audit = editorial.correctEditorialContent({ slug: 'how-to-improve-website-performance-100-gtmetrix', content: '<p>A flawless audit grade proves performance.</p>' });
+ assert.match(audit.content, /laboratory observation/);
+ assert.match(audit.content, /does not prove/);
+});
