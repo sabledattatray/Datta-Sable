@@ -82,6 +82,16 @@
   color: #2862B0 !important;
 }
 
+/* Legacy CMS utility colors assumed a dark panel; articles use a light canvas. */
+#main-content .blog-content :is(ul, ol, li, li em) {
+  color: var(--text) !important;
+}
+
+#main-content [aria-label="Reporting scenario"] .btn-primary:is(:hover, :focus-visible) {
+  color: #fff !important;
+  background-color: #205394 !important;
+}
+
 /* TOC links follow the 16px reading size so the desktop navigation is easy to scan. */
 #main-content .blog-toc li,
 #main-content .blog-toc li a {
