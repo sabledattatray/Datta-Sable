@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:56:58.668Z",
+  "generatedAt": "2026-12-16T03:58:42.947Z",
   "scope": "Merged source inference and dated production observations. Dynamic templates are unresolved route families. Crawl does not cover authenticated routes, arbitrary queries or factual content quality.",
   "productionObservedAt": "2026-12-13T11:49:01.182Z",
   "rows": [
@@ -6666,12 +6666,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/strategic-bi-guide-india-2026",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/strategic-bi-guide-india-2026"
     },
     {
       "url": "https://dattasable.com/blog/chatgpt-for-developers-i-replaced-12-developer-tools-for-30-days",
@@ -7403,12 +7403,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/microsoft-fabric-medallion-architecture-guide",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/microsoft-fabric-medallion-architecture-guide"
     },
     {
       "url": "https://dattasable.com/blog/data-quality-frameworks",
@@ -9528,12 +9528,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/modern-bi-stack-2026",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/modern-bi-stack-2026"
     },
     {
       "url": "https://dattasable.com/blog/generative-ai-bi-dashboards",
@@ -9649,12 +9649,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/microsoft-fabric-governance-purview-guide-2026",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/microsoft-fabric-governance-purview-guide-2026"
     },
     {
       "url": "https://dattasable.com/blog/how-ai-agents-are-replacing-apps-2026",
@@ -15012,12 +15012,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/building-modular-ai-workflow-systems",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/building-modular-ai-workflow-systems"
     },
     {
       "url": "https://dattasable.com/blog/sql-deadlock-prevention-strategies",
@@ -15929,12 +15929,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/the-surgical-cockpit-bi-ux-design",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/the-surgical-cockpit-bi-ux-design"
     },
     {
       "url": "https://dattasable.com/blog/video-fabric-end-to-end",
@@ -15965,12 +15965,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/microsoft-fabric-architecture-explained-2026",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/microsoft-fabric-architecture-explained-2026"
     },
     {
       "url": "https://dattasable.com/blog/video-sql-tuning-live",
@@ -16004,12 +16004,12 @@
       "recommendedAction": "Verify relevant destination; preserve configured redirect",
       "risk": "P2",
       "verification": "production-verified",
-      "source": "next.config.ts",
+      "source": "app/blog/data.ts; lib/editorial-content.ts",
       "pageType": "article",
-      "destination": "/blog/sql-query-optimization-guide",
       "observedAt": "2026-12-13T11:49:01.182Z",
       "evidence": "HTTP GET and server-rendered HTML; no JavaScript execution or factual content certification",
-      "renderedIssues": []
+      "renderedIssues": [],
+      "destination": "/blog/sql-query-optimization-guide"
     },
     {
       "url": "https://dattasable.com/blog/what-is-seo-digital-marketing-guide",

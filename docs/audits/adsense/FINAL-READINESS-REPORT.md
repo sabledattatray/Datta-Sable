@@ -1,5 +1,7 @@
 # Current readiness decision — NOT READY
 
+**16 December superseding status:** See [current verification](24-current-verification-2026-12-16.md) and [66-requirement traceability](25-prd-traceability.md). Fresh SEO crawl: 239 routes, zero issues. Current local check: 335 tests pass. Read-only CMS: 131 published records. Security audit: zero after semver patch. **121 article rubric reviews remain pending**, so complete PRD acceptance is not established. Prior human-first reports record historical production deployments; no deployment was performed in this session. The old 61/100 below is historical and is not a current score. Any statements below about a running dev server must be independently rechecked.
+
 **14 December update:** this file preserves the 13 December checkpoint below. Seven reviewed article revisions, factual privacy corrections, default-off advertising and expanded checks are now implemented. Read [the resumed verification report](17-resumed-verification-2026-12-14.md) and the latest tracker section for current status. The 61/100 figure below has not been recomputed and must not be treated as the latest measured score.
 
 13 December 2026. This report records the present checkpoint; it does not mark the mission complete.

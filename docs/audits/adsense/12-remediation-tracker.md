@@ -44,3 +44,16 @@ This section supersedes earlier current-status descriptions while preserving bas
 - ADS-015: **VERIFIED on GitHub Actions `ubuntu-latest` CI** (`#49214079347`, commit `d96af15`). Local Windows WSL/Docker runtimes remain unavailable, so isolated Linux build, PostgreSQL and 48-view browser/accessibility checks ran in GitHub Actions `Quality gates`.
 
 Detailed evidence and current gate results: `17-resumed-verification-2026-12-14.md`.
+
+## 16 December superseding status
+
+- ADS-003: **OPEN**. Current merged assessment is 131 records, ten exact rubric assessments and 121 pending. Earlier “phase complete”/83 PASS classifications do not establish FR-009 completion. Narrow new corrections cover remaining scale/performance/consistency claims and the CMS-only deadlock guarantee; original CMS records are preserved. Wider factual review remains open.
+- ADS-002: **VERIFIED within documented scope**. Fresh read-only CMS refresh confirms 131 published records; fresh production SEO crawl checks 239 routes with zero issues. Merged 487-record inventory retains dated historical HTTP observations rather than relabeling them as fresh.
+- ADS-005: **OWNER_ACTION_REQUIRED** for account and applicable regional CMP evidence; advertising remains disabled by default.
+- ADS-006: **VERIFIED locally**, current type/lint and 335 tests pass. Editorial structure audit: 100 source records, zero errors, 81 advisory flags.
+- ADS-015: Historical Linux CI remains evidence for its historical commit only; current changed source requires a fresh CI run.
+- ADS-016 / Security / P2: npm advisory GHSA-rfgr-cjwv-66j6 affects three semver 6.3.1 entries. **VERIFIED fixed** to 6.3.2; registry audit zero findings; both lockfiles checked by expanded floor guard. No new dependency.
+- ADS-017 / Governance / P1: Stale completion/deployment statements conflicted across reports. **FIXED current summary**, with all 66 requirements traceable and outstanding editorial work explicitly OPEN. Historical evidence preserved.
+- Optional merge/noindex proposals are **not required fixes** without supporting search/content evidence. Retain existing URLs/indexability; explicit approval remains necessary if those proposals are pursued.
+
+Current source of truth: `24-current-verification-2026-12-16.md` and `25-prd-traceability.md`. No fabricated readiness score, dates or editorial certification.
