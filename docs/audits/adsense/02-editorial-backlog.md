@@ -4,9 +4,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## dp-700-exam-questions-and-scenarios
 
-- Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 3108 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 79/100 (subjective project rubric).
+- Evidence: 3291 source-body words; 9 HTTPS body links.
+- Review: Full 15-scenario body and snippets read. Official current DP-700 objectives, OneLake permissions, Direct Lake fallback, cross-workspace endpoint behavior, dependency binding, information protection, Kusto retention and Query Insights documentation reviewed. Unofficial scope and hypothetical figures explicit; corrected unconditional security, inheritance, alert-latency and optimizer statements. Fabric tenant exercises, Spark/KQL/T-SQL execution, all connector/runtime combinations and independent originality verification remain unexecuted; no exam prediction or Microsoft endorsement claimed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -1129,9 +1129,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## building-your-first-website-2025
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 973 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 61/100 (subjective project rubric).
+- Evidence: 995 source-body words; 2 HTTPS body links.
+- Review: Full body read. Corrected universal five-section layout, unsupported mobile/frame-rate claims, GitHub Pages plan/runtime assumptions, universal aria-label/alt guidance and guaranteed deployment timing. MDN accessibility and GitHub Pages documentation accessed. Example HTML reviewed textually; no complete example site deployed or inclusive-user certification performed. Repeated sections and lack of a complete working project remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -1156,18 +1156,18 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## keyboard-mastery-ctrl-shortcuts
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1005 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 58/100 (subjective project rubric).
+- Evidence: 919 source-body words; 1 HTTPS body links.
+- Review: Full body read. Corrected misleading 26-key completeness claim, app-specific Ctrl+H/editor behavior, unsupported speed multiplier and injury-prevention guarantees. Current Microsoft shortcut documentation accessed via search after old URL fetch failed. No application keyboard exercise or measured productivity experiment executed. Repeated sections and limited original worked examples remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
 
 ## mastering-marathi-typing-windows
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 986 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 59/100 (subjective project rubric).
+- Evidence: 946 source-body words; 3 HTTPS body links.
+- Review: Full body read. Corrected universal InScript exam requirement, unsupported typing speeds, layout/version assumptions, UTF-8/Unicode confusion and blanket spelling/rendering guarantees. Microsoft Indic phonetic/input-layout guidance accessed. No Windows language installation, official examination notice, timed typing test or native-language editorial certification executed. Repetitive sections remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.

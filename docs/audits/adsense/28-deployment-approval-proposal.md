@@ -2,6 +2,8 @@
 
 Prepared 16 December 2026. **Not executed.** This supersedes the old Phase 4 direct-push/rollback instructions in report 23.
 
+**17 December authorization/update:** Owner explicitly approved committing/pushing completed work and deploying it to Hostinger production. Include the subsequent reviewed implementation through `4394d02` and the current documentation update after its CI gate passes. Current pre-deployment Hostinger build is `01a274c6-4c03-7358-87cf-833ec5cdcaf3`, completed on `d5507f1`; capture the actual merged/deployed revision and outcome separately. No direct push to main, advertising enablement or AdSense submission is authorized by this deployment scope.
+
 ## Proposed change
 
 Deploy the reviewed implementation through commit **419e043517d8e5ca65451138e503d84c99e6088b** on `audit/mission-adsense-approval`, plus subsequent documentation-only evidence updates. The branch also preserves the pre-existing `34f69a3` relaunch Phase 0 documentation; no relaunch design implementation is proposed here.

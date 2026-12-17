@@ -75,3 +75,11 @@ Approvals remain deployment/merge, any optional destructive URL/indexability act
 
 - ADS-015: **VERIFIED on current implementation** `419e043`, Linux run [49799101470](https://github.com/sabledattatray/Datta-Sable/actions/runs/49799101470), including build/standalone/browser/isolated PostgreSQL/restore gates. Earlier cancelled runs are superseded, not passing evidence.
 - Current internal evidence assessment: **63/100 / NOT READY**, as itemized in report 27. This does not close FR-008/009 or the remaining original-value/owner-evidence work.
+
+## 17 December continuation
+
+- ADS-003: **OPEN**. Four additional full bodies reviewed: keyboard, Marathi input, beginner website and DP-700 practice. Exact scores 58/59/61/79; current total **20 scored / 111 pending**. Narrow factual/title corrections and primary-source references implemented; no source dates/URLs removed or broad indexability changed.
+- ADS-006: **VERIFIED locally**, 341 tests/type/lint pass, eight additional passing browser views, fresh npm and pnpm audits zero. Current implementation `4394d02` awaiting its Linux result; older `419e043` result remains dated evidence only.
+- ADS-002: Today's enforced-read-only CMS refresh confirms 131 published records, eight migrations and zero unfinished. Public crawl observations retain original dates; no production measurement is relabeled as fresh.
+- ADS-023 / Editorial accuracy / P1: Unconditional desktop/input/hosting/accessibility guidance and implied exact DP-700 exam knowledge corrected. **VERIFIED by targeted regression tests and browser gates**. Fabric platform execution and native-language/actual application exercises remain explicitly unexecuted.
+- Owner explicitly authorized committing/pushing completed changes and deploying to **dattasable.com** production on 17 December. This satisfies the technical deployment/merge approval gate for the current work. No AdSense review, advertising opt-in, material legal/CMP change or destructive URL decision is included. Record actual deployment outcome separately.
