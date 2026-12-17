@@ -351,3 +351,18 @@ test('performance guide corrections distinguish provider limits, illustrative re
  assert.match(audit.content, /laboratory observation/);
  assert.match(audit.content, /does not prove/);
 });
+
+test('desktop and beginner guides keep application, assessment and hosting scope explicit', () => {
+ const keys = editorial.correctEditorialContent({ slug: 'keyboard-mastery-ctrl-shortcuts', title: 'Keyboard Mastery Ctrl Shortcuts: Complete Guide to 26 Essential Productivity Keys in 2026', content: '<p>This covers all twenty-six CTRL key combinations.</p><p>In VS Code and SSMS, CTRL + F opens search.</p>' });
+ assert.doesNotMatch(keys.title, /26/);
+ assert.match(keys.content, /application-specific/);
+ assert.match(keys.content, /SSMS has its own shortcut scheme/);
+ const marathi = editorial.correctEditorialContent({ slug: 'mastering-marathi-typing-windows', content: '<p>The InScript keyboard is mandatory for all examinations.</p><p>This layout can achieve speeds exceeding 65 words per minute.</p>' });
+ assert.match(marathi.content, /actual current notice/);
+ assert.doesNotMatch(marathi.content, /speeds exceeding 65/);
+ const web = editorial.correctEditorialContent({ slug: 'building-your-first-website-2025', content: '<p>Publish from a public or private GitHub repository for free.</p><p>Ensure all interactive buttons contain descriptive aria-labels.</p>' });
+ assert.match(web.content, /depends on the account plan/);
+ assert.match(web.content, /not a required attribute on every button/);
+ const future = { slug: 'keyboard-mastery-ctrl-shortcuts', title: 'A newly measured keyboard study', content: '<p>Different original observations.</p>' };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
+});

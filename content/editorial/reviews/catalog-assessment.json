@@ -124,6 +124,63 @@
       "score": 53,
       "classification": "Priority editorial review",
       "limitations": "Full body read. GTmetrix methodology and web.dev Vitals accessed. Fixed universal score thresholds, permanent-score guarantees and fixed compression/latency claims. Sample font values remain illustrative; no GTmetrix run, before/after device comparison or independent retention result executed."
+    },
+    {
+      "slug": "keyboard-mastery-ctrl-shortcuts",
+      "reviewedTitle": "Windows Shortcuts: Selected Editing, Spreadsheet and Browser Examples",
+      "contentHash": "56ca32cb89c6ef975bb989a865005a5a03b5c1e636384353d0f9f327169b9d3d",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 7,
+        "userUsefulness": 14,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 8,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 58,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected misleading 26-key completeness claim, app-specific Ctrl+H/editor behavior, unsupported speed multiplier and injury-prevention guarantees. Current Microsoft shortcut documentation accessed via search after old URL fetch failed. No application keyboard exercise or measured productivity experiment executed. Repeated sections and limited original worked examples remain."
+    },
+    {
+      "slug": "mastering-marathi-typing-windows",
+      "reviewedTitle": "Marathi Input on Windows: Phonetic, InScript and Unicode Checks",
+      "contentHash": "4103ac2692664d800d1370ee0bca9d07402bfaedd05ee05540a254e47612bebc",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 15,
+        "technicalAccuracy": 9,
+        "practicalImplementation": 8,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 59,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected universal InScript exam requirement, unsupported typing speeds, layout/version assumptions, UTF-8/Unicode confusion and blanket spelling/rendering guarantees. Microsoft Indic phonetic/input-layout guidance accessed. No Windows language installation, official examination notice, timed typing test or native-language editorial certification executed. Repetitive sections remain."
+    },
+    {
+      "slug": "building-your-first-website-2025",
+      "reviewedTitle": "Your First Static Website: HTML, Layout, Accessibility and Publishing",
+      "contentHash": "79ec354c74b0e1b0f07947cd107023e52b36af3ed27895b98876d37ef7b53548",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 15,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 9,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 61,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected universal five-section layout, unsupported mobile/frame-rate claims, GitHub Pages plan/runtime assumptions, universal aria-label/alt guidance and guaranteed deployment timing. MDN accessibility and GitHub Pages documentation accessed. Example HTML reviewed textually; no complete example site deployed or inclusive-user certification performed. Repeated sections and lack of a complete working project remain."
     }
   ]
 }
