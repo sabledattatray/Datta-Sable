@@ -366,3 +366,12 @@ test('desktop and beginner guides keep application, assessment and hosting scope
  const future = { slug: 'keyboard-mastery-ctrl-shortcuts', title: 'A newly measured keyboard study', content: '<p>Different original observations.</p>' };
  assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
 });
+
+test('DP-700 practice does not predict exam items or universal security/fallback behavior', () => {
+ const out = editorial.correctEditorialContent({ slug: 'dp-700-exam-questions-and-scenarios', title: 'DP-700 Exam Questions: 15 Microsoft Fabric Scenarios', content: '<p>This covers the exact decision patterns tested on DP-700 with exam-calibrated scenarios.</p><p>Correct Answer: B. Exceeding Direct Lake guardrails always forces fallback.</p><ul><li>A. Create a OneLake Shortcut inside Sales_WH\'s SQL endpoint.</li></ul>' });
+ assert.match(out.title, /Unofficial/);
+ assert.match(out.content, /not Microsoft exam questions/);
+ assert.match(out.content, /Direct Lake on OneLake does not support that fallback/);
+ assert.match(out.content, /shortcut to the remote table in a lakehouse/);
+ assert.doesNotMatch(out.content, /Correct Answer:|inside Sales_WH/);
+});

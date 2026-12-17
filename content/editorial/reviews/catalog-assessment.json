@@ -181,6 +181,25 @@
       "score": 61,
       "classification": "Priority editorial review",
       "limitations": "Full body read. Corrected universal five-section layout, unsupported mobile/frame-rate claims, GitHub Pages plan/runtime assumptions, universal aria-label/alt guidance and guaranteed deployment timing. MDN accessibility and GitHub Pages documentation accessed. Example HTML reviewed textually; no complete example site deployed or inclusive-user certification performed. Repeated sections and lack of a complete working project remain."
+    },
+    {
+      "slug": "dp-700-exam-questions-and-scenarios",
+      "reviewedTitle": "DP-700 Practice: 15 Unofficial Fabric Architecture Scenarios",
+      "contentHash": "f97528a4678e962e32dff09f9ceebc516c6de110e7c93a33f4d820574f8e5bf6",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 11,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 8,
+        "authorTransparency": 4,
+        "readabilityStructure": 4
+      },
+      "score": 79,
+      "classification": "Needs improvement",
+      "limitations": "Full 15-scenario body and snippets read. Official current DP-700 objectives, OneLake permissions, Direct Lake fallback, cross-workspace endpoint behavior, dependency binding, information protection, Kusto retention and Query Insights documentation reviewed. Unofficial scope and hypothetical figures explicit; corrected unconditional security, inheritance, alert-latency and optimizer statements. Fabric tenant exercises, Spark/KQL/T-SQL execution, all connector/runtime combinations and independent originality verification remain unexecuted; no exam prediction or Microsoft endorsement claimed."
     }
   ]
 }
