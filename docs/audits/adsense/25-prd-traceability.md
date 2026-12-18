@@ -1,6 +1,6 @@
 # PRD acceptance traceability — 16 December 2026
 
-All 66 identifiers are accounted for. A report link establishes audit coverage, not acceptance. Historical reports must be read with the current checkpoint. No unverified requirement receives full credit.
+18 December count update: 20 exact-body assessments and 111 pending; report 30 tracks the security release. All 66 identifiers are accounted for. A report link establishes audit coverage, not acceptance. Historical reports must be read with the current checkpoint. No unverified requirement receives full credit.
 
 | Requirement | Description | Current status | Evidence |
 |---|---|---|---|
@@ -11,12 +11,12 @@ All 66 identifiers are accounted for. A report link establishes audit coverage, 
 | FR-005 | Classify every URL | PARTIAL — audit and limitations documented | [Evidence](01-indexability-report.md) |
 | FR-006 | Detect problematic URL patterns | PARTIAL — audit and limitations documented | [Evidence](01-indexability-report.md) |
 | FR-007 | Generate machine-readable inventory | VERIFIED — repository evidence | [Evidence](01-indexability-report.md) |
-| FR-008 | Audit all published articles | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
-| FR-009 | Article-level quality scoring | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
+| FR-008 | Audit all published articles | OPEN — 20 exact rubric reviews; 111 pending | [Evidence](02-content-quality-report.md) |
+| FR-009 | Article-level quality scoring | OPEN — 20 exact rubric reviews; 111 pending | [Evidence](02-content-quality-report.md) |
 | FR-010 | Detect generic content patterns | PARTIAL — audit and limitations documented | [Evidence](02-content-quality-report.md) |
-| FR-011 | Identify original contribution opportunities | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
-| FR-012 | Prioritize existing high-value content | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
-| FR-013 | Establish editorial improvement backlog | OPEN — 16 exact rubric reviews; 115 pending | [Evidence](02-content-quality-report.md) |
+| FR-011 | Identify original contribution opportunities | OPEN — 20 exact rubric reviews; 111 pending | [Evidence](02-content-quality-report.md) |
+| FR-012 | Prioritize existing high-value content | OPEN — 20 exact rubric reviews; 111 pending | [Evidence](02-content-quality-report.md) |
+| FR-013 | Establish editorial improvement backlog | OPEN — 20 exact rubric reviews; 111 pending | [Evidence](02-content-quality-report.md) |
 | FR-014 | Audit locale architecture | PARTIAL — audit and limitations documented | [Evidence](03-multilingual-quality-report.md) |
 | FR-015 | Detect incomplete localized pages | PARTIAL — audit and limitations documented | [Evidence](03-multilingual-quality-report.md) |
 | FR-016 | Implement locale-specific indexability controls | NOT APPLICABLE to discovered English-only route architecture; no broad change | [Evidence](03-multilingual-quality-report.md) |

@@ -87,3 +87,6 @@ Approvals remain deployment/merge, any optional destructive URL/indexability act
 ## 18 December security continuation
 
 - ADS-024 / Security / P1: New owner-reported Next.js, sanitize-html and launder advisories. **PATCHED IN BOTH LOCKFILES / release verification pending**: 15.5.31, 2.19.0 and 1.7.3 respectively. Fresh pnpm registry audit zero; enforce patched floors. See report 30. Production still on d5507f1 at the initial read; do not treat local remediation as deployed or as a cleared Hostinger scan. Existing deployment authorization remains valid.
+
+- ADS-024: **VERIFIED DEPLOYED** via PR #18 / merge 8dd72c2 / Hostinger build 01a28741-3de6-7bce-8a27-838b6e2bae82 completed. Hostinger now returns zero findings; npm/pnpm zero; full Linux and local checks pass.
+- ADS-025 / Sitemap / P2: Production check caught two expanded, indexable guides still in the old retired-URL exclusion list. **FIXED locally / follow-up deployment pending**, only the two stale entries removed. Existing sitemap regression now covers their inclusion plus continued thin/retired exclusions; 30 targeted tests pass.

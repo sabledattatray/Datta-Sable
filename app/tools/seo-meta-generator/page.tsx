@@ -222,7 +222,7 @@ export default function SEOMetaGenerator() {
                       {copiedType === 'schema' ? <Check size={16} /> : <Copy size={16} />}
                     </button>
                   </div>
-                  <pre className="p-4 bg-[var(--bg)] rounded border border-[var(--border)] overflow-x-auto text-xs mono text-[var(--muted)] leading-relaxed h-48">
+                  <pre tabIndex={0} aria-label="Generated JSON-LD schema" className="p-4 bg-[var(--bg)] rounded border border-[var(--border)] overflow-x-auto text-xs mono text-[var(--muted)] leading-relaxed h-48">
                     {schema}
                   </pre>
                 </div>
