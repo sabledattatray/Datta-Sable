@@ -1,0 +1,205 @@
+{
+  "scope": "Individually read exact current catalog bodies; low scores and unresolved deficiencies retained. Subjective PRD rubric, not a Google score or factual certification.",
+  "maxima": [
+    20,
+    20,
+    15,
+    15,
+    10,
+    10,
+    5,
+    5
+  ],
+  "articles": [
+    {
+      "slug": "case-study-workflow-automation-roi",
+      "reviewedTitle": "Workflow Automation ROI: An Illustrative Logistics Cost Model",
+      "contentHash": "c5bc3ef5f45d22798790a335eb3c648be83daa2fa2ff09fcbef16da2894f1474",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 7,
+        "userUsefulness": 15,
+        "technicalAccuracy": 8,
+        "practicalImplementation": 8,
+        "evidenceReferences": 3,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 54,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Cost model arithmetic reviewed; Python example only matches keys and does not verify amounts or duplicate-cardinality. Unsupported client/audit framing qualified. Repeated sections and unspecific McKinsey links still require substantive editing; no Python execution or client logs attested."
+    },
+    {
+      "slug": "deep-work-protocol-technical-focus-2026",
+      "reviewedTitle": "Deep Work Protocol: Complete Guide to Engineering Cognitive Focus in 2026",
+      "contentHash": "6c35363286dce60de913c766161bf029c3224e4956327a517a10584d3894de93",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 12,
+        "technicalAccuracy": 7,
+        "practicalImplementation": 5,
+        "evidenceReferences": 4,
+        "editorialCompleteness": 5,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 48,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Unsupported biological timing and neurotransmitter statements qualified; practical scheduling remains illustrative. Repeated sections, universal productivity promises and remaining broad research links need further editing. GitLab communication guidance accessed; no neurological or productivity experiment executed."
+    },
+    {
+      "slug": "data-driven-product-management-roi",
+      "reviewedTitle": "Data-Driven Product Management ROI: Complete 2026 Guide to Analytics Success",
+      "contentHash": "6e602c32eae7bf0be5aceeadd9ea26ef0c63d364745de9cc9073588da246a59f",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 14,
+        "technicalAccuracy": 9,
+        "practicalImplementation": 7,
+        "evidenceReferences": 4,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 55,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Fixed automatic low-usage deprecation rule and invalid inference from unrelated percentages. Repeated topic sections, general references and lack of a worked experiment/financial fixture remain. No product experiment or client financial outcome attested."
+    },
+    {
+      "slug": "nextjs-vercel-cloudflare-free-stack",
+      "reviewedTitle": "Vercel and Cloudflare: Check Plan Limits, Caching and Origin Security",
+      "contentHash": "adadd0b95e539066d47ddc63fc26cc5f9411d92fdd6f99d56a399fc473df93a3",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 15,
+        "technicalAccuracy": 9,
+        "practicalImplementation": 7,
+        "evidenceReferences": 5,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 57,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected free-commercial-hosting claims, cache safety, mutual-TLS confusion and fixed quotas/latency promises. Vercel Hobby documentation accessed. Remaining repeated sections and version-specific proxy/ISR instructions need a real staged deployment test; no cache-hit, cost or latency measurement executed."
+    },
+    {
+      "slug": "live-performance-benchmarking-2025",
+      "reviewedTitle": "Planning Reproducible Web and Analytics Performance Benchmarks",
+      "contentHash": "1bb75b53c331a15a8020bff49f975b32e1ac051210bfa72431cd0cffaace54c9",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 6,
+        "userUsefulness": 13,
+        "technicalAccuracy": 7,
+        "practicalImplementation": 6,
+        "evidenceReferences": 4,
+        "editorialCompleteness": 5,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 48,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Historical query-count/concurrency/platform figures now explicitly illustrative; no reproducible historical logs supplied. Fixed unsupported HTTP/3 latency and comparative claims. Broad tuning suggestions and repeated sections need engine-specific review and a real dataset/test harness before numerical conclusions."
+    },
+    {
+      "slug": "how-to-improve-website-performance-100-gtmetrix",
+      "reviewedTitle": "How to Interpret GTmetrix Reports and Test Performance Changes",
+      "contentHash": "fc779a23fbac15dbb21264d0a78b812fbb14b9c964bdcaef9c869bf085e21149",
+      "assessedAt": "2026-12-16",
+      "dimensions": {
+        "originalContribution": 7,
+        "userUsefulness": 13,
+        "technicalAccuracy": 9,
+        "practicalImplementation": 7,
+        "evidenceReferences": 5,
+        "editorialCompleteness": 5,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 53,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. GTmetrix methodology and web.dev Vitals accessed. Fixed universal score thresholds, permanent-score guarantees and fixed compression/latency claims. Sample font values remain illustrative; no GTmetrix run, before/after device comparison or independent retention result executed."
+    },
+    {
+      "slug": "keyboard-mastery-ctrl-shortcuts",
+      "reviewedTitle": "Windows Shortcuts: Selected Editing, Spreadsheet and Browser Examples",
+      "contentHash": "56ca32cb89c6ef975bb989a865005a5a03b5c1e636384353d0f9f327169b9d3d",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 7,
+        "userUsefulness": 14,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 8,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 58,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected misleading 26-key completeness claim, app-specific Ctrl+H/editor behavior, unsupported speed multiplier and injury-prevention guarantees. Current Microsoft shortcut documentation accessed via search after old URL fetch failed. No application keyboard exercise or measured productivity experiment executed. Repeated sections and limited original worked examples remain."
+    },
+    {
+      "slug": "mastering-marathi-typing-windows",
+      "reviewedTitle": "Marathi Input on Windows: Phonetic, InScript and Unicode Checks",
+      "contentHash": "4103ac2692664d800d1370ee0bca9d07402bfaedd05ee05540a254e47612bebc",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 15,
+        "technicalAccuracy": 9,
+        "practicalImplementation": 8,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 59,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected universal InScript exam requirement, unsupported typing speeds, layout/version assumptions, UTF-8/Unicode confusion and blanket spelling/rendering guarantees. Microsoft Indic phonetic/input-layout guidance accessed. No Windows language installation, official examination notice, timed typing test or native-language editorial certification executed. Repetitive sections remain."
+    },
+    {
+      "slug": "building-your-first-website-2025",
+      "reviewedTitle": "Your First Static Website: HTML, Layout, Accessibility and Publishing",
+      "contentHash": "79ec354c74b0e1b0f07947cd107023e52b36af3ed27895b98876d37ef7b53548",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 8,
+        "userUsefulness": 15,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 9,
+        "evidenceReferences": 6,
+        "editorialCompleteness": 6,
+        "authorTransparency": 3,
+        "readabilityStructure": 4
+      },
+      "score": 61,
+      "classification": "Priority editorial review",
+      "limitations": "Full body read. Corrected universal five-section layout, unsupported mobile/frame-rate claims, GitHub Pages plan/runtime assumptions, universal aria-label/alt guidance and guaranteed deployment timing. MDN accessibility and GitHub Pages documentation accessed. Example HTML reviewed textually; no complete example site deployed or inclusive-user certification performed. Repeated sections and lack of a complete working project remain."
+    },
+    {
+      "slug": "dp-700-exam-questions-and-scenarios",
+      "reviewedTitle": "DP-700 Practice: 15 Unofficial Fabric Architecture Scenarios",
+      "contentHash": "f97528a4678e962e32dff09f9ceebc516c6de110e7c93a33f4d820574f8e5bf6",
+      "assessedAt": "2026-12-17",
+      "dimensions": {
+        "originalContribution": 16,
+        "userUsefulness": 18,
+        "technicalAccuracy": 10,
+        "practicalImplementation": 11,
+        "evidenceReferences": 8,
+        "editorialCompleteness": 8,
+        "authorTransparency": 4,
+        "readabilityStructure": 4
+      },
+      "score": 79,
+      "classification": "Needs improvement",
+      "limitations": "Full 15-scenario body and snippets read. Official current DP-700 objectives, OneLake permissions, Direct Lake fallback, cross-workspace endpoint behavior, dependency binding, information protection, Kusto retention and Query Insights documentation reviewed. Unofficial scope and hypothetical figures explicit; corrected unconditional security, inheritance, alert-latency and optimizer statements. Fabric tenant exercises, Spark/KQL/T-SQL execution, all connector/runtime combinations and independent originality verification remain unexecuted; no exam prediction or Microsoft endorsement claimed."
+    }
+  ]
+}

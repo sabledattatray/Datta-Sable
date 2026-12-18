@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { FileJson, Copy, Check, ArrowLeft, Settings, Code, Globe } from 'lucide-react';
 import Link from 'next/link';
+import { knownPublicationDate } from '@/lib/article-publication-date';
 
 const SCHEMA_TYPES = [
   { id: 'article', label: 'Article / Blog', icon: '📝' },
@@ -21,7 +22,7 @@ export default function SchemaForge() {
     url: '',
     author: 'Datta Sable',
     imageUrl: '',
-    datePublished: new Date().toISOString().split('T')[0]
+    datePublished: ''
   });
   const [schema, setSchema] = useState('');
   const [copied, setCopied] = useState(false);
@@ -38,18 +39,21 @@ export default function SchemaForge() {
       jsonLd["author"] = { "@type": "Person", "name": formData.author };
       jsonLd["url"] = formData.url;
       jsonLd["image"] = formData.imageUrl;
-      jsonLd["datePublished"] = formData.datePublished;
+      jsonLd["datePublished"] = knownPublicationDate(formData.datePublished);
     } else if (type === 'video') {
       jsonLd["@type"] = "VideoObject";
       jsonLd["name"] = formData.title || "Video Name";
       jsonLd["description"] = formData.description;
       jsonLd["thumbnailUrl"] = formData.imageUrl;
-      jsonLd["uploadDate"] = formData.datePublished;
+      jsonLd["uploadDate"] = knownPublicationDate(formData.datePublished);
     } else if (type === 'product') {
       jsonLd["@type"] = "Product";
       jsonLd["name"] = formData.title;
       jsonLd["description"] = formData.description;
       jsonLd["image"] = formData.imageUrl;
+    } else if (type === 'breadcrumb') {
+      jsonLd["@type"] = 'BreadcrumbList';
+      jsonLd["itemListElement"] = [{ '@type': 'ListItem', position: 1, name: formData.title || 'Page name', item: formData.url }];
     }
 
     setSchema(JSON.stringify(jsonLd, null, 2));
@@ -70,7 +74,7 @@ export default function SchemaForge() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Navbar />
       
-      <main className="boxed-wrapper" style={{ marginBottom: '80px' }}>
+      <div className="boxed-wrapper" style={{ marginBottom: '80px' }}>
         <section className="section" style={{ paddingTop: 'clamp(6rem, 10vw, 8rem)' }}>
           <div className="container">
             <Link 
@@ -119,8 +123,9 @@ export default function SchemaForge() {
 
                   <div className="flex flex-col gap-6">
                     <div>
-                      <label className="text-xs mono uppercase text-[var(--muted)] block mb-2">Headline / Name</label>
+                      <label htmlFor="schema-title" className="text-xs mono uppercase text-[var(--muted)] block mb-2">Headline / Name</label>
                       <input 
+                        id="schema-title"
                         name="title"
                         value={formData.title}
                         onChange={handleInputChange}
@@ -128,8 +133,9 @@ export default function SchemaForge() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs mono uppercase text-[var(--muted)] block mb-2">Description</label>
+                      <label htmlFor="schema-description" className="text-xs mono uppercase text-[var(--muted)] block mb-2">Description</label>
                       <textarea 
+                        id="schema-description"
                         name="description"
                         value={formData.description}
                         onChange={handleInputChange}
@@ -137,14 +143,28 @@ export default function SchemaForge() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs mono uppercase text-[var(--muted)] block mb-2">Image URL</label>
+                      <label htmlFor="schema-image" className="text-xs mono uppercase text-[var(--muted)] block mb-2">Image URL</label>
                       <input 
+                        id="schema-image"
                         name="imageUrl"
                         value={formData.imageUrl}
                         onChange={handleInputChange}
                         className="w-full bg-[var(--bg)] border border-[var(--border)] p-3 rounded text-sm focus:border-[var(--accent)] outline-none"
                       />
                     </div>
+                    <div>
+                      <label htmlFor="schema-url" className="text-xs mono uppercase text-[var(--muted)] block mb-2">Page URL</label>
+                      <input id="schema-url" type="url" name="url" value={formData.url} onChange={handleInputChange} className="w-full bg-[var(--bg)] border border-[var(--border)] p-3 rounded text-sm" />
+                    </div>
+                    {type === 'article' && <div>
+                      <label htmlFor="schema-author" className="text-xs mono uppercase text-[var(--muted)] block mb-2">Author</label>
+                      <input id="schema-author" name="author" value={formData.author} onChange={handleInputChange} className="w-full bg-[var(--bg)] border border-[var(--border)] p-3 rounded text-sm" />
+                    </div>}
+                    {(type === 'article' || type === 'video') && <div>
+                      <label htmlFor="schema-date" className="text-xs mono uppercase text-[var(--muted)] block mb-2">{type === 'video' ? 'Actual video upload date' : 'Original publication date'}</label>
+                      <input id="schema-date" type="date" name="datePublished" value={formData.datePublished} onChange={handleInputChange} className="w-full bg-[var(--bg)] border border-[var(--border)] p-3 rounded text-sm" />
+                      <p className="text-sm text-[var(--muted)] mt-2">Use a verified date. This draft omits unknown dates; complete the selected schema’s required fields before publishing.</p>
+                    </div>}
                   </div>
                 </div>
               </div>
@@ -175,14 +195,14 @@ export default function SchemaForge() {
                     <h4 className="mono text-xs uppercase tracking-widest text-[var(--muted)]">Rich_Snippet_Impact</h4>
                   </div>
                   <p className="text-xs mono text-[var(--muted)] leading-relaxed">
-                    Structured data helps Google crawlers index your content with more context, often leading to visual enhancements (Rich Snippets) in search results which significantly improve Click-Through Rate.
+                    Structured data describes your visible content. This tool creates a draft; check the selected type’s required fields and validate it before publishing. Rich results and higher click-through rates are not guaranteed.
                   </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
             <section style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', padding: '5rem 0', marginTop: '4rem' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 2rem' }}>

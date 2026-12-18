@@ -7,3 +7,8 @@ Browser scans found inline links that depended on color alone. `app/accessible-b
 Evidence: `output/adsense-browser.json`, reproducible `scripts/verify-adsense-browser.cjs`. No full-site accessibility, assistive-technology or keyboard-dialog certification is implied. Shared CSS can affect additional inline links and should be included in wider visual review.
 
 No fresh Lighthouse, CrUX, Search Console field LCP/INP/CLS, or production performance regression measurements are available. The font fix eliminates an external build fetch; no numerical runtime speedup is claimed. The Open MIS page now avoids unsupported benchmark and privacy guarantees.
+# 16 December verification addendum
+
+Current bounded browser evidence: 32 local views across 16 routes at 360/1440px pass HTTP/H1/layout/axe/page-error/ad-request assertions (`output/adsense-dec16-browser-final.json`, `output/adsense-dec16-tool-guides-browser-final.json`, `output/adsense-dec16-six-claims-browser.json`). These include the two expanded guides, six additionally corrected guides and schema/meta tools. Three schema date/breadcrumb interactions also pass. Initial failed scans are retained and must not be counted as passing runs.
+
+Search Console root URL-prefix property was inspected directly and showed good mobile Core Web Vitals URL coverage. This establishes a bounded account report, not metric-level verification of every route or desktop coverage. No fresh Lighthouse score, field INP value, or universal performance improvement is claimed. Full manual assistive-technology review remains open. See `26-account-and-search-verification.md` and `27-current-readiness-and-approvals.md` for current limitations.

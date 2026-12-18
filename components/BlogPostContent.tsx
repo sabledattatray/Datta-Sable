@@ -13,72 +13,7 @@ import BlockRenderer from '@/components/editor/BlockRenderer';
 import { useTheme } from '@/components/ThemeProvider';
 import DiagramRenderer from '@/components/blog/interactive/DiagramRenderer';
 
-const parseSafeDate = (dateStr: any, fallbackStr?: any): string => {
-  const fallbackDate = "2026-01-01T00:00:00.000Z";
-  
-  // Choose the best available date string
-  const rawTarget = (dateStr && String(dateStr).trim()) || (fallbackStr && String(fallbackStr).trim()) || "";
-  if (!rawTarget) return fallbackDate;
-
-  // 1. If it's already a full ISO string (contains 'T' and 'Z'), or ends with 'Z'
-  if (rawTarget.includes('T') || rawTarget.endsWith('Z')) {
-    const d = new Date(rawTarget);
-    if (!isNaN(d.getTime())) {
-      return d.toISOString();
-    }
-  }
-
-  // 2. Parse text date format like "Jun 20, 2026" or "20 Jun 2026"
-  try {
-    const parts = rawTarget.split(/[\s,]+/);
-    if (parts.length >= 3) {
-      const months: Record<string, number> = {
-        jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
-        jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
-        january: 0, february: 1, march: 2, april: 3, june: 5,
-        july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
-      };
-      
-      let monthIndex = -1;
-      let day = -1;
-      let year = -1;
-      
-      for (const part of parts) {
-        const lowerPart = part.toLowerCase();
-        if (lowerPart in months) {
-          monthIndex = months[lowerPart];
-        } else if (/^\d{4}$/.test(part)) {
-          year = parseInt(part, 10);
-        } else if (/^\d{1,2}$/.test(part.replace(/(st|nd|rd|th)$/i, ''))) {
-          day = parseInt(part.replace(/(st|nd|rd|th)$/i, ''), 10);
-        }
-      }
-      
-      if (monthIndex !== -1 && day !== -1 && year !== -1) {
-        return new Date(Date.UTC(year, monthIndex, day)).toISOString();
-      }
-    }
-  } catch {
-    // ignore
-  }
-
-  // 3. Match standard numeric formats like YYYY-MM-DD or YYYY/MM/DD
-  const match = rawTarget.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-  if (match) {
-    const year = parseInt(match[1], 10);
-    const month = parseInt(match[2], 10) - 1; // 0-based index
-    const day = parseInt(match[3], 10);
-    return new Date(Date.UTC(year, month, day)).toISOString();
-  }
-
-  // Fallback to standard JS parsing
-  const d = new Date(rawTarget);
-  if (!isNaN(d.getTime())) {
-    return d.toISOString();
-  }
-
-  return fallbackDate;
-};
+import { knownPublicationDate } from '@/lib/article-publication-date';
 
 interface Post {
   slug: string;
@@ -527,8 +462,8 @@ export default function BlogPostContent({
                 "width": 1200,
                 "height": 630
               },
-              "datePublished": parseSafeDate(post.date, post.createdAt),
-              "dateModified": parseSafeDate(post.updatedAt || post.date, post.createdAt),
+              "datePublished": knownPublicationDate(post.date),
+              "dateModified": knownPublicationDate(post.updatedAt || post.date),
               // Reference shared Person node — defined once in root layout
               "author": { "@id": "https://dattasable.com/#person" },
               // Reference shared Organization node — defined once in root layout
@@ -579,60 +514,7 @@ export default function BlogPostContent({
           }}
         />
 
-        {/* ── VideoObject Schema (SEO) ── */}
-        {(() => {
-          // 1. Check for YouTube
-          const youtubeMatch = post.content.match(/youtube\.com\/embed\/([^"?\s]+)/);
-          const youtubeId = youtubeMatch ? youtubeMatch[1] : null;
-          
-          // 2. Check for local video
-          const localVideoMatch = post.content.match(/src="([^"]+\.(mp4|webm|ogg))"/);
-          const localVideoUrl = localVideoMatch ? localVideoMatch[1] : null;
-
-          if (youtubeId || localVideoUrl) {
-            // Helper to clean up video URLs
-            const getAbsoluteUrl = (url: string) => {
-              if (url.startsWith('http')) return url;
-              return `https://dattasable.com${url.startsWith('/') ? '' : '/'}${url}`;
-            };
-
-            const videoData = {
-              "@context": "https://schema.org",
-              "@type": "VideoObject",
-              "name": post.title,
-              "description": post.excerpt || `Video presentation for ${post.title}`,
-              "thumbnailUrl": youtubeId 
-                ? [
-                    `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`, 
-                    `https://img.youtube.com/vi/${youtubeId}/sddefault.jpg`,
-                    `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
-                  ]
-                : [getAbsoluteUrl(post.image || "/images/og-main.webp")],
-              "uploadDate": parseSafeDate(post.date, post.createdAt),
-              "embedUrl": youtubeId ? `https://www.youtube.com/embed/${youtubeId}` : getAbsoluteUrl(localVideoUrl || ''),
-              "contentUrl": localVideoUrl ? getAbsoluteUrl(localVideoUrl) : undefined,
-              "duration": "PT5M", // Default duration for SEO richness
-              "interactionStatistic": {
-                "@type": "InteractionCounter",
-                "interactionType": { "@type": "WatchAction" },
-                "userInteractionCount": 1250
-              },
-              "potentialAction": localVideoUrl ? {
-                "@type": "SeekToAction",
-                "target": `${getAbsoluteUrl(localVideoUrl)}?t={seek_to_second_number}`,
-                "startOffset-input": "required name=seek_to_second_number"
-              } : undefined
-            };
-
-            return (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(videoData) }}
-              />
-            );
-          }
-          return null;
-        })()}
+        {/* Video markup requires verified upload date, duration and media metadata. */}
         </div>
       </div>
     </>

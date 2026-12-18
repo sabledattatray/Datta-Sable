@@ -246,8 +246,8 @@
     {
       "slug": "self-healing-etl-pipelines",
       "reviewedTitle": "Self-Healing ETL Pipelines: Idempotent Merges, Backoff & Dead-Letter Queues",
-      "contentHash": "dc17d4d7fcd1eda09008d042020a2ea003ca30f68e3c836166edee5f15cb12cf",
-      "assessedAt": "2026-12-14",
+      "contentHash": "c7e5db516f59e6aa7e5e8020c673327bc3d9edfd8f41ab81a77a3dcb7bf46ff1",
+      "assessedAt": "2026-12-16",
       "dimensions": {
         "originalContribution": 17,
         "userUsefulness": 18,
@@ -266,7 +266,7 @@
         "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
         "practicalImplementation": "tests/reviewed-article-examples.test.mjs and explicit checklist steps; only identified fixtures executed.",
         "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
-        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "editorialCompleteness": "Substantive replay/reconciliation or vendor-evaluation criteria reviewed on 16 December; existing eligibility preserved without changing the global rule.",
         "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
         "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
       },
@@ -275,8 +275,8 @@
     {
       "slug": "gartner-magic-quadrant-2026-bi",
       "reviewedTitle": "Evaluating Enterprise BI Platforms Beyond Magic Quadrant Labels",
-      "contentHash": "4541a66e6606fbc6c1223186d46ca7e0234eec9ddd0216d0c1cd2343daf5149a",
-      "assessedAt": "2026-12-14",
+      "contentHash": "c491dd77a211c720bc48344bf846d31a701773f92638205bf9e14e334247e382",
+      "assessedAt": "2026-12-16",
       "dimensions": {
         "originalContribution": 16,
         "userUsefulness": 18,
@@ -295,11 +295,11 @@
         "technicalAccuracy": "Selected primary vendor/framework sources checked; deductions retained for unexecuted platform-specific behavior.",
         "practicalImplementation": "tests/reviewed-article-examples.test.mjs and explicit checklist steps; only identified fixtures executed.",
         "evidenceReferences": "Primary reference links visible in the article; no claim that all external content is permanently current.",
-        "editorialCompleteness": "Title/body alignment, explicit scope, limitations, references and guarded revision assessed.",
+        "editorialCompleteness": "Substantive replay/reconciliation or vendor-evaluation criteria reviewed on 16 December; existing eligibility preserved without changing the global rule.",
         "authorTransparency": "Uses existing actual author profile and AI-assistance disclosure; credentials not independently verified.",
         "readabilityStructure": "Topic-specific headings, short sections and worked examples reviewed."
       },
-      "limitations": "Vendor-evaluation framework checked against primary Gartner methodology and Microsoft documentation; does not reproduce paywalled Magic Quadrant rankings."
+      "limitations": "Practical evaluation checklist reviewed; Gartner methodology URL could not be fetched on 16 December. No paywalled positions, current vendor ranking, pricing result or executed multi-vendor evaluation is claimed."
     }
   ]
 }

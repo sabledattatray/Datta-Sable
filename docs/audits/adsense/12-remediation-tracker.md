@@ -44,3 +44,46 @@ This section supersedes earlier current-status descriptions while preserving bas
 - ADS-015: **VERIFIED on GitHub Actions `ubuntu-latest` CI** (`#49214079347`, commit `d96af15`). Local Windows WSL/Docker runtimes remain unavailable, so isolated Linux build, PostgreSQL and 48-view browser/accessibility checks ran in GitHub Actions `Quality gates`.
 
 Detailed evidence and current gate results: `17-resumed-verification-2026-12-14.md`.
+
+## 16 December superseding status
+
+- ADS-003: **OPEN**. Current merged assessment is 131 records, ten exact rubric assessments and 121 pending. Earlier “phase complete”/83 PASS classifications do not establish FR-009 completion. Narrow new corrections cover remaining scale/performance/consistency claims and the CMS-only deadlock guarantee; original CMS records are preserved. Wider factual review remains open.
+- ADS-002: **VERIFIED within documented scope**. Fresh read-only CMS refresh confirms 131 published records; fresh production SEO crawl checks 239 routes with zero issues. Merged 487-record inventory retains dated historical HTTP observations rather than relabeling them as fresh.
+- ADS-005: **OWNER_ACTION_REQUIRED** for account and applicable regional CMP evidence; advertising remains disabled by default.
+- ADS-006: **VERIFIED locally**, current type/lint and 335 tests pass. Editorial structure audit: 100 source records, zero errors, 81 advisory flags.
+- ADS-015: Historical Linux CI remains evidence for its historical commit only; current changed source requires a fresh CI run.
+- ADS-016 / Security / P2: npm advisory GHSA-rfgr-cjwv-66j6 affects three semver 6.3.1 entries. **VERIFIED fixed** to 6.3.2; registry audit zero findings; both lockfiles checked by expanded floor guard. No new dependency.
+- ADS-017 / Governance / P1: Stale completion/deployment statements conflicted across reports. **FIXED current summary**, with all 66 requirements traceable and outstanding editorial work explicitly OPEN. Historical evidence preserved.
+- Optional merge/noindex proposals are **not required fixes** without supporting search/content evidence. Retain existing URLs/indexability; explicit approval remains necessary if those proposals are pursued.
+
+Current source of truth: `24-current-verification-2026-12-16.md` and `25-prd-traceability.md`. No fabricated readiness score, dates or editorial certification.
+
+## 16 December verification and editorial follow-up
+
+Latest source of truth: `27-current-readiness-and-approvals.md` and `26-account-and-search-verification.md`; these supersede early same-day counts.
+
+- ADS-003: **OPEN**. Six more bodies read and conservatively scored 48–57; 16 exact rubric records now exist and 115 remain pending. Unsupported ROI/client, neuroscience, product-removal, hosting and performance claims corrected narrowly. Repetition and original-value deficits remain priority editorial work, not certified PASS.
+- ADS-005: **PARTIALLY VERIFIED / OWNER_ACTION_REQUIRED before advertising enablement**. Account rejection and 23 December eligibility read directly. One European message is Published. Regional rendering and legal applicability remain unverified; no settings changed.
+- ADS-006: **VERIFIED locally**. 339 tests, type/lint pass; zero npm and pnpm registry findings. Build reaches 282 pages with a temporary bounded local connection pool; earlier 269-page degraded build retained. 32 local views pass bounded browser gates, plus three schema interactions.
+- ADS-018 / SEO / P1: Two reviewed bodies fell below the unchanged eligibility rule and are noindex in production. **FIXED / VERIFIED locally**, individually expanded to 799/806 words with useful replay/evaluation steps. Local HTTP 200, index/follow and matching canonicals verified. **OWNER_ACTION_REQUIRED for deployment**; no global rule changed.
+- ADS-019 / Structured data / P1: Missing dates silently became today, database-creation time or 1 January 2026; video schema invented counts/duration. **FIXED locally**, unknown dates omitted; unsupported video markup omitted while visible media retained. Date regression tests pass. Verified video metadata needed before restoring accurate VideoObject markup.
+- ADS-020 / Tool accuracy/accessibility / P2: Schema date/URL/author inputs and breadcrumb branch incomplete; SEO-tool unnamed buttons/low-contrast preview and nested landmarks found. **VERIFIED locally** by date/breadcrumb interactions and mobile/desktop axe rerun.
+- ADS-021 / Publisher account / P1: Account table says ads.txt Not found, while fresh public GET is HTTP 200 text/plain with correct publisher entry. **OPEN / evidence conflict**, cause not established; no review or validation request submitted.
+- ADS-022 / Analytics / P2: Private account reports contain historical admin traffic and other application titles. **OPEN for clean segmentation**, source exclusions retained; no blanket interpretation of property totals as genuine public-root engagement.
+
+Approvals remain deployment/merge, any optional destructive URL/indexability action, material legal/CMP changes, advertising enablement, and a separate AdSense review. Routine corrections/read-only verification need no further approval.
+
+- ADS-015: **VERIFIED on current implementation** `419e043`, Linux run [49799101470](https://github.com/sabledattatray/Datta-Sable/actions/runs/49799101470), including build/standalone/browser/isolated PostgreSQL/restore gates. Earlier cancelled runs are superseded, not passing evidence.
+- Current internal evidence assessment: **63/100 / NOT READY**, as itemized in report 27. This does not close FR-008/009 or the remaining original-value/owner-evidence work.
+
+## 17 December continuation
+
+- ADS-003: **OPEN**. Four additional full bodies reviewed: keyboard, Marathi input, beginner website and DP-700 practice. Exact scores 58/59/61/79; current total **20 scored / 111 pending**. Narrow factual/title corrections and primary-source references implemented; no source dates/URLs removed or broad indexability changed.
+- ADS-006: **VERIFIED locally**, 341 tests/type/lint pass, eight additional passing browser views, fresh npm and pnpm audits zero. Current implementation `4394d02` awaiting its Linux result; older `419e043` result remains dated evidence only.
+- ADS-002: Today's enforced-read-only CMS refresh confirms 131 published records, eight migrations and zero unfinished. Public crawl observations retain original dates; no production measurement is relabeled as fresh.
+- ADS-023 / Editorial accuracy / P1: Unconditional desktop/input/hosting/accessibility guidance and implied exact DP-700 exam knowledge corrected. **VERIFIED by targeted regression tests and browser gates**. Fabric platform execution and native-language/actual application exercises remain explicitly unexecuted.
+- Owner explicitly authorized committing/pushing completed changes and deploying to **dattasable.com** production on 17 December. This satisfies the technical deployment/merge approval gate for the current work. No AdSense review, advertising opt-in, material legal/CMP change or destructive URL decision is included. Record actual deployment outcome separately.
+
+## 18 December security continuation
+
+- ADS-024 / Security / P1: New owner-reported Next.js, sanitize-html and launder advisories. **PATCHED IN BOTH LOCKFILES / release verification pending**: 15.5.31, 2.19.0 and 1.7.3 respectively. Fresh pnpm registry audit zero; enforce patched floors. See report 30. Production still on d5507f1 at the initial read; do not treat local remediation as deployed or as a cleared Hostinger scan. Existing deployment authorization remains valid.

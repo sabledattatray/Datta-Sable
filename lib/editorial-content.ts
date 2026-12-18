@@ -1,5 +1,6 @@
 import { dp600StudyCompanionNotebookPost } from '@/app/blog/posts/dp600-study-companion-notebook';
 import { applyEditorialRevision } from './editorial-revisions';
+import { correctLegacyClaims } from './editorial-claim-corrections';
 
 // Exact, reviewed stock paragraphs found verbatim across 26–59 published posts.
 // Preserve CMS originals; apply the same corrections to every public surface.
@@ -109,5 +110,5 @@ export function correctEditorialContent<T extends { slug: string; content?: stri
   content = content.split(/(<pre\b[^>]*>[\s\S]*?<\/pre>|<code\b[^>]*>[\s\S]*?<\/code>|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/gi)
     .map(part => part.startsWith('<') ? part : part.replace(/\*\*([^*<>]+)\*\*/g, '<strong>$1</strong>'))
     .join('');
-  return { ...post, content };
+  return correctLegacyClaims({ ...post, content });
 }

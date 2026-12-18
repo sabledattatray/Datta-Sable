@@ -4,9 +4,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## dp-700-exam-questions-and-scenarios
 
-- Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 3108 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 79/100 (subjective project rubric).
+- Evidence: 3291 source-body words; 9 HTTPS body links.
+- Review: Full 15-scenario body and snippets read. Official current DP-700 objectives, OneLake permissions, Direct Lake fallback, cross-workspace endpoint behavior, dependency binding, information protection, Kusto retention and Query Insights documentation reviewed. Unofficial scope and hypothetical figures explicit; corrected unconditional security, inheritance, alert-latency and optimizer statements. Fabric tenant exercises, Spark/KQL/T-SQL execution, all connector/runtime combinations and independent originality verification remain unexecuted; no exam prediction or Microsoft endorsement claimed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -22,9 +22,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## video-sql-tuning-live
 
-- Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1694 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification; Publication date missing or invalid.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 85/100 (subjective project rubric).
+- Evidence: 612 source-body words; 4 HTTPS body links.
+- Review: SQL predicate and half-open boundary logic checked; execution plans and logical reads depend on live table statistics and engine concurrency.; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -121,18 +121,18 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## gartner-magic-quadrant-2026-bi
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1648 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification; Publication date missing or invalid.
+- Priority: P2; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 83/100 (subjective project rubric).
+- Evidence: 806 source-body words; 3 HTTPS body links.
+- Review: Practical evaluation checklist reviewed; Gartner methodology URL could not be fetched on 16 December. No paywalled positions, current vendor ranking, pricing result or executed multi-vendor evaluation is claimed.; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
 
 ## self-healing-etl-pipelines
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1640 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification; Publication date missing or invalid.
+- Priority: P2; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 87/100 (subjective project rubric).
+- Evidence: 799 source-body words; 3 HTTPS body links.
+- Review: Deterministic JavaScript classification/DLQ fixture executed; distributed retries and Delta MERGE behavior depend on production orchestrator and storage configuration.; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -185,7 +185,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## video-fabric-end-to-end
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1519 source-body words; 1 HTTPS body links.
+- Evidence: 1518 source-body words; 1 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification; Publication date missing or invalid.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -221,7 +221,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## building-enterprise-mcp-servers
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 5396 source-body words; 5 HTTPS body links.
+- Evidence: 5408 source-body words; 5 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -455,7 +455,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## dp-600-exam-questions-and-scenarios
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1651 source-body words; 3 HTTPS body links.
+- Evidence: 1605 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -464,7 +464,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## dp-700-vs-dp-203-comparison
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1619 source-body words; 4 HTTPS body links.
+- Evidence: 1573 source-body words; 4 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -473,7 +473,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## dp-800-career-path-opportunities
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1538 source-body words; 3 HTTPS body links.
+- Evidence: 1492 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -491,7 +491,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## dp-600-fabric-analytics-engineer-study-companion-notebook
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1634 source-body words; 3 HTTPS body links.
+- Evidence: 1586 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -518,7 +518,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## sql-server-columnstore-indexes-optimization-guide
 
 - Priority: P1; status: OPEN; score: pending manual assessment.
-- Evidence: 1657 source-body words; 3 HTTPS body links.
+- Evidence: 1609 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -562,9 +562,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## nextjs-vercel-cloudflare-free-stack
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 958 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 57/100 (subjective project rubric).
+- Evidence: 823 source-body words; 1 HTTPS body links.
+- Review: Full body read. Corrected free-commercial-hosting claims, cache safety, mutual-TLS confusion and fixed quotas/latency promises. Vercel Hobby documentation accessed. Remaining repeated sections and version-specific proxy/ISR instructions need a real staged deployment test; no cache-hit, cost or latency measurement executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -617,7 +617,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## execution-chain-infrastructure-explained
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1559 source-body words; 3 HTTPS body links.
+- Evidence: 1560 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -635,7 +635,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## case-study-n8n-automated-authority-scaling
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1543 source-body words; 3 HTTPS body links.
+- Evidence: 1541 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -653,7 +653,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## precision-prompt-architecture-framework
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1653 source-body words; 1 HTTPS body links.
+- Evidence: 1625 source-body words; 1 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -670,9 +670,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## case-study-workflow-automation-roi
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 991 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 54/100 (subjective project rubric).
+- Evidence: 968 source-body words; 1 HTTPS body links.
+- Review: Full body read. Cost model arithmetic reviewed; Python example only matches keys and does not verify amounts or duplicate-cardinality. Unsupported client/audit framing qualified. Repeated sections and unspecific McKinsey links still require substantive editing; no Python execution or client logs attested..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -715,9 +715,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## deep-work-protocol-technical-focus-2026
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 949 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 48/100 (subjective project rubric).
+- Evidence: 952 source-body words; 2 HTTPS body links.
+- Review: Full body read. Unsupported biological timing and neurotransmitter statements qualified; practical scheduling remains illustrative. Repeated sections, universal productivity promises and remaining broad research links need further editing. GitLab communication guidance accessed; no neurological or productivity experiment executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -761,7 +761,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## cybersecurity-bi-data-vault-hardening
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 2119 source-body words; 2 HTTPS body links.
+- Evidence: 2112 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -769,9 +769,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## data-driven-product-management-roi
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 979 source-body words; 2 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 55/100 (subjective project rubric).
+- Evidence: 982 source-body words; 2 HTTPS body links.
+- Review: Full body read. Fixed automatic low-usage deprecation rule and invalid inference from unrelated percentages. Repeated topic sections, general references and lack of a worked experiment/financial fixture remain. No product experiment or client financial outcome attested..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -779,7 +779,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## feature-engineering-mastery-data-science
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1545 source-body words; 2 HTTPS body links.
+- Evidence: 1549 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -806,7 +806,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## mastering-surgical-ui-dashboard-engineering
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1298 source-body words; 2 HTTPS body links.
+- Evidence: 1270 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -814,9 +814,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## how-to-improve-website-performance-100-gtmetrix
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 984 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 53/100 (subjective project rubric).
+- Evidence: 892 source-body words; 2 HTTPS body links.
+- Review: Full body read. GTmetrix methodology and web.dev Vitals accessed. Fixed universal score thresholds, permanent-score guarantees and fixed compression/latency claims. Sample font values remain illustrative; no GTmetrix run, before/after device comparison or independent retention result executed..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -833,7 +833,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## psychology-of-high-fidelity-dashboard-design
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1307 source-body words; 2 HTTPS body links.
+- Evidence: 1280 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -851,7 +851,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## architecting-10m-record-fraud-sentinel
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1523 source-body words; 1 HTTPS body links.
+- Evidence: 1561 source-body words; 1 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -860,7 +860,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## the-surgical-cockpit-bi-ux-design
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1639 source-body words; 2 HTTPS body links.
+- Evidence: 1638 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -869,7 +869,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## engineering-10m-row-ai-bi-agent
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1571 source-body words; 3 HTTPS body links.
+- Evidence: 1573 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -887,7 +887,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## building-analytics-war-room
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1263 source-body words; 2 HTTPS body links.
+- Evidence: 1235 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -941,7 +941,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## hr-analytics-workforce-intelligence
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1263 source-body words; 2 HTTPS body links.
+- Evidence: 1235 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -950,7 +950,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## architecting-q-commerce-dashboards
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1280 source-body words; 2 HTTPS body links.
+- Evidence: 1252 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -959,7 +959,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## retail-analytics-trends-2026
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1290 source-body words; 2 HTTPS body links.
+- Evidence: 1262 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -977,7 +977,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## how-mis-reports-drive-business-decisions
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1272 source-body words; 2 HTTPS body links.
+- Evidence: 1244 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1049,7 +1049,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## natural-language-query-engines
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1537 source-body words; 3 HTTPS body links.
+- Evidence: 1535 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1058,7 +1058,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## ai-governance-bi
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1556 source-body words; 2 HTTPS body links.
+- Evidence: 1560 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1067,7 +1067,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## dashboard-ux-principles
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1344 source-body words; 2 HTTPS body links.
+- Evidence: 1317 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1076,7 +1076,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## bi-performance-tuning
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1531 source-body words; 3 HTTPS body links.
+- Evidence: 1485 source-body words; 3 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1103,7 +1103,7 @@ Repository plus read-only published CMS export; draft overrides and production r
 ## sales-performance-ecosystem-2026
 
 - Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1267 source-body words; 2 HTTPS body links.
+- Evidence: 1239 source-body words; 2 HTTPS body links.
 - Review: Technical accuracy, originality and actual testing require editorial verification.
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
@@ -1111,9 +1111,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## live-performance-benchmarking-2025
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 937 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 48/100 (subjective project rubric).
+- Evidence: 848 source-body words; 1 HTTPS body links.
+- Review: Full body read. Historical query-count/concurrency/platform figures now explicitly illustrative; no reproducible historical logs supplied. Fixed unsupported HTTP/3 latency and comparative claims. Broad tuning suggestions and repeated sections need engine-specific review and a real dataset/test harness before numerical conclusions..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -1129,9 +1129,9 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## building-your-first-website-2025
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 973 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 61/100 (subjective project rubric).
+- Evidence: 995 source-body words; 2 HTTPS body links.
+- Review: Full body read. Corrected universal five-section layout, unsupported mobile/frame-rate claims, GitHub Pages plan/runtime assumptions, universal aria-label/alt guidance and guaranteed deployment timing. MDN accessibility and GitHub Pages documentation accessed. Example HTML reviewed textually; no complete example site deployed or inclusive-user certification performed. Repeated sections and lack of a complete working project remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
@@ -1156,18 +1156,18 @@ Repository plus read-only published CMS export; draft overrides and production r
 
 ## keyboard-mastery-ctrl-shortcuts
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 1005 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 58/100 (subjective project rubric).
+- Evidence: 919 source-body words; 1 HTTPS body links.
+- Review: Full body read. Corrected misleading 26-key completeness claim, app-specific Ctrl+H/editor behavior, unsupported speed multiplier and injury-prevention guarantees. Current Microsoft shortcut documentation accessed via search after old URL fetch failed. No application keyboard exercise or measured productivity experiment executed. Repeated sections and limited original worked examples remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.
 
 ## mastering-marathi-typing-windows
 
-- Priority: P2; status: OPEN; score: pending manual assessment.
-- Evidence: 986 source-body words; 1 HTTPS body links.
-- Review: Technical accuracy, originality and actual testing require editorial verification.
+- Priority: P1; status: REVIEWED_WITH_EXECUTION_LIMITS; score: 59/100 (subjective project rubric).
+- Evidence: 946 source-body words; 3 HTTPS body links.
+- Review: Full body read. Corrected universal InScript exam requirement, unsupported typing speeds, layout/version assumptions, UTF-8/Unicode confusion and blanket spelling/rendering guarantees. Microsoft Indic phonetic/input-layout guidance accessed. No Windows language installation, official examination notice, timed typing test or native-language editorial certification executed. Repetitive sections remain..
 - Owner assets: actual test environment, original screenshots or benchmark methodology if claimed; verify need article by article.
 - Changes: check primary references, reproduce examples, remove or qualify unsupported claims after review.
 - Effort: not estimated until factual review; benefit: more reliable practical guidance.

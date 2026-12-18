@@ -1,5 +1,7 @@
 # Final Deployment & Rollback Checklist (Phase 4)
 
+**Historical checklist — superseded on 16 December by [the current deployment proposal](28-deployment-approval-proposal.md). Do not follow the direct-main-push instruction or hard-coded rollback revision/build below. They are retained as historical evidence only. Current AGENTS.md prohibits direct pushes to main.**
+
 Date: 2026-12-14 | Branch: `audit/mission-adsense-approval` -> Target: `main` (Hostinger Auto-Deploy)  
 **Status: AWAITING EXPLICIT OWNER APPROVAL TO MERGE & DEPLOY.**
 

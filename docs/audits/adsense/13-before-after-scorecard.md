@@ -1,5 +1,7 @@
 # Evidence scorecard — 13 December 2026
 
+**Historical checkpoint.** The current category-by-category evidence assessment and unresolved work are in [report 27](27-current-readiness-and-approvals.md). The original score below must not be presented as completed PRD acceptance or an official Google measure.
+
 **Conservative provisional internal readiness: 61/100 — NOT READY.** This is an internal checkpoint, not a Google score or a completed editorial certification. Unverified work receives no credit. The initial numerical baseline was not established; no numerical improvement is invented retrospectively.
 
 The PRD category weights are used below. Within each category, five equal evidence checkpoints divide the available points. Full credit for a checkpoint requires the narrow evidence stated here; unverified broader outcomes remain excluded. This scoring method measures verified acceptance coverage, not the probability of AdSense approval.

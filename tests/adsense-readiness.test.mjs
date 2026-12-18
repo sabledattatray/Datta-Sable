@@ -89,7 +89,7 @@ test('revoking analytics disables the loaded measurement tag without granting ad
 const revisionData = load('content/editorial/revisions.ts');
 const revisionEngine = load('lib/editorial-revisions.ts', { 'node:crypto': { createHash }, '@/content/editorial/revisions': revisionData });
 const notebook = load('app/blog/posts/dp600-study-companion-notebook.ts', { '@/content/editorial/dp600-practice-companion': companion });
-const editorial = load('lib/editorial-content.ts', { '@/app/blog/posts/dp600-study-companion-notebook': notebook, './editorial-revisions': revisionEngine });
+const editorial = load('lib/editorial-content.ts', { '@/app/blog/posts/dp600-study-companion-notebook': notebook, './editorial-revisions': revisionEngine, './editorial-claim-corrections': load('lib/editorial-claim-corrections.ts') });
 test('editorial correction removes only exact stock text and preserves useful neighboring sections', () => {
  const stock = 'Performance optimizations reduced page loading latency by 55% during high-concurrency testing. Database CPU utilization stabilized at 40%, and memory allocation followed a clean linear scale without garbage collection spikes.';
  const content = '<h2 id="architectural-deepdive">Architecture</h2><p>A useful architecture explanation.</p>' +
@@ -312,4 +312,66 @@ test('tool hub and tool cards use natural human-first labels without cyber-HUD j
  assert.doesNotMatch(toolCard, /ACCESS_UTILITY|INITIALIZING_NODE/);
  const toolsPage = fs.readFileSync('app/tools/page.tsx', 'utf8');
  assert.doesNotMatch(toolsPage, /Meta-Force SEO Generator|Image-Blade Compressor|JSON-LD Schema Forge|Mermaid Diagram Forge/);
+});
+
+test('legacy claim corrections cover titles, excerpts, CMS-only guarantees and rich-text masking', () => {
+ const out = editorial.correctEditorialContent({ slug: 'architecting-10m-record-fraud-sentinel', title: 'Fraud Sentinel: Complete Enterprise Guide to 10M-Record Detection 2026', content: '<p>Our Fraud Sentinel pipeline processes 10M+ transaction events using Kafka partitioning, ClickHouse MergeTree, and DuckDB.</p>', blocks: { content: 'old unsupported claim' } });
+ assert.match(out.title, /Architecture Planning/);
+ assert.match(out.content, /not a measured deployment result/);
+ assert.equal(out.blocks, undefined);
+ const sql = editorial.correctEditorialContent({ slug: 'sql-deadlock-prevention-strategies', content: '<p>Sorting rows via ORDER BY account_id ASC FOR UPDATE guarantees that two concurrent transfers between the same pair of accounts always acquire locks in identical sequence, making circular SQL Deadlock Prevention mathematically guaranteed.</p>' });
+ assert.doesNotMatch(sql.content, /mathematically guaranteed/);
+ assert.match(sql.content, /bounded deadlock retries/);
+ const future = { slug: 'architecting-10m-record-fraud-sentinel', title: 'New measured study', content: '<p>New evidence and independent measurements.</p>', blocks: { version: 2 } };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
+});
+
+test('legacy ROI, focus and product guidance do not present assumptions as measured facts', () => {
+ const roi = editorial.correctEditorialContent({ slug: 'case-study-workflow-automation-roi', title: 'Workflow Automation ROI: Complete Guide and Case Study Saving 400+ Hours in 2026', content: '<p>This real-world case study documents results.</p><p>A rigorous audit of this initiative confirmed savings.</p>' });
+ assert.match(roi.title, /Illustrative/);
+ assert.match(roi.content, /hypothetical assumptions/);
+ assert.doesNotMatch(roi.content, /rigorous audit.*confirmed/i);
+ const focus = editorial.correctEditorialContent({ slug: 'deep-work-protocol-technical-focus-2026', content: '<p>Deep concentration consumes glycogen and neurotransmitters rapidly.</p>' });
+ assert.doesNotMatch(focus.content, /consumes glycogen/);
+ const product = editorial.correctEditorialContent({ slug: 'data-driven-product-management-roi', content: '<p>Features utilized by less than 2% of accounts should be removed.</p>' });
+ assert.match(product.content, /not an automatic deprecation threshold/);
+ const revised = { slug: 'case-study-workflow-automation-roi', title: 'New independently documented study', excerpt: 'Preserve future author text', content: '<p>Different evidence.</p>' };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(revised))), revised);
+});
+
+test('performance guide corrections distinguish provider limits, illustrative results and lab scores', () => {
+ const hosting = editorial.correctEditorialContent({ slug: 'nextjs-vercel-cloudflare-free-stack', title: 'Vercel Cloudflare Free Stack: Complete Guide to Zero-Dollar Hosting in 2026', content: '<p>Deploy with zero monthly hosting fees.</p><p>Configure rules to cache static assets, next/image outputs, and public JSON endpoints.</p>' });
+ assert.match(hosting.content, /personal, non-commercial/);
+ assert.match(hosting.content, /Do not apply Cache Everything/);
+ assert.doesNotMatch(hosting.title, /Zero-Dollar/);
+ const study = editorial.correctEditorialContent({ slug: 'live-performance-benchmarking-2025', content: '<p>This is an empirical study evaluating throughput.</p><table><tr><td>85ms</td></tr></table>' });
+ assert.match(study.content, /illustrative, not observed platform rankings/);
+ assert.match(study.content, /85ms/);
+ const audit = editorial.correctEditorialContent({ slug: 'how-to-improve-website-performance-100-gtmetrix', content: '<p>A flawless audit grade proves performance.</p>' });
+ assert.match(audit.content, /laboratory observation/);
+ assert.match(audit.content, /does not prove/);
+});
+
+test('desktop and beginner guides keep application, assessment and hosting scope explicit', () => {
+ const keys = editorial.correctEditorialContent({ slug: 'keyboard-mastery-ctrl-shortcuts', title: 'Keyboard Mastery Ctrl Shortcuts: Complete Guide to 26 Essential Productivity Keys in 2026', content: '<p>This covers all twenty-six CTRL key combinations.</p><p>In VS Code and SSMS, CTRL + F opens search.</p>' });
+ assert.doesNotMatch(keys.title, /26/);
+ assert.match(keys.content, /application-specific/);
+ assert.match(keys.content, /SSMS has its own shortcut scheme/);
+ const marathi = editorial.correctEditorialContent({ slug: 'mastering-marathi-typing-windows', content: '<p>The InScript keyboard is mandatory for all examinations.</p><p>This layout can achieve speeds exceeding 65 words per minute.</p>' });
+ assert.match(marathi.content, /actual current notice/);
+ assert.doesNotMatch(marathi.content, /speeds exceeding 65/);
+ const web = editorial.correctEditorialContent({ slug: 'building-your-first-website-2025', content: '<p>Publish from a public or private GitHub repository for free.</p><p>Ensure all interactive buttons contain descriptive aria-labels.</p>' });
+ assert.match(web.content, /depends on the account plan/);
+ assert.match(web.content, /not a required attribute on every button/);
+ const future = { slug: 'keyboard-mastery-ctrl-shortcuts', title: 'A newly measured keyboard study', content: '<p>Different original observations.</p>' };
+ assert.deepEqual(JSON.parse(JSON.stringify(editorial.correctEditorialContent(future))), future);
+});
+
+test('DP-700 practice does not predict exam items or universal security/fallback behavior', () => {
+ const out = editorial.correctEditorialContent({ slug: 'dp-700-exam-questions-and-scenarios', title: 'DP-700 Exam Questions: 15 Microsoft Fabric Scenarios', content: '<p>This covers the exact decision patterns tested on DP-700 with exam-calibrated scenarios.</p><p>Correct Answer: B. Exceeding Direct Lake guardrails always forces fallback.</p><ul><li>A. Create a OneLake Shortcut inside Sales_WH\'s SQL endpoint.</li></ul>' });
+ assert.match(out.title, /Unofficial/);
+ assert.match(out.content, /not Microsoft exam questions/);
+ assert.match(out.content, /Direct Lake on OneLake does not support that fallback/);
+ assert.match(out.content, /shortcut to the remote table in a lakehouse/);
+ assert.doesNotMatch(out.content, /Correct Answer:|inside Sales_WH/);
 });
