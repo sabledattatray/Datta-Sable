@@ -83,3 +83,7 @@ Approvals remain deployment/merge, any optional destructive URL/indexability act
 - ADS-002: Today's enforced-read-only CMS refresh confirms 131 published records, eight migrations and zero unfinished. Public crawl observations retain original dates; no production measurement is relabeled as fresh.
 - ADS-023 / Editorial accuracy / P1: Unconditional desktop/input/hosting/accessibility guidance and implied exact DP-700 exam knowledge corrected. **VERIFIED by targeted regression tests and browser gates**. Fabric platform execution and native-language/actual application exercises remain explicitly unexecuted.
 - Owner explicitly authorized committing/pushing completed changes and deploying to **dattasable.com** production on 17 December. This satisfies the technical deployment/merge approval gate for the current work. No AdSense review, advertising opt-in, material legal/CMP change or destructive URL decision is included. Record actual deployment outcome separately.
+
+## 18 December security continuation
+
+- ADS-024 / Security / P1: New owner-reported Next.js, sanitize-html and launder advisories. **PATCHED IN BOTH LOCKFILES / release verification pending**: 15.5.31, 2.19.0 and 1.7.3 respectively. Fresh pnpm registry audit zero; enforce patched floors. See report 30. Production still on d5507f1 at the initial read; do not treat local remediation as deployed or as a cleared Hostinger scan. Existing deployment authorization remains valid.
