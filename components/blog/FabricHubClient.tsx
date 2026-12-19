@@ -243,7 +243,7 @@ export default function FabricHubClient({
                     href={`/blog/${selectedNode.slug}`} 
                     style={{ 
                       background: 'var(--accent)', 
-                      color: '#000', 
+                      color: 'var(--color-on-accent)', 
                       padding: '0.5rem 1.25rem', 
                       fontWeight: 700, 
                       textDecoration: 'none', 
@@ -323,7 +323,7 @@ export default function FabricHubClient({
               onClick={() => setSelectedCategory(cat)}
               style={{
                 background: selectedCategory === cat ? 'var(--accent)' : 'var(--surface2)',
-                color: selectedCategory === cat ? '#000' : 'var(--muted)',
+                color: selectedCategory === cat ? 'var(--color-on-accent)' : 'var(--muted)',
                 border: '1px solid var(--border)',
                 padding: '0.4rem 1rem',
                 borderRadius: '20px',

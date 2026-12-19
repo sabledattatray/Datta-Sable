@@ -90,3 +90,7 @@ Approvals remain deployment/merge, any optional destructive URL/indexability act
 
 - ADS-024: **VERIFIED DEPLOYED** via PR #18 / merge 8dd72c2 / Hostinger build 01a28741-3de6-7bce-8a27-838b6e2bae82 completed. Hostinger now returns zero findings; npm/pnpm zero; full Linux and local checks pass.
 - ADS-025 / Sitemap / P2: Production check caught two expanded, indexable guides still in the old retired-URL exclusion list. **FIXED locally / follow-up deployment pending**, only the two stale entries removed. Existing sitemap regression now covers their inclusion plus continued thin/retired exclusions; 30 targeted tests pass.
+
+- ADS-025: **VERIFIED DEPLOYED** via PR #19 / merge 6b9c96c / Hostinger build 01a2874f-8653-756c-90ab-e70927b44fce completed. Both guides appear in live sitemap with 200/index-follow/self-canonical. Generated-code keyboard fix passes final 22-view production accessibility check; zero page errors/overflow/advertising requests. ADS-024 final Hostinger scan remains zero. Full PRD remains open as documented in report 30.
+
+- ADS-026 / UI contrast / P1: Contact submit text blue on identical blue fill in both themes. **FIXED locally / release verification pending**: remove global high-specificity recoloring; fix explicit legacy black-on-brand component/CMS actions; add computed action contrast browser guard. Owner explicitly requests commit/push and deploy. See report 31 for scope, evidence and unrelated retained accessibility findings.
