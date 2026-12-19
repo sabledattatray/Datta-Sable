@@ -6,6 +6,8 @@ Started 13 December 2026 (Asia/Calcutta). Target completion: 22 December; owner-
 
 ## Current progress
 
+**Button visibility follow-up:** [report 31](31-button-visibility-fix.md) records the reproduced contact defect, related action fixes, candidate versus actual verification, and owner-authorized deployment in progress.
+
 **18 December final production update:** [verified security release and follow-up](30-security-and-release-2026-12-18.md). PRs #18/#19 merged through review branches; production commit **6b9c96c**, Hostinger build **01a2874f-8653-756c-90ab-e70927b44fce completed**. All 16 reported vulnerabilities patched; Hostinger and npm/pnpm now report zero findings. Linux release/security gates, 341 local tests and 22 final production browser views pass. Both expanded guides are now in the live sitemap with correct indexing metadata. Advertising remains default-off; no AdSense review requested. **PRD still incomplete: 20 assessed / 111 pending.** Earlier pending-deployment descriptions below are historical and superseded by this checkpoint.
 
 **18 December security continuation:** [new vulnerability remediation and release checkpoint](30-security-and-release-2026-12-18.md). Both lockfiles resolve Next.js 15.5.31, sanitize-html 2.19.0 and launder 1.7.3; fresh pnpm registry audit is zero. New-release verification and production deployment remain pending; earlier zero-audit results are historical.

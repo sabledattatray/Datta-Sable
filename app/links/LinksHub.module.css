@@ -83,7 +83,7 @@
 }
 
 :global(html.dark) .shareTrigger, :global(html.dark) .primaryAction {
-  color: #061816;
+  color: var(--color-on-accent);
 }
 
 .mainContainer {

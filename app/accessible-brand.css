@@ -27,9 +27,7 @@
   background: #1F1F1F !important;
 }
 
-:is(.light, .dark) #main-content :is(a, button, [role="button"]):not(:where([data-site-header] *, footer *, #mobile-navigation *)):not([class*="primary"]):not([class*="Primary"]):not([class*="btn-"]):not([class*="Btn-"]):not([class*="launchBtn"]):not([class*="pageTabActive"]):not([class*="site-action"]) {
-  color: var(--color-brand-readable) !important;
-}
+/* Filled controls retain their component foreground/background pair. */
 
 :is(.light, .dark) #main-content :is([class*="eyebrow"], [class*="Eyebrow"], [class*="kicker"], [class*="Kicker"], [class*="mono"], .mono, [class*="badge"], [class*="Badge"], [class*="productToolsLabel"], [class*="label"], [class*="Label"], dd, .flow span) {
   color: var(--color-brand-readable) !important;
@@ -117,4 +115,12 @@
   color: #2862B0 !important;
   text-decoration: underline !important;
   text-underline-offset: 0.16em;
+}
+
+/* Legacy CMS actions use the brand fill with an old black foreground. */
+#main-content .blog-content :is(a, button)[style*="background: var(--accent)"],
+#main-content .blog-content :is(a, button)[style*="background:var(--accent)"],
+#main-content .blog-content :is(a, button)[style*="background-color: var(--accent)"],
+#main-content .blog-content :is(a, button)[style*="background-color:var(--accent)"] {
+  color: var(--color-on-accent) !important;
 }

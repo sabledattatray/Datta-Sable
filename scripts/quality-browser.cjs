@@ -3,6 +3,7 @@ const path = require('node:path');
 
 const checkPlanning = require('./check-planning.cjs');
 const checkExecutiveDashboard = require('./check-executive-dashboard.cjs');
+const checkActionContrast = require('./check-action-contrast.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const AxeBuilder = require(process.env.AXE_MODULE || '@axe-core/playwright').default;
 const origin = process.env.QUALITY_BASE_URL || 'http://127.0.0.1:3000';
@@ -40,6 +41,7 @@ const routes = process.env.QUALITY_ROUTES ? process.env.QUALITY_ROUTES.split(','
           await page.getByRole('link', { name: 'Skip to content', exact: true }).press('Enter');
           if (!await page.evaluate(() => document.activeElement?.hasAttribute('data-site-content-start'))) throw Error('Skip link did not focus page content: ' + JSON.stringify(await page.evaluate(() => ({ active: document.activeElement?.tagName, id: document.activeElement?.id, markers: document.querySelectorAll('[data-site-content-start]').length }))));
           await page.waitForTimeout(700);
+          await checkActionContrast(page);
           const layout = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, title: document.title }));
           const performance = await page.evaluate(() => ({ ...window.__qualityVitals, transferBytes: performance.getEntriesByType('resource').reduce((sum, entry) => sum + entry.transferSize, 0), ttfb: performance.getEntriesByType('navigation')[0]?.responseStart }));
           const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
