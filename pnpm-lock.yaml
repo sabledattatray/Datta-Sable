@@ -22,7 +22,7 @@ overrides:
   undici@^7.0.0: ^7.30.4
   minimatch@^11.0.0: ^11.0.10
   parse5: 8.1.1
-  domutils: 4.1.0
+  domutils: file:./vendor/domutils-4.1.2-compat.tgz
   axios: 1.22.0
   es-toolkit: 1.53.1
 
@@ -2662,8 +2662,8 @@ packages:
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
 
-  dom-serializer@3.1.1:
-    resolution: {integrity: sha512-4MEa38/QexBob6gFNwu+EGdWvhJ1OKuNwdYY3Y3NyeWDQfnGeDYQUDfIRzWu5B5gsv03so2Uxd28YC6zrsx3Lw==}
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
     engines: {node: '>=20.19.0'}
 
   domelementtype@2.3.0:
@@ -2684,8 +2684,9 @@ packages:
   dompurify@3.5.0:
     resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
-  domutils@4.1.0:
-    resolution: {integrity: sha512-2j2Mg7u7z5tx9Ib2er82239ScSssxVTk5xcRpjXUoohgWuroi7azJ7w7DmBaFlEUmKRX1OGHFei2aym+EO5l6g==}
+  domutils@file:vendor/domutils-4.1.2-compat.tgz:
+    resolution: {integrity: sha512-mDVmMc2k1RFSCFgpA6F9K8zBWLN8VsImn7lRpOfJ3O7mRtOuLn+U+rXC7Iqc7cGoL8s5jnMn/UIF3LrtAeJGFA==, tarball: file:vendor/domutils-4.1.2-compat.tgz}
+    version: 4.1.2
     engines: {node: '>=20.19.0'}
 
   dunder-proto@1.0.1:
@@ -6360,14 +6361,14 @@ snapshots:
       css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.0
+      domutils: file:vendor/domutils-4.1.2-compat.tgz
 
   cheerio@1.2.0:
     dependencies:
       cheerio-select: 2.1.0
       dom-serializer: 2.0.0
       domhandler: 5.0.3
-      domutils: 4.1.0
+      domutils: file:vendor/domutils-4.1.2-compat.tgz
       encoding-sniffer: 0.2.1
       htmlparser2: 10.1.0
       parse5: 8.1.1
@@ -6447,7 +6448,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 5.0.3
-      domutils: 4.1.0
+      domutils: file:vendor/domutils-4.1.2-compat.tgz
       nth-check: 2.1.1
 
   css-what@8.1.0: {}
@@ -6718,11 +6719,11 @@ snapshots:
       domhandler: 5.0.3
       entities: 4.5.0
 
-  dom-serializer@3.1.1:
+  dom-serializer@3.2.0:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      entities: 8.1.0
+      entities: 9.0.0
 
   domelementtype@2.3.0: {}
 
@@ -6740,9 +6741,9 @@ snapshots:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
-  domutils@4.1.0:
+  domutils@file:vendor/domutils-4.1.2-compat.tgz:
     dependencies:
-      dom-serializer: 3.1.1
+      dom-serializer: 3.2.0
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
@@ -7337,14 +7338,14 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.0
+      domutils: file:vendor/domutils-4.1.2-compat.tgz
       entities: 7.0.1
 
   htmlparser2@12.0.0:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      domutils: 4.1.0
+      domutils: file:vendor/domutils-4.1.2-compat.tgz
       entities: 8.1.0
 
   https-proxy-agent@5.0.1(supports-color@7.2.0):

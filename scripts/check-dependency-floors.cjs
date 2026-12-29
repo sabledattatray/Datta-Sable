@@ -9,6 +9,10 @@ floors.domutils = Object.fromEntries([1,2,3,4].map(major => [major, [4,1,0]]));
 floors.axios = { 1: [1,22,0] };
 floors['es-toolkit'] = { 1: [1,53,1] };
 const found = [], failures = [];
+const compatibilityArchive = 'vendor/domutils-4.1.2-compat.tgz';
+const expectedCompatibilityHash = '0955c445c9c1f61fa5dd9d8f9ee882a1d3eb6fbbee5c96144e4c1580e340697a';
+const compatibilityBytes = fs.readFileSync(compatibilityArchive);
+if (require('node:crypto').createHash('sha256').update(compatibilityBytes).digest('hex') !== expectedCompatibilityHash) failures.push('The approved domutils compatibility archive changed; review its provenance.');
 function check(name, version, source) {
   const parts = version.split('.').map(Number), floor = floors[name]?.[parts[0]];
   if (!floor) return;
@@ -16,6 +20,8 @@ function check(name, version, source) {
   if (parts.some(Number.isNaN) || parts[0] < floor[0] || parts[0] === floor[0] && (parts[1] < floor[1] || parts[1] === floor[1] && parts[2] < floor[2])) failures.push(name + '@' + version + ' in ' + source + ' is below the security floor ' + floor.join('.'));
 }
 const lock = fs.readFileSync('pnpm-lock.yaml','utf8');
+const compatibilityIntegrity = 'sha512-' + require('node:crypto').createHash('sha512').update(compatibilityBytes).digest('base64');
+if (!lock.includes('domutils@file:vendor/domutils-4.1.2-compat.tgz:') || !lock.includes(compatibilityIntegrity)) failures.push('The pnpm lockfile must use the approved patched domutils archive.');
 for (const match of lock.matchAll(/^  ['"]?(js-yaml|undici|minimatch|next|dompurify|cross-spawn|css-what|nodemailer|form-data|semver|sanitize-html|launder|parse5|domutils|axios|es-toolkit)@(\d+\.\d+\.\d+)/gm)) check(match[1],match[2],'pnpm-lock.yaml');
 const npm = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
 for (const [entry,value] of Object.entries(npm.packages)) { const match=entry.match(/(?:^|\/)node_modules\/(js-yaml|undici|minimatch|next|dompurify|cross-spawn|css-what|nodemailer|form-data|semver|sanitize-html|launder|parse5|domutils|axios|es-toolkit)$/); if(match) check(match[1],value.version,'package-lock.json'); }
