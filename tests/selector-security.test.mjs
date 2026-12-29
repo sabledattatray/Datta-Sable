@@ -6,6 +6,16 @@ const root = createRequire(import.meta.url);
 const fromCheerio = createRequire(root.resolve('cheerio'));
 const fromSelect = createRequire(fromCheerio.resolve('cheerio-select'));
 const selectors = fromSelect('css-what');
+
+test('patched DOM utilities retain legacy predicate exports for Cheerio', () => {
+  const utilities = fromSelect('domutils');
+  const fromUtilities = createRequire(fromSelect.resolve('domutils'));
+  const predicates = fromUtilities('domhandler');
+  for (const name of ['isTag', 'isCDATA', 'isText', 'isComment', 'isDocument', 'hasChildren']) {
+    assert.equal(typeof utilities[name], 'function');
+    assert.equal(utilities[name], predicates[name]);
+  }
+});
 test('Cheerio uses the patched selector parser and preserves article audit selection semantics', () => {
   const version = fromSelect('css-what/package.json').version.split('.').map(Number);
   assert.ok(version[0] > 8 || version[0] === 8 && version[1] >= 1);

@@ -48,9 +48,17 @@ test('recovery endpoint validates origin and input and returns safe errors',asyn
   '@/lib/admin/password-recovery':{RESET_MESSAGE:'Generic response',requestAdminPasswordReset:async()=>{requested++;},resetAdminPassword:async()=>({error:'Invalid code'})},
   '@/lib/security':{rateLimit:()=>true},
  });
- const request=(body,origin='https://example.test')=>({url:'https://example.test/api/auth/admin-password',headers:{get:key=>key==='origin'?origin:null},json:async()=>body});
+ const request=(body,origin='https://example.test',url='https://example.test/api/auth/admin-password',forwardedHost=null)=>({url,headers:{get:key=>key==='origin'?origin:key==='x-forwarded-host'?forwardedHost:null},json:async()=>body});
  assert.equal((await route.POST(request({action:'request',email:'admin@example.test'},'https://other.test'))).status,403);
  assert.equal((await route.POST(request({action:'request',email:'invalid'}))).status,400);assert.equal(requested,0);
+ for (const origin of ['https://dattasable.com','https://www.dattasable.com']) {
+  const proxied=await route.POST(request({action:'request',email:'invalid'},origin,'http://localhost:3000/api/auth/admin-password'));
+  assert.equal(proxied.status,400);assert.equal(proxied.body.error,'Enter a valid email address.');
+ }
+ for (const origin of ['https://evil.test','https://dattasable.com.evil.test','http://dattasable.com','null','https://dattasable.com:444']) {
+  assert.equal((await route.POST(request({action:'request',email:'admin@example.test'},origin,'http://localhost:3000/api/auth/admin-password','dattasable.com'))).status,403);
+ }
+ assert.equal(requested,0);
  const response=await route.POST(request({action:'request',email:'admin@example.test'}));assert.equal(response.status,200);assert.equal(response.body.success,'Generic response');assert.equal(response.headers['Cache-Control'],'no-store');
  assert.equal((await route.POST(request({action:'reset',email:'admin@example.test',code:'000000',newPassword:password,confirmPassword:password}))).status,400);
 });

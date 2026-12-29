@@ -34,3 +34,6 @@ Baseline logs: `output/adsense-baseline-check.log` and `output/adsense-baseline-
 Current decision: **NOT READY**. The **61/100** figure is the prior 13 December provisional checkpoint and has not been recomputed for the resumed changes. Read the latest resumed checkpoint and tracker before resuming. This is not completed PRD acceptance.
 
 Reproduce merged evidence: run the source audit with the approved local published CMS export, run `npm run audit:links -- https://dattasable.com`, then `npm run audit:adsense:merge`. Reads of CMS/public production require available authorized network access. Do not run publishing/seed/migration scripts as audit commands.
+
+29 December urgent recovery fix: see [report 33](33-admin-recovery-origin.md). Local tests pass; deployment pending. Editorial mission remains open.
+
