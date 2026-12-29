@@ -10,3 +10,7 @@ Local verification: all ten administrator password tests pass, including interna
 
 Release/live verification pending. Unfinished editorial changes are excluded.
 
+
+Release gate follow-up (29 December): current registry audits found new parse5, domutils and Axios advisories after the prior production release. npm additionally found es-toolkit. Pinned patched transitive versions in both package-manager override sets and regenerated both lockfiles: parse5 8.1.1, domutils 4.1.0, Axios 1.22.0, es-toolkit 1.53.1. Dependency-floor checks now cover these packages. The full CI build/test/browser gates must pass with these dependency changes before merge.
+
+References: https://github.com/advisories/GHSA-wp8c-jm64-5g84, https://github.com/advisories/GHSA-42h4-gpjh-8xhf, https://github.com/advisories/GHSA-26pv-57r2-4g6r, https://github.com/advisories/GHSA-mc5p-3gj7-h877.
