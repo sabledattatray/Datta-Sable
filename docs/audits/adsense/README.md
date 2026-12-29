@@ -35,4 +35,5 @@ Current decision: **NOT READY**. The **61/100** figure is the prior 13 December 
 
 Reproduce merged evidence: run the source audit with the approved local published CMS export, run `npm run audit:links -- https://dattasable.com`, then `npm run audit:adsense:merge`. Reads of CMS/public production require available authorized network access. Do not run publishing/seed/migration scripts as audit commands.
 
-20 December urgent recovery fix: see [report 33](33-admin-recovery-origin.md). Local tests pass; deployment pending. Editorial mission remains open.
+29 December urgent recovery fix: see [report 33](33-admin-recovery-origin.md). Local tests pass; deployment pending. Editorial mission remains open.
+
