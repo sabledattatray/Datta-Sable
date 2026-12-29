@@ -113,3 +113,49 @@ test('/api/track accepts reverse-proxy same-origin requests and rejects cross-or
   assert.equal(denied.status, 403);
   assert.equal(created.length, 1);
 });
+
+test('/api/links/events accepts reverse-proxy same-origin requests and rejects cross-origin requests', async () => {
+  const exports = {};
+  const source = ts.transpileModule(fs.readFileSync('app/api/links/events/route.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  vm.runInNewContext(source, {
+    exports,
+    module: { exports },
+    require(name) {
+      if (name === 'next/server') {
+        return {
+          NextResponse: {
+            json(body, init = {}) {
+              return { status: init.status ?? 200, body, headers: init.headers ?? {} };
+            },
+          },
+        };
+      }
+      if (name === '@/lib/prisma') return { prisma: { linkHubEvent: { async create() {} } } };
+      if (name === '@/lib/security') return { rateLimit: () => true };
+      if (name === '@/lib/analytics-url') return { referrerOrigin: (v) => v };
+      if (name === '@/lib/link-hub/validation') return { LinkHubEventSchema: { safeParse: (d) => ({ success: true, data: d }) } };
+      throw Error('Unexpected dependency: ' + name);
+    },
+  });
+  const makeReq = (headerMap) => ({
+    headers: { get: (k) => headerMap[k.toLowerCase()] ?? null },
+    nextUrl: { origin: 'http://127.0.0.1:3000', protocol: 'http:' },
+    async json() { return { eventType: 'PAGE_VIEW', itemId: null, categorySlug: null }; },
+  });
+  const ok = await exports.POST(makeReq({
+    origin: 'https://dattasable.com',
+    'x-forwarded-host': 'dattasable.com',
+    'x-forwarded-proto': 'https',
+    host: '127.0.0.1:3000',
+  }));
+  assert.equal(ok.status, 200);
+  const denied = await exports.POST(makeReq({
+    origin: 'https://evil.example',
+    'x-forwarded-host': 'dattasable.com',
+    'x-forwarded-proto': 'https',
+    host: 'dattasable.com',
+  }));
+  assert.equal(denied.status, 403);
+});
