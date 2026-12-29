@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const floors = { 'js-yaml': { 3: [3,15,3], 4: [4,3,3] }, undici: { 6: [6,29,2], 7: [7,30,4], 8: [8,14,1] }, minimatch: { 7: [11,0,10], 8: [11,0,10], 9: [11,0,10], 10: [11,0,10], 11: [11,0,10] }, next: { 15: [15,5,31] }, dompurify: { 3: [3,5,0] }, 'cross-spawn': { 7: [7,1,1] }, nodemailer: { 10: [10,6,7] }, 'form-data': { 4: [4,0,7] } };
+const floors = { 'js-yaml': { 3: [3,15,3], 4: [4,3,3] }, undici: { 6: [6,29,2], 7: [7,30,4], 8: [8,14,1] }, minimatch: { 7: [11,0,10], 8: [11,0,10], 9: [11,0,10], 10: [11,0,10], 11: [11,0,10] }, next: { 15: [15,5,31] }, dompurify: { 3: [3,5,0] }, 'cross-spawn': { 7: [7,1,1] }, nodemailer: { 10: [10,6,7], 11: [11,4,1] }, 'form-data': { 4: [4,0,7] } };
 floors['css-what'] = Object.fromEntries([2,3,4,5,6,7,8].map(major => [major, [8,1,0]]));
 floors.semver = { 5: [5,7,3], 6: [6,3,2], 7: [7,8,6] };
 floors['sanitize-html'] = { 2: [2,19,0] };
