@@ -96,3 +96,5 @@ Approvals remain deployment/merge, any optional destructive URL/indexability act
 - ADS-026 / UI contrast / P1: Contact submit text blue on identical blue fill in both themes. **FIXED locally / release verification pending**: remove global high-specificity recoloring; fix explicit legacy black-on-brand component/CMS actions; add computed action contrast browser guard. Owner explicitly requests commit/push and deploy. See report 31 for scope, evidence and unrelated retained accessibility findings.
 
 - ADS-026: **VERIFIED DEPLOYED** via PR #22 / merge d242b82 / Hostinger build 01a28daa-134b-72dd-a34b-93d7ff05d0c1. Linux release/security checks pass. Quick live check confirms white Send message text on blue in both themes. No expanded all-route deployed certification is claimed; see report 31.
+
+- ADS-027 / Admin recovery / P1: Production rejects its own HTTPS origin behind proxy. Reproduced live with invalid input; exact production-origin allowlist and ten passing password tests implemented. Owner explicitly authorizes production fix. Release/live verification pending; see report 33.

@@ -8,7 +8,15 @@ export const runtime = 'nodejs';
 export async function POST(request: Request) {
   const respond = (body: object, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
   try {
-    if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return respond({ error: 'Invalid request origin.' }, 403);
+    const origin = request.headers.get('origin');
+    // Hostinger may expose an internal request URL behind its HTTPS proxy.
+    // Allow only our exact public origins; never derive trust from forwarded headers.
+    const allowedOrigins = new Set([
+      new URL(request.url).origin,
+      'https://dattasable.com',
+      'https://www.dattasable.com',
+    ]);
+    if (origin && !allowedOrigins.has(origin)) return respond({ error: 'Invalid request origin.' }, 403);
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
     if (!rateLimit(`admin-password:${ip}`, 10)) return respond({ error: 'Too many attempts. Please wait a minute.' }, 429);
     const body = await request.json();
